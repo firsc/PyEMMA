@@ -22,11 +22,9 @@ PyEMMA - Emma's Markov Model Algorithms
 =======================================
 """
 
-# set version from versioneer.
-from ._version import get_versions
-__version__ = get_versions()['version']
-version = __version__
-del get_versions
+from importlib.metadata import version as _dist_version
+__version__ = version = _dist_version('pyemma')
+del _dist_version
 
 from .util import config
 
@@ -37,68 +35,3 @@ from . import plots
 from . import thermo
 
 from ._base.serialization import load, list_models
-
-
-def _version_check(current, testing=False):
-    """ checks latest version online from http://emma-project.org.
-
-    Can be disabled by setting config.check_version = False.
-
-    >>> from unittest.mock import patch
-    >>> import warnings, pyemma
-    >>> with warnings.catch_warnings(record=True) as cw, patch('pyemma.version', '0.1'):
-    ...     warnings.simplefilter('always', UserWarning)
-    ...     v = pyemma.version
-    ...     t = pyemma._version_check(v, testing=True)
-    ...     t.start()
-    ...     t.join()
-    ...     assert cw, "no warning captured"
-    ...     assert "latest release" in str(cw[0].message), f"wrong msg: {str(cw[0].message)}"
-    """
-    if not config.check_version:
-        class _dummy:
-            def start(self): pass
-        return _dummy()
-    import json
-    import platform
-    import os
-
-    from packaging.version import parse
-    from contextlib import closing
-    import threading
-    import uuid
-
-    import sys
-    if 'pytest' in sys.modules or os.getenv('CI', False):
-        testing = True
-
-    def _impl():
-        import warnings
-        from urllib.request import Request, urlopen
-
-        try:
-            r = Request('http://emma-project.org/versions.json',
-                        headers={'User-Agent': 'PyEMMA-{emma_version}-Py-{python_version}-{platform}-{addr}'
-                        .format(emma_version=current, python_version=platform.python_version(),
-                                platform=platform.platform(terse=True), addr=uuid.getnode())} if not testing else {})
-            with closing(urlopen(r, timeout=30)) as response:
-                payload = str(response.read(), encoding='ascii')
-            versions = json.loads(payload)
-            latest_json = tuple(filter(lambda x: x['latest'], versions))[0]['version']
-            latest = parse(latest_json)
-            if parse(current) < latest:
-                warnings.warn("You are not using the latest release of PyEMMA."
-                              " Latest is {latest}, you have {current}."
-                              .format(latest=latest, current=current), category=UserWarning)
-            if sys.version_info[0] < 3:
-                warnings.warn("Python 2.7 usage is deprecated. "
-                              "Future versions of PyEMMA will not support it. "
-                              "Please upgrade your Python installation.", category=UserWarning)
-        except Exception:
-            import logging
-            logging.getLogger('pyemma').debug("error during version check", exc_info=True)
-    return threading.Thread(target=_impl)
-
-
-# start check in background
-_version_check(version).start()

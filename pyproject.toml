@@ -1,15 +1,53 @@
 [build-system]
 requires = [
- "setuptools",
- "wheel",
- "numpy>=1.10",
- "Cython>=0.22",
- "scipy",
- "mdtraj",
- "pybind11",
- "deeptime",
- ]
+    "scikit-build-core>=0.10",
+    "cython>=3.0",
+    "numpy>=2.0",
+    "pybind11>=2.12",
+    "mdtraj>=1.10",
+    "deeptime>=0.4.5",
+]
+build-backend = "scikit_build_core.build"
 
+[project]
+name = "pyemma"
+version = "2.5.12.post1"
+description = "PyEMMA: Emma's Markov Model Algorithms"
+readme = "README.rst"
+requires-python = ">=3.12"
+license = "LGPL-3.0-or-later"
+license-files = ["LICENSE*"]
+authors = [{ name = "The Emma team" }]
+dependencies = [
+    "decorator>=4",
+    "deeptime>=0.4.5",
+    "h5py>=3",
+    "matplotlib",
+    "mdtraj>=1.10",
+    "multiprocess",
+    "numpy>=1.26",
+    "packaging",
+    "pathos",
+    "psutil",
+    "pyyaml",
+    "scipy>=1.11",
+    "setuptools<81",   # TEMPORARY: provides distutils/pkg_resources until the code is ported
+    "threadpoolctl",
+    "tqdm",
+]
 
-# TODO: investigate: this does not ship versioneer.py from project root.
-#build-backend = "setuptools.build_meta"
+[project.scripts]
+pyemma_list_models = "pyemma._base.serialization.cli:main"
+
+[dependency-groups]
+test = ["pytest", "tables", "scikit-learn", "six"]
+
+[tool.scikit-build]
+wheel.packages = ["pyemma"]
+wheel.exclude = ["**.pyx", "**.c", "**.h", "**.cpp"]
+
+[tool.pytest.ini_options]
+addopts = "--doctest-modules"
+doctest_optionflags = ["NORMALIZE_WHITESPACE", "IGNORE_EXCEPTION_DETAIL"]
+usefixtures = "session_fixture"
+norecursedirs = ["_ext/orderedset", "_ext/sklearn"]
