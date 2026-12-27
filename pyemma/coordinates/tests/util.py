@@ -4,11 +4,11 @@
 import tempfile
 import numpy as np
 import mdtraj
-import pkg_resources
+from pyemma.util._resources import resource_filename as _resource
 
 
 def get_top():
-    return pkg_resources.resource_filename(__name__, 'data/test.pdb')
+    return _resource(__name__, 'data/test.pdb')
 
 
 def create_traj(top=None, format='.xtc', dir=None, length=1000, start=0):

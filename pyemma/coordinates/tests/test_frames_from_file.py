@@ -25,7 +25,7 @@ the retrival via save_trajs
 '''
 
 
-import pkg_resources
+from pyemma.util._resources import resource_filename as _resource
 import unittest
 import os
 
@@ -42,7 +42,7 @@ class TestFramesFromFile(unittest.TestCase):
 
     def setUp(self):
         self.eps = 1e-10
-        path = pkg_resources.resource_filename(__name__, 'data') + os.path.sep
+        path = _resource(__name__, 'data') + os.path.sep
         self.pdbfile = os.path.join(path, 'bpti_ca.pdb')
         self.trajfiles = os.path.join(path, 'bpti_mini.xtc')
 

@@ -24,7 +24,7 @@ from unittest import TestCase
 
 import mdtraj
 import numpy as np
-import pkg_resources
+from pyemma.util._resources import resource_filename as _resource
 import pyemma.coordinates.api as coor
 from pyemma.coordinates.data import DataInMemory, FeatureReader
 from pyemma.coordinates.data.fragmented_trajectory_reader import FragmentedTrajectoryReader
@@ -36,7 +36,7 @@ from pyemma.util.files import TemporaryDirectory
 def _test_ra_with_format(format, stride):
     from pyemma.coordinates.tests.test_featurereader import create_traj
 
-    topfile = pkg_resources.resource_filename(__name__, 'data/test.pdb')
+    topfile = _resource(__name__, 'data/test.pdb')
     trajfiles = []
     for _ in range(3):
         f, _, _ = create_traj(topfile, format=format)
@@ -76,7 +76,7 @@ class TestRandomAccessStride(TestCase):
             [2, 1], [2, 1]
         ])
         cls.stride2 = np.asarray([[2, 0]])
-        cls.topfile = pkg_resources.resource_filename(__name__, 'data/test.pdb')
+        cls.topfile = _resource(__name__, 'data/test.pdb')
         trajfile1, xyz1, n_frames1 = create_traj(cls.topfile, dir=cls.tmpdir, format=".binpos", length=100)
         trajfile2, xyz2, n_frames2 = create_traj(cls.topfile, dir=cls.tmpdir, format=".binpos", length=20)
         trajfile3, xyz3, n_frames3 = create_traj(cls.topfile, dir=cls.tmpdir, format=".binpos", length=20)

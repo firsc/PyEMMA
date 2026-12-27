@@ -112,8 +112,8 @@ class TestNystroemTICA_oASIS(unittest.TestCase):
             newcol = oasis.select_columns()
             c = self.C0[:, newcol]
             added_columns = oasis.add_columns(c, newcol)
-            assert ((len(added_columns) > 0 and np.any(np.in1d(self.variable_columns, added_columns)))
-                   or (len(added_columns) == 0 and not np.all(np.in1d(self.variable_columns, newcol))))
+            assert ((len(added_columns) > 0 and np.any(np.isin(self.variable_columns, added_columns)))
+                   or (len(added_columns) == 0 and not np.all(np.isin(self.variable_columns, newcol))))
         assert oasis.select_columns() is None
         np.testing.assert_allclose(oasis.error, 0, rtol=1e-08, atol=1e-10)
 

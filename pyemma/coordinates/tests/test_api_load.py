@@ -30,8 +30,8 @@ import os
 import numpy as np
 from pyemma.coordinates import api
 
-import pkg_resources
-path = pkg_resources.resource_filename(__name__, 'data') + os.path.sep
+from pyemma.util._resources import resource_filename as _resource
+path = _resource(__name__, 'data') + os.path.sep
 
 pdb_file = os.path.join(path, 'bpti_ca.pdb')
 traj_files = [
@@ -44,7 +44,7 @@ class TestAPILoad(unittest.TestCase):
 
     @classmethod
     def setUpClass(cls):
-        path = pkg_resources.resource_filename(__name__, 'data') + os.path.sep
+        path = _resource(__name__, 'data') + os.path.sep
         cls.bpti_pdbfile = os.path.join(path, 'bpti_ca.pdb')
         extensions = ['.xtc', '.binpos', '.dcd', '.h5', '.lh5', '.nc', '.netcdf', '.trr',
                         # TODO: these can not be provided (mdconvert [mdtra]) does not support these).

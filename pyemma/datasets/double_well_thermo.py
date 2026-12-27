@@ -63,12 +63,13 @@ class DoubleWellSampler(object):
             return 0.0
 
     def potential(self, x, kt=1.0, kbias=None, xbias=None):
-        return (self._potential(x) + self._bias(x, kbias, xbias)) / kt
+        u = _np.asarray((self._potential(x) + self._bias(x, kbias, xbias)) / kt)
+        return u.item() if u.size == 1 else u
 
     def mcmc(self, xinit, length, kt=1.0, kbias=None, xbias=None, stride=None):
         xtraj = _np.zeros(shape=(length + 1,), dtype=_np.float64)
         etraj = _np.zeros(shape=(length + 1,), dtype=_np.float64)
-        xtraj[0] = xinit
+        xtraj[0] = _np.asarray(xinit).item()
         etraj[0] = self.potential(xinit, kt=kt, kbias=kbias, xbias=xbias)
         for i in range(length):
             x_candidate = xtraj[i] + self.step * (self._rng.rand() - 0.5)

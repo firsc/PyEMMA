@@ -136,14 +136,14 @@ class BackboneTorsionFeature(DihedralFeature):
         if not selstr:
             self._phi_inds = indices
         else:
-            self._phi_inds = indices[np.in1d(indices[:, 1],
+            self._phi_inds = indices[np.isin(indices[:, 1],
                                              self.top.select(selstr), assume_unique=True)]
 
         indices = indices_psi(self.top)
         if not selstr:
             self._psi_inds = indices
         else:
-            self._psi_inds = indices[np.in1d(indices[:, 1],
+            self._psi_inds = indices[np.isin(indices[:, 1],
                                              self.top.select(selstr), assume_unique=True)]
 
         # alternate phi, psi pairs (phi_1, psi_1, ..., phi_n, psi_n)
@@ -200,7 +200,7 @@ class SideChainTorsions(DihedralFeature):
             selection = top.select(selstr)
             truncated_indices_dict = {}
             for k, inds in indices_dict.items():
-                mask = np.in1d(inds[:, 1], selection, assume_unique=True)
+                mask = np.isin(inds[:, 1], selection, assume_unique=True)
                 truncated_indices_dict[k] = inds[mask]
             indices_dict = truncated_indices_dict
 
@@ -208,7 +208,7 @@ class SideChainTorsions(DihedralFeature):
         if not valid:
             raise ValueError('Could not determine any side chain dihedrals for your topology!')
         self._prefix_label_lengths = np.array([len(indices_dict[k]) if k in which else 0 for k in self.options])
-        indices = np.vstack(valid.values())
+        indices = np.vstack(list(valid.values()))
 
         super(SideChainTorsions, self).__init__(top=top, dih_indexes=indices, deg=deg, cossin=cossin, periodic=periodic)
 

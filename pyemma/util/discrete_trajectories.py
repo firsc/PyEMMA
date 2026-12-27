@@ -288,7 +288,7 @@ def rewrite_dtrajs_to_core_sets(dtrajs, core_set, in_place=False):
 
     for i, d in enumerate(dtrajs):
         # set non-core states to -1
-        outside_core_set = ~np.in1d(d, core_set)
+        outside_core_set = ~np.isin(d, core_set)
         if not np.any(outside_core_set):
             continue
         d[outside_core_set] = -1

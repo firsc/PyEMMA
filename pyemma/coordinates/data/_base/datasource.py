@@ -652,7 +652,7 @@ class IteratorState(object):
 
     def ra_trajectory_length(self, traj):
         assert not self.uniform_stride, "requested random access trajectory length, but is in uniform stride mode"
-        return int(self.trajectory_lengths[np.where(self.traj_keys == traj)]) if traj in self.traj_keys else 0
+        return self.trajectory_lengths[np.where(self.traj_keys == traj)].item() if traj in self.traj_keys else 0
 
     @staticmethod
     def is_uniform_stride(stride):

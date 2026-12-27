@@ -119,7 +119,7 @@ class NetworkPlot(object):
         vnorm = _np.array([v[1], -v[0]])  # orthogonal vector
         vnorm = _np.divide(vnorm, _np.linalg.norm(vnorm))  # normalize
         # cross product to determine the direction into which vnorm points
-        z = _np.cross(v, vnorm)
+        z = v[0] * vnorm[1] - v[1] * vnorm[0]
         if z < 0:
             vnorm *= -1
         offset = 0.5 * arrow_curvature * \

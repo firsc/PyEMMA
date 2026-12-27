@@ -67,7 +67,7 @@ class TestClusterSamples(unittest.TestCase):
 
         # For each sample, check that you're actually retrieving the i-th center
         for ii, isample in enumerate(samples):
-            assert np.in1d([self.cluster_obj.dtrajs[pair[0]][pair[1]] for pair in isample],ii).all()
+            assert np.isin([self.cluster_obj.dtrajs[pair[0]][pair[1]] for pair in isample],ii).all()
 
 
 if __name__ == "__main__":

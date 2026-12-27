@@ -499,7 +499,7 @@ class MSM(_Model, SerializableMixIn):
         if self.is_sparse:  # sparse: we don't have a full eigenvalue set, so just propagate
             pk = _np.array(p0)
             for i in range(k):
-                pk = _np.dot(pk.T, self.transition_matrix)
+                pk = self.transition_matrix.T.dot(pk)
         else:  # dense: employ eigenvalue decomposition
             self._ensure_eigendecomposition(self.nstates)
             from pyemma.util.linalg import mdot

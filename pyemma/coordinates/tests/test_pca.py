@@ -28,7 +28,7 @@ import unittest
 from logging import getLogger
 
 import numpy as np
-import pkg_resources
+from pyemma.util._resources import resource_filename as _resource
 from deeptime.markov.msm import MarkovStateModel
 
 import pyemma.util.types as types
@@ -185,7 +185,7 @@ class TestPCAExtensive(unittest.TestCase):
 
     def test_feature_correlation_MD(self):
         # Copying from the test_MD_data
-        path = pkg_resources.resource_filename(__name__, 'data') + os.path.sep
+        path = _resource(__name__, 'data') + os.path.sep
         self.pdb_file = os.path.join(path, 'bpti_ca.pdb')
         self.xtc_file = os.path.join(path, 'bpti_mini.xtc')
         inp = source(self.xtc_file, top=self.pdb_file)

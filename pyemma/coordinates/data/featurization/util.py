@@ -123,7 +123,7 @@ def _parse_pairwise_input(indices1, indices2, MDlogger, fname=''):
             indices2 = np.unique(indices2)
 
             # Eliminate duplicates between indices1 and indices1
-            uniqs = np.in1d(indices2, indices1, invert=True)
+            uniqs = np.isin(indices2, indices1, invert=True)
             indices2 = indices2[uniqs]
             atom_pairs = product(indices1, indices2)
 

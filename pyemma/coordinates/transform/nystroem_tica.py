@@ -225,13 +225,13 @@ class NystroemTICA(TICABase, SerializableMixIn):
 
         while self._oasis.k < np.min((self.max_columns, self._oasis.n)):
             cols = self._oasis.select_columns()
-            if cols is None or len(cols) == 0 or np.all(np.in1d(cols, self._oasis.column_indices)):
+            if cols is None or len(cols) == 0 or np.all(np.isin(cols, self._oasis.column_indices)):
                 self.logger.warning("Iteration ended prematurely: No more columns to select.")
                 break
             self._covar.column_selection = cols
             self._covar.estimate(iterable, **kw)
             ix = self._oasis.add_columns(self._covar.C00_, cols)
-            ix = np.in1d(cols, ix)
+            ix = np.isin(cols, ix)
             if np.any(ix):
                 added_columns = self._covar.C0t_[:, ix]
                 self.model.update_model_params(cov_tau=np.concatenate((self._model.cov_tau, added_columns), axis=1))
@@ -498,7 +498,7 @@ class oASIS_Nystroem(object):
             return False
 
         # otherwise complete the update
-        s_new = 1./schur_complement
+        s_new = np.asarray(1./schur_complement).item()
         qC = np.dot(b_new.T, R)
 
         # update Winv

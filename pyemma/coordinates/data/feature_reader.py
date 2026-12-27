@@ -103,9 +103,8 @@ class FeatureReader(DataSource, SerializableMixIn):
                                          for f in self.filenames)
         # check we have at least mdtraj-1.6.1 to efficiently seek xtc, trr formats
         if any(file_suffix(f) == '.xtc' or file_suffix(f) == '.trr' for f in trajectories):
-            from distutils.version import LooseVersion
-            xtc_trr_random_accessible = True if LooseVersion(mdtraj.version.version) >= LooseVersion('1.6.1') else False
-            self._is_random_accessible &= xtc_trr_random_accessible
+            from packaging.version import Version
+            self._is_random_accessible &= Version(mdtraj.__version__) >= Version('1.6.1')
 
         self._ra_cuboid = FeatureReaderCuboidRandomAccessStrategy(self, 3)
         self._ra_jagged = FeatureReaderJaggedRandomAccessStrategy(self, 3)

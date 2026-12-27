@@ -1,5 +1,5 @@
 import unittest
-import pkg_resources
+from pyemma.util._resources import resource_filename as _resource
 import os
 from glob import glob
 import numpy as np
@@ -12,7 +12,7 @@ class TestSourcesMerger(unittest.TestCase):
 
     def setUp(self):
         self.readers = []
-        data_dir = pkg_resources.resource_filename('pyemma.coordinates.tests', 'data')
+        data_dir = _resource('pyemma.coordinates.tests', 'data')
         # three md trajs
         trajs = glob(data_dir + "/bpti_0*.xtc")
         top = os.path.join(data_dir, 'bpti_ca.pdb')

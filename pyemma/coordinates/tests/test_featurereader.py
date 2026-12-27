@@ -31,7 +31,7 @@ from pyemma.coordinates.data.data_in_memory import DataInMemoryIterator
 from pyemma.coordinates.data.feature_reader import FeatureReader
 from logging import getLogger
 import mdtraj
-import pkg_resources
+from pyemma.util._resources import resource_filename as _resource
 
 
 import numpy as np
@@ -48,7 +48,7 @@ class TestFeatureReader(unittest.TestCase):
         # over all frames.
         cls.tmpdir = tempfile.mkdtemp('test_feature_reader')
 
-        cls.topfile = pkg_resources.resource_filename(__name__, 'data/test.pdb')
+        cls.topfile = _resource(__name__, 'data/test.pdb')
         cls.trajfile, cls.xyz, cls.n_frames = create_traj(cls.topfile, dir=cls.tmpdir)
         cls.trajfile2, cls.xyz2, cls.n_frames2 = create_traj(cls.topfile, dir=cls.tmpdir)
 
@@ -159,8 +159,8 @@ class TestFeatureReader(unittest.TestCase):
                 np.testing.assert_equal(x, ref)
 
     def test_cols_with_features(self):
-        trajs = glob.glob(pkg_resources.resource_filename('pyemma.coordinates.tests', 'data/bpti_mini.xtc'))
-        top = pkg_resources.resource_filename('pyemma.coordinates.tests', 'data/bpti_ca.pdb')
+        trajs = glob.glob(_resource('pyemma.coordinates.tests', 'data/bpti_mini.xtc'))
+        top = _resource('pyemma.coordinates.tests', 'data/bpti_ca.pdb')
         reader = api.source(trajs, top=top)
         feat = reader.featurizer
         inds = feat.pairs(feat.select('name CA'))

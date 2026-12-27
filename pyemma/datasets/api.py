@@ -42,9 +42,9 @@ def get_bpti_test_data():
     """
     import os
     from glob import glob
-    import pkg_resources
-    path = pkg_resources.resource_filename('pyemma.coordinates.tests', 'data/')
-    top = pkg_resources.resource_filename('pyemma.coordinates.tests', 'data/bpti_ca.pdb')
+    from pyemma.util._resources import resource_filename as _resource
+    path = _resource('pyemma.coordinates.tests', 'data/')
+    top = _resource('pyemma.coordinates.tests', 'data/bpti_ca.pdb')
 
     trajs = glob(path + os.sep + "*.xtc")
     trajs = filter(lambda f: not f.endswith("bpti_mini.xtc"), trajs)

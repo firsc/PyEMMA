@@ -26,7 +26,7 @@ from pyemma.coordinates.data import MDFeaturizer
 from logging import getLogger
 import pyemma.coordinates.api as api
 import pyemma.util.types as types
-import pkg_resources
+from pyemma.util._resources import resource_filename as _resource
 
 from pyemma.util.files import TemporaryDirectory
 
@@ -49,7 +49,7 @@ def convert_traj(file, format, top, dir=None):
 
 class TestSource(unittest.TestCase):
     def setUp(self):
-        path = pkg_resources.resource_filename('pyemma.coordinates.tests', 'data') + os.path.sep
+        path = _resource('pyemma.coordinates.tests', 'data') + os.path.sep
         self.pdb_file = os.path.join(path, 'bpti_ca.pdb')
         self.traj_files = [
             os.path.join(path, 'bpti_001-033.xtc'),
@@ -136,7 +136,7 @@ class TestSourceCallAll(unittest.TestCase):
 
     @classmethod
     def setUpClass(cls):
-        path = pkg_resources.resource_filename(__name__, 'data') + os.path.sep
+        path = _resource(__name__, 'data') + os.path.sep
         cls.pdb_file = os.path.join(path, 'bpti_ca.pdb')
         cls.xtc_file = os.path.join(path, 'bpti_mini.xtc')
         cls.inp = api.source(cls.xtc_file, top=cls.pdb_file)

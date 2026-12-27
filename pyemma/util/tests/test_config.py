@@ -28,7 +28,7 @@ import unittest
 
 from pyemma.util.files import TemporaryDirectory
 from pyemma.util.exceptions import ConfigDirectoryException
-import pkg_resources
+from pyemma.util._resources import resource_filename as _resource
 import pyemma
 
 
@@ -50,7 +50,7 @@ class TestConfig(unittest.TestCase):
             from pyemma import config as config_module
             assert hasattr(config_module, 'default_config_file')
             my_cfg = os.path.join(td, 'pyemma.cfg')
-            self.assertEqual(pkg_resources.resource_filename('pyemma', 'pyemma.cfg'),
+            self.assertEqual(_resource('pyemma', 'pyemma.cfg'),
                              config_module.default_config_file)
             reader = configparser.ConfigParser()
             reader.read(my_cfg)

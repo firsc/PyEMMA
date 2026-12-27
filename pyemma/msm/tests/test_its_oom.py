@@ -24,7 +24,7 @@ import unittest
 
 import numpy as np
 import scipy.linalg as scl
-import pkg_resources
+from pyemma.util._resources import resource_filename as _resource
 import warnings
 import sys
 
@@ -105,8 +105,8 @@ class TestITSFiveState(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         # Load the data:
-        data = np.load(pkg_resources.resource_filename('pyemma.msm.tests', "data/TestData_OOM_MSM.npz"))
-        data_its = np.load(pkg_resources.resource_filename('pyemma.msm.tests', "data/TestData_ITS_OOM.npz"))
+        data = np.load(_resource('pyemma.msm.tests', "data/TestData_OOM_MSM.npz"))
+        data_its = np.load(_resource('pyemma.msm.tests', "data/TestData_ITS_OOM.npz"))
         cls.dtrajs = [data['arr_%d'%k] for k in range(1000)]
         cls.C2t_list = [data_its['arr_%d'%k] for k in range(10)]
 

@@ -29,7 +29,7 @@ import numpy as np
 from pyemma.coordinates.data.numpy_filereader import NumPyFileReader
 from pyemma.coordinates.data.py_csv_reader import PyCSVReader as CSVReader
 import shutil
-import pkg_resources
+from pyemma.util._resources import resource_filename as _resource
 
 logger = getLogger('pyemma.'+'TestReaderUtils')
 
@@ -60,7 +60,7 @@ class TestApiSourceFileReader(unittest.TestCase):
         np.savetxt(cls.dat, data_raw)
         np.savetxt(cls.csv, data_raw)
 
-        path = pkg_resources.resource_filename(__name__, 'data') + os.path.sep
+        path = _resource(__name__, 'data') + os.path.sep
         cls.bpti_pdbfile = os.path.join(path, 'bpti_ca.pdb')
         extensions = ['.xtc', '.binpos', '.dcd', '.h5', '.lh5', '.nc', '.netcdf', '.trr']
         cls.bpti_mini_files = [os.path.join(path, 'bpti_mini%s' % ext) for ext in extensions]
@@ -134,7 +134,7 @@ class TestApiSourceFileReader(unittest.TestCase):
 class TestApiSourceFeatureReader(unittest.TestCase):
 
     def setUp(self):
-        path = pkg_resources.resource_filename(__name__, 'data') + os.path.sep
+        path = _resource(__name__, 'data') + os.path.sep
 
         self.pdb_file = os.path.join(path, 'bpti_ca.pdb')
         self.traj_files = [

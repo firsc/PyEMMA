@@ -325,10 +325,10 @@ class TestKmeans(unittest.TestCase):
         self.assertNotIn('creating data array', '\n'.join(output))
 
     def test_with_pg_data_not_in_memory(self):
-        import pkg_resources
+        from pyemma.util._resources import resource_filename as _resource
         import pyemma
 
-        path = pkg_resources.resource_filename('pyemma.coordinates.tests', 'data') + os.path.sep
+        path = _resource('pyemma.coordinates.tests', 'data') + os.path.sep
         pdb_file = os.path.join(path, 'bpti_ca.pdb')
         traj_files = [
             os.path.join(path, 'bpti_001-033.xtc'),

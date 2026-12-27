@@ -21,7 +21,7 @@ import os
 import unittest
 
 import numpy as np
-import pkg_resources
+from pyemma.util._resources import resource_filename as _resource
 from deeptime.markov.msm import MarkovStateModel
 
 from pyemma.coordinates import api
@@ -33,7 +33,7 @@ from pyemma.util.files import TemporaryDirectory
 class TestPipeline(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        path = pkg_resources.resource_filename(__name__, 'data') + os.path.sep
+        path = _resource(__name__, 'data') + os.path.sep
         cls.pdb_file = os.path.join(path, 'bpti_ca.pdb')
         cls.feat = MDFeaturizer(cls.pdb_file)
         cls.feat.add_all()

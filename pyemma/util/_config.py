@@ -177,13 +177,13 @@ class Config(object):
         """ default config file living in PyEMMA package """
         import os.path as p
         import pyemma
-        return p.join(pyemma.__path__[0], Config.DEFAULT_CONFIG_FILE_NAME)
+        return p.join(p.dirname(pyemma.__file__), Config.DEFAULT_CONFIG_FILE_NAME)
     @property
     def default_logging_file(self):
         """ default logging configuration"""
         import os.path as p
         import pyemma
-        return p.join(pyemma.__path__[0], Config.DEFAULT_LOGGING_FILE_NAME)
+        return p.join(p.dirname(pyemma.__file__), Config.DEFAULT_LOGGING_FILE_NAME)
 
     def keys(self):
         """ valid configuration keys"""

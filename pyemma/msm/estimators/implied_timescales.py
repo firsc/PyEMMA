@@ -303,7 +303,7 @@ class ImpliedTimescales(Estimator, NJobsMixIn, SerializableMixIn):
         # sort timescales into matrix
         computed_all = True  # flag if we have found any problems
         self._its = np.empty((len(self._lags), self.nits))
-        self._its[:] = np.NAN  # initialize with NaN in order to point out timescales that were not computed
+        self._its[:] = np.nan  # initialize with NaN in order to point out timescales that were not computed
         self._successful_lag_indexes = []
         for i, ts in enumerate(timescales):
             if ts is not None and np.any(np.isfinite(ts)):  # if there are any finite timescales available, add them
@@ -322,7 +322,7 @@ class ImpliedTimescales(Estimator, NJobsMixIn, SerializableMixIn):
             timescales_samples = [m.sample_f('timescales') for m in models]
             nsamples = np.shape(timescales_samples[0])[0]
             self._its_samples = np.empty((nsamples, len(self._lags), self.nits))
-            self._its_samples[:] = np.NAN  # initialize with NaN in order to point out timescales that were not computed
+            self._its_samples[:] = np.nan  # initialize with NaN in order to point out timescales that were not computed
 
             for i, ts in enumerate(timescales_samples):
                 if ts is not None:

@@ -37,11 +37,7 @@ def setup_logging(config, D=None):
     """
     if not D:
         import yaml
-        from distutils.version import LooseVersion
-        if LooseVersion(yaml.__version__) >= LooseVersion('5.1'):
-            load_kw = dict(Loader=yaml.FullLoader)
-        else:
-            load_kw = dict()
+        load_kw = dict(Loader=yaml.FullLoader)
 
         args = config.logging_config
         default = False

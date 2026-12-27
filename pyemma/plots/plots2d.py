@@ -31,8 +31,8 @@ def _get_cmap(cmap):
     global _matplotlib_version
     if _matplotlib_version is None:
         from matplotlib import __version__
-        from distutils.version import LooseVersion
-        _matplotlib_version = LooseVersion(__version__).version
+        from packaging.version import Version
+        _matplotlib_version = Version(__version__).release
     if cmap == 'spectral' and _matplotlib_version >= (2, ):
         cmap = 'nipy_spectral'
     return cmap
@@ -924,7 +924,7 @@ def plot_state_map(
     might be imprecise.
 
     """
-    from matplotlib.cm import get_cmap
+    from matplotlib.pyplot import get_cmap
     nstates = int(_np.max(states) + 1)
     cmap_ = get_cmap(cmap, nstates)
     fig, ax, misc = plot_contour(

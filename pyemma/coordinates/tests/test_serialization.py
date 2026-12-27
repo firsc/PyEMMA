@@ -21,7 +21,7 @@ import tempfile
 import unittest
 
 import numpy as np
-import pkg_resources
+from pyemma.util._resources import resource_filename as _resource
 
 import pyemma
 import pyemma.coordinates as coor
@@ -223,7 +223,7 @@ class TestSerializationCoordinates(unittest.TestCase):
         from pyemma.coordinates.tests.util import create_traj
         from pyemma.util.files import TemporaryDirectory
 
-        top_file = pkg_resources.resource_filename(__name__, 'data/test.pdb')
+        top_file = _resource(__name__, 'data/test.pdb')
         trajfiles = []
 
         with TemporaryDirectory() as d:
@@ -241,7 +241,7 @@ class TestSerializationCoordinates(unittest.TestCase):
             np.testing.assert_equal(source.get_output(), restored.get_output())
 
     def test_h5_reader(self):
-        h5_file = pkg_resources.resource_filename(__name__, 'data/bpti_mini.h5')
+        h5_file = _resource(__name__, 'data/bpti_mini.h5')
         params = dict(selection='/coordinates')
         source = coor.source(h5_file, **params)
         restored = self.compare(source, params)

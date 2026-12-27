@@ -37,14 +37,14 @@ from pyemma.coordinates.data.util.reader_utils import single_traj_from_n_files, 
     compare_coords_md_trajectory_objects
 from pyemma.coordinates.api import save_trajs
 
-import pkg_resources
+from pyemma.util._resources import resource_filename as _resource
 
 
 class TestSaveTrajs(unittest.TestCase):
 
     def setUp(self):
         self.eps = 1e-10
-        path = pkg_resources.resource_filename(__name__, 'data') + os.path.sep
+        path = _resource(__name__, 'data') + os.path.sep
         self.pdbfile = os.path.join(path, 'bpti_ca.pdb')
         self.trajfiles = [os.path.join(path, 'bpti_001-033.xtc'),
                           os.path.join(path, 'bpti_034-066.xtc'),

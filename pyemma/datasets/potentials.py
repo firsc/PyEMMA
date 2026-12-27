@@ -116,7 +116,7 @@ class AsymmetricDoubleWell(BrownianDynamics):
             q = x[t]
             for s in range(nskip):
                 q = self.step(q)
-            x[t + 1] = q
+            x[t + 1] = np.asarray(q).item()
         return x
 
 
@@ -159,7 +159,7 @@ class PrinzModel(BrownianDynamics):
             q = x[t]
             for s in range(nskip):
                 q = self.step(q)
-            x[t + 1] = q
+            x[t + 1] = np.asarray(q).item()
         return x
 
 ################################################################################

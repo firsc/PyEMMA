@@ -43,7 +43,7 @@ from pyemma.util import config
 from pyemma.util.contexts import settings
 from pyemma.util.files import TemporaryDirectory
 import mdtraj
-import pkg_resources
+from pyemma.util._resources import resource_filename as _resource
 import pyemma
 import numpy as np
 
@@ -182,7 +182,7 @@ class TestTrajectoryInfoCache(unittest.TestCase):
             os.unlink(fn)
 
     def test_fragmented_reader(self):
-        top_file = pkg_resources.resource_filename(__name__, 'data/test.pdb')
+        top_file = _resource(__name__, 'data/test.pdb')
         trajfiles = []
         nframes = []
         with TemporaryDirectory() as wd:

@@ -1,7 +1,7 @@
 import numpy as np
 import scipy.linalg as scl
 import unittest
-import pkg_resources
+from pyemma.util._resources import resource_filename as _resource
 
 from pyemma.coordinates import covariance_lagged
 from pyemma.coordinates.estimation.koopman import _KoopmanEstimator
@@ -18,7 +18,7 @@ class TestEqCovar(unittest.TestCase):
             cls.chi[2*n:2*(n+1), n] = 1.0
 
         # Load simulations:
-        f = np.load(pkg_resources.resource_filename(__name__, "data/test_data_koopman.npz"))
+        f = np.load(_resource(__name__, "data/test_data_koopman.npz"))
         trajs = [f[key] for key in f.keys()]
         cls.data = [cls.chi[traj, :] for traj in trajs]
         cls.source_obj = source(cls.data, chunksize=200)

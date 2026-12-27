@@ -17,7 +17,7 @@
 import os
 import unittest
 
-import pkg_resources
+from pyemma.util._resources import resource_filename as _resource
 import mdtraj
 import numpy as np
 import pyemma.coordinates as coor
@@ -76,7 +76,7 @@ class TestFragmentedTrajectory(unittest.TestCase):
     def test_fragmented_xtc(self):
         from pyemma.coordinates.tests.util import create_traj
 
-        top_file = pkg_resources.resource_filename(__name__, 'data/test.pdb')
+        top_file = _resource(__name__, 'data/test.pdb')
         trajfiles = []
         for _ in range(3):
             f, _, _ = create_traj(top_file)
@@ -180,7 +180,7 @@ class TestFragmentedTrajectory(unittest.TestCase):
             FragmentedTrajectoryReader(data)
 
     def test_with_save_traj(self):
-        path = pkg_resources.resource_filename(__name__, 'data') + os.path.sep
+        path = _resource(__name__, 'data') + os.path.sep
 
         pdb_file = os.path.join(path, 'bpti_ca.pdb')
         traj_files = [
