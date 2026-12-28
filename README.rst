@@ -51,33 +51,29 @@ If you use PyEMMA in scientific work, please cite:
 
 Installation
 ------------
-If you want to use Miniconda on Linux or OSX, you can run this script to download and install everything::
+This fork requires Python 3.12 or newer and is installed with `uv <https://docs.astral.sh/uv/>`__.
+The extensions are compiled during installation, so you also need ``git`` and a C/C++ compiler.
+It has been tested on Linux (x86_64) only.
 
-   curl -s https://raw.githubusercontent.com/markovmodel/PyEMMA/devel/install_miniconda%2Bpyemma.sh | bash
+To add PyEMMA to a uv project::
 
-If you have Anaconda/Miniconda installed, use the following::
+   uv add git+https://github.com/firsc/PyEMMA
 
-   conda install -c conda-forge pyemma
+To install it into a virtual environment instead::
 
-With pip::
+   uv venv --python 3.12
+   uv pip install git+https://github.com/firsc/PyEMMA
 
-   pip install pyemma
+To work on PyEMMA itself, run this in a clone of the repository (add ``--group test`` for the
+test dependencies)::
 
-or install latest devel branch with pip::
+   uv sync
 
-   pip install git+https://github.com/markovmodel/PyEMMA.git@devel
+The ``pyemma`` packages on PyPI and conda-forge are the original upstream releases and do not
+include the changes made in this fork.
 
-For a complete guide to installation, please have a look at the version
-`online <http://www.emma-project.org/latest/INSTALL.html>`__ or offline in file
-doc/source/INSTALL.rst
-
-To build the documentation offline you should install the requirements with::
-
-   pip install -r requirements-build-doc.txt
-
-Then build with make::
-
-   cd doc; make html
+Known limitation: current versions of mdtraj no longer support ``.binpos`` files, so PyEMMA
+cannot read them.
 
 
 Support and development
