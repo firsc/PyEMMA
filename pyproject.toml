@@ -40,6 +40,14 @@ pyemma_list_models = "pyemma._base.serialization.cli:main"
 
 [dependency-groups]
 test = ["pytest", "tables", "scikit-learn", "six"]
+docs = [
+    "ipython",
+    "nbsphinx",
+    "pypandoc-binary",
+    "sphinx<9",
+    "sphinx-issues",
+    "sphinx-rtd-theme",
+]
 
 [tool.scikit-build]
 wheel.packages = ["pyemma"]

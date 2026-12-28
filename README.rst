@@ -69,6 +69,10 @@ test dependencies)::
 
    uv sync
 
+To build the documentation, check out the submodules and run::
+
+   uv run --group docs sphinx-build -b html doc/source doc/build/html
+
 The ``pyemma`` packages on PyPI and conda-forge are the original upstream releases and do not
 include the changes made in this fork.
 

@@ -24,7 +24,15 @@ By means of three different application examples, these notebooks give an overvi
    * Hidden Markov Models (HMM)
    * Transition Path Theory (TPT)
 
-These tutorials are part of a LiveCOMS journal article and are up to date with the current PyEMMA release.
+These tutorials are part of a LiveCOMS journal article and were written for PyEMMA 2.5.
+
+.. note::
+
+   The notebooks are shown here without their results. They download their data from a server at
+   Freie Universität Berlin which was not reachable when this site was built. An
+   `archived copy of the original site
+   <http://web.archive.org/web/20261115154004/http://www.emma-project.org/latest/tutorial.html>`__
+   is available from the Internet Archive.
 
 You can find the article `here <https://www.livecomsjournal.org/article/5965-introduction-to-markov-state-modeling-with-the-pyemma-software-article-v1-0>`_.
 

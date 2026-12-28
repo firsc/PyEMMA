@@ -5,7 +5,15 @@ PyEMMA - Emma's Markov Model Algorithms
 
 PyEMMA is a Python library for the estimation, validation and analysis Markov models
 of molecular kinetics and other kinetic and thermodynamic models from molecular dynamics (MD)
-data. Currently, PyEMMA has the following main features - please check out the IPython Tutorials for
+data.
+
+.. note::
+
+   This is the documentation of an unofficial `fork <https://github.com/firsc/PyEMMA>`__ of PyEMMA,
+   updated to run on Python 3.12 and newer. The original project is no longer maintained; its authors
+   point to `deeptime <https://github.com/deeptime-ml/deeptime>`__ as an alternative.
+
+Currently, PyEMMA has the following main features - please check out the IPython Tutorials for
 examples:
 
 * Featurization and MD trajectory input. Can read all commonly used MD formats.
@@ -22,14 +30,13 @@ examples:
 
 Technical features:
 
-* Code is implemented in Python (supports 3.5/3.6 and 3.7) and C.
-* Runs on Linux (64 bit), Windows (32 or 64 bit) or MacOS (64 bit).
+* Code is implemented in Python (3.12 or newer), C and C++.
+* This fork has been tested on Linux (x86_64) only.
 * MD data can be either loaded (fast processing but high memory requirements) or streamed (slower processing but
   low memory requirements).
 * Modular and flexible object structure, consisting of data Transformers, model Estimators and Models.
 * Basic compatibility with `scikit-learn <http://scikit-learn.org/>`_. More complete compatibility will follow.
-* Code is hosted at `GitHub <http://github.com/markovmodel/PyEMMA/>`_ under the Lesser GNU public license (LGPL).
-  Please post issues or reports there.
+* Code is hosted at `GitHub <https://github.com/firsc/PyEMMA>`__ under the Lesser GNU public license (LGPL).
 
 Citation |DOI for Citing PyEMMA|
 ================================
@@ -91,8 +98,8 @@ Development
    CHANGELOG
    DEVELOPMENT
 
-Legal Notices
-=============
+License
+=======
 .. toctree::
    :maxdepth: 1
 

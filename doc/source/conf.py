@@ -6,7 +6,13 @@
 # All configuration values have a default; values that are commented out
 # serve to show the default.
 import os
+import shutil
 import pyemma
+
+# nbsphinx needs the pandoc executable; fall back to the one shipped by pypandoc_binary.
+if not shutil.which('pandoc'):
+    import pypandoc
+    os.environ['PATH'] += os.pathsep + os.path.dirname(pypandoc.get_pandoc_path())
 print("Generating doc for PyEMMA version {version} installed in {path}"
       .format(version=pyemma.__version__, path=pyemma.__path__))
 
@@ -98,8 +104,7 @@ copyright = u'2015-2019 CMB-group'
 # built documents.
 #
 # The short X.Y version.
-from pyemma import _version
-version = _version.get_versions()['version']
+version = pyemma.__version__
 # The full version, including alpha/beta/rc tags.
 release = version
 
@@ -146,19 +151,7 @@ mathjax_path = ("https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.5/MathJax.js
 
 # -- Options for HTML output ---------------------------------------------
 
-# theme
-try:
-    html_context = {
-        'versions_json_url': 'http://www.emma-project.org/versions.json'
-    }
-    # msmb_theme extends rtd_theme
-    import msmb_theme
-    import sphinx_rtd_theme
-    html_theme_path = [msmb_theme.get_html_theme_path(),
-                       sphinx_rtd_theme.get_html_theme_path()]
-    html_theme = 'msmb_theme'
-except ImportError:
-    html_theme = 'default'
+html_theme = 'sphinx_rtd_theme'
 
 # Theme options are theme-specific and customize the look and feel of a theme
 # further.  For a list of options available for each theme, see the
