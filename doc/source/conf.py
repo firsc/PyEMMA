@@ -70,6 +70,17 @@ def _preprocess_notebooks():
 # invoke method patch
 _preprocess_notebooks()
 
+# Banner on top of every tutorial notebook page. The original tutorial data set is unavailable.
+nbsphinx_prolog = r"""
+{% if env.docname.startswith('tutorials/') %}
+.. warning::
+
+   Where this page shows computed figures and numbers, they come from **regenerated stand-in
+   simulations**, not from the original tutorial data, which could not be retrieved. Numbers,
+   plots and conclusions quoted in the text may therefore not match them.
+{% endif %}
+"""
+
 nbsphinx_allow_errors = True
 nbsphinx_timeout = 600
 

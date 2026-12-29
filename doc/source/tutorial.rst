@@ -26,10 +26,13 @@ By means of three different application examples, these notebooks give an overvi
 
 These tutorials are part of a LiveCOMS journal article and were written for PyEMMA 2.5.
 
-.. note::
+.. warning::
 
-   The notebooks are shown here without their results. They download their data from a server at
-   Freie Universität Berlin which was not reachable when this site was built. An
+   The notebooks download their data from a server at Freie Universität Berlin which was not
+   reachable when this site was built. Results shown in the notebooks were therefore computed from
+   **regenerated stand-in simulations**, not from the original data. The simulation setup differs
+   (for instance, the pentapeptide was simulated in explicit instead of implicit solvent), so
+   numbers, plots and conclusions quoted in the text may not match the results. An
    `archived copy of the original site
    <http://web.archive.org/web/20261115154004/http://www.emma-project.org/latest/tutorial.html>`__
    is available from the Internet Archive.

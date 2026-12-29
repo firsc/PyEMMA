@@ -61,6 +61,9 @@ def _invalidate_cache(cfg_setter):
 
 class Config(object):
 
+    #: Default configuration directory, ``~/.pyemma``.
+    #:
+    #: :meta hide-value:
     DEFAULT_CONFIG_DIR = os.path.join(os.path.expanduser('~'), '.pyemma')
     DEFAULT_CONFIG_FILE_NAME = 'pyemma.cfg'
     DEFAULT_LOGGING_FILE_NAME = 'logging.yml'
