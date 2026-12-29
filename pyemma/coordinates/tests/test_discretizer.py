@@ -25,6 +25,7 @@ Created on 19.01.2015
 import os
 import tempfile
 import unittest
+import warnings
 import mdtraj
 import numpy as np
 
@@ -116,6 +117,14 @@ class TestDiscretizer(unittest.TestCase):
         for dtraj in clustering.dtrajs:
             unique = np.unique(dtraj)
             self.assertEqual(unique.shape[0], n_clusters)
+
+    def test_integer_output_has_no_cast_warning(self):
+        cluster = cluster_kmeans([np.random.random((20, 2)) for _ in range(2)], k=3, max_iter=5)
+        with warnings.catch_warnings():
+            warnings.simplefilter('error', RuntimeWarning)
+            output = cluster.get_output()
+        for out, dtraj in zip(output, cluster.dtrajs):
+            np.testing.assert_array_equal(out[:, 0], dtraj)
 
     def test_with_data_in_mem(self):
         import pyemma.coordinates as api

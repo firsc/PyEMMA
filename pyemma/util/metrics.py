@@ -92,7 +92,7 @@ def vamp_1_score(K, C00_train, C0t_train, Ctt_train, C00_test, C0t_test, Ctt_tes
 
 
 def vamp_2_score(K, C00_train, C0t_train, Ctt_train, C00_test, C0t_test, Ctt_test, k=None):
-    """ Computes the VAMP-2 score of a kinetic model.
+    r""" Computes the VAMP-2 score of a kinetic model.
 
     Ranks the kinetic model described by the estimation of covariances C00, C0t and Ctt,
     defined by:
@@ -159,7 +159,7 @@ def vamp_2_score(K, C00_train, C0t_train, Ctt_train, C00_test, C0t_test, Ctt_tes
 
 
 def vamp_e_score(K, C00_train, C0t_train, Ctt_train, C00_test, C0t_test, Ctt_test, k=None):
-    """ Computes the VAMP-E score of a kinetic model.
+    r""" Computes the VAMP-E score of a kinetic model.
 
     Ranks the kinetic model described by the estimation of covariances C00, C0t and Ctt,
     defined by:

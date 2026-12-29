@@ -51,7 +51,7 @@ def _check_blosc_avail():
     try:
         with h5py.File(name, mode="w") as h5f:
             try:
-                h5f.create_dataset('test', shape=(1,1), **blosc_opts)
+                h5f.create_dataset('test', shape=(1,1), dtype='f4', **blosc_opts)
             except ValueError as ve:
                 if 'Unknown compression filter' in str(ve):
                     import warnings

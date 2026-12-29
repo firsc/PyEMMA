@@ -176,11 +176,13 @@ def get_culprit(omit_top_frames=1):
     """
     try:
         caller_stack = stack()[omit_top_frames:]
+        # file of the decorator package, whose wrapper frames are not the culprit
+        decorator_file = decorate.__code__.co_filename
         while len(caller_stack) > 0:
             frame = caller_stack.pop(0)
             filename = frame[1]
             # skip callee frames if they are other decorators or this file(func)
-            if '<decorator' in filename or __file__ in filename:
+            if '<decorator' in filename or __file__ in filename or filename == decorator_file:
                 continue
             else:
                 break

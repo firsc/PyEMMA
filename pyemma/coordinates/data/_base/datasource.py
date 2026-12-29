@@ -383,7 +383,9 @@ class DataSource(Iterable, TrajectoryRandomAccessible):
             try:
                 from pyemma import config
                 if config.coordinates_check_output:
-                    trajs = [np.full((l, ndim), np.nan, dtype=self.output_type()) for l in it.trajectory_lengths()]
+                    # integer output (discrete trajectories) can not hold NaN
+                    fill = np.nan if np.issubdtype(self.output_type(), np.inexact) else -1
+                    trajs = [np.full((l, ndim), fill, dtype=self.output_type()) for l in it.trajectory_lengths()]
                 else:
                     # TODO: avoid having a copy here, if Y is already filled
                     trajs = [np.empty((l, ndim), dtype=self.output_type())

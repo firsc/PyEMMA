@@ -54,3 +54,10 @@ class TestItsPlot(unittest.TestCase):
                     color='blue', linestyle='solid'
                     )
 
+    def test_legend_matches_lines(self):
+        fig, _ = plot_cktest(self.ck)
+        legend = fig.legends[0]
+        styles = {text.get_text().split()[0]: line.get_linestyle()
+                  for text, line in zip(legend.get_texts(), legend.get_lines())}
+        # estimates are drawn solid, predictions of the tested model dashed
+        self.assertEqual(styles, {'estimate': '-', 'predict': '--'})
