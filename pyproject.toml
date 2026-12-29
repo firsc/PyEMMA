@@ -48,6 +48,18 @@ docs = [
     "sphinx-issues",
     "sphinx-rtd-theme",
 ]
+# Needed to execute the tutorial notebooks, see doc/run_tutorials.py.
+tutorials = [
+    "ipykernel",
+    "ipywidgets",
+    "mdshare",
+    "nbclient",
+    "nbformat",
+    "nglview",
+    "pandas",
+    # mdshare imports pkg_resources, which setuptools 80 deprecates and later removes.
+    "setuptools<80",
+]
 
 [tool.scikit-build]
 wheel.packages = ["pyemma"]
