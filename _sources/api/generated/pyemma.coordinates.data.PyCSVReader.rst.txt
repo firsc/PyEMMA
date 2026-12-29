@@ -1,0 +1,57 @@
+﻿pyemma.coordinates.data.PyCSVReader
+===================================
+
+.. currentmodule:: pyemma.coordinates.data
+
+.. autoclass:: PyCSVReader
+
+   
+   .. automethod:: __init__
+
+   
+   .. rubric:: Methods
+
+   .. autosummary::
+   
+      ~PyCSVReader.__init__
+      ~PyCSVReader.describe
+      ~PyCSVReader.dimension
+      ~PyCSVReader.get_output
+      ~PyCSVReader.iterator
+      ~PyCSVReader.load
+      ~PyCSVReader.n_chunks
+      ~PyCSVReader.n_frames_total
+      ~PyCSVReader.number_of_trajectories
+      ~PyCSVReader.output_type
+      ~PyCSVReader.save
+      ~PyCSVReader.trajectory_length
+      ~PyCSVReader.trajectory_lengths
+      ~PyCSVReader.write_to_csv
+      ~PyCSVReader.write_to_hdf5
+   
+   
+
+   
+   
+   .. rubric:: Attributes
+
+   .. autosummary::
+   
+      ~PyCSVReader.DEFAULT_OPEN_MODE
+      ~PyCSVReader.chunksize
+      ~PyCSVReader.data_producer
+      ~PyCSVReader.default_chunksize
+      ~PyCSVReader.filenames
+      ~PyCSVReader.in_memory
+      ~PyCSVReader.is_random_accessible
+      ~PyCSVReader.is_reader
+      ~PyCSVReader.logger
+      ~PyCSVReader.name
+      ~PyCSVReader.ndim
+      ~PyCSVReader.ntraj
+      ~PyCSVReader.ra_itraj_cuboid
+      ~PyCSVReader.ra_itraj_jagged
+      ~PyCSVReader.ra_itraj_linear
+      ~PyCSVReader.ra_linear
+   
+   

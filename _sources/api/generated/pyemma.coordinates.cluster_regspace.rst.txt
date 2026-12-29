@@ -1,0 +1,6 @@
+﻿pyemma.coordinates.cluster\_regspace
+====================================
+
+.. currentmodule:: pyemma.coordinates
+
+.. autofunction:: cluster_regspace

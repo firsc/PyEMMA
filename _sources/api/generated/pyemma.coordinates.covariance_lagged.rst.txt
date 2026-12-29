@@ -1,0 +1,6 @@
+﻿pyemma.coordinates.covariance\_lagged
+=====================================
+
+.. currentmodule:: pyemma.coordinates
+
+.. autofunction:: covariance_lagged

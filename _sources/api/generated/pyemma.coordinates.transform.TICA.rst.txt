@@ -1,0 +1,75 @@
+﻿pyemma.coordinates.transform.TICA
+=================================
+
+.. currentmodule:: pyemma.coordinates.transform
+
+.. autoclass:: TICA
+
+   
+   .. automethod:: __init__
+
+   
+   .. rubric:: Methods
+
+   .. autosummary::
+   
+      ~TICA.__init__
+      ~TICA.describe
+      ~TICA.dimension
+      ~TICA.estimate
+      ~TICA.fit
+      ~TICA.fit_transform
+      ~TICA.get_output
+      ~TICA.get_params
+      ~TICA.iterator
+      ~TICA.load
+      ~TICA.n_chunks
+      ~TICA.n_frames_total
+      ~TICA.number_of_trajectories
+      ~TICA.output_type
+      ~TICA.partial_fit
+      ~TICA.save
+      ~TICA.set_params
+      ~TICA.trajectory_length
+      ~TICA.trajectory_lengths
+      ~TICA.transform
+      ~TICA.write_to_csv
+      ~TICA.write_to_hdf5
+   
+   
+
+   
+   
+   .. rubric:: Attributes
+
+   .. autosummary::
+   
+      ~TICA.chunksize
+      ~TICA.cov
+      ~TICA.cov_tau
+      ~TICA.cumvar
+      ~TICA.data_producer
+      ~TICA.default_chunksize
+      ~TICA.dim
+      ~TICA.eigenvalues
+      ~TICA.eigenvectors
+      ~TICA.feature_TIC_correlation
+      ~TICA.filenames
+      ~TICA.in_memory
+      ~TICA.is_random_accessible
+      ~TICA.is_reader
+      ~TICA.lag
+      ~TICA.logger
+      ~TICA.mean
+      ~TICA.model
+      ~TICA.name
+      ~TICA.ndim
+      ~TICA.ntraj
+      ~TICA.ra_itraj_cuboid
+      ~TICA.ra_itraj_jagged
+      ~TICA.ra_itraj_linear
+      ~TICA.ra_linear
+      ~TICA.timescales
+      ~TICA.var_cutoff
+   
+   

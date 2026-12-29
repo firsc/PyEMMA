@@ -1,0 +1,56 @@
+﻿pyemma.coordinates.data.NumPyFileReader
+=======================================
+
+.. currentmodule:: pyemma.coordinates.data
+
+.. autoclass:: NumPyFileReader
+
+   
+   .. automethod:: __init__
+
+   
+   .. rubric:: Methods
+
+   .. autosummary::
+   
+      ~NumPyFileReader.__init__
+      ~NumPyFileReader.describe
+      ~NumPyFileReader.dimension
+      ~NumPyFileReader.get_output
+      ~NumPyFileReader.iterator
+      ~NumPyFileReader.load
+      ~NumPyFileReader.n_chunks
+      ~NumPyFileReader.n_frames_total
+      ~NumPyFileReader.number_of_trajectories
+      ~NumPyFileReader.output_type
+      ~NumPyFileReader.save
+      ~NumPyFileReader.trajectory_length
+      ~NumPyFileReader.trajectory_lengths
+      ~NumPyFileReader.write_to_csv
+      ~NumPyFileReader.write_to_hdf5
+   
+   
+
+   
+   
+   .. rubric:: Attributes
+
+   .. autosummary::
+   
+      ~NumPyFileReader.chunksize
+      ~NumPyFileReader.data_producer
+      ~NumPyFileReader.default_chunksize
+      ~NumPyFileReader.filenames
+      ~NumPyFileReader.in_memory
+      ~NumPyFileReader.is_random_accessible
+      ~NumPyFileReader.is_reader
+      ~NumPyFileReader.logger
+      ~NumPyFileReader.name
+      ~NumPyFileReader.ndim
+      ~NumPyFileReader.ntraj
+      ~NumPyFileReader.ra_itraj_cuboid
+      ~NumPyFileReader.ra_itraj_jagged
+      ~NumPyFileReader.ra_itraj_linear
+      ~NumPyFileReader.ra_linear
+   
+   

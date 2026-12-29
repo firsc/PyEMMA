@@ -1,0 +1,6 @@
+﻿pyemma.coordinates.assign\_to\_centers
+======================================
+
+.. currentmodule:: pyemma.coordinates
+
+.. autofunction:: assign_to_centers

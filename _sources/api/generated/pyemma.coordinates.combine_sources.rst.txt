@@ -1,0 +1,6 @@
+﻿pyemma.coordinates.combine\_sources
+===================================
+
+.. currentmodule:: pyemma.coordinates
+
+.. autofunction:: combine_sources

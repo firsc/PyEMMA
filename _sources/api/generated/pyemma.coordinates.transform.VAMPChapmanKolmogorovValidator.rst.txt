@@ -1,0 +1,44 @@
+﻿pyemma.coordinates.transform.VAMPChapmanKolmogorovValidator
+===========================================================
+
+.. currentmodule:: pyemma.coordinates.transform
+
+.. autoclass:: VAMPChapmanKolmogorovValidator
+
+   
+   .. automethod:: __init__
+
+   
+   .. rubric:: Methods
+
+   .. autosummary::
+   
+      ~VAMPChapmanKolmogorovValidator.__init__
+      ~VAMPChapmanKolmogorovValidator.estimate
+      ~VAMPChapmanKolmogorovValidator.fit
+      ~VAMPChapmanKolmogorovValidator.get_params
+      ~VAMPChapmanKolmogorovValidator.load
+      ~VAMPChapmanKolmogorovValidator.save
+      ~VAMPChapmanKolmogorovValidator.set_params
+   
+   
+
+   
+   
+   .. rubric:: Attributes
+
+   .. autosummary::
+   
+      ~VAMPChapmanKolmogorovValidator.estimates
+      ~VAMPChapmanKolmogorovValidator.estimates_conf
+      ~VAMPChapmanKolmogorovValidator.lagtimes
+      ~VAMPChapmanKolmogorovValidator.logger
+      ~VAMPChapmanKolmogorovValidator.model
+      ~VAMPChapmanKolmogorovValidator.n_jobs
+      ~VAMPChapmanKolmogorovValidator.name
+      ~VAMPChapmanKolmogorovValidator.predictions
+      ~VAMPChapmanKolmogorovValidator.predictions_conf
+      ~VAMPChapmanKolmogorovValidator.show_progress
+      ~VAMPChapmanKolmogorovValidator.statistics
+   
+   

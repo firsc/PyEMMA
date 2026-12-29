@@ -1,0 +1,1960 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Markov state model for BPTI &mdash; PyEMMA 2.5.12.post1 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=03e43079" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/custom.css?v=a451b40b" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/nbsphinx-code-cells.css?v=2aa19091" />
+
+  
+    <link rel="shortcut icon" href="../../../_static/favicon.ico"/>
+      <script src="../../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../../_static/documentation_options.js?v=c11fe85a"></script>
+      <script src="../../../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../../../_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script crossorigin="anonymous" integrity="sha256-Ae2Vz/4ePdIu6ZyI/5ZGsYnb+m0JlOmKPjt6XZ9JJkA=" src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
+      <script>window.MathJax = {"tex": {"inlineMath": [["$", "$"], ["\\(", "\\)"]], "processEscapes": true}, "options": {"ignoreHtmlClass": "tex2jax_ignore|mathjax_ignore|document", "processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+      <script defer="defer" src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.5/MathJax.js?config=TeX-AMS-MML_HTMLorMML"></script>
+    <script src="../../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../search.html" />
+    <link rel="next" title="Input feature selection" href="../../methods/feature_selection/feature_selection.html" />
+    <link rel="prev" title="Markov state model for pentapeptide" href="../pentapeptide_msm/pentapeptide_msm.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../../index.html" class="icon icon-home">
+            PyEMMA
+              <img src="../../../_static/emma-logo.png" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../INSTALL.html">Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../Configuration.html">Runtime Configuration</a></li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../api/index.html">Documentation</a></li>
+</ul>
+<ul class="current">
+<li class="toctree-l1 current"><a class="reference internal" href="../../../tutorial.html">Learn PyEMMA</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="../../../tutorial.html#jupyter-notebook-tutorials">Jupyter notebook tutorials</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="../../../tutorial.html#workshop-video-tutorials">Workshop video tutorials</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="../../../tutorial.html#workshop">2018 Workshop</a></li>
+<li class="toctree-l3 current"><a class="reference internal" href="../../../tutorial.html#id2">2017 Workshop</a><ul class="current">
+<li class="toctree-l4 current"><a class="reference internal" href="../../../ipython.html">Legacy Jupyter Notebook Tutorials</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../CHANGELOG.html">Changelog</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../DEVELOPMENT.html">Developer’s Guide</a></li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../legal.html">License</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../../index.html">PyEMMA</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../../../tutorial.html">Learn PyEMMA</a></li>
+          <li class="breadcrumb-item"><a href="../../../ipython.html">Legacy Jupyter Notebook Tutorials</a></li>
+      <li class="breadcrumb-item active">Markov state model for BPTI</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../../../_sources/legacy-notebooks/applications/bpti_msm/MSM_BPTI.ipynb.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="Markov-state-model-for-BPTI">
+<h1>Markov state model for BPTI<a class="headerlink" href="#Markov-state-model-for-BPTI" title="Link to this heading"></a></h1>
+<pre>
+Antonia Mey                antonia.mey@fu-berlin.de
+Guillermo Perez-Hernandez  guille.perez@fu-berlin.de
+Frank Noe                  frank.noe@fu-berlin.de
+</pre><p>First import the pyemma package and check if we have the right version number:</p>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[1]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">pyemma</span>
+<span class="n">pyemma</span><span class="o">.</span><span class="n">__version__</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[1]:
+</pre></div>
+</div>
+<div class="output_area docutils container">
+<div class="highlight"><pre>
+&#39;2.4+421.gbdd99b6c.dirty&#39;
+</pre></div></div>
+</div>
+<p>This notebook has been tested for PyEMMA 1.2.2. If you have a later version, changes may be required.</p>
+<p>Now we import a few general packages that we need to start with. The following imports basic numerics and algebra routines (numpy) and plotting routines (matplotlib), and makes sure that all plots are shown inside the notebook rather than in a separate window (nicer that way).</p>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[2]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="o">%</span><span class="k">pylab</span> inline
+</pre></div>
+</div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<div class="highlight"><pre>
+Populating the interactive namespace from numpy and matplotlib
+</pre></div></div>
+</div>
+<p>Now we import the pyEMMA package that we will be using in the beginning: the coordinates package. This package contains functions and classes for reading and writing trajectory files, extracting order parameters from them (such as distances or angles), as well as various methods for dimensionality reduction and clustering.</p>
+<p>The shortcuts module is a bunch of functions specific to this workshop - they help us to visualize some of our results. Some of them might become part of the pyemma package once they are more mature.</p>
+<div class="nbinput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[3]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">pyemma.coordinates</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">coor</span>
+
+<span class="c1"># some helper funcs</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">average_by_state</span><span class="p">(</span><span class="n">dtraj</span><span class="p">,</span> <span class="n">x</span><span class="p">,</span> <span class="n">nstates</span><span class="p">):</span>
+    <span class="k">assert</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">dtraj</span><span class="p">)</span> <span class="o">==</span> <span class="nb">len</span><span class="p">(</span><span class="n">x</span><span class="p">))</span>
+    <span class="n">N</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">dtraj</span><span class="p">)</span>
+    <span class="n">res</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">((</span><span class="n">nstates</span><span class="p">))</span>
+    <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">nstates</span><span class="p">):</span>
+        <span class="n">I</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">argwhere</span><span class="p">(</span><span class="n">dtraj</span> <span class="o">==</span> <span class="n">i</span><span class="p">)[:,</span><span class="mi">0</span><span class="p">]</span>
+        <span class="n">res</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">mean</span><span class="p">(</span><span class="n">x</span><span class="p">[</span><span class="n">I</span><span class="p">])</span>
+    <span class="k">return</span> <span class="n">res</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">avg_by_set</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">sets</span><span class="p">):</span>
+    <span class="c1"># compute mean positions of sets. This is important because of some technical points the set order</span>
+    <span class="c1"># in the coarse-grained TPT object can be different from the input order.</span>
+    <span class="n">avg</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">sets</span><span class="p">))</span>
+    <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">sets</span><span class="p">)):</span>
+        <span class="n">I</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="n">sets</span><span class="p">[</span><span class="n">i</span><span class="p">])</span>
+        <span class="n">avg</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">mean</span><span class="p">(</span><span class="n">x</span><span class="p">[</span><span class="n">I</span><span class="p">])</span>
+    <span class="k">return</span> <span class="n">avg</span>
+</pre></div>
+</div>
+</div>
+<section id="BPTI-1-ms-trajectory---load-data">
+<h2>BPTI 1 ms trajectory - load data<a class="headerlink" href="#BPTI-1-ms-trajectory---load-data" title="Link to this heading"></a></h2>
+<p>In this workshop we will be using the 1 millisecond trajectory of Bovine Pancreatic Trypsin Inhibitor (BPTI) generated by DE Shaw Research on the Anton Supercomputer [1]. In order to make the data size manageable we have saved only the Ca-coordinates and only every 10 ns, resulting in about 100000 frames.</p>
+<p>First we define coordinate and topology input file by pointing to a local data directory. Note that instead of using a single trajectory file you could specify a list of many trajectory files here - the rest of the analysis stays the same.</p>
+<div class="nbinput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[4]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">trajfile</span> <span class="o">=</span> <span class="s1">'../../unpublished/bpti_data/bpti_ca_1ms_dt10ns.xtc'</span>
+<span class="n">topfile</span> <span class="o">=</span> <span class="s1">'../../unpublished/bpti_data/bpti_ca.pdb'</span>
+</pre></div>
+</div>
+</div>
+<p>Now we decide which coordinates we would like to use in the further analysis. Since this trajectory is already RMSD-aligned we can simply use the Cartesian coordinates, here Ca-coordinates:</p>
+<div class="nbinput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[5]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">feat</span> <span class="o">=</span> <span class="n">coor</span><span class="o">.</span><span class="n">featurizer</span><span class="p">(</span><span class="n">topfile</span><span class="p">)</span>
+<span class="c1"># just use all xyz-coordinates</span>
+<span class="n">feat</span><span class="o">.</span><span class="n">add_all</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+<p>We can ask the featurizer to tell describe the coordinates used - so we can later remember what we did. The return is a list of strings and we will just print the first few labels here:</p>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[6]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">feat</span><span class="o">.</span><span class="n">describe</span><span class="p">()[:</span><span class="mi">10</span><span class="p">]</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[6]:
+</pre></div>
+</div>
+<div class="output_area docutils container">
+<div class="highlight"><pre>
+[&#39;ATOM:ARG 1 CA 0 x&#39;,
+ &#39;ATOM:ARG 1 CA 0 y&#39;,
+ &#39;ATOM:ARG 1 CA 0 z&#39;,
+ &#39;ATOM:PRO 2 CA 1 x&#39;,
+ &#39;ATOM:PRO 2 CA 1 y&#39;,
+ &#39;ATOM:PRO 2 CA 1 z&#39;,
+ &#39;ATOM:ASP 3 CA 2 x&#39;,
+ &#39;ATOM:ASP 3 CA 2 y&#39;,
+ &#39;ATOM:ASP 3 CA 2 z&#39;,
+ &#39;ATOM:PHE 4 CA 3 x&#39;]
+</pre></div></div>
+</div>
+<p>Next we want to load the coordinates from disc. Often, coordinates will not fit into memory, so we’ll just create a loader by specifying the source files as follows:</p>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[7]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">inp</span> <span class="o">=</span> <span class="n">coor</span><span class="o">.</span><span class="n">source</span><span class="p">(</span><span class="n">trajfile</span><span class="p">,</span> <span class="n">feat</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s1">'trajectory length = '</span><span class="p">,</span><span class="n">inp</span><span class="o">.</span><span class="n">trajectory_length</span><span class="p">(</span><span class="mi">0</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s1">'number of dimension = '</span><span class="p">,</span><span class="n">inp</span><span class="o">.</span><span class="n">dimension</span><span class="p">())</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<div class="highlight"><pre>
+trajectory length =  103125
+number of dimension =  174
+</pre></div></div>
+</div>
+<p>That’s 174 coordinates for 58 Ca-atoms. In practice you will often be using more coordinates in the beginning, but we want to keep our example simple and fast.</p>
+</section>
+<section id="time-lagged-independent-component-analysis-(TICA)">
+<h2>time-lagged independent component analysis (TICA)<a class="headerlink" href="#time-lagged-independent-component-analysis-(TICA)" title="Link to this heading"></a></h2>
+<p>In principle we could now directly go on to do data clustering. However, doing anything in 174 dimensions is quite inefficient. Not so much because of the CPU time needed, but rather because in such a high-dimensional space it is difficult to efficiently discretize data where it matters. So we would like to first reduce our dimension by throwing out the ‘uninteresting’ ones and only keeping the ‘relevant’ ones. But how do we do that?</p>
+<p>It turns out that a really good way to do that if you are interesting in the slow kinetics of the molecule - e.g. for constructing a Markov model, is to use the time-lagged independent component analysis (TICA) [2]. Amongst linear methods, TICA is optimal in its ability to approximate the relevant slow coordinates / reaction coordinates from MD simulation [3], and therefore it’s ideal to construct Markov models. Probably you are more familiar with the principal component analysis (PCA), but we
+will come back to that later…</p>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[8]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">lag</span><span class="o">=</span><span class="mi">100</span>
+<span class="n">tica_obj</span> <span class="o">=</span> <span class="n">coor</span><span class="o">.</span><span class="n">tica</span><span class="p">(</span><span class="n">inp</span><span class="p">,</span> <span class="n">lag</span><span class="o">=</span><span class="n">lag</span><span class="p">,</span> <span class="n">dim</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span> <span class="n">kinetic_map</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+<span class="c1"># here we get the data that has been projected onto the first 2 IC's. It's a list, because we could generally</span>
+<span class="c1"># have a list of trajectories, so we just get the first element.</span>
+<span class="n">Y</span> <span class="o">=</span> <span class="n">tica_obj</span><span class="o">.</span><span class="n">get_output</span><span class="p">()[</span><span class="mi">0</span><span class="p">]</span>
+<span class="nb">print</span><span class="p">(</span><span class="s1">'Projected data shape = '</span><span class="p">,</span> <span class="n">Y</span><span class="o">.</span><span class="n">shape</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<script type="application/vnd.jupyter.widget-view+json">{"model_id": "756bce5c1b9d412db5ff8e8cf7f2d475", "version_major": 2, "version_minor": 0}</script></div>
+</div>
+<div class="nboutput docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<div class="highlight"><pre>
+
+</pre></div></div>
+</div>
+<div class="nboutput docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<script type="application/vnd.jupyter.widget-view+json">{"model_id": "d436c949ddf44b4ea9a5198a239fe17a", "version_major": 2, "version_minor": 0}</script></div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<div class="highlight"><pre>
+Projected data shape =  (103125, 2)
+</pre></div></div>
+</div>
+<p>The TICA object has a number of properties that we can extract and work with. We have already obtained the projected trajectory and wrote it in a variable Y that is a matrix of size (103125 x 2). The rows are the MD steps, the 2 columns are the independent component coordinates projected onto. So each columns is a trajectory. Let us plot them:</p>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[9]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">subplot2grid</span><span class="p">((</span><span class="mi">2</span><span class="p">,</span><span class="mi">1</span><span class="p">),(</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">))</span>
+<span class="n">plot</span><span class="p">(</span><span class="n">Y</span><span class="p">[:,</span><span class="mi">0</span><span class="p">])</span>
+<span class="n">ylabel</span><span class="p">(</span><span class="s1">'ind. comp. 1'</span><span class="p">)</span>
+<span class="n">subplot2grid</span><span class="p">((</span><span class="mi">2</span><span class="p">,</span><span class="mi">1</span><span class="p">),(</span><span class="mi">1</span><span class="p">,</span><span class="mi">0</span><span class="p">))</span>
+<span class="n">plot</span><span class="p">(</span><span class="n">Y</span><span class="p">[:,</span><span class="mi">1</span><span class="p">])</span>
+<span class="n">ylabel</span><span class="p">(</span><span class="s1">'ind. comp. 2'</span><span class="p">)</span>
+<span class="n">xlabel</span><span class="p">(</span><span class="s1">'time (10 ns)'</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[9]:
+</pre></div>
+</div>
+<div class="output_area docutils container">
+<div class="highlight"><pre>
+Text(0.5,0,&#39;time (10 ns)&#39;)
+</pre></div></div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<img alt="../../../_images/legacy-notebooks_applications_bpti_msm_MSM_BPTI_17_1.png" src="../../../_images/legacy-notebooks_applications_bpti_msm_MSM_BPTI_17_1.png" />
+</div>
+</div>
+<p>Even in a 1 ms simulation we have a rare event in the first coordinate. Damn sampling problem. It looks like no trajectory can ever be long enough</p>
+<p>A particular thing about the IC’s is that they have zero mean and variance one. We can easily check that:</p>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[10]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="nb">print</span><span class="p">(</span><span class="s1">'Mean values: '</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">mean</span><span class="p">(</span><span class="n">Y</span><span class="p">,</span> <span class="n">axis</span><span class="o">=</span><span class="mi">0</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s1">'Variances:   '</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">var</span><span class="p">(</span><span class="n">Y</span><span class="p">,</span> <span class="n">axis</span><span class="o">=</span><span class="mi">0</span><span class="p">))</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<div class="highlight"><pre>
+Mean values:  [ 0.00013578  0.00067149]
+Variances:    [ 0.99914652  1.00026047]
+</pre></div></div>
+</div>
+<p>The small deviations from 0 and 1 come from statistical and numerical issues. That’s not a problem. Note that if we had set kinetic_map=True when doing TICA, then the variances would not be 1 but rather the square of the corresponding TICA eigenvalue.</p>
+<p>TICA is a special transformation because it will project the data such that the autocorrelation along the independent components is as slow as possible. The eigenvalues of the TICA transform are the values of these autocorrelations at the chosen lag time (here 100). We can even interpret them in terms of relaxation timescales:</p>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[11]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="nb">print</span><span class="p">(</span><span class="o">-</span><span class="n">lag</span><span class="o">/</span><span class="n">np</span><span class="o">.</span><span class="n">log</span><span class="p">(</span><span class="n">tica_obj</span><span class="o">.</span><span class="n">eigenvalues</span><span class="p">[:</span><span class="mi">5</span><span class="p">]))</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<div class="highlight"><pre>
+[ 2121.98368872   946.55524452   669.04609256   373.33673652   305.70383507]
+</pre></div></div>
+</div>
+<p>We will see more timescales later when we estimate a Markov model, and there will be some differences. For now you should treat these numbers as a rough guess of your molecule’s timescales, and we will see later that this guess is actually a bit too fast. The timescales are relative to the 10 ns saving interval, so we have 21 microseconds, 9 microseconds, ..</p>
+<p>Now we histogram this data and compute the apparent free energy landscape</p>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[12]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># histogram data</span>
+<span class="n">z</span><span class="p">,</span><span class="n">x</span><span class="p">,</span><span class="n">y</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">histogram2d</span><span class="p">(</span><span class="n">Y</span><span class="p">[:,</span><span class="mi">0</span><span class="p">],</span><span class="n">Y</span><span class="p">[:,</span><span class="mi">1</span><span class="p">],</span> <span class="n">bins</span><span class="o">=</span><span class="mi">50</span><span class="p">)</span>
+<span class="c1"># compute free energies</span>
+<span class="n">F</span> <span class="o">=</span> <span class="o">-</span><span class="n">np</span><span class="o">.</span><span class="n">log</span><span class="p">(</span><span class="n">z</span><span class="p">)</span>
+<span class="c1"># contour plot</span>
+<span class="n">extent</span> <span class="o">=</span> <span class="p">[</span><span class="n">x</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">x</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">],</span> <span class="n">y</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">y</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]]</span>
+<span class="n">contourf</span><span class="p">(</span><span class="n">F</span><span class="o">.</span><span class="n">T</span><span class="p">,</span> <span class="mi">50</span><span class="p">,</span> <span class="n">cmap</span><span class="o">=</span><span class="n">plt</span><span class="o">.</span><span class="n">cm</span><span class="o">.</span><span class="n">hot</span><span class="p">,</span> <span class="n">extent</span><span class="o">=</span><span class="n">extent</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area stderr docutils container">
+<div class="highlight"><pre>
+~/miniconda/lib/python3.6/site-packages/ipykernel_launcher.py:4: RuntimeWarning: divide by zero encountered in log
+  after removing the cwd from sys.path.
+</pre></div></div>
+</div>
+<div class="nboutput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[12]:
+</pre></div>
+</div>
+<div class="output_area docutils container">
+<div class="highlight"><pre>
+&lt;matplotlib.contour.QuadContourSet at 0x7f7a7c48d4e0&gt;
+</pre></div></div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<img alt="../../../_images/legacy-notebooks_applications_bpti_msm_MSM_BPTI_24_2.png" src="../../../_images/legacy-notebooks_applications_bpti_msm_MSM_BPTI_24_2.png" />
+</div>
+</div>
+<p>So we nicely see that there are a couple of different energy minima are present and clearly separated in the TICA projection.</p>
+</section>
+<section id="Clustering-the-data">
+<h2>Clustering the data<a class="headerlink" href="#Clustering-the-data" title="Link to this heading"></a></h2>
+<p>we use k-means clustering and get the discrete trajectories</p>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[13]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">cl</span> <span class="o">=</span> <span class="n">coor</span><span class="o">.</span><span class="n">cluster_kmeans</span><span class="p">(</span><span class="n">data</span><span class="o">=</span><span class="n">Y</span><span class="p">,</span> <span class="n">k</span><span class="o">=</span><span class="mi">100</span><span class="p">,</span> <span class="n">stride</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+<span class="c1"># for later use we save the discrete trajectories and cluster center coordinates:</span>
+<span class="n">dtrajs</span> <span class="o">=</span> <span class="n">cl</span><span class="o">.</span><span class="n">dtrajs</span>
+<span class="n">cc_x</span> <span class="o">=</span> <span class="n">cl</span><span class="o">.</span><span class="n">clustercenters</span><span class="p">[:,</span><span class="mi">0</span><span class="p">]</span>
+<span class="n">cc_y</span> <span class="o">=</span> <span class="n">cl</span><span class="o">.</span><span class="n">clustercenters</span><span class="p">[:,</span><span class="mi">1</span><span class="p">]</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<script type="application/vnd.jupyter.widget-view+json">{"model_id": "15993b938aa7402bb4d3dbe1d94c4339", "version_major": 2, "version_minor": 0}</script></div>
+</div>
+<div class="nboutput docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<script type="application/vnd.jupyter.widget-view+json">{"model_id": "37b9275f3eb24269ba2533331a0caf1c", "version_major": 2, "version_minor": 0}</script></div>
+</div>
+<div class="nboutput docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<div class="highlight"><pre>
+23-11-17 15:35:33 pyemma.coordinates.clustering.kmeans.KmeansClustering[2] INFO     Algorithm did not reach convergence criterion of 1e-05 in 10 iterations. Consider increasing max_iter.
+</pre></div></div>
+</div>
+<div class="nboutput docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<script type="application/vnd.jupyter.widget-view+json">{"model_id": "74e06fa0a99445a386954a42f7c0fcd6", "version_major": 2, "version_minor": 0}</script></div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<div class="highlight"><pre>
+
+</pre></div></div>
+</div>
+<p>where are the clusters?</p>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[14]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">contourf</span><span class="p">(</span><span class="n">F</span><span class="o">.</span><span class="n">T</span><span class="p">,</span> <span class="mi">50</span><span class="p">,</span> <span class="n">cmap</span><span class="o">=</span><span class="n">plt</span><span class="o">.</span><span class="n">cm</span><span class="o">.</span><span class="n">hot</span><span class="p">,</span> <span class="n">extent</span><span class="o">=</span><span class="n">extent</span><span class="p">)</span>
+<span class="n">plot</span><span class="p">(</span><span class="n">cc_x</span><span class="p">,</span><span class="n">cc_y</span><span class="p">,</span> <span class="n">linewidth</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">marker</span><span class="o">=</span><span class="s1">'o'</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[14]:
+</pre></div>
+</div>
+<div class="output_area docutils container">
+<div class="highlight"><pre>
+[&lt;matplotlib.lines.Line2D at 0x7f7a7f114e10&gt;]
+</pre></div></div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<img alt="../../../_images/legacy-notebooks_applications_bpti_msm_MSM_BPTI_30_1.png" src="../../../_images/legacy-notebooks_applications_bpti_msm_MSM_BPTI_30_1.png" />
+</div>
+</div>
+<p>For our purpose, the main result from the clustering algorithm are discrete trajectories:</p>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[15]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">cl</span><span class="o">.</span><span class="n">dtrajs</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[15]:
+</pre></div>
+</div>
+<div class="output_area docutils container">
+<div class="highlight"><pre>
+[array([50, 79, 55, ..., 65, 65, 95], dtype=int32)]
+</pre></div></div>
+</div>
+<p>This is a list of integer-arrays, one for each trajectory used (here only one). The integer-array contains one number between 0 and 99 (because we have used 100 cluster centers) for each MD trajectory frame.</p>
+</section>
+<section id="Let's-play">
+<h2>Let’s play<a class="headerlink" href="#Let's-play" title="Link to this heading"></a></h2>
+<p>Now let’s play around a little bit. Please refer to the pyEMMA coordinates documentation at: <a class="reference external" href="http://www.emma-project.org/latest/api/index_coor.html">http://www.emma-project.org/latest/api/index_coor.html</a></p>
+<p>and try to vary the code above in the following ways:</p>
+<ol class="arabic simple">
+<li><p>Try different clustering methods, such as regspace and uniform time clustering instead of using k-means. Also try to change the parameters. What are the differences you observe? What do you think is the best strategy for clustering your data?</p></li>
+<li><p>Instead of using TICA to project your high-dimensional data, try to use PCA. Discuss the differences in the projected trajectories and in the free energy plot. Which one do you think will be better to detect the slow conformational changes</p></li>
+<li><p>In the approach above you have streamed everything from the file because we wanted to keep the memory requirements small. For example, when you did the k-means clustering, the data was read from the file, transformed through your TICA transformation, and then clustered. Our data is small enough that we could have loaded everything into memory. Try to do that using the load function, and pass the result directly into TICA instead of passing the source object (inp). Likewise, take the resulting
+data from TICA (Y), and pass it directly to k-means. What is different now?</p></li>
+<li><p>For large data sets you can further speed things up by using strides. Play around with the stride parameter using in k-means and see what changes. You can use a stride at every step of your data processing pipeline</p></li>
+<li><p>Play around with different coordinates. Instead of just looking at Ca-positions, try angles, distances etc. Look at the result when you load data. Try to push it - can you compute all pairwise distances and still load the data into memory?</p></li>
+</ol>
+</section>
+<section id="1)-Different-clustering-methods">
+<h2>1) Different clustering methods<a class="headerlink" href="#1)-Different-clustering-methods" title="Link to this heading"></a></h2>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[16]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">clu</span> <span class="o">=</span> <span class="n">coor</span><span class="o">.</span><span class="n">cluster_uniform_time</span><span class="p">(</span><span class="n">data</span><span class="o">=</span><span class="n">Y</span><span class="p">,</span> <span class="n">k</span><span class="o">=</span><span class="mi">100</span><span class="p">)</span>
+<span class="n">contourf</span><span class="p">(</span><span class="n">F</span><span class="o">.</span><span class="n">T</span><span class="p">,</span> <span class="mi">50</span><span class="p">,</span> <span class="n">cmap</span><span class="o">=</span><span class="n">plt</span><span class="o">.</span><span class="n">cm</span><span class="o">.</span><span class="n">hot</span><span class="p">,</span> <span class="n">extent</span><span class="o">=</span><span class="n">extent</span><span class="p">)</span>
+<span class="n">plot</span><span class="p">(</span><span class="n">clu</span><span class="o">.</span><span class="n">clustercenters</span><span class="p">[:,</span><span class="mi">0</span><span class="p">],</span> <span class="n">clu</span><span class="o">.</span><span class="n">clustercenters</span><span class="p">[:,</span><span class="mi">1</span><span class="p">],</span> <span class="n">linewidth</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">marker</span><span class="o">=</span><span class="s1">'o'</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[16]:
+</pre></div>
+</div>
+<div class="output_area docutils container">
+<div class="highlight"><pre>
+[&lt;matplotlib.lines.Line2D at 0x7f7a77f6c7f0&gt;]
+</pre></div></div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<img alt="../../../_images/legacy-notebooks_applications_bpti_msm_MSM_BPTI_36_1.png" src="../../../_images/legacy-notebooks_applications_bpti_msm_MSM_BPTI_36_1.png" />
+</div>
+</div>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[17]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">clr</span> <span class="o">=</span> <span class="n">coor</span><span class="o">.</span><span class="n">cluster_regspace</span><span class="p">(</span><span class="n">data</span><span class="o">=</span><span class="n">Y</span><span class="p">,</span> <span class="n">dmin</span><span class="o">=</span><span class="mf">0.5</span><span class="p">)</span>
+<span class="n">contourf</span><span class="p">(</span><span class="n">F</span><span class="o">.</span><span class="n">T</span><span class="p">,</span> <span class="mi">50</span><span class="p">,</span> <span class="n">cmap</span><span class="o">=</span><span class="n">plt</span><span class="o">.</span><span class="n">cm</span><span class="o">.</span><span class="n">hot</span><span class="p">,</span> <span class="n">extent</span><span class="o">=</span><span class="n">extent</span><span class="p">)</span>
+<span class="n">plot</span><span class="p">(</span><span class="n">clr</span><span class="o">.</span><span class="n">clustercenters</span><span class="p">[:,</span><span class="mi">0</span><span class="p">],</span> <span class="n">clr</span><span class="o">.</span><span class="n">clustercenters</span><span class="p">[:,</span><span class="mi">1</span><span class="p">],</span> <span class="n">linewidth</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">marker</span><span class="o">=</span><span class="s1">'o'</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[17]:
+</pre></div>
+</div>
+<div class="output_area docutils container">
+<div class="highlight"><pre>
+[&lt;matplotlib.lines.Line2D at 0x7f7a7f408eb8&gt;]
+</pre></div></div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<img alt="../../../_images/legacy-notebooks_applications_bpti_msm_MSM_BPTI_37_1.png" src="../../../_images/legacy-notebooks_applications_bpti_msm_MSM_BPTI_37_1.png" />
+</div>
+</div>
+</section>
+<section id="2)-PCA-vs-TICA">
+<h2>2) PCA vs TICA<a class="headerlink" href="#2)-PCA-vs-TICA" title="Link to this heading"></a></h2>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[18]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">pca_obj</span> <span class="o">=</span> <span class="n">coor</span><span class="o">.</span><span class="n">pca</span><span class="p">(</span><span class="n">inp</span><span class="p">,</span> <span class="n">dim</span><span class="o">=</span><span class="mi">2</span><span class="p">)</span>
+<span class="n">Ypca</span> <span class="o">=</span> <span class="n">pca_obj</span><span class="o">.</span><span class="n">get_output</span><span class="p">()[</span><span class="mi">0</span><span class="p">]</span>
+<span class="n">subplot2grid</span><span class="p">((</span><span class="mi">2</span><span class="p">,</span><span class="mi">1</span><span class="p">),(</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">))</span>
+<span class="n">plot</span><span class="p">(</span><span class="n">Ypca</span><span class="p">[:,</span><span class="mi">0</span><span class="p">])</span>
+<span class="n">ylabel</span><span class="p">(</span><span class="s1">'principal comp. 1'</span><span class="p">)</span>
+<span class="n">subplot2grid</span><span class="p">((</span><span class="mi">2</span><span class="p">,</span><span class="mi">1</span><span class="p">),(</span><span class="mi">1</span><span class="p">,</span><span class="mi">0</span><span class="p">))</span>
+<span class="n">plot</span><span class="p">(</span><span class="n">Ypca</span><span class="p">[:,</span><span class="mi">1</span><span class="p">])</span>
+<span class="n">ylabel</span><span class="p">(</span><span class="s1">'principal comp. 2'</span><span class="p">)</span>
+<span class="n">xlabel</span><span class="p">(</span><span class="s1">'time (10 ns)'</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<script type="application/vnd.jupyter.widget-view+json">{"model_id": "c5493067a8b24b69b64399d25f1d78e0", "version_major": 2, "version_minor": 0}</script></div>
+</div>
+<div class="nboutput docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<div class="highlight"><pre>
+
+</pre></div></div>
+</div>
+<div class="nboutput docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<script type="application/vnd.jupyter.widget-view+json">{"model_id": "20202d9e273b4e6d97a80e15f2fe9e7b", "version_major": 2, "version_minor": 0}</script></div>
+</div>
+<div class="nboutput docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<div class="highlight"><pre>
+
+</pre></div></div>
+</div>
+<div class="nboutput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[18]:
+</pre></div>
+</div>
+<div class="output_area docutils container">
+<div class="highlight"><pre>
+Text(0.5,0,&#39;time (10 ns)&#39;)
+</pre></div></div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<img alt="../../../_images/legacy-notebooks_applications_bpti_msm_MSM_BPTI_39_5.png" src="../../../_images/legacy-notebooks_applications_bpti_msm_MSM_BPTI_39_5.png" />
+</div>
+</div>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[19]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># histogram data</span>
+<span class="n">z_</span><span class="p">,</span><span class="n">x_</span><span class="p">,</span><span class="n">y_</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">histogram2d</span><span class="p">(</span><span class="n">Ypca</span><span class="p">[:,</span><span class="mi">0</span><span class="p">],</span><span class="n">Ypca</span><span class="p">[:,</span><span class="mi">1</span><span class="p">],</span> <span class="n">bins</span><span class="o">=</span><span class="mi">50</span><span class="p">)</span>
+<span class="c1"># compute free energies</span>
+<span class="n">F_</span> <span class="o">=</span> <span class="o">-</span><span class="n">np</span><span class="o">.</span><span class="n">log</span><span class="p">(</span><span class="n">z_</span><span class="p">)</span>
+<span class="c1"># contour plot</span>
+<span class="n">extent_</span> <span class="o">=</span> <span class="p">[</span><span class="n">x_</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">x_</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">],</span> <span class="n">y_</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">y_</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]]</span>
+<span class="n">contourf</span><span class="p">(</span><span class="n">F_</span><span class="o">.</span><span class="n">T</span><span class="p">,</span> <span class="mi">50</span><span class="p">,</span> <span class="n">cmap</span><span class="o">=</span><span class="n">plt</span><span class="o">.</span><span class="n">cm</span><span class="o">.</span><span class="n">hot</span><span class="p">,</span> <span class="n">extent</span><span class="o">=</span><span class="n">extent_</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area stderr docutils container">
+<div class="highlight"><pre>
+~/miniconda/lib/python3.6/site-packages/ipykernel_launcher.py:4: RuntimeWarning: divide by zero encountered in log
+  after removing the cwd from sys.path.
+</pre></div></div>
+</div>
+<div class="nboutput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[19]:
+</pre></div>
+</div>
+<div class="output_area docutils container">
+<div class="highlight"><pre>
+&lt;matplotlib.contour.QuadContourSet at 0x7f7a751e38d0&gt;
+</pre></div></div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<img alt="../../../_images/legacy-notebooks_applications_bpti_msm_MSM_BPTI_40_2.png" src="../../../_images/legacy-notebooks_applications_bpti_msm_MSM_BPTI_40_2.png" />
+</div>
+</div>
+</section>
+<section id="3)-Do-everything-in-memory">
+<h2>3) Do everything in memory<a class="headerlink" href="#3)-Do-everything-in-memory" title="Link to this heading"></a></h2>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[20]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">X</span> <span class="o">=</span> <span class="n">coor</span><span class="o">.</span><span class="n">load</span><span class="p">(</span><span class="n">trajfile</span><span class="p">,</span> <span class="n">feat</span><span class="p">)</span>
+<span class="n">Y1</span> <span class="o">=</span> <span class="n">coor</span><span class="o">.</span><span class="n">tica</span><span class="p">(</span><span class="n">X</span><span class="p">,</span> <span class="n">lag</span><span class="o">=</span><span class="n">lag</span><span class="p">,</span> <span class="n">dim</span><span class="o">=</span><span class="mi">2</span><span class="p">)</span><span class="o">.</span><span class="n">get_output</span><span class="p">()</span>
+<span class="n">km</span> <span class="o">=</span> <span class="n">coor</span><span class="o">.</span><span class="n">cluster_kmeans</span><span class="p">(</span><span class="n">Y1</span><span class="p">,</span> <span class="n">k</span><span class="o">=</span><span class="mi">100</span><span class="p">)</span>
+<span class="n">contourf</span><span class="p">(</span><span class="n">F</span><span class="o">.</span><span class="n">T</span><span class="p">,</span> <span class="mi">50</span><span class="p">,</span> <span class="n">cmap</span><span class="o">=</span><span class="n">plt</span><span class="o">.</span><span class="n">cm</span><span class="o">.</span><span class="n">hot</span><span class="p">,</span> <span class="n">extent</span><span class="o">=</span><span class="n">extent</span><span class="p">)</span>
+<span class="c1"># sign of -km.clustercenters[:,0] is changed here to be correct in the plot.</span>
+<span class="c1"># the direction may change due to a random initialization of the eigenvectors.</span>
+<span class="n">plot</span><span class="p">(</span><span class="n">km</span><span class="o">.</span><span class="n">clustercenters</span><span class="p">[:,</span><span class="mi">0</span><span class="p">],</span> <span class="n">km</span><span class="o">.</span><span class="n">clustercenters</span><span class="p">[:,</span><span class="mi">1</span><span class="p">],</span> <span class="n">linewidth</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">marker</span><span class="o">=</span><span class="s1">'o'</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<script type="application/vnd.jupyter.widget-view+json">{"model_id": "9388661f133a4e9b91a49e303337e162", "version_major": 2, "version_minor": 0}</script></div>
+</div>
+<div class="nboutput docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<div class="highlight"><pre>
+
+</pre></div></div>
+</div>
+<div class="nboutput docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<script type="application/vnd.jupyter.widget-view+json">{"model_id": "95ddc5969923450d8f1435bee449c782", "version_major": 2, "version_minor": 0}</script></div>
+</div>
+<div class="nboutput docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<div class="highlight"><pre>
+
+</pre></div></div>
+</div>
+<div class="nboutput docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<script type="application/vnd.jupyter.widget-view+json">{"model_id": "f045da8c0ca648bf8c392cf2c96c1cd3", "version_major": 2, "version_minor": 0}</script></div>
+</div>
+<div class="nboutput docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<script type="application/vnd.jupyter.widget-view+json">{"model_id": "2cf21f4d3e9d461d8b5acaf363ba9023", "version_major": 2, "version_minor": 0}</script></div>
+</div>
+<div class="nboutput docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<div class="highlight"><pre>
+23-11-17 15:35:46 pyemma.coordinates.clustering.kmeans.KmeansClustering[9] INFO     Cluster centers converged after 5 steps.
+</pre></div></div>
+</div>
+<div class="nboutput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[20]:
+</pre></div>
+</div>
+<div class="output_area docutils container">
+<div class="highlight"><pre>
+[&lt;matplotlib.lines.Line2D at 0x7f7a75431518&gt;]
+</pre></div></div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<img alt="../../../_images/legacy-notebooks_applications_bpti_msm_MSM_BPTI_42_8.png" src="../../../_images/legacy-notebooks_applications_bpti_msm_MSM_BPTI_42_8.png" />
+</div>
+</div>
+</section>
+<section id="4)-Do-everything-as-a-pipeline">
+<h2>4) Do everything as a pipeline<a class="headerlink" href="#4)-Do-everything-as-a-pipeline" title="Link to this heading"></a></h2>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[21]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">stage1</span> <span class="o">=</span> <span class="n">coor</span><span class="o">.</span><span class="n">source</span><span class="p">(</span><span class="n">trajfile</span><span class="p">,</span> <span class="n">feat</span><span class="p">)</span>
+<span class="n">stage2</span> <span class="o">=</span> <span class="n">coor</span><span class="o">.</span><span class="n">tica</span><span class="p">(</span><span class="n">lag</span><span class="o">=</span><span class="n">lag</span><span class="p">,</span> <span class="n">dim</span><span class="o">=</span><span class="mi">2</span><span class="p">)</span>
+<span class="n">stage3</span> <span class="o">=</span> <span class="n">coor</span><span class="o">.</span><span class="n">cluster_kmeans</span><span class="p">(</span><span class="n">k</span><span class="o">=</span><span class="mi">100</span><span class="p">)</span>
+<span class="n">coor</span><span class="o">.</span><span class="n">pipeline</span><span class="p">([</span><span class="n">stage1</span><span class="p">,</span><span class="n">stage2</span><span class="p">,</span><span class="n">stage3</span><span class="p">])</span>
+<span class="n">contourf</span><span class="p">(</span><span class="n">F</span><span class="o">.</span><span class="n">T</span><span class="p">,</span> <span class="mi">50</span><span class="p">,</span> <span class="n">cmap</span><span class="o">=</span><span class="n">plt</span><span class="o">.</span><span class="n">cm</span><span class="o">.</span><span class="n">hot</span><span class="p">,</span> <span class="n">extent</span><span class="o">=</span><span class="n">extent</span><span class="p">)</span>
+<span class="n">plot</span><span class="p">(</span><span class="n">stage3</span><span class="o">.</span><span class="n">clustercenters</span><span class="p">[:,</span><span class="mi">0</span><span class="p">],</span><span class="n">stage3</span><span class="o">.</span><span class="n">clustercenters</span><span class="p">[:,</span><span class="mi">1</span><span class="p">],</span> <span class="n">linewidth</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">marker</span><span class="o">=</span><span class="s1">'o'</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<script type="application/vnd.jupyter.widget-view+json">{"model_id": "889f4bf593784f95ad3cefe24e30e536", "version_major": 2, "version_minor": 0}</script></div>
+</div>
+<div class="nboutput docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<div class="highlight"><pre>
+
+</pre></div></div>
+</div>
+<div class="nboutput docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<script type="application/vnd.jupyter.widget-view+json">{"model_id": "27eb42a367354ca8aae86ab71abf48db", "version_major": 2, "version_minor": 0}</script></div>
+</div>
+<div class="nboutput docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<script type="application/vnd.jupyter.widget-view+json">{"model_id": "aad0fa4f885a4b388e5b51921f6f134c", "version_major": 2, "version_minor": 0}</script></div>
+</div>
+<div class="nboutput docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<script type="application/vnd.jupyter.widget-view+json">{"model_id": "836dcee2fdd249ac8f934bf852106979", "version_major": 2, "version_minor": 0}</script></div>
+</div>
+<div class="nboutput docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<div class="highlight"><pre>
+23-11-17 15:35:55 pyemma.coordinates.clustering.kmeans.KmeansClustering[10] INFO     Algorithm did not reach convergence criterion of 1e-05 in 10 iterations. Consider increasing max_iter.
+</pre></div></div>
+</div>
+<div class="nboutput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[21]:
+</pre></div>
+</div>
+<div class="output_area docutils container">
+<div class="highlight"><pre>
+[&lt;matplotlib.lines.Line2D at 0x7f7a75410d68&gt;]
+</pre></div></div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<img alt="../../../_images/legacy-notebooks_applications_bpti_msm_MSM_BPTI_44_7.png" src="../../../_images/legacy-notebooks_applications_bpti_msm_MSM_BPTI_44_7.png" />
+</div>
+</div>
+</section>
+<section id="5)-Striding">
+<h2>5) Striding<a class="headerlink" href="#5)-Striding" title="Link to this heading"></a></h2>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[22]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="o">%</span><span class="k">time</span> coor.cluster_kmeans(data=Y, k=100, stride=1)
+</pre></div>
+</div>
+</div>
+<div class="nboutput docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<script type="application/vnd.jupyter.widget-view+json">{"model_id": "9306e466c1674477b1f4d407e9042480", "version_major": 2, "version_minor": 0}</script></div>
+</div>
+<div class="nboutput docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<script type="application/vnd.jupyter.widget-view+json">{"model_id": "f3e31f7dd93b421c9ca93bc2bf392051", "version_major": 2, "version_minor": 0}</script></div>
+</div>
+<div class="nboutput docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<div class="highlight"><pre>
+23-11-17 15:36:03 pyemma.coordinates.clustering.kmeans.KmeansClustering[13] INFO     Algorithm did not reach convergence criterion of 1e-05 in 10 iterations. Consider increasing max_iter.
+CPU times: user 27.3 s, sys: 80 ms, total: 27.4 s
+Wall time: 7.26 s
+</pre></div></div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[22]:
+</pre></div>
+</div>
+<div class="output_area docutils container">
+<div class="highlight"><pre>
+KmeansClustering(clustercenters=array([[ 0.08336, -1.02215],
+       [ 0.316  ,  1.31349],
+       ...,
+       [ 0.53612,  1.22805],
+       [ 0.54707,  1.39414]], dtype=float32),
+         fixed_seed=3518701230, init_strategy=&#39;kmeans++&#39;, keep_data=False,
+         max_iter=10, metric=&#39;euclidean&#39;, n_clusters=100, n_jobs=4,
+         oom_strategy=&#39;memmap&#39;, skip=0, stride=1, tolerance=1e-05)
+</pre></div></div>
+</div>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[23]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="o">%</span><span class="k">time</span> coor.cluster_kmeans(data=Y, k=100, stride=10)
+</pre></div>
+</div>
+</div>
+<div class="nboutput docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<script type="application/vnd.jupyter.widget-view+json">{"model_id": "7d93a24a73b9458e9e75efa6f9690926", "version_major": 2, "version_minor": 0}</script></div>
+</div>
+<div class="nboutput docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<script type="application/vnd.jupyter.widget-view+json">{"model_id": "c8bc6049bd8a4b208b5b289b7b1bf038", "version_major": 2, "version_minor": 0}</script></div>
+</div>
+<div class="nboutput docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<div class="highlight"><pre>
+23-11-17 15:36:04 pyemma.coordinates.clustering.kmeans.KmeansClustering[14] INFO     Cluster centers converged after 8 steps.
+CPU times: user 3.22 s, sys: 4 ms, total: 3.22 s
+Wall time: 944 ms
+</pre></div></div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[23]:
+</pre></div>
+</div>
+<div class="output_area docutils container">
+<div class="highlight"><pre>
+KmeansClustering(clustercenters=array([[  5.63838e-01,   1.83048e+00],
+       [  2.04292e-01,  -6.47599e-01],
+       ...,
+       [  1.39136e-03,   1.22476e-01],
+       [ -2.15672e+00,   3.74665e-01]], dtype=float32),
+         fixed_seed=3200810567, init_strategy=&#39;kmeans++&#39;, keep_data=False,
+         max_iter=10, metric=&#39;euclidean&#39;, n_clusters=100, n_jobs=4,
+         oom_strategy=&#39;memmap&#39;, skip=0, stride=10, tolerance=1e-05)
+</pre></div></div>
+</div>
+</section>
+<section id="6)-Different-coordinates">
+<h2>6) Different coordinates<a class="headerlink" href="#6)-Different-coordinates" title="Link to this heading"></a></h2>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[24]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">feat2</span> <span class="o">=</span> <span class="n">coor</span><span class="o">.</span><span class="n">featurizer</span><span class="p">(</span><span class="n">topfile</span><span class="p">)</span>
+<span class="n">feat2</span><span class="o">.</span><span class="n">add_distances_ca</span><span class="p">(</span><span class="n">periodic</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+<span class="n">inp_</span> <span class="o">=</span> <span class="n">coor</span><span class="o">.</span><span class="n">source</span><span class="p">(</span><span class="n">trajfile</span><span class="p">,</span> <span class="n">feat2</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s1">'number of dimension = '</span><span class="p">,</span> <span class="n">inp_</span><span class="o">.</span><span class="n">dimension</span><span class="p">())</span>
+<span class="n">tica_obj_</span> <span class="o">=</span> <span class="n">coor</span><span class="o">.</span><span class="n">tica</span><span class="p">(</span><span class="n">inp_</span><span class="p">,</span> <span class="n">lag</span><span class="o">=</span><span class="n">lag</span><span class="p">,</span> <span class="n">dim</span><span class="o">=</span><span class="mi">2</span><span class="p">)</span>
+<span class="c1"># plot</span>
+<span class="n">Y_</span> <span class="o">=</span> <span class="n">tica_obj_</span><span class="o">.</span><span class="n">get_output</span><span class="p">()[</span><span class="mi">0</span><span class="p">]</span>
+<span class="n">subplot2grid</span><span class="p">((</span><span class="mi">2</span><span class="p">,</span><span class="mi">1</span><span class="p">),(</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">))</span>
+<span class="n">plot</span><span class="p">(</span><span class="n">Y_</span><span class="p">[:,</span><span class="mi">0</span><span class="p">])</span>
+<span class="n">ylabel</span><span class="p">(</span><span class="s1">'ind. comp. 1'</span><span class="p">)</span>
+<span class="n">subplot2grid</span><span class="p">((</span><span class="mi">2</span><span class="p">,</span><span class="mi">1</span><span class="p">),(</span><span class="mi">1</span><span class="p">,</span><span class="mi">0</span><span class="p">))</span>
+<span class="n">plot</span><span class="p">(</span><span class="n">Y_</span><span class="p">[:,</span><span class="mi">1</span><span class="p">])</span>
+<span class="n">ylabel</span><span class="p">(</span><span class="s1">'ind. comp. 2'</span><span class="p">)</span>
+<span class="n">xlabel</span><span class="p">(</span><span class="s1">'time (10 ns)'</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<div class="highlight"><pre>
+number of dimension =  1540
+</pre></div></div>
+</div>
+<div class="nboutput docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<script type="application/vnd.jupyter.widget-view+json">{"model_id": "08f13568371b4b93a52165cf12a2366d", "version_major": 2, "version_minor": 0}</script></div>
+</div>
+<div class="nboutput docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<div class="highlight"><pre>
+
+</pre></div></div>
+</div>
+<div class="nboutput docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<script type="application/vnd.jupyter.widget-view+json">{"model_id": "2592944bebff47a9abfe72bbfe6a0416", "version_major": 2, "version_minor": 0}</script></div>
+</div>
+<div class="nboutput docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<div class="highlight"><pre>
+
+</pre></div></div>
+</div>
+<div class="nboutput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[24]:
+</pre></div>
+</div>
+<div class="output_area docutils container">
+<div class="highlight"><pre>
+Text(0.5,0,&#39;time (10 ns)&#39;)
+</pre></div></div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<img alt="../../../_images/legacy-notebooks_applications_bpti_msm_MSM_BPTI_49_6.png" src="../../../_images/legacy-notebooks_applications_bpti_msm_MSM_BPTI_49_6.png" />
+</div>
+</div>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[25]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># cluster</span>
+<span class="n">km</span> <span class="o">=</span> <span class="n">coor</span><span class="o">.</span><span class="n">cluster_kmeans</span><span class="p">(</span><span class="n">Y_</span><span class="p">,</span> <span class="n">k</span><span class="o">=</span><span class="mi">100</span><span class="p">)</span>
+<span class="c1"># histogram data</span>
+<span class="n">z_</span><span class="p">,</span><span class="n">x_</span><span class="p">,</span><span class="n">y_</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">histogram2d</span><span class="p">(</span><span class="n">Y_</span><span class="p">[:,</span><span class="mi">0</span><span class="p">],</span><span class="n">Y_</span><span class="p">[:,</span><span class="mi">1</span><span class="p">],</span> <span class="n">bins</span><span class="o">=</span><span class="mi">50</span><span class="p">)</span>
+<span class="c1"># compute free energies</span>
+<span class="n">F_</span> <span class="o">=</span> <span class="o">-</span><span class="n">np</span><span class="o">.</span><span class="n">log</span><span class="p">(</span><span class="n">z_</span><span class="p">)</span>
+<span class="c1"># contour plot</span>
+<span class="n">extent_</span> <span class="o">=</span> <span class="p">[</span><span class="n">x_</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">x_</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">],</span> <span class="n">y_</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">y_</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]]</span>
+<span class="c1"># plot</span>
+<span class="n">contourf</span><span class="p">(</span><span class="n">F_</span><span class="o">.</span><span class="n">T</span><span class="p">,</span> <span class="mi">50</span><span class="p">,</span> <span class="n">cmap</span><span class="o">=</span><span class="n">plt</span><span class="o">.</span><span class="n">cm</span><span class="o">.</span><span class="n">hot</span><span class="p">,</span> <span class="n">extent</span><span class="o">=</span><span class="n">extent_</span><span class="p">)</span>
+<span class="n">plot</span><span class="p">(</span><span class="n">km</span><span class="o">.</span><span class="n">clustercenters</span><span class="p">[:,</span><span class="mi">0</span><span class="p">],</span><span class="n">km</span><span class="o">.</span><span class="n">clustercenters</span><span class="p">[:,</span><span class="mi">1</span><span class="p">],</span> <span class="n">linewidth</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">marker</span><span class="o">=</span><span class="s1">'o'</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<script type="application/vnd.jupyter.widget-view+json">{"model_id": "2f6957f593664a3da53c089febf15a93", "version_major": 2, "version_minor": 0}</script></div>
+</div>
+<div class="nboutput docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<script type="application/vnd.jupyter.widget-view+json">{"model_id": "e277a71fe6814328ab87d28704419639", "version_major": 2, "version_minor": 0}</script></div>
+</div>
+<div class="nboutput docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<div class="highlight"><pre>
+23-11-17 15:37:48 pyemma.coordinates.clustering.kmeans.KmeansClustering[18] INFO     Algorithm did not reach convergence criterion of 1e-05 in 10 iterations. Consider increasing max_iter.
+</pre></div></div>
+</div>
+<div class="nboutput docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area stderr docutils container">
+<div class="highlight"><pre>
+~/miniconda/lib/python3.6/site-packages/ipykernel_launcher.py:6: RuntimeWarning: divide by zero encountered in log
+
+</pre></div></div>
+</div>
+<div class="nboutput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[25]:
+</pre></div>
+</div>
+<div class="output_area docutils container">
+<div class="highlight"><pre>
+[&lt;matplotlib.lines.Line2D at 0x7f7a8ff41b70&gt;]
+</pre></div></div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<img alt="../../../_images/legacy-notebooks_applications_bpti_msm_MSM_BPTI_50_5.png" src="../../../_images/legacy-notebooks_applications_bpti_msm_MSM_BPTI_50_5.png" />
+</div>
+</div>
+</section>
+<section id="MSM-estimation">
+<h2>MSM estimation<a class="headerlink" href="#MSM-estimation" title="Link to this heading"></a></h2>
+<p>In this chapter we want to estimate a Markov model, and then analyze it. First we import the msm package from pyemma, and then we also import a plotting package which offers a few standard ways for visualizing data.</p>
+<div class="nbinput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[26]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">pyemma.msm</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">msm</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">pyemma.plots</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">mplt</span>
+</pre></div>
+</div>
+</div>
+<p>The quality and the practical usefulness of a Markov model depend on two main parameters:</p>
+<ol class="arabic simple">
+<li><p>The state-space discretization, i.e. which steps we have conducted before (choice of coordinates, projection method, clustering method)</p></li>
+<li><p>The lag time, i.e. at which time do we count transitions.</p></li>
+</ol>
+<p>The first choice is quite complex and there are some ways to deal with this complexity and the reduce the number of choices, although we won’t discuss them in detail here. The second parameter is extremely important, and we should scan it in order to make a good selection. So Let us compute the so-called implied timescales, or relaxation timescales of the Markov model at different lag times:</p>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[27]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">lags</span> <span class="o">=</span> <span class="p">[</span><span class="mi">1</span><span class="p">,</span><span class="mi">2</span><span class="p">,</span><span class="mi">5</span><span class="p">,</span><span class="mi">10</span><span class="p">,</span><span class="mi">20</span><span class="p">,</span><span class="mi">50</span><span class="p">,</span><span class="mi">100</span><span class="p">,</span><span class="mi">200</span><span class="p">]</span>
+<span class="n">its</span> <span class="o">=</span> <span class="n">msm</span><span class="o">.</span><span class="n">its</span><span class="p">(</span><span class="n">dtrajs</span><span class="p">,</span> <span class="n">lags</span><span class="o">=</span><span class="n">lags</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<script type="application/vnd.jupyter.widget-view+json">{"model_id": "0f79e07a6d154d6d8ac4d9a356d6c026", "version_major": 2, "version_minor": 0}</script></div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<div class="highlight"><pre>
+
+</pre></div></div>
+</div>
+<p>What this function does is to estimate a Markov model at each of the given lag times <span class="math notranslate nohighlight">\(\tau\)</span> (that are multiples of our saving step, i.e. multiples of 10 ns), compute the eigenvalues of each transition matrix, <span class="math notranslate nohighlight">\(\lambda_i(\tau)\)</span>, and then compute the relaxation timescales by:</p>
+<div class="math notranslate nohighlight">
+\[t_i = \frac{-\tau}{\ln | \lambda_i(\tau) |}\]</div>
+<p>The its object will mainly give us these estimated timescales. We can simply push the result to a standard plotting function:</p>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[28]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">mplt</span><span class="o">.</span><span class="n">plot_implied_timescales</span><span class="p">(</span><span class="n">its</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[28]:
+</pre></div>
+</div>
+<div class="output_area docutils container">
+<div class="highlight"><pre>
+&lt;matplotlib.axes._subplots.AxesSubplot at 0x7f7a8fdc90f0&gt;
+</pre></div></div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<img alt="../../../_images/legacy-notebooks_applications_bpti_msm_MSM_BPTI_56_1.png" src="../../../_images/legacy-notebooks_applications_bpti_msm_MSM_BPTI_56_1.png" />
+</div>
+</div>
+<p>It has been shown [4] that these timescales should be independent of the lag time. You can see that for short lag times they are not, but after about 100 steps (1 microsecond), they are pretty constant. The faster timescales still increase. Part of this is normal and due to numerical issues. Part of this is because our state space discretization is rather naive - we cannot hope to capture a lot of relaxation processes when using only two dimensions.</p>
+<p>In a nutshell: longer timescale is better, at least as long you stay away from the grey area. The grey area is defined by lag &gt; timescale, and in this area we cannot make a reliable estimate because the process under investigation has already decayed. Everything within or close to the grey area is distorted.</p>
+<p>Of course looking at a plot and judging the flatness by eye is not really sophisticated. Especially because the error bars on these timescales can be pretty big. Let’s compute some errors using Bayesian MSMs and plot again…</p>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[29]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">its</span> <span class="o">=</span> <span class="n">msm</span><span class="o">.</span><span class="n">its</span><span class="p">(</span><span class="n">dtrajs</span><span class="p">,</span> <span class="n">lags</span><span class="o">=</span><span class="n">lags</span><span class="p">,</span> <span class="n">errors</span><span class="o">=</span><span class="s1">'bayes'</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<script type="application/vnd.jupyter.widget-view+json">{"model_id": "9bb633c2c6c0422a871d61d59213ecd5", "version_major": 2, "version_minor": 0}</script></div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<div class="highlight"><pre>
+
+</pre></div></div>
+</div>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[30]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">mplt</span><span class="o">.</span><span class="n">plot_implied_timescales</span><span class="p">(</span><span class="n">its</span><span class="p">)</span>
+<span class="n">ylim</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span><span class="mi">10000</span><span class="p">)</span>
+<span class="n">xlim</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span><span class="mi">200</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[30]:
+</pre></div>
+</div>
+<div class="output_area docutils container">
+<div class="highlight"><pre>
+(0, 200)
+</pre></div></div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<img alt="../../../_images/legacy-notebooks_applications_bpti_msm_MSM_BPTI_59_1.png" src="../../../_images/legacy-notebooks_applications_bpti_msm_MSM_BPTI_59_1.png" />
+</div>
+</div>
+<p>In order to be approximately constant with the lag time, approximately 100 steps are reasonable.</p>
+</section>
+<section id="MSM">
+<h2>MSM<a class="headerlink" href="#MSM" title="Link to this heading"></a></h2>
+<p>So finally we can estimate a Markov model. In fact we have already estimated a several Markov models (for different lag times above), but now we construct an msm object which will give us access to a wide variety of interesting quantities. All we need to put in are the discrete trajectories obtained from the clustering and the lag time:</p>
+<div class="nbinput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[31]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">M</span> <span class="o">=</span> <span class="n">msm</span><span class="o">.</span><span class="n">estimate_markov_model</span><span class="p">(</span><span class="n">dtrajs</span><span class="p">,</span> <span class="mi">100</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<p>The Markov model will be constructed on the largest connected set of states. That could mean that we exclude some states from the analysis. Let us verify that this is not the case here:</p>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[32]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="nb">print</span><span class="p">(</span><span class="s1">'fraction of states used = '</span><span class="p">,</span> <span class="n">M</span><span class="o">.</span><span class="n">active_state_fraction</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s1">'fraction of counts used = '</span><span class="p">,</span> <span class="n">M</span><span class="o">.</span><span class="n">active_count_fraction</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<div class="highlight"><pre>
+fraction of states used =  1.0
+fraction of counts used =  1.0
+</pre></div></div>
+</div>
+</section>
+<section id="Spectral-analysis">
+<h2>Spectral analysis<a class="headerlink" href="#Spectral-analysis" title="Link to this heading"></a></h2>
+<p>Let us have a closer look at the timescales that were already seen in the its plot:</p>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[33]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">plot</span><span class="p">(</span><span class="n">M</span><span class="o">.</span><span class="n">timescales</span><span class="p">(),</span><span class="n">linewidth</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span><span class="n">marker</span><span class="o">=</span><span class="s1">'o'</span><span class="p">)</span>
+<span class="n">xlabel</span><span class="p">(</span><span class="s1">'index'</span><span class="p">);</span> <span class="n">ylabel</span><span class="p">(</span><span class="s1">'timescale (10 ns)'</span><span class="p">);</span> <span class="n">xlim</span><span class="p">(</span><span class="o">-</span><span class="mf">0.5</span><span class="p">,</span><span class="mf">10.5</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[33]:
+</pre></div>
+</div>
+<div class="output_area docutils container">
+<div class="highlight"><pre>
+(-0.5, 10.5)
+</pre></div></div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<img alt="../../../_images/legacy-notebooks_applications_bpti_msm_MSM_BPTI_66_1.png" src="../../../_images/legacy-notebooks_applications_bpti_msm_MSM_BPTI_66_1.png" />
+</div>
+</div>
+<p>We can also look at that data by taking the ratios of subsequent timescales. This shows us how big the gap of timescales (or rates) are.</p>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[34]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">plot</span><span class="p">(</span><span class="n">M</span><span class="o">.</span><span class="n">timescales</span><span class="p">()[:</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span><span class="o">/</span><span class="n">M</span><span class="o">.</span><span class="n">timescales</span><span class="p">()[</span><span class="mi">1</span><span class="p">:],</span> <span class="n">linewidth</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span><span class="n">marker</span><span class="o">=</span><span class="s1">'o'</span><span class="p">)</span>
+<span class="n">xlabel</span><span class="p">(</span><span class="s1">'index'</span><span class="p">);</span> <span class="n">ylabel</span><span class="p">(</span><span class="s1">'timescale separation'</span><span class="p">);</span> <span class="n">xlim</span><span class="p">(</span><span class="o">-</span><span class="mf">0.5</span><span class="p">,</span><span class="mf">10.5</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[34]:
+</pre></div>
+</div>
+<div class="output_area docutils container">
+<div class="highlight"><pre>
+(-0.5, 10.5)
+</pre></div></div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<img alt="../../../_images/legacy-notebooks_applications_bpti_msm_MSM_BPTI_68_1.png" src="../../../_images/legacy-notebooks_applications_bpti_msm_MSM_BPTI_68_1.png" />
+</div>
+</div>
+<p>It can be seen that there is a large timescale separation between the second and third relaxation timescale. That means that if we are interested in coarse-graining our dynamics, retaining two relaxation timescales, or three metastable states, is a good choice.</p>
+<p>Now let us look at the second (slowest) right eigenvector</p>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[35]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">r2</span> <span class="o">=</span> <span class="n">M</span><span class="o">.</span><span class="n">eigenvectors_right</span><span class="p">()[:,</span><span class="mi">1</span><span class="p">]</span>
+<span class="n">ax</span> <span class="o">=</span> <span class="n">mplt</span><span class="o">.</span><span class="n">scatter_contour</span><span class="p">(</span><span class="n">cc_x</span><span class="p">,</span> <span class="n">cc_y</span><span class="p">,</span> <span class="n">r2</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<img alt="../../../_images/legacy-notebooks_applications_bpti_msm_MSM_BPTI_70_0.png" src="../../../_images/legacy-notebooks_applications_bpti_msm_MSM_BPTI_70_0.png" />
+</div>
+</div>
+<p>Clearly, the slowest process (about 40 microseconds) involves a change along the first TICA component. This is great news for TICA, because it means that even before computing a Markov model we have done a very good job in finding a slow order parameter. However, remember that this process has occurred only once in the trajectory, so unfortunatly our data is quite poor with respect to quantifying it.</p>
+<p>Let us then look at the third (next-slowest) right eigenvector</p>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[36]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">r3</span> <span class="o">=</span> <span class="n">M</span><span class="o">.</span><span class="n">eigenvectors_right</span><span class="p">()[:,</span><span class="mi">2</span><span class="p">]</span>
+<span class="n">mplt</span><span class="o">.</span><span class="n">scatter_contour</span><span class="p">(</span><span class="n">cc_x</span><span class="p">,</span> <span class="n">cc_y</span><span class="p">,</span> <span class="n">r3</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[36]:
+</pre></div>
+</div>
+<div class="output_area docutils container">
+<div class="highlight"><pre>
+&lt;matplotlib.axes._subplots.AxesSubplot at 0x7f7a742497f0&gt;
+</pre></div></div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<img alt="../../../_images/legacy-notebooks_applications_bpti_msm_MSM_BPTI_72_1.png" src="../../../_images/legacy-notebooks_applications_bpti_msm_MSM_BPTI_72_1.png" />
+</div>
+</div>
+<p>This process is between 15 and 20 microseconds and clearly transitions between the two prominent minima on the left.</p>
+<p>Now we want to coarse-grain our system to get a simpler description. The PCCA method [5] uses the eigenvectors in order to perform a spectral clustering. This clustering is fuzzy, i.e. each of our k-means clusters is linked to one of the metastable states with a certain probability or membership. Here we plot the Bayesian inverse, i.e. the probability to be in a small state given that we are in a metastable state. We choose three metastable states, so we have three distributions:</p>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[37]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">M</span><span class="o">.</span><span class="n">pcca</span><span class="p">(</span><span class="mi">3</span><span class="p">)</span>
+<span class="n">pcca_dist</span> <span class="o">=</span> <span class="n">M</span><span class="o">.</span><span class="n">metastable_distributions</span>
+<span class="n">f</span><span class="p">,</span> <span class="p">(</span><span class="n">ax1</span><span class="p">,</span><span class="n">ax2</span><span class="p">,</span><span class="n">ax3</span><span class="p">)</span> <span class="o">=</span> <span class="n">subplots</span><span class="p">(</span><span class="n">ncols</span><span class="o">=</span><span class="mi">3</span><span class="p">)</span>
+<span class="n">f</span><span class="o">.</span><span class="n">set_size_inches</span><span class="p">(</span><span class="mi">15</span><span class="p">,</span><span class="mi">5</span><span class="p">)</span>
+<span class="n">cmap</span><span class="o">=</span><span class="n">plt</span><span class="o">.</span><span class="n">cm</span><span class="o">.</span><span class="n">Blues</span>
+<span class="n">mplt</span><span class="o">.</span><span class="n">scatter_contour</span><span class="p">(</span><span class="n">cc_x</span><span class="p">,</span> <span class="n">cc_y</span><span class="p">,</span> <span class="n">pcca_dist</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">fig</span><span class="o">=</span><span class="n">f</span><span class="p">,</span> <span class="n">ax</span><span class="o">=</span><span class="n">ax1</span><span class="p">,</span> <span class="n">colorbar</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">cmap</span><span class="o">=</span><span class="n">cmap</span><span class="p">)</span>
+<span class="n">mplt</span><span class="o">.</span><span class="n">scatter_contour</span><span class="p">(</span><span class="n">cc_x</span><span class="p">,</span> <span class="n">cc_y</span><span class="p">,</span> <span class="n">pcca_dist</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span> <span class="n">fig</span><span class="o">=</span><span class="n">f</span><span class="p">,</span> <span class="n">ax</span><span class="o">=</span><span class="n">ax2</span><span class="p">,</span> <span class="n">colorbar</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">cmap</span><span class="o">=</span><span class="n">cmap</span><span class="p">)</span>
+<span class="n">mplt</span><span class="o">.</span><span class="n">scatter_contour</span><span class="p">(</span><span class="n">cc_x</span><span class="p">,</span> <span class="n">cc_y</span><span class="p">,</span> <span class="n">pcca_dist</span><span class="p">[</span><span class="mi">2</span><span class="p">],</span> <span class="n">fig</span><span class="o">=</span><span class="n">f</span><span class="p">,</span> <span class="n">ax</span><span class="o">=</span><span class="n">ax3</span><span class="p">,</span> <span class="n">colorbar</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">cmap</span><span class="o">=</span><span class="n">cmap</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[37]:
+</pre></div>
+</div>
+<div class="output_area docutils container">
+<div class="highlight"><pre>
+&lt;matplotlib.axes._subplots.AxesSubplot at 0x7f7a5ab2a358&gt;
+</pre></div></div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<img alt="../../../_images/legacy-notebooks_applications_bpti_msm_MSM_BPTI_74_1.png" src="../../../_images/legacy-notebooks_applications_bpti_msm_MSM_BPTI_74_1.png" />
+</div>
+</div>
+</section>
+<section id="MSM-trajectory">
+<h2>MSM trajectory<a class="headerlink" href="#MSM-trajectory" title="Link to this heading"></a></h2>
+<p>Let’s generate a synthetic MSM trajectory (100 milliseconds). This is just for playing around There’s nothing you can compute from this trajectory that you couldn’t do better with a direct matrix analysis, but for some reason people seem to love it…</p>
+<div class="nbinput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[38]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">index_traj</span> <span class="o">=</span> <span class="n">M</span><span class="o">.</span><span class="n">generate_traj</span><span class="p">(</span><span class="mi">100000</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<p>let’s just read out the x/y coordinates of our cluster centers using the synthetic trajectory</p>
+<div class="nbinput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[39]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">I</span> <span class="o">=</span> <span class="n">index_traj</span><span class="p">[:,</span><span class="mi">1</span><span class="p">]</span>
+<span class="n">dtraj_synthetic</span> <span class="o">=</span> <span class="n">M</span><span class="o">.</span><span class="n">discrete_trajectories_full</span><span class="p">[</span><span class="mi">0</span><span class="p">][</span><span class="n">I</span><span class="p">]</span>
+<span class="n">x_synthetic</span> <span class="o">=</span> <span class="n">cl</span><span class="o">.</span><span class="n">clustercenters</span><span class="p">[</span><span class="n">dtraj_synthetic</span><span class="p">,</span><span class="mi">0</span><span class="p">]</span>
+<span class="n">y_synthetic</span> <span class="o">=</span> <span class="n">cl</span><span class="o">.</span><span class="n">clustercenters</span><span class="p">[</span><span class="n">dtraj_synthetic</span><span class="p">,</span><span class="mi">1</span><span class="p">]</span>
+</pre></div>
+</div>
+</div>
+<p>Plot them. You can see the rare excursions to the low-populated state happening about 6 times in the first 10 ms. The next process is much more frequent.</p>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[40]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">subplot2grid</span><span class="p">((</span><span class="mi">2</span><span class="p">,</span><span class="mi">1</span><span class="p">),(</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">))</span>
+<span class="n">plot</span><span class="p">(</span><span class="n">x_synthetic</span><span class="p">)</span>
+<span class="n">xlim</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span><span class="mi">10000</span><span class="p">)</span>
+<span class="n">subplot2grid</span><span class="p">((</span><span class="mi">2</span><span class="p">,</span><span class="mi">1</span><span class="p">),(</span><span class="mi">1</span><span class="p">,</span><span class="mi">0</span><span class="p">))</span>
+<span class="n">plot</span><span class="p">(</span><span class="n">y_synthetic</span><span class="p">)</span>
+<span class="n">xlim</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span><span class="mi">10000</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[40]:
+</pre></div>
+</div>
+<div class="output_area docutils container">
+<div class="highlight"><pre>
+(0, 10000)
+</pre></div></div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<img alt="../../../_images/legacy-notebooks_applications_bpti_msm_MSM_BPTI_81_1.png" src="../../../_images/legacy-notebooks_applications_bpti_msm_MSM_BPTI_81_1.png" />
+</div>
+</div>
+</section>
+<section id="Representative-Structures">
+<h2>Representative Structures<a class="headerlink" href="#Representative-Structures" title="Link to this heading"></a></h2>
+<p>Now we want to see some structures. Let us use the PCCA distributions in order to select structures. We will get 100 frame indexes for each of the three distributions</p>
+<div class="nbinput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[41]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">pcca_samples</span> <span class="o">=</span> <span class="n">M</span><span class="o">.</span><span class="n">sample_by_distributions</span><span class="p">(</span><span class="n">pcca_dist</span><span class="p">,</span> <span class="mi">100</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<p>and now we save them.</p>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[42]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">coor</span><span class="o">.</span><span class="n">save_traj</span><span class="p">(</span><span class="n">inp</span><span class="p">,</span> <span class="n">pcca_samples</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="s1">'./data/pcca1_100samples.xtc'</span><span class="p">)</span>
+<span class="n">coor</span><span class="o">.</span><span class="n">save_traj</span><span class="p">(</span><span class="n">inp</span><span class="p">,</span> <span class="n">pcca_samples</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span> <span class="s1">'./data/pcca2_100samples.xtc'</span><span class="p">)</span>
+<span class="n">coor</span><span class="o">.</span><span class="n">save_traj</span><span class="p">(</span><span class="n">inp</span><span class="p">,</span> <span class="n">pcca_samples</span><span class="p">[</span><span class="mi">2</span><span class="p">],</span> <span class="s1">'./data/pcca3_100samples.xtc'</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<div class="highlight"><pre>
+23-11-17 15:38:09 pyemma.coordinates.api INFO     Created file ./data/pcca1_100samples.xtc
+23-11-17 15:38:09 pyemma.coordinates.api INFO     Created file ./data/pcca2_100samples.xtc
+23-11-17 15:38:09 pyemma.coordinates.api INFO     Created file ./data/pcca3_100samples.xtc
+</pre></div></div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area stderr docutils container">
+<div class="highlight"><pre>
+~/miniconda/lib/python3.6/site-packages/mdtraj/utils/unitcell.py:97: RuntimeWarning: invalid value encountered in greater
+  a[np.logical_and(a&gt;-tol, a&lt;tol)] = 0.0
+~/miniconda/lib/python3.6/site-packages/mdtraj/utils/unitcell.py:97: RuntimeWarning: invalid value encountered in less
+  a[np.logical_and(a&gt;-tol, a&lt;tol)] = 0.0
+~/miniconda/lib/python3.6/site-packages/mdtraj/utils/unitcell.py:98: RuntimeWarning: invalid value encountered in greater
+  b[np.logical_and(b&gt;-tol, b&lt;tol)] = 0.0
+~/miniconda/lib/python3.6/site-packages/mdtraj/utils/unitcell.py:98: RuntimeWarning: invalid value encountered in less
+  b[np.logical_and(b&gt;-tol, b&lt;tol)] = 0.0
+~/miniconda/lib/python3.6/site-packages/mdtraj/utils/unitcell.py:99: RuntimeWarning: invalid value encountered in greater
+  c[np.logical_and(c&gt;-tol, c&lt;tol)] = 0.0
+~/miniconda/lib/python3.6/site-packages/mdtraj/utils/unitcell.py:99: RuntimeWarning: invalid value encountered in less
+  c[np.logical_and(c&gt;-tol, c&lt;tol)] = 0.0
+</pre></div></div>
+</div>
+<p>At this point, have a look at the structures with VMD or your favorite viewer. Here we have pre-generated a figure with a “front”, “side” and “top” view of the structures.</p>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[43]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">IPython.display</span><span class="w"> </span><span class="kn">import</span> <span class="n">Image</span>
+<span class="n">Image</span><span class="p">(</span><span class="n">filename</span><span class="o">=</span><span class="s1">'./data/pcca_structures.png'</span><span class="p">,</span> <span class="n">width</span><span class="o">=</span><span class="mi">800</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[43]:
+</pre></div>
+</div>
+<div class="output_area docutils container">
+<img alt="../../../_images/legacy-notebooks_applications_bpti_msm_MSM_BPTI_88_0.png" class="no-scaled-link" src="../../../_images/legacy-notebooks_applications_bpti_msm_MSM_BPTI_88_0.png" style="width: 800px;" />
+</div>
+</div>
+<p>So you see that the red state is more flexible has a loop folded outward while the other two states are more compact and quite similar. Probably there are more differences in the side-chains, but we don’t have the all-atom data here to go further at this point. You get the idea how to do this though…</p>
+<p>In order to relate the structures above to the metastable states on our TICA plot, let us (ab)use PCCA to do a crisp clustering, and show the colors correspondingly. We can see that the red state is our single event state on the right hand side:</p>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[44]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">figure</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">8</span><span class="p">,</span><span class="mi">5</span><span class="p">))</span>
+<span class="n">pcca_sets</span> <span class="o">=</span> <span class="n">M</span><span class="o">.</span><span class="n">metastable_sets</span>
+<span class="n">contourf</span><span class="p">(</span><span class="n">F</span><span class="o">.</span><span class="n">T</span><span class="p">,</span> <span class="mi">50</span><span class="p">,</span> <span class="n">cmap</span><span class="o">=</span><span class="n">plt</span><span class="o">.</span><span class="n">cm</span><span class="o">.</span><span class="n">hot</span><span class="p">,</span> <span class="n">extent</span><span class="o">=</span><span class="n">extent</span><span class="p">)</span>
+<span class="n">scatter</span><span class="p">(</span><span class="n">cl</span><span class="o">.</span><span class="n">clustercenters</span><span class="p">[</span><span class="n">pcca_sets</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span><span class="mi">0</span><span class="p">],</span> <span class="n">cl</span><span class="o">.</span><span class="n">clustercenters</span><span class="p">[</span><span class="n">pcca_sets</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span><span class="mi">1</span><span class="p">],</span> <span class="n">color</span><span class="o">=</span><span class="s1">'red'</span><span class="p">,</span> <span class="n">s</span><span class="o">=</span><span class="mi">50</span><span class="p">)</span>
+<span class="n">scatter</span><span class="p">(</span><span class="n">cl</span><span class="o">.</span><span class="n">clustercenters</span><span class="p">[</span><span class="n">pcca_sets</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span><span class="mi">0</span><span class="p">],</span> <span class="n">cl</span><span class="o">.</span><span class="n">clustercenters</span><span class="p">[</span><span class="n">pcca_sets</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span><span class="mi">1</span><span class="p">],</span> <span class="n">color</span><span class="o">=</span><span class="s1">'blue'</span><span class="p">,</span> <span class="n">s</span><span class="o">=</span><span class="mi">50</span><span class="p">)</span>
+<span class="n">scatter</span><span class="p">(</span><span class="n">cl</span><span class="o">.</span><span class="n">clustercenters</span><span class="p">[</span><span class="n">pcca_sets</span><span class="p">[</span><span class="mi">2</span><span class="p">],</span><span class="mi">0</span><span class="p">],</span> <span class="n">cl</span><span class="o">.</span><span class="n">clustercenters</span><span class="p">[</span><span class="n">pcca_sets</span><span class="p">[</span><span class="mi">2</span><span class="p">],</span><span class="mi">1</span><span class="p">],</span> <span class="n">color</span><span class="o">=</span><span class="s1">'green'</span><span class="p">,</span> <span class="n">s</span><span class="o">=</span><span class="mi">50</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[44]:
+</pre></div>
+</div>
+<div class="output_area docutils container">
+<div class="highlight"><pre>
+&lt;matplotlib.collections.PathCollection at 0x7f7a5a7516d8&gt;
+</pre></div></div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<img alt="../../../_images/legacy-notebooks_applications_bpti_msm_MSM_BPTI_90_1.png" src="../../../_images/legacy-notebooks_applications_bpti_msm_MSM_BPTI_90_1.png" />
+</div>
+</div>
+</section>
+<section id="Experimental-observables">
+<h2>Experimental observables<a class="headerlink" href="#Experimental-observables" title="Link to this heading"></a></h2>
+<p>Now let us play some hypothetical games with experimental observables. We would like to design an experiment that allows us to resolve the slowest process in BPTI. By looking at the structures we find that the distance between residue 10 - 34 (indexes 9 - 33) exhibits a significant change. This is a difference we could measure by a fluorescent probe</p>
+<p>Here we use the feature reader to just read this one distance and get it as a vector:</p>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[45]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">feat2</span> <span class="o">=</span> <span class="n">coor</span><span class="o">.</span><span class="n">featurizer</span><span class="p">(</span><span class="n">topfile</span><span class="p">)</span>
+<span class="n">feat2</span><span class="o">.</span><span class="n">add_distances</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([[</span><span class="mi">9</span><span class="p">,</span><span class="mi">33</span><span class="p">]]))</span>
+<span class="n">D</span> <span class="o">=</span> <span class="n">coor</span><span class="o">.</span><span class="n">load</span><span class="p">(</span><span class="n">trajfile</span><span class="p">,</span> <span class="n">feat2</span><span class="p">)</span>
+<span class="n">Image</span><span class="p">(</span><span class="n">filename</span><span class="o">=</span><span class="s1">'./data/observable.png'</span><span class="p">,</span> <span class="n">width</span><span class="o">=</span><span class="mi">500</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[45]:
+</pre></div>
+</div>
+<div class="output_area docutils container">
+<img alt="../../../_images/legacy-notebooks_applications_bpti_msm_MSM_BPTI_92_0.png" class="no-scaled-link" src="../../../_images/legacy-notebooks_applications_bpti_msm_MSM_BPTI_92_0.png" style="width: 500px;" />
+</div>
+</div>
+<p>Let us compare this experimental observable with the slowest TIC… Not too bad. Much more noisy, but at least there is some correlation.</p>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[46]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">subplot2grid</span><span class="p">((</span><span class="mi">2</span><span class="p">,</span><span class="mi">1</span><span class="p">),(</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">))</span>
+<span class="n">plot</span><span class="p">(</span><span class="n">D</span><span class="p">)</span>
+<span class="n">ylabel</span><span class="p">(</span><span class="s1">'distance res 10-34'</span><span class="p">)</span>
+<span class="n">subplot2grid</span><span class="p">((</span><span class="mi">2</span><span class="p">,</span><span class="mi">1</span><span class="p">),(</span><span class="mi">1</span><span class="p">,</span><span class="mi">0</span><span class="p">))</span>
+<span class="n">plot</span><span class="p">(</span><span class="n">Y</span><span class="p">[:,</span><span class="mi">0</span><span class="p">])</span>
+<span class="n">ylabel</span><span class="p">(</span><span class="s1">'ind. comp. 1'</span><span class="p">)</span>
+<span class="n">xlabel</span><span class="p">(</span><span class="s1">'time (10 ns)'</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[46]:
+</pre></div>
+</div>
+<div class="output_area docutils container">
+<div class="highlight"><pre>
+Text(0.5,0,&#39;time (10 ns)&#39;)
+</pre></div></div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<img alt="../../../_images/legacy-notebooks_applications_bpti_msm_MSM_BPTI_94_1.png" src="../../../_images/legacy-notebooks_applications_bpti_msm_MSM_BPTI_94_1.png" />
+</div>
+</div>
+<p>You can see that the variations are roughly between 0.8 and 1.5 nanometers. This is actually the perfect distance for FRET (although I’m sure that the bulky FRET labels would mess up everything here, but again this is just a hypothetical game). On the other hand they might be close enough to use fluorescence quenching. So one option is to check if there are any trytophanes nearby that can be used as a quencher - that way we could get away with one extrinsic fluorophore.</p>
+<p>let us average the observable by state:</p>
+<div class="nbinput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[47]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">dmean</span> <span class="o">=</span> <span class="n">average_by_state</span><span class="p">(</span><span class="n">dtrajs</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">D</span><span class="p">,</span> <span class="n">M</span><span class="o">.</span><span class="n">nstates</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<p>plotting the observable on the TICA-map. It’s decently correlated with the first TIC, and a good indicator of whether we are in the low-populated state.</p>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[48]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">mplt</span><span class="o">.</span><span class="n">scatter_contour</span><span class="p">(</span><span class="n">cl</span><span class="o">.</span><span class="n">clustercenters</span><span class="p">[:,</span><span class="mi">0</span><span class="p">],</span> <span class="n">cl</span><span class="o">.</span><span class="n">clustercenters</span><span class="p">[:,</span><span class="mi">1</span><span class="p">],</span> <span class="n">dmean</span><span class="p">,</span> <span class="n">colorbar</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[48]:
+</pre></div>
+</div>
+<div class="output_area docutils container">
+<div class="highlight"><pre>
+&lt;matplotlib.axes._subplots.AxesSubplot at 0x7f7a5a73b630&gt;
+</pre></div></div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<img alt="../../../_images/legacy-notebooks_applications_bpti_msm_MSM_BPTI_98_1.png" src="../../../_images/legacy-notebooks_applications_bpti_msm_MSM_BPTI_98_1.png" />
+</div>
+</div>
+<p>this is the ensemble average of our probe distance:</p>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[49]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">M</span><span class="o">.</span><span class="n">expectation</span><span class="p">(</span><span class="n">dmean</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[49]:
+</pre></div>
+</div>
+<div class="output_area docutils container">
+<div class="highlight"><pre>
+0.90942998139140785
+</pre></div></div>
+</div>
+<p>Now let us conduct a correlation experiment. This could be done by using FRET as an observable and then running a fluorescence time correlation experiment - very easy to do.</p>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[50]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">times</span><span class="p">,</span> <span class="n">corr</span> <span class="o">=</span> <span class="n">M</span><span class="o">.</span><span class="n">correlation</span><span class="p">(</span><span class="n">dmean</span><span class="p">)</span>
+<span class="n">plot</span><span class="p">(</span><span class="n">times</span><span class="p">,</span> <span class="n">corr</span><span class="p">,</span> <span class="n">linewidth</span><span class="o">=</span><span class="mi">2</span><span class="p">)</span>
+<span class="n">xlabel</span><span class="p">(</span><span class="s1">'time / microseconds (10 ns)'</span><span class="p">)</span>
+<span class="n">ylabel</span><span class="p">(</span><span class="s1">'autocorrelation'</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[50]:
+</pre></div>
+</div>
+<div class="output_area docutils container">
+<div class="highlight"><pre>
+Text(0,0.5,&#39;autocorrelation&#39;)
+</pre></div></div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<img alt="../../../_images/legacy-notebooks_applications_bpti_msm_MSM_BPTI_102_1.png" src="../../../_images/legacy-notebooks_applications_bpti_msm_MSM_BPTI_102_1.png" />
+</div>
+</div>
+<p>We do see a nice decay that contains our slowest timescale. Unfortunately, the change in the signal (y-axis) is really small, so that we cannot expect to see anything in the presence of experimental errors. The problem is that the extra state is too little populated - in an equilibrium measurement such as FCS it will have too little contribution, and this is why the amplitude is so small.</p>
+<p>We need to find a way to increase the amplitude of the signal. The observable is already pretty good, we can’t get much better there. But we can do a different experiment that hopefully gives a larger signal: Let us do a perturbation-relaxation experiment. Suppose we would have some way of preparing our ensemble in the low-populated state of interest (different temperature, pH, …?), and then let the system relax towards equilibrium while we measure the expectation of the fluorescence.</p>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[51]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">p0</span> <span class="o">=</span> <span class="n">pcca_dist</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
+<span class="n">times</span><span class="p">,</span> <span class="n">rel</span> <span class="o">=</span> <span class="n">M</span><span class="o">.</span><span class="n">relaxation</span><span class="p">(</span><span class="n">p0</span><span class="p">,</span> <span class="n">dmean</span><span class="p">)</span>
+<span class="n">plot</span><span class="p">(</span><span class="n">times</span><span class="p">,</span> <span class="n">rel</span><span class="p">,</span> <span class="n">linewidth</span><span class="o">=</span><span class="mi">2</span><span class="p">)</span>
+<span class="n">xlabel</span><span class="p">(</span><span class="s1">'time / microseconds (10 ns)'</span><span class="p">)</span>
+<span class="n">ylabel</span><span class="p">(</span><span class="s1">'mean distance'</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[51]:
+</pre></div>
+</div>
+<div class="output_area docutils container">
+<div class="highlight"><pre>
+Text(0,0.5,&#39;mean distance&#39;)
+</pre></div></div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<img alt="../../../_images/legacy-notebooks_applications_bpti_msm_MSM_BPTI_104_1.png" src="../../../_images/legacy-notebooks_applications_bpti_msm_MSM_BPTI_104_1.png" />
+</div>
+</div>
+<p>Now we can see a much stronger signal (variation between 0.9 and 1.15) - this will be measurable even with large experimental errors.</p>
+<p>This is a very nice and clear observable. If we only could measure whatever we wanted…</p>
+<p>now let’s plot the relaxation curve in a log-plot. And let’s add single exponentials with the MSM timescales (showing up as lines), to see if we can match timescales</p>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[52]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">plot</span><span class="p">(</span><span class="n">times</span><span class="p">,</span> <span class="n">rel</span><span class="o">-</span><span class="n">M</span><span class="o">.</span><span class="n">expectation</span><span class="p">(</span><span class="n">dmean</span><span class="p">),</span> <span class="n">linewidth</span><span class="o">=</span><span class="mi">5</span><span class="p">)</span>
+<span class="n">t2_tau</span> <span class="o">=</span> <span class="n">M</span><span class="o">.</span><span class="n">timescales</span><span class="p">()[</span><span class="mi">0</span><span class="p">]</span>
+<span class="n">plot</span><span class="p">(</span><span class="n">times</span><span class="p">,</span> <span class="mf">0.24</span><span class="o">*</span><span class="n">np</span><span class="o">.</span><span class="n">exp</span><span class="p">(</span><span class="o">-</span><span class="n">times</span> <span class="o">/</span> <span class="n">t2_tau</span><span class="p">),</span> <span class="n">color</span><span class="o">=</span><span class="s1">'yellow'</span><span class="p">,</span> <span class="n">linestyle</span><span class="o">=</span><span class="s1">'dashed'</span><span class="p">,</span> <span class="n">linewidth</span><span class="o">=</span><span class="mi">2</span><span class="p">)</span>
+<span class="n">semilogy</span><span class="p">()</span>
+<span class="n">xlabel</span><span class="p">(</span><span class="s1">'time / microseconds (tau)'</span><span class="p">)</span>
+<span class="n">ylabel</span><span class="p">(</span><span class="s1">'distance perturbation'</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[52]:
+</pre></div>
+</div>
+<div class="output_area docutils container">
+<div class="highlight"><pre>
+Text(0,0.5,&#39;distance perturbation&#39;)
+</pre></div></div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<img alt="../../../_images/legacy-notebooks_applications_bpti_msm_MSM_BPTI_107_1.png" src="../../../_images/legacy-notebooks_applications_bpti_msm_MSM_BPTI_107_1.png" />
+</div>
+</div>
+<p>We can nicely see that the main part of the relaxation is exactly due to the slow process. So we have designed an experiment that can measure the slow process! There are more fast timescales contributing, but their amplitudes are so small that we can hardly see the deviation from a single-exponential. These other timescales could be measured by choosing other coordinates</p>
+<p>A more systematic analysis could be done using dynamical fingerprints concept described in [6]. Please check the msm functions fingerprint_correlation and fingerprint_relaxation.</p>
+</section>
+<section id="Transition-pathways-and-Committors">
+<h2>Transition pathways and Committors<a class="headerlink" href="#Transition-pathways-and-Committors" title="Link to this heading"></a></h2>
+<p>Finally, let us compute transition pathways between two selected endstates. This is a very nice mechanistic analysis that is often revealing when we have a two-state process between such as folding or binding. In the present case we would like to know which pathways does the system take to partially unfold into the rarely populated ‘right’ state.</p>
+<p>At first we have to select what the two end-states of our interest are. We have done PCCA which gives us an idea of metastable sets, but if we do a transition path analysis with three states that’s a bit boring, because there are only two options: the single intermediate state is on-pathway or off-pathway.</p>
+<p>We want to get a more detailed analysis. Therefore we reconsider PCCA an this time ask for six metastable sets:</p>
+<div class="nbinput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[53]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># do pcca with 6 states now</span>
+<span class="n">M</span><span class="o">.</span><span class="n">pcca</span><span class="p">(</span><span class="mi">6</span><span class="p">)</span>
+<span class="n">pcca_sets_6</span> <span class="o">=</span> <span class="n">M</span><span class="o">.</span><span class="n">metastable_sets</span>
+</pre></div>
+</div>
+</div>
+<p>Which are assigned to the TICA plot as follows:</p>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[54]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">figure</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">8</span><span class="p">,</span><span class="mi">5</span><span class="p">))</span>
+<span class="n">pcca_sets</span> <span class="o">=</span> <span class="n">M</span><span class="o">.</span><span class="n">metastable_sets</span>
+<span class="n">contourf</span><span class="p">(</span><span class="n">F</span><span class="o">.</span><span class="n">T</span><span class="p">,</span> <span class="mi">50</span><span class="p">,</span> <span class="n">cmap</span><span class="o">=</span><span class="n">plt</span><span class="o">.</span><span class="n">cm</span><span class="o">.</span><span class="n">hot</span><span class="p">,</span> <span class="n">extent</span><span class="o">=</span><span class="n">extent</span><span class="p">)</span>
+<span class="n">size</span> <span class="o">=</span> <span class="mi">50</span>
+<span class="n">cols</span> <span class="o">=</span> <span class="p">[</span><span class="s1">'orange'</span><span class="p">,</span> <span class="s1">'magenta'</span><span class="p">,</span> <span class="s1">'red'</span><span class="p">,</span> <span class="s1">'black'</span><span class="p">,</span> <span class="s1">'blue'</span><span class="p">,</span> <span class="s1">'green'</span><span class="p">,]</span>
+<span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">6</span><span class="p">):</span>
+    <span class="n">scatter</span><span class="p">(</span><span class="n">cc_x</span><span class="p">[</span><span class="n">pcca_sets_6</span><span class="p">[</span><span class="n">i</span><span class="p">]],</span> <span class="n">cc_y</span><span class="p">[</span><span class="n">pcca_sets_6</span><span class="p">[</span><span class="n">i</span><span class="p">]],</span> <span class="n">color</span><span class="o">=</span><span class="n">cols</span><span class="p">[</span><span class="n">i</span><span class="p">],</span> <span class="n">s</span><span class="o">=</span><span class="n">size</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<img alt="../../../_images/legacy-notebooks_applications_bpti_msm_MSM_BPTI_112_0.png" src="../../../_images/legacy-notebooks_applications_bpti_msm_MSM_BPTI_112_0.png" />
+</div>
+</div>
+<p>Now we select as two end-states the leftmost and the rightmost of these 6 sets. Since the ordering of metastable sets could differ in different runs, we actually compute their average positions along the first TICA coordinate:</p>
+<div class="nbinput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[55]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">xavg</span> <span class="o">=</span> <span class="n">avg_by_set</span><span class="p">(</span><span class="n">cc_x</span><span class="p">,</span> <span class="n">pcca_sets_6</span><span class="p">)</span>
+<span class="n">A</span> <span class="o">=</span> <span class="n">pcca_sets_6</span><span class="p">[</span><span class="n">xavg</span><span class="o">.</span><span class="n">argmax</span><span class="p">()]</span>
+<span class="n">B</span> <span class="o">=</span> <span class="n">pcca_sets_6</span><span class="p">[</span><span class="n">xavg</span><span class="o">.</span><span class="n">argmin</span><span class="p">()]</span>
+</pre></div>
+</div>
+</div>
+<p>Now we compute the transition pathways. This is done by discrete transition path theory [7] in its MSM formulation [8].</p>
+<div class="nbinput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[56]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">fluxAB</span> <span class="o">=</span> <span class="n">msm</span><span class="o">.</span><span class="n">tpt</span><span class="p">(</span><span class="n">M</span><span class="p">,</span> <span class="n">A</span><span class="p">,</span> <span class="n">B</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[57]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># mean first passage times in microseconds</span>
+<span class="nb">print</span><span class="p">(</span><span class="mf">0.01</span><span class="o">*</span><span class="n">M</span><span class="o">.</span><span class="n">mfpt</span><span class="p">(</span><span class="n">A</span><span class="p">,</span> <span class="n">B</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="mf">0.01</span><span class="o">*</span><span class="n">M</span><span class="o">.</span><span class="n">mfpt</span><span class="p">(</span><span class="n">B</span><span class="p">,</span> <span class="n">A</span><span class="p">))</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<div class="highlight"><pre>
+1545.42169847
+110.634856466
+</pre></div></div>
+</div>
+<p>so, it takes about 1.5 milliseconds on average to go into the low-populated “open” state, and about 100 microseconds to switch back.</p>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[58]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">figure</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">8</span><span class="p">,</span><span class="mi">5</span><span class="p">))</span>
+<span class="n">mplt</span><span class="o">.</span><span class="n">scatter_contour</span><span class="p">(</span><span class="n">cl</span><span class="o">.</span><span class="n">clustercenters</span><span class="p">[:,</span><span class="mi">0</span><span class="p">],</span> <span class="n">cl</span><span class="o">.</span><span class="n">clustercenters</span><span class="p">[:,</span><span class="mi">1</span><span class="p">],</span> <span class="n">fluxAB</span><span class="o">.</span><span class="n">committor</span><span class="p">,</span> <span class="n">colorbar</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">ncontours</span><span class="o">=</span><span class="mi">15</span><span class="p">)</span>
+<span class="n">scatter</span><span class="p">(</span><span class="n">cl</span><span class="o">.</span><span class="n">clustercenters</span><span class="p">[</span><span class="n">A</span><span class="p">,</span><span class="mi">0</span><span class="p">],</span> <span class="n">cl</span><span class="o">.</span><span class="n">clustercenters</span><span class="p">[</span><span class="n">A</span><span class="p">,</span><span class="mi">1</span><span class="p">],</span> <span class="n">color</span><span class="o">=</span><span class="s1">'black'</span><span class="p">,</span> <span class="n">s</span><span class="o">=</span><span class="mi">200</span><span class="p">)</span>
+<span class="n">scatter</span><span class="p">(</span><span class="n">cl</span><span class="o">.</span><span class="n">clustercenters</span><span class="p">[</span><span class="n">B</span><span class="p">,</span><span class="mi">0</span><span class="p">],</span> <span class="n">cl</span><span class="o">.</span><span class="n">clustercenters</span><span class="p">[</span><span class="n">B</span><span class="p">,</span><span class="mi">1</span><span class="p">],</span> <span class="n">color</span><span class="o">=</span><span class="s1">'white'</span><span class="p">,</span> <span class="n">s</span><span class="o">=</span><span class="mi">200</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[58]:
+</pre></div>
+</div>
+<div class="output_area docutils container">
+<div class="highlight"><pre>
+&lt;matplotlib.collections.PathCollection at 0x7f7a8f9b1400&gt;
+</pre></div></div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<img alt="../../../_images/legacy-notebooks_applications_bpti_msm_MSM_BPTI_119_1.png" src="../../../_images/legacy-notebooks_applications_bpti_msm_MSM_BPTI_119_1.png" />
+</div>
+</div>
+<div class="nbinput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[59]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">cg</span><span class="p">,</span> <span class="n">cgflux</span> <span class="o">=</span> <span class="n">fluxAB</span><span class="o">.</span><span class="n">coarse_grain</span><span class="p">(</span><span class="n">pcca_sets</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="nbinput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[60]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># compute mean positions of sets. This is important because of some technical points the set order</span>
+<span class="c1"># in the coarse-grained TPT object can be different from the input order.</span>
+<span class="n">avgpos</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">((</span><span class="mi">6</span><span class="p">,</span><span class="mi">2</span><span class="p">))</span>
+<span class="n">avgpos</span><span class="p">[:,</span><span class="mi">0</span><span class="p">]</span> <span class="o">=</span> <span class="n">avg_by_set</span><span class="p">(</span><span class="n">cc_x</span><span class="p">,</span> <span class="n">cg</span><span class="p">)</span>
+<span class="n">avgpos</span><span class="p">[:,</span><span class="mi">1</span><span class="p">]</span> <span class="o">=</span> <span class="n">avg_by_set</span><span class="p">(</span><span class="n">cc_y</span><span class="p">,</span> <span class="n">cg</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[61]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">fig</span><span class="p">,</span> <span class="n">_</span> <span class="o">=</span> <span class="n">mplt</span><span class="o">.</span><span class="n">plot_flux</span><span class="p">(</span><span class="n">cgflux</span><span class="p">,</span> <span class="n">avgpos</span><span class="p">,</span> <span class="n">cgflux</span><span class="o">.</span><span class="n">stationary_distribution</span><span class="p">,</span> <span class="n">max_width</span><span class="o">=</span><span class="mi">10</span><span class="p">,</span> <span class="n">max_height</span><span class="o">=</span><span class="mi">7</span><span class="p">)</span>
+<span class="n">cf</span><span class="o">=</span><span class="n">contourf</span><span class="p">(</span><span class="n">F</span><span class="o">.</span><span class="n">T</span><span class="p">,</span> <span class="mi">50</span><span class="p">,</span> <span class="n">cmap</span><span class="o">=</span><span class="n">plt</span><span class="o">.</span><span class="n">cm</span><span class="o">.</span><span class="n">hot</span><span class="p">,</span> <span class="n">extent</span><span class="o">=</span><span class="n">extent</span><span class="p">,</span> <span class="n">fig</span><span class="o">=</span><span class="n">fig</span><span class="p">,</span> <span class="n">zorder</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
+<span class="n">fig</span><span class="o">.</span><span class="n">set_size_inches</span><span class="p">(</span><span class="mi">12</span><span class="p">,</span> <span class="mi">4</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area stderr docutils container">
+<div class="highlight"><pre>
+~/miniconda/lib/python3.6/site-packages/matplotlib/contour.py:967: UserWarning: The following kwargs were not used by contour: &#39;fig&#39;
+  s)
+</pre></div></div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<img alt="../../../_images/legacy-notebooks_applications_bpti_msm_MSM_BPTI_122_1.png" src="../../../_images/legacy-notebooks_applications_bpti_msm_MSM_BPTI_122_1.png" />
+</div>
+</div>
+<p>This shows us the probability fluxes of pathways from the rightmost state to the leftmost (rare-event) state. You can see that the main pathway leads us to the most stable state, that then splits into two pathways that merge in an intermediate, and then split again before uniting in the target state.</p>
+<p>We can decompose the flux into individual pathways, along with their fluxes by:</p>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[62]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">paths</span><span class="p">,</span> <span class="n">path_fluxes</span> <span class="o">=</span> <span class="n">cgflux</span><span class="o">.</span><span class="n">pathways</span><span class="p">(</span><span class="n">fraction</span><span class="o">=</span><span class="mf">0.99</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s1">'percentage       </span><span class="se">\t</span><span class="s1">path'</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s1">'-------------------------------------'</span><span class="p">)</span>
+<span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">paths</span><span class="p">)):</span>
+    <span class="nb">print</span><span class="p">((</span><span class="n">path_fluxes</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">/</span> <span class="n">np</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">path_fluxes</span><span class="p">)),</span><span class="s1">' </span><span class="se">\t</span><span class="s1">'</span><span class="p">,</span> <span class="n">paths</span><span class="p">[</span><span class="n">i</span><span class="p">])</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<div class="highlight"><pre>
+percentage              path
+-------------------------------------
+0.436861309013           [0 4 2 5]
+0.232607097778           [0 4 3 2 1 5]
+0.134176054211           [0 3 2 5]
+0.0779145786193          [0 3 2 1 5]
+0.0569672479143          [0 4 1 5]
+0.0454107176694          [0 2 1 5]
+0.0160629947944          [0 3 1 5]
+</pre></div></div>
+</div>
+<p>We can get a cleaner picture by just plotting the dominant flux, i.e. the flux that only contains the few most important pathways by setting <em>minflux</em> to a higher value</p>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[63]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">fig</span><span class="p">,</span> <span class="n">_</span> <span class="o">=</span> <span class="n">mplt</span><span class="o">.</span><span class="n">plot_flux</span><span class="p">(</span><span class="n">cgflux</span><span class="p">,</span> <span class="n">avgpos</span><span class="p">,</span> <span class="n">cgflux</span><span class="o">.</span><span class="n">stationary_distribution</span><span class="p">,</span> <span class="n">minflux</span><span class="o">=</span><span class="mf">1e-6</span><span class="p">)</span>
+<span class="n">cf</span> <span class="o">=</span> <span class="n">contourf</span><span class="p">(</span><span class="n">F</span><span class="o">.</span><span class="n">T</span><span class="p">,</span> <span class="mi">50</span><span class="p">,</span> <span class="n">cmap</span><span class="o">=</span><span class="n">plt</span><span class="o">.</span><span class="n">cm</span><span class="o">.</span><span class="n">hot</span><span class="p">,</span> <span class="n">extent</span><span class="o">=</span><span class="n">extent</span><span class="p">,</span> <span class="n">fig</span><span class="o">=</span><span class="n">fig</span><span class="p">,</span> <span class="n">zorder</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
+<span class="n">fig</span><span class="o">.</span><span class="n">set_size_inches</span><span class="p">(</span><span class="mi">12</span><span class="p">,</span> <span class="mi">4</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area stderr docutils container">
+<div class="highlight"><pre>
+~/miniconda/lib/python3.6/site-packages/matplotlib/contour.py:967: UserWarning: The following kwargs were not used by contour: &#39;fig&#39;
+  s)
+</pre></div></div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<img alt="../../../_images/legacy-notebooks_applications_bpti_msm_MSM_BPTI_126_1.png" src="../../../_images/legacy-notebooks_applications_bpti_msm_MSM_BPTI_126_1.png" />
+</div>
+</div>
+</section>
+<section id="References">
+<h2>References<a class="headerlink" href="#References" title="Link to this heading"></a></h2>
+<ol class="arabic simple">
+<li><p>Shaw DE, Maragakis P, Lindorff-Larsen K, Piana S, Dror RO, Eastwood MP, Bank JA, Jumper JM, Salmon JK, Shan Y, Wriggers W: Atomic-level characterization of the structural dynamics of proteins. <em>Science</em> <strong>330</strong>:341-346 (2010). doi: 10.1126/science.1187409.</p></li>
+<li><p>Molgedey, L. and H. G. Schuster, Phys. Rev. Lett. 72, 3634 (1994).</p></li>
+<li><p>Pérez-Hernández, G. and Paul, F. and Giogino, T. and de Fabritiis, G. and Noé, F. Identification of slow molecular order parameters for Markov model construction. <em>J. Chem. Phys.</em> <strong>139</strong>:015102 (2013)</p></li>
+<li><p>Swope WC, Pitera JW and Suits F. Describing protein folding kinetics by molecular dynamics simulations: 1. Theory. <em>J. Phys. Chem. B</em> <strong>108</strong>:6571-6581 (2004)</p></li>
+<li><p>Röblitz S. and M. Weber: Fuzzy spectral clustering by PCCA+: application to Markov state models and data classification. Adv. Data. Anal. Classif. DOI 10.1007/s11634-013-0134-6 (2013)</p></li>
+<li><p>Noé F, Doose S, Daidone I, Löllmann M, Chodera JD, Sauer M, Smith JC. Dynamical fingerprints for probing individual relaxation processes in biomolecular dynamics with simulations and kinetic experiments. <em>Proc. Natl. Acad. Sci. USA</em>, <strong>108</strong>: 4822-4827 (2011)</p></li>
+<li><p>Metzner P, Schütte C, Vanden-Eijnden, E. Transition Path Theory for Markov Jump Processes. <em>Multiscale Model. Simul.</em> <strong>7</strong>. 1192–1219 (2009)</p></li>
+<li><p>Noé F, Schütte C, Vanden-Eijnden E, Reich L and Weikl T. Constructing the Full Ensemble of Folding Pathways from Short Off-Equilibrium Simulations. <em>Proc. Natl. Acad. Sci. USA</em>, <strong>106</strong>:19011-19016 (2009)</p></li>
+</ol>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="../pentapeptide_msm/pentapeptide_msm.html" class="btn btn-neutral float-left" title="Markov state model for pentapeptide" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="../../methods/feature_selection/feature_selection.html" class="btn btn-neutral float-right" title="Input feature selection" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2015-2019 CMB-group.
+      <span class="lastupdated">Last updated on Dec 29, 2026.
+      </span></p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

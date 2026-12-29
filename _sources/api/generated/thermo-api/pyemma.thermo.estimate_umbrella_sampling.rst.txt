@@ -1,0 +1,6 @@
+﻿pyemma.thermo.estimate\_umbrella\_sampling
+==========================================
+
+.. currentmodule:: pyemma.thermo
+
+.. autofunction:: estimate_umbrella_sampling

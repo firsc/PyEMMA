@@ -1,0 +1,863 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Protein-ligand binding: Hidden Markov model analysis of Benzamidine-Trypsin binding &mdash; PyEMMA 2.5.12.post1 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=03e43079" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/custom.css?v=a451b40b" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/nbsphinx-code-cells.css?v=2aa19091" />
+
+  
+    <link rel="shortcut icon" href="../../../_static/favicon.ico"/>
+      <script src="../../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../../_static/documentation_options.js?v=c11fe85a"></script>
+      <script src="../../../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../../../_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script crossorigin="anonymous" integrity="sha256-Ae2Vz/4ePdIu6ZyI/5ZGsYnb+m0JlOmKPjt6XZ9JJkA=" src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
+      <script>window.MathJax = {"tex": {"inlineMath": [["$", "$"], ["\\(", "\\)"]], "processEscapes": true}, "options": {"ignoreHtmlClass": "tex2jax_ignore|mathjax_ignore|document", "processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+      <script defer="defer" src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.5/MathJax.js?config=TeX-AMS-MML_HTMLorMML"></script>
+    <script src="../../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../search.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../../index.html" class="icon icon-home">
+            PyEMMA
+              <img src="../../../_static/emma-logo.png" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../INSTALL.html">Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../Configuration.html">Runtime Configuration</a></li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../api/index.html">Documentation</a></li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../tutorial.html">Learn PyEMMA</a></li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../CHANGELOG.html">Changelog</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../DEVELOPMENT.html">Developer’s Guide</a></li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../legal.html">License</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../../index.html">PyEMMA</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">Protein-ligand binding: Hidden Markov model analysis of Benzamidine-Trypsin binding</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../../../_sources/legacy-notebooks/applications/trypsin_benzamidine_hmm/trypsin_benzamidine_hmm.ipynb.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="Protein-ligand-binding:-Hidden-Markov-model-analysis-of-Benzamidine-Trypsin-binding">
+<h1>Protein-ligand binding: Hidden Markov model analysis of Benzamidine-Trypsin binding<a class="headerlink" href="#Protein-ligand-binding:-Hidden-Markov-model-analysis-of-Benzamidine-Trypsin-binding" title="Link to this heading"></a></h1>
+<p>In this notebook we will use PyEMMA to analyze the binding kinetics of Benzamidine to Trypsin using 10 microseconds of trajectory data generated with ACEMD. The simulation setup can be found in [1]. The simulation setup and Benzamidine parameters were provided by Gianni De Fabritiis - thanks a lot, Gianni!</p>
+<p>Our analysis will be based on Hidden Markov models as a coarse-grained Markov model variant - see [2] for details.</p>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[ ]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">pyemma</span>
+<span class="n">pyemma</span><span class="o">.</span><span class="n">__version__</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<div class="highlight"><pre>
+&#39;2.1.1+91.g89d6c23.dirty&#39;
+</pre></div></div>
+</div>
+<p>This notebook has been tested for version 2.0. If you are using a different version some adaptations may be required. Now we import a few general packages: the pylab macro includes numpy, matplotlib and makes sure all plots are shown inside the notebook.</p>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[ ]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">os</span>
+<span class="o">%</span><span class="k">pylab</span> inline
+<span class="n">matplotlib</span><span class="o">.</span><span class="n">rcParams</span><span class="o">.</span><span class="n">update</span><span class="p">({</span><span class="s1">'font.size'</span><span class="p">:</span> <span class="mi">14</span><span class="p">})</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<div class="highlight"><pre>
+Populating the interactive namespace from numpy and matplotlib
+</pre></div></div>
+</div>
+<p>Now we import the PyEMMA modules required later.</p>
+<div class="nbinput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[ ]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">pyemma.coordinates</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">coor</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">pyemma.msm</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">msm</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">pyemma.plots</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">mplt</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">pyemma</span><span class="w"> </span><span class="kn">import</span> <span class="n">config</span>
+</pre></div>
+</div>
+</div>
+<p>This little helper function is used for saving figures. We can set the target directy and switch off saving by setting do_save=False here</p>
+<div class="nbinput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[ ]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">save_figure</span><span class="p">(</span><span class="n">name</span><span class="p">):</span>
+    <span class="c1"># change these if wanted</span>
+    <span class="n">do_save</span> <span class="o">=</span> <span class="kc">True</span>
+    <span class="n">fig_dir</span> <span class="o">=</span> <span class="s1">'./figs/'</span>
+    <span class="k">if</span> <span class="n">do_save</span><span class="p">:</span>
+        <span class="n">savefig</span><span class="p">(</span><span class="n">fig_dir</span> <span class="o">+</span> <span class="n">name</span><span class="p">,</span> <span class="n">bbox_inches</span><span class="o">=</span><span class="s1">'tight'</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<section id="Trypsin/Benzamidine---load-data">
+<h2>Trypsin/Benzamidine - load data<a class="headerlink" href="#Trypsin/Benzamidine---load-data" title="Link to this heading"></a></h2>
+<p>We first define the pdb file and the xtc trajectories used as input files</p>
+<div class="nbinput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[ ]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">indir</span> <span class="o">=</span> <span class="s1">'./data'</span>
+<span class="n">topfile</span> <span class="o">=</span>  <span class="n">indir</span><span class="o">+</span><span class="s1">'/tryp_ben_protein.pdb'</span>
+<span class="n">traj_list</span> <span class="o">=</span> <span class="p">[]</span>
+<span class="k">for</span> <span class="n">filename</span> <span class="ow">in</span> <span class="n">os</span><span class="o">.</span><span class="n">listdir</span><span class="p">(</span><span class="n">indir</span><span class="p">):</span>
+    <span class="k">if</span> <span class="n">filename</span><span class="o">.</span><span class="n">endswith</span><span class="p">(</span><span class="s1">'-200ns.xtc'</span><span class="p">):</span>
+        <span class="n">traj_list</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">indir</span><span class="p">,</span><span class="n">filename</span><span class="p">))</span>
+</pre></div>
+</div>
+</div>
+<p>Now we decide which coordinates to be used in the further analysis. In this example we will use nearest-neighbor heavy-atom contacts between the Benzamidine residue and each other residue. If the nearest-neighbor distance between Benzamidine and a given other residue is smaller than 0.5 nm, the contact is set 1, otherwise 0. This results in a contact vector with 233 elements, i.e. each trajectory frame is now represented by a 233-dimensional binary feature vector.</p>
+<div class="nbinput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[ ]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">feat</span> <span class="o">=</span> <span class="n">coor</span><span class="o">.</span><span class="n">featurizer</span><span class="p">(</span><span class="n">topfile</span><span class="p">)</span>
+<span class="n">n_res</span> <span class="o">=</span> <span class="mi">223</span> <span class="c1"># number of residues</span>
+<span class="n">ben_ind</span> <span class="o">=</span> <span class="mi">225</span> <span class="c1"># benzamidine index (with residues starting at 1)</span>
+<span class="n">ind_arr</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">((</span><span class="n">n_res</span><span class="p">,</span><span class="mi">2</span><span class="p">))</span>
+<span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">n_res</span><span class="p">):</span>
+    <span class="n">ind_arr</span><span class="p">[</span><span class="n">i</span><span class="p">][</span><span class="mi">0</span><span class="p">]</span> <span class="o">=</span> <span class="n">ben_ind</span><span class="o">-</span><span class="mi">1</span>
+    <span class="n">ind_arr</span><span class="p">[</span><span class="n">i</span><span class="p">][</span><span class="mi">1</span><span class="p">]</span> <span class="o">=</span> <span class="n">i</span>
+<span class="n">feat</span><span class="o">.</span><span class="n">add_residue_mindist</span><span class="p">(</span><span class="n">residue_pairs</span><span class="o">=</span><span class="n">ind_arr</span><span class="p">,</span> <span class="n">scheme</span><span class="o">=</span><span class="s1">'closest-heavy'</span><span class="p">,</span> <span class="n">threshold</span><span class="o">=</span><span class="mf">0.5</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<p>Let’s look at the first ten entries of the feature list. The feature is formally a distance feature, but you can see that we have selected contacts because of the ‘closest-heavy’ tag</p>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[ ]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">feat</span><span class="o">.</span><span class="n">describe</span><span class="p">()[:</span><span class="mi">10</span><span class="p">]</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<div class="highlight"><pre>
+[&#39;RES_DIST (closest-heavy) BEN225 - ILE1&#39;,
+ &#39;RES_DIST (closest-heavy) BEN225 - VAL2&#39;,
+ &#39;RES_DIST (closest-heavy) BEN225 - GLY3&#39;,
+ &#39;RES_DIST (closest-heavy) BEN225 - GLY4&#39;,
+ &#39;RES_DIST (closest-heavy) BEN225 - TYR5&#39;,
+ &#39;RES_DIST (closest-heavy) BEN225 - THR6&#39;,
+ &#39;RES_DIST (closest-heavy) BEN225 - CYS7&#39;,
+ &#39;RES_DIST (closest-heavy) BEN225 - GLY8&#39;,
+ &#39;RES_DIST (closest-heavy) BEN225 - ALA9&#39;,
+ &#39;RES_DIST (closest-heavy) BEN225 - ASN10&#39;]
+</pre></div></div>
+</div>
+<p>Since out feature set is reasonably low-dimensional we can just load all data into memory which makes some of the analysis quicker. Note that instead of defining a coordinate source and then getting its output, we could just directly say coor.load. But we will need the coordinate source later, so we define it here.</p>
+<p>Note that we can also work on disk (streaming mode) in order to handle large trajectory data - see BPTI notebook for examples. Let’s also have a look on some general statistics.</p>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[ ]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># short version: X = coor.load(traj_list, feat)</span>
+<span class="n">inp</span> <span class="o">=</span> <span class="n">coor</span><span class="o">.</span><span class="n">source</span><span class="p">(</span><span class="n">traj_list</span><span class="p">,</span> <span class="n">feat</span><span class="p">)</span>
+<span class="n">X</span> <span class="o">=</span> <span class="n">inp</span><span class="o">.</span><span class="n">get_output</span><span class="p">()</span>
+<span class="nb">print</span><span class="p">(</span><span class="s1">'number of trajectories = '</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">X</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s1">'trajectory length = '</span><span class="p">,</span> <span class="n">X</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span>
+<span class="nb">print</span><span class="p">(</span><span class="s1">'total data = '</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">X</span><span class="p">)</span><span class="o">*</span><span class="n">X</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span><span class="s1">'ns'</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s1">'number of dimension = '</span><span class="p">,</span> <span class="n">X</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<div class="highlight"><pre>
+number of trajectories =  50
+trajectory length =  200
+total data =  10000 ns
+number of dimension =  223
+</pre></div></div>
+</div>
+</section>
+<section id="TICA-and-clustering">
+<h2>TICA and clustering<a class="headerlink" href="#TICA-and-clustering" title="Link to this heading"></a></h2>
+<p>Now we reduce the dimension of the input coordinates to the subspace of slow coordinates using TICA [3]. By default, TICA will choose a number of output dimensions to cover 95% of the kinetic variance and scale the output to produce a kinetic map [4].</p>
+<div class="nbinput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[ ]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">tica_lag</span> <span class="o">=</span> <span class="mi">10</span>  <span class="c1"># tica lagtime</span>
+<span class="n">tica_obj</span> <span class="o">=</span> <span class="n">coor</span><span class="o">.</span><span class="n">tica</span><span class="p">(</span><span class="n">X</span><span class="p">,</span> <span class="n">lag</span><span class="o">=</span><span class="n">tica_lag</span><span class="p">)</span>
+<span class="n">Y</span> <span class="o">=</span> <span class="n">tica_obj</span><span class="o">.</span><span class="n">get_output</span><span class="p">()</span>  <span class="c1"># get tica coordinates</span>
+</pre></div>
+</div>
+</div>
+<p>In this case we retain 59 dimensions, which is a lot but note that they are scaled by eigenvalue, so it’s mostly the first dimensions that contribute.</p>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[ ]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="nb">print</span><span class="p">(</span><span class="s1">'Retained dimension: '</span><span class="p">,</span> <span class="n">tica_obj</span><span class="o">.</span><span class="n">dimension</span><span class="p">())</span>
+<span class="n">plot</span><span class="p">(</span><span class="n">tica_obj</span><span class="o">.</span><span class="n">cumvar</span><span class="p">,</span> <span class="n">linewidth</span><span class="o">=</span><span class="mi">2</span><span class="p">)</span>
+<span class="n">plot</span><span class="p">([</span><span class="n">tica_obj</span><span class="o">.</span><span class="n">dimension</span><span class="p">(),</span> <span class="n">tica_obj</span><span class="o">.</span><span class="n">dimension</span><span class="p">()],</span> <span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">],</span> <span class="n">color</span><span class="o">=</span><span class="s1">'black'</span><span class="p">,</span> <span class="n">linewidth</span><span class="o">=</span><span class="mi">2</span><span class="p">)</span>
+<span class="n">plot</span><span class="p">([</span><span class="mi">0</span><span class="p">,</span> <span class="mi">200</span><span class="p">],</span> <span class="p">[</span><span class="mf">0.95</span><span class="p">,</span> <span class="mf">0.95</span><span class="p">],</span> <span class="n">color</span><span class="o">=</span><span class="s1">'black'</span><span class="p">,</span> <span class="n">linewidth</span><span class="o">=</span><span class="mi">2</span><span class="p">)</span>
+<span class="n">xlabel</span><span class="p">(</span><span class="s1">'Number of dimensions'</span><span class="p">);</span> <span class="n">ylabel</span><span class="p">(</span><span class="s1">'Cum. kinetic variance fraction'</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<div class="highlight"><pre>
+Retained dimension:  59
+</pre></div></div>
+</div>
+<div class="nboutput docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<div class="highlight"><pre>
+&lt;matplotlib.text.Text at 0x7fef274f28d0&gt;
+</pre></div></div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<img alt="../../../_images/legacy-notebooks_applications_trypsin_benzamidine_hmm_trypsin_benzamidine_hmm_20_2.png" src="../../../_images/legacy-notebooks_applications_trypsin_benzamidine_hmm_trypsin_benzamidine_hmm_20_2.png" />
+</div>
+</div>
+<p>Let’s have a look on a free energy plot onto the first two coordinates. The projection onto coordinates is a very superficial view of the high-dimensional space, but at least we can see that there are distinct free energy basins, indicating metastability.</p>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[ ]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">mplt</span><span class="o">.</span><span class="n">plot_free_energy</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">vstack</span><span class="p">(</span><span class="n">Y</span><span class="p">)[:,</span> <span class="mi">0</span><span class="p">],</span> <span class="n">np</span><span class="o">.</span><span class="n">vstack</span><span class="p">(</span><span class="n">Y</span><span class="p">)[:,</span> <span class="mi">1</span><span class="p">])</span>
+<span class="n">xlabel</span><span class="p">(</span><span class="s1">'independent component 1'</span><span class="p">);</span> <span class="n">ylabel</span><span class="p">(</span><span class="s1">'independent component 2'</span><span class="p">)</span>
+<span class="n">save_figure</span><span class="p">(</span><span class="s1">'free_energy.png'</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area stderr docutils container">
+<div class="highlight"><pre>
+~/anaconda/lib/python2.7/site-packages/matplotlib/collections.py:590: FutureWarning: elementwise comparison failed; returning scalar instead, but in the future will perform elementwise comparison
+  if self._edgecolors == str(&#39;face&#39;):
+</pre></div></div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<img alt="../../../_images/legacy-notebooks_applications_trypsin_benzamidine_hmm_trypsin_benzamidine_hmm_22_1.png" src="../../../_images/legacy-notebooks_applications_trypsin_benzamidine_hmm_trypsin_benzamidine_hmm_22_1.png" />
+</div>
+</div>
+<section id="Clustering">
+<h3>Clustering<a class="headerlink" href="#Clustering" title="Link to this heading"></a></h3>
+<p>We use sqrt(N) clusters for k-means, where N are the total number of samples available. We fix the seed in order to make sure that the clustering results are reproducible with this notebook. Usually there is no reason to do that.</p>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[ ]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">n_clusters</span> <span class="o">=</span> <span class="mi">100</span>
+<span class="n">clustering</span> <span class="o">=</span> <span class="n">coor</span><span class="o">.</span><span class="n">cluster_kmeans</span><span class="p">(</span><span class="n">Y</span><span class="p">,</span> <span class="n">k</span><span class="o">=</span><span class="n">n_clusters</span><span class="p">,</span> <span class="n">max_iter</span><span class="o">=</span><span class="mi">100</span><span class="p">,</span> <span class="n">tolerance</span><span class="o">=</span><span class="mf">1e-10</span><span class="p">,</span> <span class="n">fixed_seed</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="n">dtrajs</span> <span class="o">=</span> <span class="n">clustering</span><span class="o">.</span><span class="n">dtrajs</span>  <span class="c1"># get discrete trajectories</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<div class="highlight"><pre>
+27-04-16 19:46:09 pyemma.coordinates.clustering.kmeans.KmeansClustering[3] INFO     Cluster centers converged after 8 steps.
+</pre></div></div>
+</div>
+<p>Now we would like to characterize the clusters. The following miniscript calculates how many residues contacts Benzamidine has one average, by cluster.</p>
+<div class="nbinput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[ ]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">Dall</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">concatenate</span><span class="p">(</span><span class="n">dtrajs</span><span class="p">)</span>
+<span class="n">Xall</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">vstack</span><span class="p">(</span><span class="n">X</span><span class="p">)</span>
+<span class="n">distogram</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="n">n_clusters</span><span class="p">)</span>
+<span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">n_clusters</span><span class="p">):</span>
+    <span class="n">Xsub</span> <span class="o">=</span> <span class="n">Xall</span><span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">where</span><span class="p">(</span><span class="n">Dall</span><span class="o">==</span><span class="n">i</span><span class="p">)[</span><span class="mi">0</span><span class="p">]]</span>
+    <span class="n">distogram</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">=</span> <span class="n">Xsub</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span> <span class="o">/</span> <span class="n">Xsub</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
+</pre></div>
+</div>
+</div>
+<p>Plotting a scatterplot of the number of contacts over the number of frames in each cluster, we see the following picture: we have one state with 0 contacts and many counts. This is good, because it means we have resolved the unbound state in a single cluster. There are also bound states with up to 15 contacts, where Benzamidin is completely embedded in the protein. We still have to see whether the crystallographic complex is amongst these states, but at least we can say something about the
+association / dissocation process based on these data.</p>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[ ]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">histogram</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">bincount</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">concatenate</span><span class="p">(</span><span class="n">dtrajs</span><span class="p">),</span> <span class="n">minlength</span><span class="o">=</span><span class="nb">len</span><span class="p">(</span><span class="n">clustering</span><span class="o">.</span><span class="n">clustercenters</span><span class="p">));</span>
+<span class="n">scatter</span><span class="p">(</span><span class="n">histogram</span><span class="p">,</span> <span class="n">distogram</span><span class="p">)</span>
+<span class="n">semilogx</span><span class="p">();</span> <span class="n">xlabel</span><span class="p">(</span><span class="s1">'number of frames'</span><span class="p">);</span> <span class="n">ylabel</span><span class="p">(</span><span class="s1">'number of contacts'</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<div class="highlight"><pre>
+&lt;matplotlib.text.Text at 0x7fef273d01d0&gt;
+</pre></div></div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<img alt="../../../_images/legacy-notebooks_applications_trypsin_benzamidine_hmm_trypsin_benzamidine_hmm_28_1.png" src="../../../_images/legacy-notebooks_applications_trypsin_benzamidine_hmm_trypsin_benzamidine_hmm_28_1.png" />
+</div>
+</div>
+<p>We get the cluster index of the unbound state, for later reference</p>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[ ]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">i_micro_unbound</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">argmin</span><span class="p">(</span><span class="n">distogram</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s1">'Microstate of unbound = '</span><span class="p">,</span> <span class="n">i_micro_unbound</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<div class="highlight"><pre>
+Microstate of unbound =  0
+</pre></div></div>
+</div>
+</section>
+</section>
+<section id="Coarse-grained-kinetic-Model-using-a-Hidden-Markov-Model">
+<h2>Coarse-grained kinetic Model using a Hidden Markov Model<a class="headerlink" href="#Coarse-grained-kinetic-Model-using-a-Hidden-Markov-Model" title="Link to this heading"></a></h2>
+<p>Now we estimate Bayesian Hidden Markov models (BHMMs) at a series of lag times. BHMMs are initialized from Markov state models and maximum-likelihood estimated as described in [2]. The statistical uncertainties are obtained by sampling the HMMs as described in [6].</p>
+<p>We here choose five states because that resolves interesting different conformations. However, we get a number of warnings below because there is no pronounced timescale gap between five and six states, so the application of HMMs with five states is not completely justified. Since we get no problems in terms of convergence of timescales etc., we’ll ignore this problem for now, but take care in general. There is a timescale gap in this data with two or three states, but then the analysis becomes
+pretty boring because we won’t resolve interesting conformational substates.</p>
+<p>This will take a few minutes, because some HMM maximum likelihood estimations take quite long to converge. The Bayesian sampling step is fast, so we can easily afford 250 samples to get somewhat smoother error bar estimates (which is above the default).</p>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[ ]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">nstates</span> <span class="o">=</span> <span class="mi">5</span>
+<span class="n">lags</span><span class="o">=</span><span class="p">[</span><span class="mi">1</span><span class="p">,</span><span class="mi">2</span><span class="p">,</span><span class="mi">3</span><span class="p">,</span><span class="mi">4</span><span class="p">,</span><span class="mi">5</span><span class="p">,</span><span class="mi">7</span><span class="p">,</span><span class="mi">10</span><span class="p">]</span>
+<span class="n">its</span> <span class="o">=</span> <span class="n">msm</span><span class="o">.</span><span class="n">timescales_hmsm</span><span class="p">(</span><span class="n">dtrajs</span><span class="p">,</span> <span class="n">nstates</span><span class="p">,</span> <span class="n">lags</span><span class="o">=</span><span class="n">lags</span><span class="p">,</span> <span class="n">errors</span><span class="o">=</span><span class="s1">'bayes'</span><span class="p">,</span> <span class="n">nsamples</span><span class="o">=</span><span class="mi">250</span><span class="p">,</span> <span class="n">n_jobs</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area stderr docutils container">
+<div class="highlight"><pre>
+~/workspace/msmtools/msmtools/analysis/dense/decomposition.py:540: ImaginaryEigenValueWarning: Using eigenvalues with non-zero imaginary part
+  warnings.warn(&#39;Using eigenvalues with non-zero imaginary part&#39;, ImaginaryEigenValueWarning)
+~/workspace/msmtools/msmtools/analysis/dense/decomposition.py:540: ImaginaryEigenValueWarning: Using eigenvalues with non-zero imaginary part
+  warnings.warn(&#39;Using eigenvalues with non-zero imaginary part&#39;, ImaginaryEigenValueWarning)
+~/workspace/msmtools/msmtools/analysis/dense/decomposition.py:540: ImaginaryEigenValueWarning: Using eigenvalues with non-zero imaginary part
+  warnings.warn(&#39;Using eigenvalues with non-zero imaginary part&#39;, ImaginaryEigenValueWarning)
+~/workspace/msmtools/msmtools/analysis/dense/decomposition.py:540: ImaginaryEigenValueWarning: Using eigenvalues with non-zero imaginary part
+  warnings.warn(&#39;Using eigenvalues with non-zero imaginary part&#39;, ImaginaryEigenValueWarning)
+~/workspace/msmtools/msmtools/analysis/dense/pcca.py:287: ComplexWarning: Casting complex values to real discards the imaginary part
+  evecs[:, i] /= math.sqrt(np.dot(evecs[:, i] * pi, evecs[:, i]))
+~/workspace/msmtools/msmtools/analysis/dense/pcca.py:287: ComplexWarning: Casting complex values to real discards the imaginary part
+  evecs[:, i] /= math.sqrt(np.dot(evecs[:, i] * pi, evecs[:, i]))
+~/workspace/msmtools/msmtools/analysis/dense/pcca.py:287: ComplexWarning: Casting complex values to real discards the imaginary part
+  evecs[:, i] /= math.sqrt(np.dot(evecs[:, i] * pi, evecs[:, i]))
+~/workspace/msmtools/msmtools/analysis/dense/pcca.py:287: ComplexWarning: Casting complex values to real discards the imaginary part
+  evecs[:, i] /= math.sqrt(np.dot(evecs[:, i] * pi, evecs[:, i]))
+~/workspace/msmtools/msmtools/analysis/dense/decomposition.py:545: SpectralWarning: Multiple eigenvalues with magnitude one.
+  warnings.warn(&#39;Multiple eigenvalues with magnitude one.&#39;, SpectralWarning)
+</pre></div></div>
+</div>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[ ]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">mplt</span><span class="o">.</span><span class="n">plot_implied_timescales</span><span class="p">(</span><span class="n">its</span><span class="p">,</span> <span class="n">show_mean</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">units</span><span class="o">=</span><span class="s1">'ns'</span><span class="p">,</span> <span class="n">linewidth</span><span class="o">=</span><span class="mi">2</span><span class="p">)</span>
+<span class="n">ylim</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="mi">1000000</span><span class="p">)</span>
+<span class="n">save_figure</span><span class="p">(</span><span class="s1">'its.png'</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<img alt="../../../_images/legacy-notebooks_applications_trypsin_benzamidine_hmm_trypsin_benzamidine_hmm_33_0.png" src="../../../_images/legacy-notebooks_applications_trypsin_benzamidine_hmm_trypsin_benzamidine_hmm_33_0.png" />
+</div>
+</div>
+<p>The timescales are largely converged for small lag times (much smaller than those an MSM would converge for), but diverge for lag times times that are on the order of the fastest process. That is a typical observation for HMMs. Here, we choose a lag time of 2 ns because the first three lag times are stable for lag times 2 ns to 5 ns.</p>
+</section>
+<section id="Trypsin-Benzamidin-thermodynamics-and-kinetics">
+<h2>Trypsin-Benzamidin thermodynamics and kinetics<a class="headerlink" href="#Trypsin-Benzamidin-thermodynamics-and-kinetics" title="Link to this heading"></a></h2>
+<p>Now we will compute the binding affinity and the binding/dissociation rates from the model and compare it to experimental values. We define a few helper functions to convert the simulation quantities into experimental (Molar) quantities.</p>
+<div class="nbinput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[ ]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">pyemma.util.statistics</span><span class="w"> </span><span class="kn">import</span> <span class="n">confidence_interval</span>
+</pre></div>
+</div>
+</div>
+<div class="nbinput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[ ]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">index_unbound_bound</span><span class="p">(</span><span class="n">bhmm</span><span class="p">):</span>
+    <span class="n">i_bound</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">argmax</span><span class="p">(</span><span class="n">bhmm</span><span class="o">.</span><span class="n">stationary_distribution</span><span class="p">)</span>
+    <span class="n">i_unbound</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">argmax</span><span class="p">(</span><span class="n">bhmm</span><span class="o">.</span><span class="n">observation_probabilities</span><span class="p">[:,</span> <span class="n">i_micro_unbound</span><span class="p">])</span>
+    <span class="k">return</span> <span class="n">i_unbound</span><span class="p">,</span> <span class="n">i_bound</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">pi2dG</span><span class="p">(</span><span class="n">pi</span><span class="p">,</span> <span class="n">i_unbound</span><span class="p">,</span> <span class="n">i_bound</span><span class="p">):</span>
+    <span class="n">delta_g</span> <span class="o">=</span> <span class="o">-</span><span class="mf">0.6</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">log</span><span class="p">(</span><span class="n">pi</span><span class="p">[</span><span class="n">i_bound</span><span class="p">]</span><span class="o">/</span><span class="n">pi</span><span class="p">[</span><span class="n">i_unbound</span><span class="p">])</span>  <span class="c1"># dG in kcal/mol</span>
+    <span class="n">delta_g</span> <span class="o">-=</span> <span class="mf">3.1</span>  <span class="c1"># volume correction to standard binding free energy</span>
+    <span class="k">return</span> <span class="n">delta_g</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">binding_free_energy</span><span class="p">(</span><span class="n">bhmm</span><span class="p">,</span> <span class="n">conf</span><span class="o">=</span><span class="mf">0.95</span><span class="p">):</span>
+    <span class="n">i_unbound</span><span class="p">,</span> <span class="n">i_bound</span> <span class="o">=</span> <span class="n">index_unbound_bound</span><span class="p">(</span><span class="n">bhmm</span><span class="p">)</span>
+    <span class="c1"># MLE</span>
+    <span class="n">pi_mle</span> <span class="o">=</span> <span class="n">bhmm</span><span class="o">.</span><span class="n">stationary_distribution</span>
+    <span class="n">dG_mle</span> <span class="o">=</span> <span class="n">pi2dG</span><span class="p">(</span><span class="n">pi_mle</span><span class="p">,</span> <span class="n">i_unbound</span><span class="p">,</span> <span class="n">i_bound</span><span class="p">)</span>
+    <span class="c1"># samples</span>
+    <span class="n">pi_samples</span> <span class="o">=</span> <span class="n">bhmm</span><span class="o">.</span><span class="n">sample_f</span><span class="p">(</span><span class="s1">'stationary_distribution'</span><span class="p">)</span>
+    <span class="n">dG_samples</span> <span class="o">=</span> <span class="p">[</span><span class="n">pi2dG</span><span class="p">(</span><span class="n">pi_sample</span><span class="p">,</span> <span class="n">i_unbound</span><span class="p">,</span> <span class="n">i_bound</span><span class="p">)</span> <span class="k">for</span> <span class="n">pi_sample</span> <span class="ow">in</span> <span class="n">pi_samples</span><span class="p">]</span>
+    <span class="n">l</span><span class="p">,</span> <span class="n">r</span> <span class="o">=</span> <span class="n">confidence_interval</span><span class="p">(</span><span class="n">dG_samples</span><span class="p">,</span> <span class="n">conf</span><span class="o">=</span><span class="n">conf</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">dG_mle</span><span class="p">,</span> <span class="n">l</span><span class="p">,</span> <span class="n">r</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">mfpt2kon</span><span class="p">(</span><span class="n">mfpt</span><span class="p">):</span>
+    <span class="n">mfpt</span> <span class="o">*=</span> <span class="mf">1e-9</span>  <span class="c1"># in seconds</span>
+    <span class="c1"># volume fraction</span>
+    <span class="n">Nsim</span> <span class="o">=</span> <span class="mf">10604.0</span>  <span class="c1"># number of water molecules in our simulation</span>
+    <span class="n">Nstd</span> <span class="o">=</span> <span class="mf">55.55</span>  <span class="c1"># number of water molecules in standard volume</span>
+    <span class="n">concentration</span> <span class="o">=</span> <span class="n">Nstd</span> <span class="o">/</span> <span class="n">Nsim</span>
+    <span class="k">return</span> <span class="mf">1.</span><span class="o">/</span><span class="p">(</span><span class="n">mfpt</span><span class="o">*</span><span class="n">concentration</span><span class="p">)</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">binding_rate</span><span class="p">(</span><span class="n">bhmm</span><span class="p">,</span> <span class="n">conf</span><span class="o">=</span><span class="mf">0.95</span><span class="p">):</span>
+    <span class="n">i_unbound</span><span class="p">,</span> <span class="n">i_bound</span> <span class="o">=</span> <span class="n">index_unbound_bound</span><span class="p">(</span><span class="n">bhmm</span><span class="p">)</span>
+    <span class="c1"># MLE</span>
+    <span class="n">mfpt_mle</span> <span class="o">=</span> <span class="n">bhmm</span><span class="o">.</span><span class="n">mfpt</span><span class="p">(</span><span class="n">i_unbound</span><span class="p">,</span> <span class="n">i_bound</span><span class="p">)</span>
+    <span class="n">kon</span> <span class="o">=</span> <span class="n">mfpt2kon</span><span class="p">(</span><span class="n">mfpt_mle</span><span class="p">)</span>
+    <span class="c1"># samples</span>
+    <span class="n">mfpt_samples</span> <span class="o">=</span> <span class="n">bhmm</span><span class="o">.</span><span class="n">sample_f</span><span class="p">(</span><span class="s1">'mfpt'</span><span class="p">,</span> <span class="n">i_unbound</span><span class="p">,</span> <span class="n">i_bound</span><span class="p">)</span>
+    <span class="n">kon_samples</span> <span class="o">=</span> <span class="p">[</span><span class="n">mfpt2kon</span><span class="p">(</span><span class="n">mfpt_sample</span><span class="p">)</span> <span class="k">for</span> <span class="n">mfpt_sample</span> <span class="ow">in</span> <span class="n">mfpt_samples</span><span class="p">]</span>
+    <span class="n">l</span><span class="p">,</span> <span class="n">r</span> <span class="o">=</span> <span class="n">confidence_interval</span><span class="p">(</span><span class="n">kon_samples</span><span class="p">,</span> <span class="n">conf</span><span class="o">=</span><span class="n">conf</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">kon</span><span class="p">,</span> <span class="n">l</span><span class="p">,</span> <span class="n">r</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">mfpt2koff</span><span class="p">(</span><span class="n">mfpt</span><span class="p">):</span>
+    <span class="n">mfpt</span> <span class="o">*=</span> <span class="mf">1e-9</span>  <span class="c1"># in seconds</span>
+    <span class="n">k_off</span> <span class="o">=</span> <span class="mf">1.</span><span class="o">/</span><span class="n">mfpt</span>
+    <span class="k">return</span> <span class="n">k_off</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">unbinding_rate</span><span class="p">(</span><span class="n">bhmm</span><span class="p">,</span> <span class="n">conf</span><span class="o">=</span><span class="mf">0.95</span><span class="p">):</span>
+    <span class="n">i_unbound</span><span class="p">,</span> <span class="n">i_bound</span> <span class="o">=</span> <span class="n">index_unbound_bound</span><span class="p">(</span><span class="n">bhmm</span><span class="p">)</span>
+    <span class="c1"># MLE</span>
+    <span class="n">mfpt_mle</span> <span class="o">=</span> <span class="n">bhmm</span><span class="o">.</span><span class="n">mfpt</span><span class="p">(</span><span class="n">i_bound</span><span class="p">,</span> <span class="n">i_unbound</span><span class="p">)</span>
+    <span class="n">koff</span> <span class="o">=</span> <span class="n">mfpt2koff</span><span class="p">(</span><span class="n">mfpt_mle</span><span class="p">)</span>
+    <span class="c1"># samples</span>
+    <span class="n">mfpt_samples</span> <span class="o">=</span> <span class="n">bhmm</span><span class="o">.</span><span class="n">sample_f</span><span class="p">(</span><span class="s1">'mfpt'</span><span class="p">,</span> <span class="n">i_bound</span><span class="p">,</span> <span class="n">i_unbound</span><span class="p">)</span>
+    <span class="n">koff_samples</span> <span class="o">=</span> <span class="p">[</span><span class="n">mfpt2koff</span><span class="p">(</span><span class="n">mfpt_sample</span><span class="p">)</span> <span class="k">for</span> <span class="n">mfpt_sample</span> <span class="ow">in</span> <span class="n">mfpt_samples</span><span class="p">]</span>
+    <span class="n">l</span><span class="p">,</span> <span class="n">r</span> <span class="o">=</span> <span class="n">confidence_interval</span><span class="p">(</span><span class="n">koff_samples</span><span class="p">,</span> <span class="n">conf</span><span class="o">=</span><span class="n">conf</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">koff</span><span class="p">,</span> <span class="n">l</span><span class="p">,</span> <span class="n">r</span>
+</pre></div>
+</div>
+</div>
+<p>dG_stats = np.array([binding_free_energy(M) for M in its.models]) kon_stats = np.array([binding_rate(M) for M in its.models]) koff_stats = np.array([unbinding_rate(M) for M in its.models])</p>
+<p>We start by computing the binding free energy in kcal/mol. For this, we compute the probability ratio of bound and unbound states in the simulation and convert to experimental standard conditions by taking the simulation box size into account. The results at lag=2 agree with two experimental references within statistical error</p>
+matplotlib.rcParams.update({'font.size': 14})
+figure(figsize=(5,4))
+# plot binding affinities
+plot(its.lags, dG_stats[:, 0], linewidth=2, marker='o', color='black', label='HMM')
+# compute and plot conf
+fill_between(lags, dG_stats[:, 1], dG_stats[:, 2], alpha=0.2, color='black')
+# experimental reference: 6.4 kcal/mold from Talhout R, Engberts JBFN. Eur J Biochem. 2001;268(6):1554–1560
+plot(its.lags, -6.4*np.ones(len(its.lags)), linewidth=2, linestyle='dotted', color='black', label='Talhout et al.')
+# experimental reference: 7.3 kcal/mold from 66. Katz BA, Elrod K, Luong C, Rice MJ, Mackman RL, Sprengeler PA, Spencer J, Hataye J, Janc J, Link J, Litvak J, Rai R, Rice K, Sideris S, Verner E, Young W. Journal of Molecular Biology. 2001;307(5):1451–1486.
+plot(its.lags, -7.3*np.ones(len(its.lags)), linewidth=2, linestyle='dashed', color='black', label='Katz et al.')
+xlim(1, 10); xlabel('lag time / ns')
+ylim(-15, 0); ylabel('binding free energy / kcal/mol')
+legend(loc=2, fontsize=14)
+save_figure('dG.png')<p>Similar procedure for the association rate, just that we use the mean first passage time from unbound to bound as a simulation quantity. The results at lag=2 agree with an experimental reference within statistical error</p>
+matplotlib.rcParams.update({'font.size': 14})
+figure(figsize(5,4))
+# plot binding rates
+plot(lags, kon_stats[:, 0], linewidth=2, marker='o', color='black', label='HMM')
+# compute and plot conf
+fill_between(lags, kon_stats[:, 1], kon_stats[:, 2], alpha=0.2, color='black')
+# experimental values from Guillain, F. & Thusius, D. Use of proflavine as an indicator in temperature- jump studies of the binding of a competitive inhibitor to trypsin. J. Am. Chem. Soc. 92, 5534–5536 (1970).
+# experimental k_on:  2.9x10**7 mol-1 sec-1'
+plot(its.lags, 2.9*1e7*np.ones(len(its.lags)), linewidth=2, linestyle='dashed', color='black', label='Guillain et al.')
+legend(loc=3, fontsize=14)
+xlim(1, 10); xlabel('lag time / ns')
+ylim(1e5, 1e9); ylabel('binding rate / s$^{-1}$'); semilogy()
+save_figure('k_on.png')<p>Similar procedure for the dissociation rate, here we can directly use the mean first passage time from bound to unbound. The results at lag=2 agree with an experimental reference within statistical error</p>
+matplotlib.rcParams.update({'font.size': 14})
+figure(figsize(5,4))
+# plot binding rates
+plot(lags, koff_stats[:, 0], linewidth=2, marker='o', color='black', label='HMM')
+# compute and plot conf
+fill_between(lags, koff_stats[:, 1], koff_stats[:, 2], alpha=0.2, color='black')
+# experimental
+#print('k_off experimental = 6*10**2 sec-1')
+plot(its.lags, 600.0*np.ones(len(its.lags)), linewidth=2, linestyle='dashed', color='black', label='Guillain et al.')
+xlim(1, 10); xlabel('lag time / ns')
+ylim(1e-2, 1e7); ylabel('dissociation rate / s$^{-1}$')
+legend(loc=2, fontsize=14)
+semilogy()
+save_figure('k_off.png')</section>
+<section id="Structures-and-binding-mechanism">
+<h2>Structures and binding mechanism<a class="headerlink" href="#Structures-and-binding-mechanism" title="Link to this heading"></a></h2>
+<p>Now we want to have a closer look on the five-state model and inspect the structures and binding pathways. We could estimate the HMM at lag=2 using msm.estimate_hidden_markov_model(dtrajs, 5, 2), but that’s not even needed because we have estimated that model already as the second model of our implied timescales scan:</p>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[ ]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">bhmm</span> <span class="o">=</span> <span class="n">its</span><span class="o">.</span><span class="n">models</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">bhmm</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<div class="highlight"><pre>
+BayesianHMSM(conf=0.95, connectivity=None, dt_traj=&#39;1 step&#39;, init_hmsm=None,
+       lag=2, mincount_connectivity=0.2, nsamples=250, nstates=5,
+       observe_nonempty=True, p0_prior=&#39;mixed&#39;, reversible=True,
+       separate=None, show_progress=False, stationary=False,
+       store_hidden=False, stride=2, transition_matrix_prior=&#39;mixed&#39;)
+</pre></div></div>
+</div>
+<p>We want to test this model a bit more in detail by running a generalized Chapman-Kolmogorov Test. We compute the transition probability from any metastable state to any other metastable state for several multiples of the estimation lag time, and check if the model predictions agree with actual estimations conducted at these lag times.</p>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[ ]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">ck</span> <span class="o">=</span> <span class="n">bhmm</span><span class="o">.</span><span class="n">cktest</span><span class="p">(</span><span class="n">mlags</span><span class="o">=</span><span class="mi">5</span><span class="p">,</span> <span class="n">err_est</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area stderr docutils container">
+<div class="highlight"><pre>
+~/workspace/pyemma/pyemma/msm/estimators/lagged_model_validators.py:367: RuntimeWarning: invalid value encountered in divide
+  self.P0 /= self.P0.sum(axis=0)  # column-normalize
+~/workspace/msmtools/msmtools/analysis/dense/pcca.py:287: ComplexWarning: Casting complex values to real discards the imaginary part
+  evecs[:, i] /= math.sqrt(np.dot(evecs[:, i] * pi, evecs[:, i]))
+~/workspace/msmtools/msmtools/analysis/dense/decomposition.py:388: RuntimeWarning: divide by zero encountered in true_divide
+  R = R / np.sqrt(s[np.newaxis, :])
+~/workspace/msmtools/msmtools/analysis/dense/decomposition.py:388: RuntimeWarning: invalid value encountered in true_divide
+  R = R / np.sqrt(s[np.newaxis, :])
+~/workspace/msmtools/msmtools/analysis/dense/decomposition.py:389: RuntimeWarning: invalid value encountered in true_divide
+  L = L / np.sqrt(s[np.newaxis, :])
+~/workspace/pyemma/pyemma/util/statistics.py:60: UserWarning: confidence interval for constant data is not meaningful
+  warnings.warn(&#39;confidence interval for constant data is not meaningful&#39;)
+</pre></div></div>
+</div>
+<p>Now we plot the results. We have an agreement for most states for lag times below 6 ns, but a few state transitions disagree at lag times of 6 ns or longer (e.g. transitions 2-&gt;3 and 3-&gt;2). Remember that in the implied timescales plot above we have seen that the estimates diverge for lag times of 6 ns or longer, so the long-lag estimates are probably not very reliable because one or several of the HMM assumptions break down. Overall, all state transitions agree for two or three multiples of the
+estimation lag time and for more than that for a subset of the state transitions. We will accept this model and analyze it in more detail.</p>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[ ]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">fig</span><span class="p">,</span> <span class="n">axes</span> <span class="o">=</span> <span class="n">mplt</span><span class="o">.</span><span class="n">plot_cktest</span><span class="p">(</span><span class="n">ck</span><span class="p">,</span> <span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">15</span><span class="p">,</span> <span class="mi">15</span><span class="p">),</span> <span class="n">y01</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">padding_top</span><span class="o">=</span><span class="mf">0.05</span><span class="p">,</span> <span class="n">padding_between</span><span class="o">=</span><span class="mf">0.3</span><span class="p">)</span>
+<span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">5</span><span class="p">):</span>
+    <span class="k">for</span> <span class="n">j</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">5</span><span class="p">):</span>
+        <span class="k">if</span> <span class="n">i</span><span class="o">==</span><span class="n">j</span><span class="p">:</span>
+            <span class="n">axes</span><span class="p">[</span><span class="n">i</span><span class="p">,</span> <span class="n">i</span><span class="p">]</span><span class="o">.</span><span class="n">set_ylim</span><span class="p">(</span><span class="mf">0.9</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">axes</span><span class="p">[</span><span class="n">i</span><span class="p">,</span> <span class="n">j</span><span class="p">]</span><span class="o">.</span><span class="n">set_ylim</span><span class="p">(</span><span class="mf">0.0</span><span class="p">,</span> <span class="mf">0.1</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<img alt="../../../_images/legacy-notebooks_applications_trypsin_benzamidine_hmm_trypsin_benzamidine_hmm_50_0.png" src="../../../_images/legacy-notebooks_applications_trypsin_benzamidine_hmm_trypsin_benzamidine_hmm_50_0.png" />
+</div>
+</div>
+<p>In order to make a nice illustration of the transition network, let’s find out which HMM state is the unbound one (we define it by the metastable state containing the dissociated cluster, i.e. the cluster without Trypsin-Benzamidine contacts), and bound one (defined by the state with highest probability):</p>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[ ]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">i_meta_unbound</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">argmax</span><span class="p">(</span><span class="n">bhmm</span><span class="o">.</span><span class="n">metastable_memberships</span><span class="p">[</span><span class="n">i_micro_unbound</span><span class="p">])</span>
+<span class="n">i_meta_bound</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">argmax</span><span class="p">(</span><span class="n">bhmm</span><span class="o">.</span><span class="n">stationary_distribution</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s1">'Unbound state:'</span><span class="p">,</span> <span class="n">i_meta_unbound</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s1">'Bound state:'</span><span class="p">,</span> <span class="n">i_meta_bound</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<div class="highlight"><pre>
+Unbound state: 4
+Bound state: 4
+</pre></div></div>
+</div>
+<p>Next, we fix positions and colors for a transition network plot. We don’t have to do that and could let the plotting algorithm do the placement automatically, but we want to order the plot in a certain way, unbound on top, associated states on the bottom and the highest-probability (bound) state on the right.</p>
+<p>We also tweak the display sizes of states a little bit, because otherwise the non-bound states are almost invisibly small.</p>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[ ]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">pos</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([[</span><span class="mi">3</span><span class="p">,</span><span class="mi">3</span><span class="p">],[</span><span class="mf">4.25</span><span class="p">,</span><span class="mi">0</span><span class="p">],[</span><span class="mi">0</span><span class="p">,</span><span class="mi">1</span><span class="p">],[</span><span class="mf">1.75</span><span class="p">,</span><span class="mi">0</span><span class="p">],[</span><span class="mi">6</span><span class="p">,</span><span class="mf">1.0</span><span class="p">]])</span>
+<span class="n">state_colors</span> <span class="o">=</span> <span class="p">[</span><span class="s1">'green'</span><span class="p">,</span> <span class="s1">'blue'</span><span class="p">,</span> <span class="s1">'yellow'</span><span class="p">,</span> <span class="s1">'cyan'</span><span class="p">,</span> <span class="s1">'purple'</span><span class="p">]</span>
+<span class="n">state_sizes</span> <span class="o">=</span> <span class="n">bhmm</span><span class="o">.</span><span class="n">stationary_distribution</span><span class="o">**</span><span class="p">(</span><span class="mf">0.25</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s1">'probabilities'</span><span class="p">,</span> <span class="n">bhmm</span><span class="o">.</span><span class="n">stationary_distribution</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s1">'plotting sizes'</span><span class="p">,</span> <span class="n">state_sizes</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<div class="highlight"><pre>
+probabilities [ 0.  0.  0.  0.  1.]
+plotting sizes [ 0.  0.  0.  0.  1.]
+</pre></div></div>
+</div>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[ ]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">fig</span><span class="p">,</span> <span class="n">pos</span> <span class="o">=</span> <span class="n">mplt</span><span class="o">.</span><span class="n">plot_markov_model</span><span class="p">(</span><span class="n">bhmm</span><span class="p">,</span> <span class="n">pos</span><span class="o">=</span><span class="n">pos</span><span class="p">,</span> <span class="n">state_sizes</span><span class="o">=</span><span class="n">state_sizes</span><span class="p">,</span> <span class="n">state_colors</span><span class="o">=</span><span class="n">state_colors</span><span class="p">)</span>
+<span class="n">save_figure</span><span class="p">(</span><span class="s1">'network.png'</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area stderr docutils container">
+<div class="highlight"><pre>
+~/workspace/pyemma/pyemma/plots/networks.py:173: RuntimeWarning: divide by zero encountered in double_scalars
+  (np.max(self.A - np.diag(np.diag(self.A))) * math.sqrt(n))
+</pre></div></div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<img alt="../../../_images/legacy-notebooks_applications_trypsin_benzamidine_hmm_trypsin_benzamidine_hmm_55_1.png" src="../../../_images/legacy-notebooks_applications_trypsin_benzamidine_hmm_trypsin_benzamidine_hmm_55_1.png" />
+</div>
+</div>
+<p>Finally, we conduct transition path theory in the MSM formulation. Since the HMM is at the same time an MSM amongst its metastable states, we can just throw the HMM object into the TPT function. We have to define two end-states of the transition, and here we just the unbound and bound states.</p>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[ ]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">tpt</span> <span class="o">=</span> <span class="n">msm</span><span class="o">.</span><span class="n">tpt</span><span class="p">(</span><span class="n">bhmm</span><span class="p">,</span> <span class="p">[</span><span class="n">i_meta_unbound</span><span class="p">],</span> <span class="p">[</span><span class="n">i_meta_bound</span><span class="p">])</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<div class="highlight"><pre>
+<span class="ansi-red-intense-fg ansi-bold">---------------------------------------------------------------------------</span>
+<span class="ansi-red-intense-fg ansi-bold">ValueError</span>                                Traceback (most recent call last)
+<span class="ansi-green-intense-fg ansi-bold">&lt;ipython-input-26-56dfa3a33ecf&gt;</span> in <span class="ansi-cyan-fg">&lt;module&gt;</span><span class="ansi-blue-intense-fg ansi-bold">()</span>
+<span class="ansi-green-intense-fg ansi-bold">----&gt; 1</span><span class="ansi-yellow-intense-fg ansi-bold"> </span>tpt <span class="ansi-yellow-intense-fg ansi-bold">=</span> msm<span class="ansi-yellow-intense-fg ansi-bold">.</span>tpt<span class="ansi-yellow-intense-fg ansi-bold">(</span>bhmm<span class="ansi-yellow-intense-fg ansi-bold">,</span> <span class="ansi-yellow-intense-fg ansi-bold">[</span>i_meta_unbound<span class="ansi-yellow-intense-fg ansi-bold">]</span><span class="ansi-yellow-intense-fg ansi-bold">,</span> <span class="ansi-yellow-intense-fg ansi-bold">[</span>i_meta_bound<span class="ansi-yellow-intense-fg ansi-bold">]</span><span class="ansi-yellow-intense-fg ansi-bold">)</span>
+
+<span class="ansi-green-intense-fg ansi-bold">~/workspace/pyemma/pyemma/msm/api.py</span> in <span class="ansi-cyan-fg">tpt</span><span class="ansi-blue-intense-fg ansi-bold">(msmobj, A, B)</span>
+<span class="ansi-green-fg">   1274</span>     A <span class="ansi-yellow-intense-fg ansi-bold">=</span> _types<span class="ansi-yellow-intense-fg ansi-bold">.</span>ensure_ndarray<span class="ansi-yellow-intense-fg ansi-bold">(</span>A<span class="ansi-yellow-intense-fg ansi-bold">,</span> kind<span class="ansi-yellow-intense-fg ansi-bold">=</span><span class="ansi-blue-intense-fg ansi-bold">&#39;i&#39;</span><span class="ansi-yellow-intense-fg ansi-bold">)</span>
+<span class="ansi-green-fg">   1275</span>     B <span class="ansi-yellow-intense-fg ansi-bold">=</span> _types<span class="ansi-yellow-intense-fg ansi-bold">.</span>ensure_ndarray<span class="ansi-yellow-intense-fg ansi-bold">(</span>B<span class="ansi-yellow-intense-fg ansi-bold">,</span> kind<span class="ansi-yellow-intense-fg ansi-bold">=</span><span class="ansi-blue-intense-fg ansi-bold">&#39;i&#39;</span><span class="ansi-yellow-intense-fg ansi-bold">)</span>
+<span class="ansi-green-intense-fg ansi-bold">-&gt; 1276</span><span class="ansi-yellow-intense-fg ansi-bold">     </span>tptobj <span class="ansi-yellow-intense-fg ansi-bold">=</span> tpt_factory<span class="ansi-yellow-intense-fg ansi-bold">(</span>T<span class="ansi-yellow-intense-fg ansi-bold">,</span> A<span class="ansi-yellow-intense-fg ansi-bold">,</span> B<span class="ansi-yellow-intense-fg ansi-bold">,</span> mu<span class="ansi-yellow-intense-fg ansi-bold">=</span>mu<span class="ansi-yellow-intense-fg ansi-bold">)</span>
+<span class="ansi-green-fg">   1277</span>     <span class="ansi-green-intense-fg ansi-bold">return</span> tptobj
+
+<span class="ansi-green-intense-fg ansi-bold">~/workspace/msmtools/msmtools/flux/api.pyc</span> in <span class="ansi-cyan-fg">tpt</span><span class="ansi-blue-intense-fg ansi-bold">(T, A, B, mu, qminus, qplus, rate_matrix)</span>
+<span class="ansi-green-fg">    136</span>     <span class="ansi-red-intense-fg ansi-bold"># forward committor</span>
+<span class="ansi-green-fg">    137</span>     <span class="ansi-green-intense-fg ansi-bold">if</span> qplus <span class="ansi-green-intense-fg ansi-bold">is</span> None<span class="ansi-yellow-intense-fg ansi-bold">:</span>
+<span class="ansi-green-intense-fg ansi-bold">--&gt; 138</span><span class="ansi-yellow-intense-fg ansi-bold">         </span>qplus <span class="ansi-yellow-intense-fg ansi-bold">=</span> msmana<span class="ansi-yellow-intense-fg ansi-bold">.</span>committor<span class="ansi-yellow-intense-fg ansi-bold">(</span>T<span class="ansi-yellow-intense-fg ansi-bold">,</span> A<span class="ansi-yellow-intense-fg ansi-bold">,</span> B<span class="ansi-yellow-intense-fg ansi-bold">,</span> forward<span class="ansi-yellow-intense-fg ansi-bold">=</span>True<span class="ansi-yellow-intense-fg ansi-bold">)</span>
+<span class="ansi-green-fg">    139</span>     <span class="ansi-red-intense-fg ansi-bold"># backward committor</span>
+<span class="ansi-green-fg">    140</span>     <span class="ansi-green-intense-fg ansi-bold">if</span> qminus <span class="ansi-green-intense-fg ansi-bold">is</span> None<span class="ansi-yellow-intense-fg ansi-bold">:</span>
+
+<span class="ansi-green-intense-fg ansi-bold">~/workspace/msmtools/msmtools/analysis/api.pyc</span> in <span class="ansi-cyan-fg">committor</span><span class="ansi-blue-intense-fg ansi-bold">(T, A, B, forward, mu)</span>
+<span class="ansi-green-fg">    877</span>     <span class="ansi-green-intense-fg ansi-bold">else</span><span class="ansi-yellow-intense-fg ansi-bold">:</span>
+<span class="ansi-green-fg">    878</span>         <span class="ansi-green-intense-fg ansi-bold">if</span> forward<span class="ansi-yellow-intense-fg ansi-bold">:</span>
+<span class="ansi-green-intense-fg ansi-bold">--&gt; 879</span><span class="ansi-yellow-intense-fg ansi-bold">             </span><span class="ansi-green-intense-fg ansi-bold">return</span> dense<span class="ansi-yellow-intense-fg ansi-bold">.</span>committor<span class="ansi-yellow-intense-fg ansi-bold">.</span>forward_committor<span class="ansi-yellow-intense-fg ansi-bold">(</span>T<span class="ansi-yellow-intense-fg ansi-bold">,</span> A<span class="ansi-yellow-intense-fg ansi-bold">,</span> B<span class="ansi-yellow-intense-fg ansi-bold">)</span>
+<span class="ansi-green-fg">    880</span>         <span class="ansi-green-intense-fg ansi-bold">else</span><span class="ansi-yellow-intense-fg ansi-bold">:</span>
+<span class="ansi-green-fg">    881</span>             <span class="ansi-blue-intense-fg ansi-bold">&#34;&#34;&#34; if P is time reversible backward commitor is equal 1 - q+&#34;&#34;&#34;</span>
+
+<span class="ansi-green-intense-fg ansi-bold">~/workspace/msmtools/msmtools/analysis/dense/committor.pyc</span> in <span class="ansi-cyan-fg">forward_committor</span><span class="ansi-blue-intense-fg ansi-bold">(T, A, B)</span>
+<span class="ansi-green-fg">     72</span>     notAB <span class="ansi-yellow-intense-fg ansi-bold">=</span> X<span class="ansi-yellow-intense-fg ansi-bold">.</span>difference<span class="ansi-yellow-intense-fg ansi-bold">(</span>A<span class="ansi-yellow-intense-fg ansi-bold">)</span><span class="ansi-yellow-intense-fg ansi-bold">.</span>difference<span class="ansi-yellow-intense-fg ansi-bold">(</span>B<span class="ansi-yellow-intense-fg ansi-bold">)</span>
+<span class="ansi-green-fg">     73</span>     <span class="ansi-green-intense-fg ansi-bold">if</span> len<span class="ansi-yellow-intense-fg ansi-bold">(</span>AB<span class="ansi-yellow-intense-fg ansi-bold">)</span> <span class="ansi-yellow-intense-fg ansi-bold">&gt;</span> <span class="ansi-cyan-intense-fg ansi-bold">0</span><span class="ansi-yellow-intense-fg ansi-bold">:</span>
+<span class="ansi-green-intense-fg ansi-bold">---&gt; 74</span><span class="ansi-yellow-intense-fg ansi-bold">         </span><span class="ansi-green-intense-fg ansi-bold">raise</span> ValueError<span class="ansi-yellow-intense-fg ansi-bold">(</span><span class="ansi-blue-intense-fg ansi-bold">&#34;Sets A and B have to be disjoint&#34;</span><span class="ansi-yellow-intense-fg ansi-bold">)</span>
+<span class="ansi-green-fg">     75</span>     L <span class="ansi-yellow-intense-fg ansi-bold">=</span> T <span class="ansi-yellow-intense-fg ansi-bold">-</span> np<span class="ansi-yellow-intense-fg ansi-bold">.</span>eye<span class="ansi-yellow-intense-fg ansi-bold">(</span>T<span class="ansi-yellow-intense-fg ansi-bold">.</span>shape<span class="ansi-yellow-intense-fg ansi-bold">[</span><span class="ansi-cyan-intense-fg ansi-bold">0</span><span class="ansi-yellow-intense-fg ansi-bold">]</span><span class="ansi-yellow-intense-fg ansi-bold">)</span>  <span class="ansi-red-intense-fg ansi-bold"># Generator matrix</span>
+<span class="ansi-green-fg">     76</span>
+
+<span class="ansi-red-intense-fg ansi-bold">ValueError</span>: Sets A and B have to be disjoint
+</pre></div></div>
+</div>
+<p>And we will visualize the flux. For visual clarity, we reuse the same state positioning as defined above.</p>
+<div class="nbinput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[ ]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">mplt</span><span class="o">.</span><span class="n">plot_flux</span><span class="p">(</span><span class="n">tpt</span><span class="p">,</span> <span class="n">pos</span><span class="o">=</span><span class="n">pos</span><span class="p">,</span> <span class="n">state_sizes</span><span class="o">=</span><span class="n">state_sizes</span><span class="p">,</span> <span class="n">state_colors</span><span class="o">=</span><span class="n">state_colors</span><span class="p">,</span> <span class="n">show_committor</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+<span class="n">save_figure</span><span class="p">(</span><span class="s1">'network_flux.png'</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<p>Now we write out sample structures of the five metastable states into MD trajectory files. We will use these to generate a nice visualization with VMD or whatever viewer you prefer.</p>
+<div class="nbinput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[ ]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">meta_samples</span> <span class="o">=</span> <span class="n">bhmm</span><span class="o">.</span><span class="n">sample_by_observation_probabilities</span><span class="p">(</span><span class="mi">100</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="nbinput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[ ]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">outfiles</span> <span class="o">=</span> <span class="p">[</span><span class="s1">'./figs/hmm1_100samples.xtc'</span><span class="p">,</span>
+            <span class="s1">'./figs/hmm2_100samples.xtc'</span><span class="p">,</span>
+            <span class="s1">'./figs/hmm3_100samples.xtc'</span><span class="p">,</span>
+            <span class="s1">'./figs/hmm4_100samples.xtc'</span><span class="p">,</span>
+            <span class="s1">'./figs/hmm5_100samples.xtc'</span><span class="p">]</span>
+</pre></div>
+</div>
+</div>
+<div class="nbinput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[ ]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">coor</span><span class="o">.</span><span class="n">save_trajs</span><span class="p">(</span><span class="n">inp</span><span class="p">,</span> <span class="n">meta_samples</span><span class="p">,</span> <span class="n">outfiles</span><span class="o">=</span><span class="n">outfiles</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<p>This figure was created with VMD. Since the protein is not moving much, we just plot the crystal structure pdb once (grey), and then plot the Benzamidin positions by color of state. A equally strided subset of all structures is shown in order to avoid overloading the picture, but the structures below are representative and were not manually selected in any way.</p>
+<p>You can see that the green state is indeed mostly dissociated, although some structures are touching the protein without interacting with it in any particularly strong way. We find three metastable states (yellow, cyan and blue) where the Benzamidine associates to protein residues (e.g. by forming hydrogen bonds to ASP residues), but these are not the (crystallographic) bound complex. The purple state which is the state with maximum probability indeed corresponds to the crystallographic bound
+state, and has a clear and salt bridge formed between Benzamidine and ASP170.</p>
+<p>Looking at the network and flux plots above suggest a clear mechanism: The dissociated (green) state can bind to any of the associated or bound states directly. However, there is also an indirect mechanism. The dissociated (green) state can bind into a misbound state (yellow), from which it most likely dissociated again or crawls into the cyan state. From there it can progress into the blue and then into the bound state.</p>
+<div class="nbinput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[ ]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">IPython.display</span><span class="w"> </span><span class="kn">import</span> <span class="n">Image</span>
+<span class="n">Image</span><span class="p">(</span><span class="n">filename</span><span class="o">=</span><span class="s1">'./figs/hmm_allstates.png'</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<p><strong>References</strong></p>
+<p>[1] Buch, I., T. Giorgino and G. De Fabritiis: Complete reconstruction of an enzyme-inhibitor binding process by molecular dynamics simulations. PNAS 108, 10184–10189 (2011)</p>
+<p>[2] Noe, F., H. Wu, J.-H. Prinz and N. Plattner: Projected and Hidden Markov Models for calculating kinetics and metastable states of complex molecules. J. Chem. Phys. 139, 184114 (2013)</p>
+<p>[3] Pérez-Hernández G., F. Paul, T. Giorgino, G. De Fabritiis and F. Noé. J. Chem. Phys. 139, 015102 (2013); Schwantes, C. R. and V. S. Pande, J. Chem. Theory Comput. 9, 2000 (2013); Molgedey, L. and H. G. Schuster, Phys. Rev. Lett. 72, 3634 (1994).</p>
+<p>[4] Noe, F., C. Clementi: Kinetic distance and kinetic maps from molecular dynamics simulation. <a class="reference external" href="http://arxiv.org/abs/1506.06259">http://arxiv.org/abs/1506.06259</a></p>
+<p>[5] E, W. and E. Vanden-Eijnden. J. Stat. Phys. 123, 503-523 (2006); Metzner, P. and C. Schütte and E. Vanden-Eijnden. Multiscale Model. Simul. 7 (1192-1219) 2009; Noé, F., Ch. Schütte, E. Vanden-Eijnden, L. Reich and T. Weikl. Proc. Natl. Acad. Sci. USA 106, 19011-19016 (2009)</p>
+<p>[6] Chodera, J. D., P. Elms, F. Noé, B. Keller, C. M. Kaiser, A. Ewall-Wice, S. Marqusee, C. Bustamante, N. Singhal Hinrichs: Bayesian hidden Markov model analysis of single-molecule force spectroscopy: Characterizing kinetics under measurement uncertainty. <a class="reference external" href="http://arxiv.org/abs/1108.1430">http://arxiv.org/abs/1108.1430</a>.</p>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2015-2019 CMB-group.
+      <span class="lastupdated">Last updated on Dec 29, 2026.
+      </span></p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

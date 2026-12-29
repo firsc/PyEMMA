@@ -1,0 +1,394 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>pyemma.thermo.estimate_umbrella_sampling &mdash; PyEMMA 2.5.12.post1 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=03e43079" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/custom.css?v=a451b40b" />
+
+  
+    <link rel="shortcut icon" href="../../../_static/favicon.ico"/>
+      <script src="../../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../../_static/documentation_options.js?v=c11fe85a"></script>
+      <script src="../../../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../../../_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script crossorigin="anonymous" integrity="sha256-Ae2Vz/4ePdIu6ZyI/5ZGsYnb+m0JlOmKPjt6XZ9JJkA=" src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
+      <script>window.MathJax = {"tex": {"inlineMath": [["$", "$"], ["\\(", "\\)"]], "processEscapes": true}, "options": {"ignoreHtmlClass": "tex2jax_ignore|mathjax_ignore|document", "processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+      <script defer="defer" src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.5/MathJax.js?config=TeX-AMS-MML_HTMLorMML"></script>
+    <script src="../../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../search.html" />
+    <link rel="next" title="pyemma.thermo.estimate_multi_temperature" href="pyemma.thermo.estimate_multi_temperature.html" />
+    <link rel="prev" title="Thermo package (pyemma.thermo)" href="../../index_thermo.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../../index.html" class="icon icon-home">
+            PyEMMA
+              <img src="../../../_static/emma-logo.png" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../INSTALL.html">Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../Configuration.html">Runtime Configuration</a></li>
+</ul>
+<ul class="current">
+<li class="toctree-l1 current"><a class="reference internal" href="../../index.html">Documentation</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="../../index_coor.html">Coordinates package (pyemma.coordinates)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../index_msm.html">Markov State Models package (pyemma.msm)</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="../../index_thermo.html">Thermo package (pyemma.thermo)</a><ul class="current">
+<li class="toctree-l3 current"><a class="reference internal" href="../../index_thermo.html#user-functions">User-Functions</a><ul class="current">
+<li class="toctree-l4 current"><a class="current reference internal" href="#">pyemma.thermo.estimate_umbrella_sampling</a></li>
+<li class="toctree-l4"><a class="reference internal" href="pyemma.thermo.estimate_multi_temperature.html">pyemma.thermo.estimate_multi_temperature</a></li>
+<li class="toctree-l4"><a class="reference internal" href="pyemma.thermo.tram.html">pyemma.thermo.tram</a></li>
+<li class="toctree-l4"><a class="reference internal" href="pyemma.thermo.dtram.html">pyemma.thermo.dtram</a></li>
+<li class="toctree-l4"><a class="reference internal" href="pyemma.thermo.wham.html">pyemma.thermo.wham</a></li>
+<li class="toctree-l4"><a class="reference internal" href="pyemma.thermo.mbar.html">pyemma.thermo.mbar</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../../index_thermo.html#thermo-classes">Thermo classes</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../index_plots.html">Plotting package</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../index_serialization.html">Model serialization</a></li>
+</ul>
+</li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../tutorial.html">Learn PyEMMA</a></li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../CHANGELOG.html">Changelog</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../DEVELOPMENT.html">Developer’s Guide</a></li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../legal.html">License</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../../index.html">PyEMMA</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../../index.html">Documentation</a></li>
+          <li class="breadcrumb-item"><a href="../../index_thermo.html">Thermo package (pyemma.thermo)</a></li>
+      <li class="breadcrumb-item active">pyemma.thermo.estimate_umbrella_sampling</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../../../_sources/api/generated/thermo-api/pyemma.thermo.estimate_umbrella_sampling.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="pyemma-thermo-estimate-umbrella-sampling">
+<h1>pyemma.thermo.estimate_umbrella_sampling<a class="headerlink" href="#pyemma-thermo-estimate-umbrella-sampling" title="Link to this heading"></a></h1>
+<dl class="py function">
+<dt class="sig sig-object py" id="pyemma.thermo.estimate_umbrella_sampling">
+<span class="sig-prename descclassname"><span class="pre">pyemma.thermo.</span></span><span class="sig-name descname"><span class="pre">estimate_umbrella_sampling</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">us_trajs</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">us_dtrajs</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">us_centers</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">us_force_constants</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">md_trajs</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">md_dtrajs</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">kT</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">maxiter</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">10000</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">maxerr</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1e-15</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">save_convergence_info</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">estimator</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'wham'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">lag</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">dt_traj</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'1</span> <span class="pre">step'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">init</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">init_maxiter</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">10000</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">init_maxerr</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1e-08</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">width</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#pyemma.thermo.estimate_umbrella_sampling" title="Link to this definition"></a></dt>
+<dd><p>This function acts as a wrapper for <code class="docutils literal notranslate"><span class="pre">tram()</span></code>, <code class="docutils literal notranslate"><span class="pre">dtram()</span></code>, <code class="docutils literal notranslate"><span class="pre">mbar()</span></code>, and <code class="docutils literal notranslate"><span class="pre">wham()</span></code> and
+handles the calculation of bias energies (<code class="docutils literal notranslate"><span class="pre">bias</span></code>) and thermodynamic state trajectories
+(<code class="docutils literal notranslate"><span class="pre">ttrajs</span></code>) when the data comes from umbrella sampling and (optional) unbiased simulations.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>us_trajs</strong> (<em>list</em><em> of </em><em>N arrays</em><em>, </em><em>each</em><em> of </em><em>shape</em><em> (</em><em>T_i</em><em>, </em><em>d</em><em>)</em>) – List of arrays, each having T_i rows, one for each time step, and d columns where d is the
+dimensionality of the subspace in which umbrella sampling was applied. Often d=1, and thus
+us_trajs will be a list of 1d-arrays.</p></li>
+<li><p><strong>us_dtrajs</strong> (<em>list</em><em> of </em><em>N int arrays</em><em>, </em><em>each</em><em> of </em><em>shape</em><em> (</em><em>T_i</em><em>,</em><em>)</em>) – The integers are indexes in 0,…,n-1 enumerating the n discrete states or the bins the
+umbrella sampling trajectory is in at any time.</p></li>
+<li><p><strong>us_centers</strong> (<em>list</em><em> of </em><em>N floats</em><em> or </em><em>d-dimensional arrays</em><em> of </em><em>floats</em>) – List or array of N center positions. Each position must be a d-dimensional vector. For 1d
+umbrella sampling, one can simply pass a list of centers, e.g. [-5.0, -4.0, -3.0, … ].</p></li>
+<li><p><strong>us_force_constants</strong> (<em>list</em><em> of </em><em>N floats</em><em> or </em><em>d-</em><em> or </em><em>dxd-dimensional arrays</em><em> of </em><em>floats</em>) – The force constants used in the umbrellas, unit-less (e.g. kT per squared length unit). For
+multidimensional umbrella sampling, the force matrix must be used.</p></li>
+<li><p><strong>md_trajs</strong> (<em>list</em><em> of </em><em>M arrays</em><em>, </em><em>each</em><em> of </em><em>shape</em><em> (</em><em>T_i</em><em>, </em><em>d</em><em>)</em><em>, </em><em>optional</em><em>, </em><em>default=None</em>) – Unbiased molecular dynamics simulations; format like us_trajs.</p></li>
+<li><p><strong>md_dtrajs</strong> (<em>list</em><em> of </em><em>M int arrays</em><em>, </em><em>each</em><em> of </em><em>shape</em><em> (</em><em>T_i</em><em>,</em><em>)</em>) – The integers are indexes in 0,…,n-1 enumerating the n discrete states or the bins the
+unbiased trajectory is in at any time.</p></li>
+<li><p><strong>kT</strong> (<em>float</em><em> or </em><em>None</em><em>, </em><em>optional</em><em>, </em><em>default=None</em>) – Use this attribute if the supplied force constants are NOT unit-less; kT must have the same
+energy unit as the force constants.</p></li>
+<li><p><strong>maxiter</strong> (<em>int</em><em>, </em><em>optional</em><em>, </em><em>default=10000</em>) – The maximum number of self-consistent iterations before the estimator exits unsuccessfully.</p></li>
+<li><p><strong>maxerr</strong> (<em>float</em><em>, </em><em>optional</em><em>, </em><em>default=1.0E-15</em>) – Convergence criterion based on the maximal free energy change in a self-consistent
+iteration step.</p></li>
+<li><p><strong>save_convergence_info</strong> (<em>int</em><em>, </em><em>optional</em><em>, </em><em>default=0</em>) – Every save_convergence_info iteration steps, store the actual increment
+and the actual loglikelihood; 0 means no storage.</p></li>
+<li><p><strong>estimator</strong> (<em>str</em><em>, </em><em>optional</em><em>, </em><em>default='wham'</em>) – <p>Specify one of the available estimators</p>
+<div class="line-block">
+<div class="line">’wham’:   use WHAM</div>
+<div class="line">’mbar’:   use MBAR</div>
+<div class="line">’dtram’:  use the discrete version of TRAM</div>
+<div class="line">’tram’:  use TRAM</div>
+</div>
+</p></li>
+<li><p><strong>lag</strong> (<em>int</em><em> or </em><em>list</em><em> of </em><em>int</em><em>, </em><em>optional</em><em>, </em><em>default=1</em>) – Integer lag time at which transitions are counted. Providing a list of lag times will
+trigger one estimation per lag time.</p></li>
+<li><p><strong>dt_traj</strong> (<em>str</em><em>, </em><em>optional</em><em>, </em><em>default='1 step'</em>) – <p>Description of the physical time corresponding to the lag. May be used by analysis
+algorithms such as plotting tools to pretty-print the axes. By default ‘1 step’, i.e.
+there is no physical time unit.  Specify by a number, whitespace and unit. Permitted
+units are (* is an arbitrary string):</p>
+<div class="line-block">
+<div class="line">’fs’,   ‘femtosecond*’</div>
+<div class="line">’ps’,   ‘picosecond*’</div>
+<div class="line">’ns’,   ‘nanosecond*’</div>
+<div class="line">’us’,   ‘microsecond*’</div>
+<div class="line">’ms’,   ‘millisecond*’</div>
+<div class="line">’s’,    ‘second*’</div>
+</div>
+</p></li>
+<li><p><strong>init</strong> (<em>str</em><em>, </em><em>optional</em><em>, </em><em>default=None</em>) – <p>Use a specific initialization for the self-consistent iteration:</p>
+<div class="line-block">
+<div class="line">None:    use a hard-coded guess for free energies and Lagrangian multipliers</div>
+<div class="line">’wham’:  perform a short WHAM estimate to initialize the free energies (only with dtram)</div>
+<div class="line">’mbar’:  perform a short MBAR estimate to initialize the free energies (only with tram)</div>
+</div>
+</p></li>
+<li><p><strong>init_maxiter</strong> (<em>int</em><em>, </em><em>optional</em><em>, </em><em>default=10000</em>) – The maximum number of self-consistent iterations during the initialization.</p></li>
+<li><p><strong>init_maxerr</strong> (<em>float</em><em>, </em><em>optional</em><em>, </em><em>default=1.0E-8</em>) – Convergence criterion for the initialization.</p></li>
+<li><p><strong>width</strong> (<em>array-like</em><em> of </em><em>float</em><em>, </em><em>optional</em><em>, </em><em>default=None</em>) – Specify periodicity for individual us_traj dimensions. Each positive entry will make the
+corresponding feature periodic and use the given value as width. None/zero values will be
+treated as non-periodic.</p></li>
+<li><p><strong>**kwargs</strong> (<em>dict</em><em>, </em><em>optional</em>) – You can use this to pass estimator-specific named parameters to the chosen estimator, which
+are not already coverd by <code class="docutils literal notranslate"><span class="pre">estimate_umbrella_sampling()</span></code>.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>The requested estimator/model object, i.e., WHAM, MBAR, DTRAM or TRAM. If multiple lag times
+are given, a list of objects is returned (one MEMM per lag time).</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>A <a class="reference internal" href="pyemma.thermo.wham.html#pyemma.thermo.models.multi_therm.MultiThermModel" title="pyemma.thermo.models.multi_therm.MultiThermModel"><code class="xref py py-class docutils literal notranslate"><span class="pre">MultiThermModel</span></code></a> or <a class="reference internal" href="pyemma.thermo.tram.html#pyemma.thermo.models.memm.MEMM" title="pyemma.thermo.models.memm.MEMM"><code class="xref py py-class docutils literal notranslate"><span class="pre">MEMM</span></code></a> object or list thereof</p>
+</dd>
+</dl>
+<p class="rubric">Example</p>
+<p>We look at a 1D umbrella sampling simulation with two umbrellas at 1.1 and 1.3 on the reaction
+coordinate with spring constant of 1.0; additionally, we have two unbiased simulations.</p>
+<p>We start with a joint clustering and use TRAM for the estimation:</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">pyemma.coordinates</span><span class="w"> </span><span class="kn">import</span> <span class="n">cluster_regspace</span> <span class="k">as</span> <span class="n">regspace</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">pyemma.thermo</span><span class="w"> </span><span class="kn">import</span> <span class="n">estimate_umbrella_sampling</span> <span class="k">as</span> <span class="n">estimate_us</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">us_centers</span> <span class="o">=</span> <span class="p">[</span><span class="mf">1.1</span><span class="p">,</span> <span class="mf">1.3</span><span class="p">]</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">us_force_constants</span> <span class="o">=</span> <span class="p">[</span><span class="mf">1.0</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">]</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">us_trajs</span> <span class="o">=</span> <span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mf">1.0</span><span class="p">,</span> <span class="mf">1.1</span><span class="p">,</span> <span class="mf">1.2</span><span class="p">,</span> <span class="mf">1.1</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">,</span> <span class="mf">1.1</span><span class="p">])</span><span class="o">.</span><span class="n">reshape</span><span class="p">((</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">)),</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mf">1.3</span><span class="p">,</span> <span class="mf">1.2</span><span class="p">,</span> <span class="mf">1.3</span><span class="p">,</span> <span class="mf">1.4</span><span class="p">,</span> <span class="mf">1.4</span><span class="p">,</span> <span class="mf">1.3</span><span class="p">])</span><span class="o">.</span><span class="n">reshape</span><span class="p">((</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">))]</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">md_trajs</span> <span class="o">=</span> <span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mf">0.9</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">,</span> <span class="mf">1.1</span><span class="p">,</span> <span class="mf">1.2</span><span class="p">,</span> <span class="mf">1.3</span><span class="p">,</span> <span class="mf">1.4</span><span class="p">])</span><span class="o">.</span><span class="n">reshape</span><span class="p">((</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">)),</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mf">1.5</span><span class="p">,</span> <span class="mf">1.4</span><span class="p">,</span> <span class="mf">1.3</span><span class="p">,</span> <span class="mf">1.4</span><span class="p">,</span> <span class="mf">1.4</span><span class="p">,</span> <span class="mf">1.5</span><span class="p">])</span><span class="o">.</span><span class="n">reshape</span><span class="p">((</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">))]</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">cluster</span> <span class="o">=</span> <span class="n">regspace</span><span class="p">(</span><span class="n">data</span><span class="o">=</span><span class="n">us_trajs</span><span class="o">+</span><span class="n">md_trajs</span><span class="p">,</span> <span class="n">max_centers</span><span class="o">=</span><span class="mi">10</span><span class="p">,</span> <span class="n">dmin</span><span class="o">=</span><span class="mf">0.15</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">us_dtrajs</span> <span class="o">=</span> <span class="n">cluster</span><span class="o">.</span><span class="n">dtrajs</span><span class="p">[:</span><span class="mi">2</span><span class="p">]</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">md_dtrajs</span> <span class="o">=</span> <span class="n">cluster</span><span class="o">.</span><span class="n">dtrajs</span><span class="p">[</span><span class="mi">2</span><span class="p">:]</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">centers</span> <span class="o">=</span> <span class="n">cluster</span><span class="o">.</span><span class="n">clustercenters</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">tram</span> <span class="o">=</span> <span class="n">estimate_us</span><span class="p">(</span><span class="n">us_trajs</span><span class="p">,</span> <span class="n">us_dtrajs</span><span class="p">,</span> <span class="n">us_centers</span><span class="p">,</span> <span class="n">us_force_constants</span><span class="p">,</span> <span class="n">md_trajs</span><span class="o">=</span><span class="n">md_trajs</span><span class="p">,</span> <span class="n">md_dtrajs</span><span class="o">=</span><span class="n">md_dtrajs</span><span class="p">,</span> <span class="n">estimator</span><span class="o">=</span><span class="s1">'tram'</span><span class="p">,</span> <span class="n">lag</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">tram</span><span class="o">.</span><span class="n">f</span>
+<span class="go">array([ 0.63...,  1.60...,  1.31...])</span>
+</pre></div>
+</div>
+<p>See <a class="reference internal" href="pyemma.thermo.wham.html#pyemma.thermo.models.multi_therm.MultiThermModel" title="pyemma.thermo.models.multi_therm.MultiThermModel"><code class="xref py py-class docutils literal notranslate"><span class="pre">MultiThermModel</span></code></a>
+or <a class="reference internal" href="pyemma.thermo.tram.html#pyemma.thermo.models.memm.MEMM" title="pyemma.thermo.models.memm.MEMM"><code class="xref py py-class docutils literal notranslate"><span class="pre">MEMM</span></code></a> for a full documentation.</p>
+<dl class="py class">
+<dt class="sig sig-object py" id="pyemma.thermo.models.multi_therm.MultiThermModel">
+<em class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">pyemma.thermo.models.multi_therm.</span></span><span class="sig-name descname"><span class="pre">MultiThermModel</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">args</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#pyemma.thermo.models.multi_therm.MultiThermModel" title="Link to this definition"></a></dt>
+<dd><p>Coupled set of stationary models at multiple thermodynamic states</p>
+<p class="rubric">Methods</p>
+<table class="autosummary longtable docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">expectation</span></code>(a)</p></td>
+<td><p>Equilibrium expectation value of a given observable.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">get_model_params</span></code>([deep])</p></td>
+<td><p>Get parameters for this model.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">load</span></code>(file_name[, model_name])</p></td>
+<td><p>Loads a previously saved PyEMMA object from disk.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="pyemma.thermo.wham.html#pyemma.thermo.models.multi_therm.MultiThermModel.meval" title="pyemma.thermo.models.multi_therm.MultiThermModel.meval"><code class="xref py py-obj docutils literal notranslate"><span class="pre">meval</span></code></a>(f, *args, **kw)</p></td>
+<td><p>Evaluates the given function call for all models Returns the results of the calls in a list</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">save</span></code>(file_name[, model_name, overwrite, ...])</p></td>
+<td><p>saves the current state of this object to given file and name.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="pyemma.thermo.wham.html#pyemma.thermo.models.multi_therm.MultiThermModel.set_model_params" title="pyemma.thermo.models.multi_therm.MultiThermModel.set_model_params"><code class="xref py py-obj docutils literal notranslate"><span class="pre">set_model_params</span></code></a>([models, f_therm, pi, f, label])</p></td>
+<td><p>Call to set all basic model parameters.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">update_model_params</span></code>(**params)</p></td>
+<td><p>Update given model parameter if they are set to specific values</p></td>
+</tr>
+</tbody>
+</table>
+<p class="rubric">Attributes</p>
+<table class="autosummary longtable docutils align-default">
+<tbody>
+</tbody>
+</table>
+<dl class="py method">
+<dt class="sig sig-object py" id="pyemma.thermo.models.multi_therm.MultiThermModel.meval">
+<span class="sig-name descname"><span class="pre">meval</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">f</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">args</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kw</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#pyemma.thermo.models.multi_therm.MultiThermModel.meval" title="Link to this definition"></a></dt>
+<dd><p>Evaluates the given function call for all models
+Returns the results of the calls in a list</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="pyemma.thermo.models.multi_therm.MultiThermModel.set_model_params">
+<span class="sig-name descname"><span class="pre">set_model_params</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">models</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">f_therm</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">pi</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">f</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">label</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'ground</span> <span class="pre">state'</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#pyemma.thermo.models.multi_therm.MultiThermModel.set_model_params" title="Link to this definition"></a></dt>
+<dd><p>Call to set all basic model parameters.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>pi</strong> (<em>ndarray</em><em>(</em><em>n</em><em>)</em>) – Stationary distribution. If not already normalized, pi will be
+scaled to fulfill <span class="math notranslate nohighlight">\(\sum_i \pi_i = 1\)</span>. The free energies f
+will then be computed from pi via <span class="math notranslate nohighlight">\(f_i = - \log(\pi_i)\)</span>.</p></li>
+<li><p><strong>f</strong> (<em>ndarray</em><em>(</em><em>n</em><em>)</em>) – Discrete-state free energies. If normalized_f = True, a constant
+will be added to normalize the stationary distribution. Otherwise
+f is left as given. Then, pi will be computed from f via <span class="math notranslate nohighlight">\(\pi_i = \exp(-f_i)\)</span>
+and, if necessary, scaled to fulfill <span class="math notranslate nohighlight">\(\sum_i \pi_i = 1\)</span>. If
+both (pi and f) are given, f takes precedence over pi.</p></li>
+<li><p><strong>normalize_energy</strong> (<em>bool</em><em>, </em><em>default=True</em>) – If parametrized by free energy f, normalize them such that
+<span class="math notranslate nohighlight">\(\sum_i \pi_i = 1\)</span>, which is achieved by <span class="math notranslate nohighlight">\(\log \sum_i \exp(-f_i) = 0\)</span>.</p></li>
+<li><p><strong>label</strong> (<em>str</em><em>, </em><em>default=None</em>) – Human-readable description for the thermodynamic state of this
+model. May contain a temperature description, such as ‘300 K’ or
+a description of bias energy such as ‘unbiased’ or ‘Umbrella 1’.</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="pyemma.thermo.models.multi_therm.MultiThermModel.unbiased_state">
+<em class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">unbiased_state</span></span><a class="headerlink" href="#pyemma.thermo.models.multi_therm.MultiThermModel.unbiased_state" title="Link to this definition"></a></dt>
+<dd><p>Index of the unbiased thermodynamic state.</p>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="pyemma.thermo.models.memm.MEMM">
+<em class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">pyemma.thermo.models.memm.</span></span><span class="sig-name descname"><span class="pre">MEMM</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">args</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#pyemma.thermo.models.memm.MEMM" title="Link to this definition"></a></dt>
+<dd><p>Coupled set of Markov state models at multiple thermodynamic states</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>models</strong> (<em>list</em><em> of </em><em>Model objects</em>) – List of Model objects, e.g. StationaryModel or MSM objects, at the
+different thermodynamic states. This list may include the ground
+state, such that self.pi = self.models[0].pi holds. An example for
+that is data obtained from parallel tempering or replica-exchange,
+where the lowest simulated temperature is usually identical to the
+thermodynamic ground state. However, the list does not have to
+include the thermodynamic ground state. For example, when obtaining
+data from umbrella sampling, models might be the list of
+stationary models for n umbrellas (biased ensembles), while the
+thermodynamic ground state is the unbiased ensemble. In that
+case, self.pi would be different from any self.models[i].pi</p></li>
+<li><p><strong>f_therm</strong> (<em>ndarray</em><em>(</em><em>k</em><em>)</em>) – free energies at the different thermodynamic states</p></li>
+<li><p><strong>pi</strong> (<em>ndarray</em><em>(</em><em>n</em><em>)</em><em>, </em><em>default=None</em>) – Stationary distribution of the thermodynamic ground state.
+If not already normalized, pi will be scaled to fulfill
+<span class="math notranslate nohighlight">\(\sum_i \pi_i = 1\)</span>. If None, models[0].pi will be used</p></li>
+<li><p><strong>f</strong> (<em>ndarray</em><em>(</em><em>n</em><em>)</em>) – Discrete-state free energies of the thermodynamic ground state.</p></li>
+<li><p><strong>label</strong> (<em>str</em><em>, </em><em>default='ground state'</em>) – Human-readable description for the thermodynamic ground state
+or reference state of this multiensemble. May contain a temperature
+description, such as ‘300 K’ or a description of bias energy such
+as ‘unbiased’.</p></li>
+</ul>
+</dd>
+</dl>
+<p class="rubric">Methods</p>
+<table class="autosummary longtable docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">expectation</span></code>(a)</p></td>
+<td><p>Equilibrium expectation value of a given observable.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">get_model_params</span></code>([deep])</p></td>
+<td><p>Get parameters for this model.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">load</span></code>(file_name[, model_name])</p></td>
+<td><p>Loads a previously saved PyEMMA object from disk.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">meval</span></code>(f, *args, **kw)</p></td>
+<td><p>Evaluates the given function call for all models Returns the results of the calls in a list</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">save</span></code>(file_name[, model_name, overwrite, ...])</p></td>
+<td><p>saves the current state of this object to given file and name.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">set_model_params</span></code>([models, f_therm, pi, f, label])</p></td>
+<td><p>Call to set all basic model parameters.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">update_model_params</span></code>(**params)</p></td>
+<td><p>Update given model parameter if they are set to specific values</p></td>
+</tr>
+</tbody>
+</table>
+<p class="rubric">Attributes</p>
+<table class="autosummary longtable docutils align-default">
+<tbody>
+</tbody>
+</table>
+<dl class="py property">
+<dt class="sig sig-object py" id="pyemma.thermo.models.memm.MEMM.msm">
+<em class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">msm</span></span><a class="headerlink" href="#pyemma.thermo.models.memm.MEMM.msm" title="Link to this definition"></a></dt>
+<dd><p>MSM of the unbiased thermodynamic state; only present when unbiased data available.</p>
+</dd></dl>
+
+</dd></dl>
+
+</dd></dl>
+
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="../../index_thermo.html" class="btn btn-neutral float-left" title="Thermo package (pyemma.thermo)" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="pyemma.thermo.estimate_multi_temperature.html" class="btn btn-neutral float-right" title="pyemma.thermo.estimate_multi_temperature" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2015-2019 CMB-group.
+      <span class="lastupdated">Last updated on Dec 29, 2026.
+      </span></p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

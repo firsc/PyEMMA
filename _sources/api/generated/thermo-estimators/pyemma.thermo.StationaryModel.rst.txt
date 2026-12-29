@@ -1,0 +1,45 @@
+﻿pyemma.thermo.StationaryModel
+=============================
+
+.. currentmodule:: pyemma.thermo
+
+.. autoclass:: StationaryModel
+
+   
+   .. automethod:: __init__
+
+   
+   .. rubric:: Methods
+
+   .. autosummary::
+   
+      ~StationaryModel.__init__
+      ~StationaryModel.expectation
+      ~StationaryModel.get_model_params
+      ~StationaryModel.load
+      ~StationaryModel.save
+      ~StationaryModel.set_model_params
+      ~StationaryModel.update_model_params
+   
+   
+
+   
+   
+   .. rubric:: Attributes
+
+   .. autosummary::
+   
+      ~StationaryModel.active_set
+      ~StationaryModel.f
+      ~StationaryModel.f_full_state
+      ~StationaryModel.free_energies
+      ~StationaryModel.free_energies_full_state
+      ~StationaryModel.label
+      ~StationaryModel.nstates
+      ~StationaryModel.nstates_full
+      ~StationaryModel.pi
+      ~StationaryModel.pi_full_state
+      ~StationaryModel.stationary_distribution
+      ~StationaryModel.stationary_distribution_full_state
+   
+   

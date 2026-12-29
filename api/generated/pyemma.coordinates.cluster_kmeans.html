@@ -1,0 +1,377 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>pyemma.coordinates.cluster_kmeans &mdash; PyEMMA 2.5.12.post1 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=03e43079" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../../_static/custom.css?v=a451b40b" />
+
+  
+    <link rel="shortcut icon" href="../../_static/favicon.ico"/>
+      <script src="../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../_static/documentation_options.js?v=c11fe85a"></script>
+      <script src="../../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script crossorigin="anonymous" integrity="sha256-Ae2Vz/4ePdIu6ZyI/5ZGsYnb+m0JlOmKPjt6XZ9JJkA=" src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
+      <script>window.MathJax = {"tex": {"inlineMath": [["$", "$"], ["\\(", "\\)"]], "processEscapes": true}, "options": {"ignoreHtmlClass": "tex2jax_ignore|mathjax_ignore|document", "processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+      <script defer="defer" src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.5/MathJax.js?config=TeX-AMS-MML_HTMLorMML"></script>
+    <script src="../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="pyemma.coordinates.cluster_mini_batch_kmeans" href="pyemma.coordinates.cluster_mini_batch_kmeans.html" />
+    <link rel="prev" title="pyemma.coordinates.vamp" href="pyemma.coordinates.vamp.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../index.html" class="icon icon-home">
+            PyEMMA
+              <img src="../../_static/emma-logo.png" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+<li class="toctree-l1"><a class="reference internal" href="../../INSTALL.html">Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../Configuration.html">Runtime Configuration</a></li>
+</ul>
+<ul class="current">
+<li class="toctree-l1 current"><a class="reference internal" href="../index.html">Documentation</a><ul class="current">
+<li class="toctree-l2 current"><a class="reference internal" href="../index_coor.html">Coordinates package (pyemma.coordinates)</a><ul class="current">
+<li class="toctree-l3 current"><a class="reference internal" href="../index_coor.html#user-api">User API</a><ul class="current">
+<li class="toctree-l4"><a class="reference internal" href="pyemma.coordinates.featurizer.html">pyemma.coordinates.featurizer</a></li>
+<li class="toctree-l4"><a class="reference internal" href="pyemma.coordinates.load.html">pyemma.coordinates.load</a></li>
+<li class="toctree-l4"><a class="reference internal" href="pyemma.coordinates.source.html">pyemma.coordinates.source</a></li>
+<li class="toctree-l4"><a class="reference internal" href="pyemma.coordinates.combine_sources.html">pyemma.coordinates.combine_sources</a></li>
+<li class="toctree-l4"><a class="reference internal" href="pyemma.coordinates.pipeline.html">pyemma.coordinates.pipeline</a></li>
+<li class="toctree-l4"><a class="reference internal" href="pyemma.coordinates.discretizer.html">pyemma.coordinates.discretizer</a></li>
+<li class="toctree-l4"><a class="reference internal" href="pyemma.coordinates.save_traj.html">pyemma.coordinates.save_traj</a></li>
+<li class="toctree-l4"><a class="reference internal" href="pyemma.coordinates.save_trajs.html">pyemma.coordinates.save_trajs</a></li>
+<li class="toctree-l4"><a class="reference internal" href="pyemma.coordinates.covariance_lagged.html">pyemma.coordinates.covariance_lagged</a></li>
+<li class="toctree-l4"><a class="reference internal" href="pyemma.coordinates.pca.html">pyemma.coordinates.pca</a></li>
+<li class="toctree-l4"><a class="reference internal" href="pyemma.coordinates.tica.html">pyemma.coordinates.tica</a></li>
+<li class="toctree-l4"><a class="reference internal" href="pyemma.coordinates.vamp.html">pyemma.coordinates.vamp</a></li>
+<li class="toctree-l4 current"><a class="current reference internal" href="#">pyemma.coordinates.cluster_kmeans</a></li>
+<li class="toctree-l4"><a class="reference internal" href="pyemma.coordinates.cluster_mini_batch_kmeans.html">pyemma.coordinates.cluster_mini_batch_kmeans</a></li>
+<li class="toctree-l4"><a class="reference internal" href="pyemma.coordinates.cluster_regspace.html">pyemma.coordinates.cluster_regspace</a></li>
+<li class="toctree-l4"><a class="reference internal" href="pyemma.coordinates.cluster_uniform_time.html">pyemma.coordinates.cluster_uniform_time</a></li>
+<li class="toctree-l4"><a class="reference internal" href="pyemma.coordinates.assign_to_centers.html">pyemma.coordinates.assign_to_centers</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../index_coor.html#classes">Classes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../index_coor.html#implementation">Implementation</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../index_msm.html">Markov State Models package (pyemma.msm)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../index_thermo.html">Thermo package (pyemma.thermo)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../index_plots.html">Plotting package</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../index_serialization.html">Model serialization</a></li>
+</ul>
+</li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../tutorial.html">Learn PyEMMA</a></li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../CHANGELOG.html">Changelog</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../DEVELOPMENT.html">Developer’s Guide</a></li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../legal.html">License</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../index.html">PyEMMA</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../index.html">Documentation</a></li>
+          <li class="breadcrumb-item"><a href="../index_coor.html">Coordinates package (pyemma.coordinates)</a></li>
+      <li class="breadcrumb-item active">pyemma.coordinates.cluster_kmeans</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../../_sources/api/generated/pyemma.coordinates.cluster_kmeans.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="pyemma-coordinates-cluster-kmeans">
+<h1>pyemma.coordinates.cluster_kmeans<a class="headerlink" href="#pyemma-coordinates-cluster-kmeans" title="Link to this heading"></a></h1>
+<dl class="py function">
+<dt class="sig sig-object py" id="pyemma.coordinates.cluster_kmeans">
+<span class="sig-prename descclassname"><span class="pre">pyemma.coordinates.</span></span><span class="sig-name descname"><span class="pre">cluster_kmeans</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">data</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">k</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">max_iter</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">10</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">tolerance</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1e-05</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">stride</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">metric</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'euclidean'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">init_strategy</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'kmeans++'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">fixed_seed</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">n_jobs</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">chunksize</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">skip</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">keep_data</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">clustercenters</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#pyemma.coordinates.cluster_kmeans" title="Link to this definition"></a></dt>
+<dd><p>k-means clustering</p>
+<div class="deprecated">
+<p><span class="versionmodified deprecated">Deprecated since version 2.5.11: </span>Use the deeptime
+<a class="reference external" href="https://deeptime-ml.github.io/latest/api/generated/deeptime.clustering.KMeans.html">KMeans</a>
+implementation instead. Will be removed in PyEMMA 3.</p>
+</div>
+<p>If data is given, it performs a k-means clustering and then assigns the
+data using a Voronoi discretization. It returns a <a class="reference internal" href="pyemma.coordinates.clustering.KmeansClustering.html#pyemma.coordinates.clustering.KmeansClustering" title="pyemma.coordinates.clustering.KmeansClustering"><code class="xref py py-class docutils literal notranslate"><span class="pre">KmeansClustering</span></code></a>
+object that can be used to extract the discretized data sequences, or to
+assign other data points to the same partition. If data is not given, an
+empty <a class="reference internal" href="pyemma.coordinates.clustering.KmeansClustering.html#pyemma.coordinates.clustering.KmeansClustering" title="pyemma.coordinates.clustering.KmeansClustering"><code class="xref py py-class docutils literal notranslate"><span class="pre">KmeansClustering</span></code></a>
+will be created that still needs to be parametrized, e.g. in a <a class="reference internal" href="pyemma.coordinates.pipeline.html#pyemma.coordinates.pipeline" title="pyemma.coordinates.pipeline"><code class="xref py py-func docutils literal notranslate"><span class="pre">pipeline()</span></code></a>.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>data</strong> (ndarray (T, d) or list of ndarray (T_i, d) or a reader created by <a class="reference internal" href="pyemma.coordinates.source.html#pyemma.coordinates.source" title="pyemma.coordinates.source"><code class="xref py py-func docutils literal notranslate"><span class="pre">source()</span></code></a>) – input data, if available in memory</p></li>
+<li><p><strong>k</strong> (<em>int</em>) – the number of cluster centers. When not specified (None), min(sqrt(N), 5000) is chosen as default value,
+where N denotes the number of data points</p></li>
+<li><p><strong>max_iter</strong> (<em>int</em>) – maximum number of iterations before stopping. When not specified (None), min(sqrt(N),5000) is chosen
+as default value, where N denotes the number of data points</p></li>
+<li><p><strong>tolerance</strong> (<em>float</em>) – <p>stop iteration when the relative change in the cost function</p>
+<p><span class="math notranslate nohighlight">\(C(S) = \sum_{i=1}^{k} \sum_{\mathbf x \in S_i} \left\| \mathbf x - \boldsymbol\mu_i \right\|^2\)</span></p>
+<p>is smaller than tolerance.</p>
+</p></li>
+<li><p><strong>stride</strong> (<em>int</em><em>, </em><em>optional</em><em>, </em><em>default = 1</em>) – If set to 1, all input data will be used for estimation. Note that this
+could cause this calculation to be very slow for large data sets. Since
+molecular dynamics data is usually correlated at short timescales, it
+is often sufficient to estimate transformations at a longer stride.
+Note that the stride option in the get_output() function of the returned
+object is independent, so you can parametrize at a long stride, and
+still map all frames through the transformer.</p></li>
+<li><p><strong>metric</strong> (<em>str</em>) – metric to use during clustering (‘euclidean’, ‘minRMSD’)</p></li>
+<li><p><strong>init_strategy</strong> (<em>str</em>) – determines if the initial cluster centers are chosen according to the kmeans++-algorithm
+or drawn uniformly distributed from the provided data set</p></li>
+<li><p><strong>fixed_seed</strong> (<em>bool</em><em> or </em><em>(</em><em>positive</em><em>) </em><em>integer</em>) – if set to true, the random seed gets fixed resulting in deterministic behavior; default is false.
+If an integer &gt;= 0 is given, use this to initialize the random generator.</p></li>
+<li><p><strong>n_jobs</strong> (<em>int</em><em> or </em><em>None</em><em>, </em><em>default None</em>) – Number of threads to use during assignment of the data.
+If None, all available CPUs will be used.</p></li>
+<li><p><strong>chunksize</strong> (<em>int</em><em>, </em><em>default=None</em>) – Number of data frames to process at once. Choose a higher value here,
+to optimize thread usage and gain processing speed. If None is passed,
+use the default value of the underlying reader/data source. Choose zero to
+disable chunking at all.</p></li>
+<li><p><strong>skip</strong> (<em>int</em><em>, </em><em>default=0</em>) – skip the first initial n frames per trajectory.</p></li>
+<li><p><strong>keep_data</strong> (<em>boolean</em><em>, </em><em>default=False</em>) – if you intend to quickly resume a non-converged kmeans iteration, set this to True.
+Otherwise the linear memory array will have to be re-created. Note that the data will also be deleted,
+if and only if the estimation converged within the given tolerance parameter.</p></li>
+<li><p><strong>clustercenters</strong> (<em>ndarray</em><em> (</em><em>k</em><em>, </em><em>dim</em><em>)</em><em>, </em><em>default=None</em>) – if passed, the init_strategy is ignored and these centers will be iterated.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>kmeans</strong> – Object for kmeans clustering.
+It holds discrete trajectories and cluster center information.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>a <a class="reference internal" href="pyemma.coordinates.clustering.KmeansClustering.html#pyemma.coordinates.clustering.KmeansClustering" title="pyemma.coordinates.clustering.KmeansClustering"><code class="xref py py-class docutils literal notranslate"><span class="pre">KmeansClustering</span></code></a> clustering object</p>
+</dd>
+</dl>
+<p class="rubric">Examples</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">pyemma.util.contexts</span><span class="w"> </span><span class="kn">import</span> <span class="n">settings</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">pyemma.coordinates</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">coor</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">traj_data</span> <span class="o">=</span> <span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">random</span><span class="p">((</span><span class="mi">100</span><span class="p">,</span> <span class="mi">3</span><span class="p">)),</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">random</span><span class="p">((</span><span class="mi">100</span><span class="p">,</span><span class="mi">3</span><span class="p">))]</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="k">with</span> <span class="n">settings</span><span class="p">(</span><span class="n">show_progress_bars</span><span class="o">=</span><span class="kc">False</span><span class="p">):</span>
+<span class="gp">... </span>    <span class="n">cluster_obj</span> <span class="o">=</span> <span class="n">coor</span><span class="o">.</span><span class="n">cluster_kmeans</span><span class="p">(</span><span class="n">traj_data</span><span class="p">,</span> <span class="n">k</span><span class="o">=</span><span class="mi">20</span><span class="p">,</span> <span class="n">stride</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+<span class="gp">... </span>    <span class="n">cluster_obj</span><span class="o">.</span><span class="n">get_output</span><span class="p">()</span>
+<span class="go">[array([...</span>
+</pre></div>
+</div>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><strong>Theoretical background</strong>: <a class="reference external" href="http://en.wikipedia.org/wiki/K-means_clustering">Wiki page</a></p>
+</div>
+<dl class="py class">
+<dt class="sig sig-object py" id="pyemma.coordinates.clustering.kmeans.KmeansClustering">
+<em class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">pyemma.coordinates.clustering.kmeans.</span></span><span class="sig-name descname"><span class="pre">KmeansClustering</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">args</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#pyemma.coordinates.clustering.kmeans.KmeansClustering" title="Link to this definition"></a></dt>
+<dd><p class="rubric">Methods</p>
+<table class="autosummary longtable docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">assign</span></code>([X, stride])</p></td>
+<td><p>Assigns the given trajectory or list of trajectories to cluster centers by using the discretization defined by this clustering method (usually a Voronoi tesselation).</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#pyemma.coordinates.clustering.kmeans.KmeansClustering.describe" title="pyemma.coordinates.clustering.kmeans.KmeansClustering.describe"><code class="xref py py-obj docutils literal notranslate"><span class="pre">describe</span></code></a>()</p></td>
+<td><p>Get a descriptive string representation of this class.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">dimension</span></code>()</p></td>
+<td><p>output dimension of clustering algorithm (always 1).</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">estimate</span></code>(X, **kwargs)</p></td>
+<td><p>Estimates the model given the data X</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">fit</span></code>(X[, y])</p></td>
+<td><p>Estimates parameters - for compatibility with sklearn.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">fit_predict</span></code>(X[, y])</p></td>
+<td><p>Performs clustering on X and returns cluster labels.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">fit_transform</span></code>(X[, y])</p></td>
+<td><p>Fit to data, then transform it.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">get_model_params</span></code>([deep])</p></td>
+<td><p>Get parameters for this model.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">get_output</span></code>([dimensions, stride, skip, chunk])</p></td>
+<td><p>Maps all input data of this transformer and returns it as an array or list of arrays</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">get_params</span></code>([deep])</p></td>
+<td><p>Get parameters for this estimator.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">iterator</span></code>([stride, lag, chunk, ...])</p></td>
+<td><p>creates an iterator to stream over the (transformed) data.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">load</span></code>(file_name[, model_name])</p></td>
+<td><p>Loads a previously saved PyEMMA object from disk.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">n_chunks</span></code>(chunksize[, stride, skip])</p></td>
+<td><p>how many chunks an iterator of this sourcde will output, starting (eg.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">n_frames_total</span></code>([stride, skip])</p></td>
+<td><p>Returns total number of frames.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">number_of_trajectories</span></code>([stride])</p></td>
+<td><p>Returns the number of trajectories.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">output_type</span></code>()</p></td>
+<td><p>By default transformers return single precision floats.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">sample_indexes_by_cluster</span></code>(clusters, nsample)</p></td>
+<td><p>Samples trajectory/time indexes according to the given sequence of states.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">save</span></code>(file_name[, model_name, overwrite, ...])</p></td>
+<td><p>saves the current state of this object to given file and name.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">save_dtrajs</span></code>([trajfiles, prefix, output_dir, ...])</p></td>
+<td><p>saves calculated discrete trajectories.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">set_model_params</span></code>(clustercenters)</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">set_params</span></code>(**params)</p></td>
+<td><p>Set the parameters of this estimator.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">trajectory_length</span></code>(itraj[, stride, skip])</p></td>
+<td><p>Returns the length of trajectory of the requested index.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">trajectory_lengths</span></code>([stride, skip])</p></td>
+<td><p>Returns the length of each trajectory.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">transform</span></code>(X)</p></td>
+<td><p>Maps the input data through the transformer to correspondingly shaped output data array/list.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">update_model_params</span></code>(**params)</p></td>
+<td><p>Update given model parameter if they are set to specific values</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">write_to_csv</span></code>([filename, extension, ...])</p></td>
+<td><p>write all data to csv with numpy.savetxt</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">write_to_hdf5</span></code>(filename[, group, ...])</p></td>
+<td><p>writes all data of this Iterable to a given HDF5 file.</p></td>
+</tr>
+</tbody>
+</table>
+<p class="rubric">Attributes</p>
+<table class="autosummary longtable docutils align-default">
+<tbody>
+</tbody>
+</table>
+<dl class="py property">
+<dt class="sig sig-object py" id="pyemma.coordinates.clustering.kmeans.KmeansClustering.converged">
+<em class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">converged</span></span><a class="headerlink" href="#pyemma.coordinates.clustering.kmeans.KmeansClustering.converged" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="pyemma.coordinates.clustering.kmeans.KmeansClustering.describe">
+<span class="sig-name descname"><span class="pre">describe</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#pyemma.coordinates.clustering.kmeans.KmeansClustering.describe" title="Link to this definition"></a></dt>
+<dd><p>Get a descriptive string representation of this class.</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="pyemma.coordinates.clustering.kmeans.KmeansClustering.fixed_seed">
+<em class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">fixed_seed</span></span><a class="headerlink" href="#pyemma.coordinates.clustering.kmeans.KmeansClustering.fixed_seed" title="Link to this definition"></a></dt>
+<dd><p>seed for random choice of initial cluster centers. Fix this to get reproducible results.</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="pyemma.coordinates.clustering.kmeans.KmeansClustering.init_strategy">
+<em class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">init_strategy</span></span><a class="headerlink" href="#pyemma.coordinates.clustering.kmeans.KmeansClustering.init_strategy" title="Link to this definition"></a></dt>
+<dd><p>Strategy to get an initial guess for the centers.</p>
+</dd></dl>
+
+</dd></dl>
+
+<p class="rubric">References</p>
+<p>The k-means algorithms was invented in <a class="footnote-reference brackets" href="#id3" id="id1" role="doc-noteref"><span class="fn-bracket">[</span>1<span class="fn-bracket">]</span></a>. The term k-means was
+first used in <a class="footnote-reference brackets" href="#id4" id="id2" role="doc-noteref"><span class="fn-bracket">[</span>2<span class="fn-bracket">]</span></a>.</p>
+<aside class="footnote-list brackets">
+<aside class="footnote brackets" id="id3" role="doc-footnote">
+<span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id1">1</a><span class="fn-bracket">]</span></span>
+<p>Steinhaus, H. (1957).
+Sur la division des corps materiels en parties.
+Bull. Acad. Polon. Sci. (in French) 4, 801-804.</p>
+</aside>
+<aside class="footnote brackets" id="id4" role="doc-footnote">
+<span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id2">2</a><span class="fn-bracket">]</span></span>
+<p>MacQueen, J. B. (1967).
+Some Methods for classification and Analysis of Multivariate Observations.
+Proceedings of 5th Berkeley Symposium on Mathematical Statistics and
+Probability 1. University of California Press. pp. 281-297</p>
+</aside>
+</aside>
+</dd></dl>
+
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="pyemma.coordinates.vamp.html" class="btn btn-neutral float-left" title="pyemma.coordinates.vamp" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="pyemma.coordinates.cluster_mini_batch_kmeans.html" class="btn btn-neutral float-right" title="pyemma.coordinates.cluster_mini_batch_kmeans" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2015-2019 CMB-group.
+      <span class="lastupdated">Last updated on Dec 29, 2026.
+      </span></p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

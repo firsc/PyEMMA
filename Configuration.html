@@ -1,0 +1,436 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="./">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Runtime Configuration &mdash; PyEMMA 2.5.12.post1 documentation</title>
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=03e43079" />
+      <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="_static/custom.css?v=a451b40b" />
+
+  
+    <link rel="shortcut icon" href="_static/favicon.ico"/>
+      <script src="_static/jquery.js?v=5d32c60e"></script>
+      <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="_static/documentation_options.js?v=c11fe85a"></script>
+      <script src="_static/doctools.js?v=9bcbadda"></script>
+      <script src="_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script crossorigin="anonymous" integrity="sha256-Ae2Vz/4ePdIu6ZyI/5ZGsYnb+m0JlOmKPjt6XZ9JJkA=" src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
+    <script src="_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="next" title="Documentation" href="api/index.html" />
+    <link rel="prev" title="Installation" href="INSTALL.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="index.html" class="icon icon-home">
+            PyEMMA
+              <img src="_static/emma-logo.png" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="INSTALL.html">Installation</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">Runtime Configuration</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#examples">Examples</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#change-values">Change values</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#store-your-changes-create-a-configuration-directory">Store your changes / Create a configuration directory</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#default-configuration-file">Default configuration file</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#configuration-files">Configuration files</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#load-a-configuration-file">Load a configuration file</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#configuration-values">Configuration values</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#pyemma.util._config.Config"><code class="docutils literal notranslate"><span class="pre">Config</span></code></a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#pyemma.util._config.Config.DEFAULT_CONFIG_DIR"><code class="docutils literal notranslate"><span class="pre">Config.DEFAULT_CONFIG_DIR</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#pyemma.util._config.Config.DEFAULT_CONFIG_FILE_NAME"><code class="docutils literal notranslate"><span class="pre">Config.DEFAULT_CONFIG_FILE_NAME</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#pyemma.util._config.Config.DEFAULT_LOGGING_FILE_NAME"><code class="docutils literal notranslate"><span class="pre">Config.DEFAULT_LOGGING_FILE_NAME</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#pyemma.util._config.Config.cfg_dir"><code class="docutils literal notranslate"><span class="pre">Config.cfg_dir</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#pyemma.util._config.Config.check_version"><code class="docutils literal notranslate"><span class="pre">Config.check_version</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#pyemma.util._config.Config.coordinates_check_output"><code class="docutils literal notranslate"><span class="pre">Config.coordinates_check_output</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#pyemma.util._config.Config.default_chunksize"><code class="docutils literal notranslate"><span class="pre">Config.default_chunksize</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#pyemma.util._config.Config.default_config_file"><code class="docutils literal notranslate"><span class="pre">Config.default_config_file</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#pyemma.util._config.Config.default_logging_file"><code class="docutils literal notranslate"><span class="pre">Config.default_logging_file</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#pyemma.util._config.Config.keys"><code class="docutils literal notranslate"><span class="pre">Config.keys()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#pyemma.util._config.Config.load"><code class="docutils literal notranslate"><span class="pre">Config.load()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#pyemma.util._config.Config.logging_config"><code class="docutils literal notranslate"><span class="pre">Config.logging_config</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#pyemma.util._config.Config.mute"><code class="docutils literal notranslate"><span class="pre">Config.mute</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#pyemma.util._config.Config.save"><code class="docutils literal notranslate"><span class="pre">Config.save()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#pyemma.util._config.Config.show_config_notification"><code class="docutils literal notranslate"><span class="pre">Config.show_config_notification</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#pyemma.util._config.Config.show_progress_bars"><code class="docutils literal notranslate"><span class="pre">Config.show_progress_bars</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#pyemma.util._config.Config.traj_info_max_entries"><code class="docutils literal notranslate"><span class="pre">Config.traj_info_max_entries</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#pyemma.util._config.Config.traj_info_max_size"><code class="docutils literal notranslate"><span class="pre">Config.traj_info_max_size</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#pyemma.util._config.Config.use_trajectory_lengths_cache"><code class="docutils literal notranslate"><span class="pre">Config.use_trajectory_lengths_cache</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#pyemma.util._config.Config.used_filenames"><code class="docutils literal notranslate"><span class="pre">Config.used_filenames</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#parallel-setup">Parallel setup</a></li>
+</ul>
+</li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="api/index.html">Documentation</a></li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="tutorial.html">Learn PyEMMA</a></li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="CHANGELOG.html">Changelog</a></li>
+<li class="toctree-l1"><a class="reference internal" href="DEVELOPMENT.html">Developer’s Guide</a></li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="legal.html">License</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="index.html">PyEMMA</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">Runtime Configuration</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="_sources/Configuration.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="runtime-configuration">
+<h1>Runtime Configuration<a class="headerlink" href="#runtime-configuration" title="Link to this heading"></a></h1>
+<p>You can change some runtime behaviour of PyEMMA by setting a configuration
+value in PyEMMAs config module. These can be persisted to hard disk to be
+permanent on every import of the package.</p>
+<section id="examples">
+<h2>Examples<a class="headerlink" href="#examples" title="Link to this heading"></a></h2>
+<section id="change-values">
+<h3>Change values<a class="headerlink" href="#change-values" title="Link to this heading"></a></h3>
+<p>To access the config at runtime eg. if progress bars should be shown:</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">pyemma</span><span class="w"> </span><span class="kn">import</span> <span class="n">config</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">config</span><span class="o">.</span><span class="n">show_progress_bars</span><span class="p">)</span>
+<span class="go">True</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">config</span><span class="o">.</span><span class="n">show_progress_bars</span> <span class="o">=</span> <span class="kc">False</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">config</span><span class="o">.</span><span class="n">show_progress_bars</span><span class="p">)</span>
+<span class="go">False</span>
+</pre></div>
+</div>
+</section>
+<section id="store-your-changes-create-a-configuration-directory">
+<h3>Store your changes / Create a configuration directory<a class="headerlink" href="#store-your-changes-create-a-configuration-directory" title="Link to this heading"></a></h3>
+<p>To create an editable configuration file, use the <code class="xref py py-func docutils literal notranslate"><span class="pre">pyemma.config.save()</span></code> method:</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">pyemma</span><span class="w"> </span><span class="kn">import</span> <span class="n">config</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">config</span><span class="o">.</span><span class="n">save</span><span class="p">(</span><span class="s1">'/tmp/pyemma_current.cfg'</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>This will store the current runtime configuration values in the given file.
+Note that these settings will not be used on the next start of PyEMMA, because
+you first need to tell us, where you have stored this file. To do so, please
+set the environment variable <strong>“PYEMMA_CFG_DIR”</strong> to the directory, where you have
+stored the config file.</p>
+<ul class="simple">
+<li><p>For Linux/OSX this thread <a class="reference external" href="https://unix.stackexchange.com/questions/117467/how-to-permanently-set-environmental-variables">thread</a>
+may be helpful.</p></li>
+<li><p>For Windows have a look at
+<a class="reference external" href="https://stackoverflow.com/questions/17312348/how-do-i-set-windows-environment-variables-permanently">this</a>.</p></li>
+</ul>
+<p>For details have a look at the brief documentation:
+<a class="reference external" href="https://docs.python.org/2/howto/logging.html">https://docs.python.org/2/howto/logging.html</a></p>
+</section>
+<section id="default-configuration-file">
+<h3>Default configuration file<a class="headerlink" href="#default-configuration-file" title="Link to this heading"></a></h3>
+<p>Default settings are stored in a provided pyemma.cfg file, which is included in
+the Python package:</p>
+</section>
+<section id="configuration-files">
+<h3>Configuration files<a class="headerlink" href="#configuration-files" title="Link to this heading"></a></h3>
+<p>To configure the runtime behavior such as the logging system or other parameters,
+the configuration module reads several config files to build
+its final set of settings. It searches for the file ‘pyemma.cfg’ in several
+locations with different priorities:</p>
+<ol class="arabic simple">
+<li><p>$CWD/pyemma.cfg</p></li>
+<li><p>$HOME/.pyemma/pyemma.cfg</p></li>
+<li><p>~/pyemma.cfg</p></li>
+<li><p>$PYTHONPATH/pyemma/pyemma.cfg (always taken as default configuration file)</p></li>
+</ol>
+<p>Note that you can also override the location of the configuration directory by
+setting an environment variable named <strong>“PYEMMA_CFG_DIR”</strong> to a writeable path to
+override the location of the config files.</p>
+<p>The default values are stored in latter file to ensure these values are always
+defined.</p>
+<p>If no configuration file could be found, the defaults from the shipped package
+will apply.</p>
+</section>
+<section id="load-a-configuration-file">
+<h3>Load a configuration file<a class="headerlink" href="#load-a-configuration-file" title="Link to this heading"></a></h3>
+<p>In order to load a pre-saved configuration file, use the <code class="xref py py-func docutils literal notranslate"><span class="pre">load()</span></code> method:</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">pyemma</span><span class="w"> </span><span class="kn">import</span> <span class="n">config</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">config</span><span class="o">.</span><span class="n">load</span><span class="p">(</span><span class="s1">'pyemma_silent.cfg'</span><span class="p">)</span>
+</pre></div>
+</div>
+</section>
+</section>
+<section id="configuration-values">
+<h2>Configuration values<a class="headerlink" href="#configuration-values" title="Link to this heading"></a></h2>
+<dl class="py class">
+<dt class="sig sig-object py" id="pyemma.util._config.Config">
+<em class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">pyemma.util._config.</span></span><span class="sig-name descname"><span class="pre">Config</span></span><a class="headerlink" href="#pyemma.util._config.Config" title="Link to this definition"></a></dt>
+<dd><p class="rubric">Methods</p>
+<table class="autosummary longtable docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="#pyemma.util._config.Config.keys" title="pyemma.util._config.Config.keys"><code class="xref py py-obj docutils literal notranslate"><span class="pre">keys</span></code></a>()</p></td>
+<td><p>valid configuration keys</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#pyemma.util._config.Config.load" title="pyemma.util._config.Config.load"><code class="xref py py-obj docutils literal notranslate"><span class="pre">load</span></code></a>([filename])</p></td>
+<td><p>load runtime configuration from given filename.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#pyemma.util._config.Config.save" title="pyemma.util._config.Config.save"><code class="xref py py-obj docutils literal notranslate"><span class="pre">save</span></code></a>([filename])</p></td>
+<td><p>Saves the runtime configuration to disk.</p></td>
+</tr>
+</tbody>
+</table>
+<p class="rubric">Attributes</p>
+<table class="autosummary longtable docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="#pyemma.util._config.Config.DEFAULT_CONFIG_DIR" title="pyemma.util._config.Config.DEFAULT_CONFIG_DIR"><code class="xref py py-obj docutils literal notranslate"><span class="pre">DEFAULT_CONFIG_DIR</span></code></a></p></td>
+<td><p>Default configuration directory, <code class="docutils literal notranslate"><span class="pre">~/.pyemma</span></code>.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#pyemma.util._config.Config.DEFAULT_CONFIG_FILE_NAME" title="pyemma.util._config.Config.DEFAULT_CONFIG_FILE_NAME"><code class="xref py py-obj docutils literal notranslate"><span class="pre">DEFAULT_CONFIG_FILE_NAME</span></code></a></p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#pyemma.util._config.Config.DEFAULT_LOGGING_FILE_NAME" title="pyemma.util._config.Config.DEFAULT_LOGGING_FILE_NAME"><code class="xref py py-obj docutils literal notranslate"><span class="pre">DEFAULT_LOGGING_FILE_NAME</span></code></a></p></td>
+<td><p></p></td>
+</tr>
+</tbody>
+</table>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="pyemma.util._config.Config.DEFAULT_CONFIG_DIR">
+<span class="sig-name descname"><span class="pre">DEFAULT_CONFIG_DIR</span></span><a class="headerlink" href="#pyemma.util._config.Config.DEFAULT_CONFIG_DIR" title="Link to this definition"></a></dt>
+<dd><p>Default configuration directory, <code class="docutils literal notranslate"><span class="pre">~/.pyemma</span></code>.</p>
+<dl class="field-list simple">
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="pyemma.util._config.Config.DEFAULT_CONFIG_FILE_NAME">
+<span class="sig-name descname"><span class="pre">DEFAULT_CONFIG_FILE_NAME</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'pyemma.cfg'</span></em><a class="headerlink" href="#pyemma.util._config.Config.DEFAULT_CONFIG_FILE_NAME" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="pyemma.util._config.Config.DEFAULT_LOGGING_FILE_NAME">
+<span class="sig-name descname"><span class="pre">DEFAULT_LOGGING_FILE_NAME</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'logging.yml'</span></em><a class="headerlink" href="#pyemma.util._config.Config.DEFAULT_LOGGING_FILE_NAME" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="pyemma.util._config.Config.cfg_dir">
+<em class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">cfg_dir</span></span><a class="headerlink" href="#pyemma.util._config.Config.cfg_dir" title="Link to this definition"></a></dt>
+<dd><p>PyEMMAs configuration directory (eg. ~/.pyemma)</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="pyemma.util._config.Config.check_version">
+<em class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">check_version</span></span><a class="headerlink" href="#pyemma.util._config.Config.check_version" title="Link to this definition"></a></dt>
+<dd><p>Check for the latest release online.</p>
+<p>Disable this if you have privacy concerns.
+We currently collect:</p>
+<blockquote>
+<div><ul class="simple">
+<li><p>Python version</p></li>
+<li><p>PyEMMA version</p></li>
+<li><p>operating system</p></li>
+<li><p>MAC address</p></li>
+</ul>
+</div></blockquote>
+<p>See <a class="reference internal" href="legal.html"><span class="doc">License</span></a> for further information.</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="pyemma.util._config.Config.coordinates_check_output">
+<em class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">coordinates_check_output</span></span><a class="headerlink" href="#pyemma.util._config.Config.coordinates_check_output" title="Link to this definition"></a></dt>
+<dd><p>Enabling this option will check for invalid output (NaN, Inf) in pyemma.coordinates.</p>
+<p class="rubric">Notes</p>
+<p>This setting is on by default by PyEMMA version 2.5.5</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="pyemma.util._config.Config.default_chunksize">
+<em class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">default_chunksize</span></span><a class="headerlink" href="#pyemma.util._config.Config.default_chunksize" title="Link to this definition"></a></dt>
+<dd><p>default chunksize to use for coordinate transformations, only intergers with suffix [k,m,g]</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="pyemma.util._config.Config.default_config_file">
+<em class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">default_config_file</span></span><a class="headerlink" href="#pyemma.util._config.Config.default_config_file" title="Link to this definition"></a></dt>
+<dd><p>default config file living in PyEMMA package</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="pyemma.util._config.Config.default_logging_file">
+<em class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">default_logging_file</span></span><a class="headerlink" href="#pyemma.util._config.Config.default_logging_file" title="Link to this definition"></a></dt>
+<dd><p>default logging configuration</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="pyemma.util._config.Config.keys">
+<span class="sig-name descname"><span class="pre">keys</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#pyemma.util._config.Config.keys" title="Link to this definition"></a></dt>
+<dd><p>valid configuration keys</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="pyemma.util._config.Config.load">
+<span class="sig-name descname"><span class="pre">load</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">filename</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#pyemma.util._config.Config.load" title="Link to this definition"></a></dt>
+<dd><p>load runtime configuration from given filename.
+If filename is None try to read from default file from
+default location.</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="pyemma.util._config.Config.logging_config">
+<em class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">logging_config</span></span><a class="headerlink" href="#pyemma.util._config.Config.logging_config" title="Link to this definition"></a></dt>
+<dd><p>currently used logging configuration file. Can not be changed during runtime.</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="pyemma.util._config.Config.mute">
+<em class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">mute</span></span><a class="headerlink" href="#pyemma.util._config.Config.mute" title="Link to this definition"></a></dt>
+<dd><p>Switch this to True, to tell PyEMMA not to use progress bars and logging to console.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="pyemma.util._config.Config.save">
+<span class="sig-name descname"><span class="pre">save</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">filename</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#pyemma.util._config.Config.save" title="Link to this definition"></a></dt>
+<dd><p>Saves the runtime configuration to disk.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>filename</strong> (<em>str</em><em> or </em><em>None</em><em>, </em><em>default=None</em>) – writeable path to configuration filename.
+If None, use default location and filename.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="pyemma.util._config.Config.show_config_notification">
+<em class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">show_config_notification</span></span><a class="headerlink" href="#pyemma.util._config.Config.show_config_notification" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="pyemma.util._config.Config.show_progress_bars">
+<em class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">show_progress_bars</span></span><a class="headerlink" href="#pyemma.util._config.Config.show_progress_bars" title="Link to this definition"></a></dt>
+<dd><p>Show progress bars for heavy computations?</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="pyemma.util._config.Config.traj_info_max_entries">
+<em class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">traj_info_max_entries</span></span><a class="headerlink" href="#pyemma.util._config.Config.traj_info_max_entries" title="Link to this definition"></a></dt>
+<dd><p>How many entries (files) the trajectory info cache can hold.
+The cache will forget the least recently used entries when this limit is hit.</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="pyemma.util._config.Config.traj_info_max_size">
+<em class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">traj_info_max_size</span></span><a class="headerlink" href="#pyemma.util._config.Config.traj_info_max_size" title="Link to this definition"></a></dt>
+<dd><p>Maximum trajectory info cache size in bytes.
+The cache will forget the least recently used entries when this limit is hit.</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="pyemma.util._config.Config.use_trajectory_lengths_cache">
+<em class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">use_trajectory_lengths_cache</span></span><a class="headerlink" href="#pyemma.util._config.Config.use_trajectory_lengths_cache" title="Link to this definition"></a></dt>
+<dd><p>Shall the trajectory info cache be used to remember attributes of trajectory files.</p>
+<p>It is strongly recommended to use the cache especially for XTC files, because this will speed up
+reader creation a lot.</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="pyemma.util._config.Config.used_filenames">
+<em class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">used_filenames</span></span><a class="headerlink" href="#pyemma.util._config.Config.used_filenames" title="Link to this definition"></a></dt>
+<dd><p>these filenames have been red to obtain basic configuration values.</p>
+</dd></dl>
+
+</dd></dl>
+
+</section>
+<section id="parallel-setup">
+<h2>Parallel setup<a class="headerlink" href="#parallel-setup" title="Link to this heading"></a></h2>
+<p>Some algorithms of PyEMMA use parallel computing. On one hand there is parallelisation due to
+NumPy, which can use several threads to speed up raw NumPy computations. On the other hand PyEMMA itself
+can start several threads and or sub-processes (eg. in clustering, MSM timescales computation etc.).</p>
+<p>To limit the amount of threads/processes started by PyEMMA you can set the environment variable <strong>PYEMMA_NJOBS</strong>
+to an integer value. This setting can also be overridden by the <strong>n_jobs</strong> property of the supported estimator.</p>
+<p>To set the number of threads utilized by NumPy you can set the environment variable <strong>OMP_NUM_THREADS</strong>
+to an integer value as well.</p>
+<p>Note that this number will be multiplied by the setting for <strong>PYEMMA_NJOBS</strong>, if the the algorithm uses
+multiple processes, as each process will use the same amount of OMP threads.</p>
+<p>Setting these values too high, will lead to bad performance due to the overhead of maintaining multiple threads
+and or processes.</p>
+<p>By default <em class="xref py py-obj">PYEMMA_NJOBS</em> will be chosen automatically to suit your hardware setup, but in shared environments
+this can be sub-optimal.</p>
+<p>For the popular SLURM cluster scheduler, we also respect the value of the environment variable <strong>SLURM_CPUS_ON_NODE</strong> and give it a high preference, if
+<em class="xref py py-obj">PYEMMA_NJOBS</em> is also set. So if you have chosen the number of CPUs for your cluster job, PyEMMA would then
+automatically use the same amount of threads.</p>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="INSTALL.html" class="btn btn-neutral float-left" title="Installation" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="api/index.html" class="btn btn-neutral float-right" title="Documentation" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2015-2019 CMB-group.
+      <span class="lastupdated">Last updated on Dec 29, 2026.
+      </span></p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

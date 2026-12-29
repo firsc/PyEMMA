@@ -1,0 +1,24 @@
+﻿pyemma.plots.NetworkPlot
+========================
+
+.. currentmodule:: pyemma.plots
+
+.. autoclass:: NetworkPlot
+
+   
+   .. automethod:: __init__
+
+   
+   .. rubric:: Methods
+
+   .. autosummary::
+   
+      ~NetworkPlot.__init__
+      ~NetworkPlot.layout_automatic
+      ~NetworkPlot.plot_network
+   
+   
+
+   
+   
+   

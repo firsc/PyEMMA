@@ -1,0 +1,58 @@
+﻿pyemma.coordinates.data.FragmentedTrajectoryReader
+==================================================
+
+.. currentmodule:: pyemma.coordinates.data
+
+.. autoclass:: FragmentedTrajectoryReader
+
+   
+   .. automethod:: __init__
+
+   
+   .. rubric:: Methods
+
+   .. autosummary::
+   
+      ~FragmentedTrajectoryReader.__init__
+      ~FragmentedTrajectoryReader.describe
+      ~FragmentedTrajectoryReader.dimension
+      ~FragmentedTrajectoryReader.get_output
+      ~FragmentedTrajectoryReader.iterator
+      ~FragmentedTrajectoryReader.load
+      ~FragmentedTrajectoryReader.n_chunks
+      ~FragmentedTrajectoryReader.n_frames_total
+      ~FragmentedTrajectoryReader.number_of_trajectories
+      ~FragmentedTrajectoryReader.output_type
+      ~FragmentedTrajectoryReader.reader_by_filename
+      ~FragmentedTrajectoryReader.save
+      ~FragmentedTrajectoryReader.trajectory_length
+      ~FragmentedTrajectoryReader.trajectory_lengths
+      ~FragmentedTrajectoryReader.write_to_csv
+      ~FragmentedTrajectoryReader.write_to_hdf5
+   
+   
+
+   
+   
+   .. rubric:: Attributes
+
+   .. autosummary::
+   
+      ~FragmentedTrajectoryReader.chunksize
+      ~FragmentedTrajectoryReader.data_producer
+      ~FragmentedTrajectoryReader.default_chunksize
+      ~FragmentedTrajectoryReader.filenames
+      ~FragmentedTrajectoryReader.filenames_flat
+      ~FragmentedTrajectoryReader.in_memory
+      ~FragmentedTrajectoryReader.is_random_accessible
+      ~FragmentedTrajectoryReader.is_reader
+      ~FragmentedTrajectoryReader.logger
+      ~FragmentedTrajectoryReader.name
+      ~FragmentedTrajectoryReader.ndim
+      ~FragmentedTrajectoryReader.ntraj
+      ~FragmentedTrajectoryReader.ra_itraj_cuboid
+      ~FragmentedTrajectoryReader.ra_itraj_jagged
+      ~FragmentedTrajectoryReader.ra_itraj_linear
+      ~FragmentedTrajectoryReader.ra_linear
+   
+   

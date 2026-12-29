@@ -1,0 +1,230 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>pyemma.msm.PCCA &mdash; PyEMMA 2.5.12.post1 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=03e43079" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../../_static/custom.css?v=a451b40b" />
+
+  
+    <link rel="shortcut icon" href="../../_static/favicon.ico"/>
+      <script src="../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../_static/documentation_options.js?v=c11fe85a"></script>
+      <script src="../../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script crossorigin="anonymous" integrity="sha256-Ae2Vz/4ePdIu6ZyI/5ZGsYnb+m0JlOmKPjt6XZ9JJkA=" src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
+    <script src="../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="Thermo package (pyemma.thermo)" href="../index_thermo.html" />
+    <link rel="prev" title="pyemma.msm.ReactiveFlux" href="pyemma.msm.ReactiveFlux.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../index.html" class="icon icon-home">
+            PyEMMA
+              <img src="../../_static/emma-logo.png" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+<li class="toctree-l1"><a class="reference internal" href="../../INSTALL.html">Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../Configuration.html">Runtime Configuration</a></li>
+</ul>
+<ul class="current">
+<li class="toctree-l1 current"><a class="reference internal" href="../index.html">Documentation</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="../index_coor.html">Coordinates package (pyemma.coordinates)</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="../index_msm.html">Markov State Models package (pyemma.msm)</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="../index_msm.html#user-functions">User Functions</a></li>
+<li class="toctree-l3 current"><a class="reference internal" href="../index_msm.html#msm-classes">MSM classes</a><ul class="current">
+<li class="toctree-l4"><a class="reference internal" href="pyemma.msm.ImpliedTimescales.html">pyemma.msm.ImpliedTimescales</a></li>
+<li class="toctree-l4"><a class="reference internal" href="pyemma.msm.ChapmanKolmogorovValidator.html">pyemma.msm.ChapmanKolmogorovValidator</a></li>
+<li class="toctree-l4"><a class="reference internal" href="pyemma.msm.MaximumLikelihoodMSM.html">pyemma.msm.MaximumLikelihoodMSM</a></li>
+<li class="toctree-l4"><a class="reference internal" href="pyemma.msm.BayesianMSM.html">pyemma.msm.BayesianMSM</a></li>
+<li class="toctree-l4"><a class="reference internal" href="pyemma.msm.OOMReweightedMSM.html">pyemma.msm.OOMReweightedMSM</a></li>
+<li class="toctree-l4"><a class="reference internal" href="pyemma.msm.MaximumLikelihoodHMSM.html">pyemma.msm.MaximumLikelihoodHMSM</a></li>
+<li class="toctree-l4"><a class="reference internal" href="pyemma.msm.BayesianHMSM.html">pyemma.msm.BayesianHMSM</a></li>
+<li class="toctree-l4"><a class="reference internal" href="pyemma.msm.MSM.html">pyemma.msm.MSM</a></li>
+<li class="toctree-l4"><a class="reference internal" href="pyemma.msm.SampledMSM.html">pyemma.msm.SampledMSM</a></li>
+<li class="toctree-l4"><a class="reference internal" href="pyemma.msm.HMSM.html">pyemma.msm.HMSM</a></li>
+<li class="toctree-l4"><a class="reference internal" href="pyemma.msm.SampledHMSM.html">pyemma.msm.SampledHMSM</a></li>
+<li class="toctree-l4"><a class="reference internal" href="pyemma.msm.ReactiveFlux.html">pyemma.msm.ReactiveFlux</a></li>
+<li class="toctree-l4 current"><a class="current reference internal" href="#">pyemma.msm.PCCA</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../index_thermo.html">Thermo package (pyemma.thermo)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../index_plots.html">Plotting package</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../index_serialization.html">Model serialization</a></li>
+</ul>
+</li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../tutorial.html">Learn PyEMMA</a></li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../CHANGELOG.html">Changelog</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../DEVELOPMENT.html">Developer’s Guide</a></li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../legal.html">License</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../index.html">PyEMMA</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../index.html">Documentation</a></li>
+          <li class="breadcrumb-item"><a href="../index_msm.html">Markov State Models package (pyemma.msm)</a></li>
+      <li class="breadcrumb-item active">pyemma.msm.PCCA</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../../_sources/api/generated/pyemma.msm.PCCA.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="pyemma-msm-pcca">
+<h1>pyemma.msm.PCCA<a class="headerlink" href="#pyemma-msm-pcca" title="Link to this heading"></a></h1>
+<dl class="py class">
+<dt class="sig sig-object py" id="pyemma.msm.PCCA">
+<em class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">pyemma.msm.</span></span><span class="sig-name descname"><span class="pre">PCCA</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">args</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#pyemma.msm.PCCA" title="Link to this definition"></a></dt>
+<dd><dl class="py method">
+<dt class="sig sig-object py" id="pyemma.msm.PCCA.__init__">
+<span class="sig-name descname"><span class="pre">__init__</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">P</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">m</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#pyemma.msm.PCCA.__init__" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<p class="rubric">Methods</p>
+<table class="autosummary longtable docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="#pyemma.msm.PCCA.__init__" title="pyemma.msm.PCCA.__init__"><code class="xref py py-obj docutils literal notranslate"><span class="pre">__init__</span></code></a>(P, m)</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">copy</span></code>()</p></td>
+<td><p>Makes a deep copy of this model.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">get_params</span></code>([deep])</p></td>
+<td><p>Get the parameters.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">load</span></code>(file_name[, model_name])</p></td>
+<td><p>Loads a previously saved PyEMMA object from disk.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">save</span></code>(file_name[, model_name, overwrite, ...])</p></td>
+<td><p>saves the current state of this object to given file and name.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">set_params</span></code>(**params)</p></td>
+<td><p>Set the parameters of this estimator.</p></td>
+</tr>
+</tbody>
+</table>
+<p class="rubric">Attributes</p>
+<table class="autosummary longtable docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">assignments</span></code></p></td>
+<td><p>Assignment of states to metastable sets using PCCA++</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">coarse_grained_stationary_probability</span></code></p></td>
+<td><p>Stationary distribution for <code class="xref py py-attr docutils literal notranslate"><span class="pre">coarse_grained_transition_matrix</span></code>.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">coarse_grained_transition_matrix</span></code></p></td>
+<td><p>Coarse grained transition matrix with <code class="xref py py-attr docutils literal notranslate"><span class="pre">n_metastable</span></code> states.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">memberships</span></code></p></td>
+<td><p>Probabilities of MarkovStateModel states to belong to a metastable state by PCCA+</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">metastable_assignment</span></code></p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">metastable_distributions</span></code></p></td>
+<td><p>Probability of metastable states to visit an MarkovStateModel state by PCCA+</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">metastable_sets</span></code></p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">n_metastable</span></code></p></td>
+<td><p>Number of metastable states.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">output_probabilities</span></code></p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">sets</span></code></p></td>
+<td><p>Metastable sets using PCCA+</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">stationary_probability</span></code></p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">transition_matrix</span></code></p></td>
+<td><p></p></td>
+</tr>
+</tbody>
+</table>
+</dd></dl>
+
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="pyemma.msm.ReactiveFlux.html" class="btn btn-neutral float-left" title="pyemma.msm.ReactiveFlux" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="../index_thermo.html" class="btn btn-neutral float-right" title="Thermo package (pyemma.thermo)" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2015-2019 CMB-group.
+      <span class="lastupdated">Last updated on Dec 29, 2026.
+      </span></p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

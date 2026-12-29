@@ -1,0 +1,43 @@
+﻿pyemma.coordinates.transform.VAMPModel
+======================================
+
+.. currentmodule:: pyemma.coordinates.transform
+
+.. autoclass:: VAMPModel
+
+   
+   .. automethod:: __init__
+
+   
+   .. rubric:: Methods
+
+   .. autosummary::
+   
+      ~VAMPModel.__init__
+      ~VAMPModel.dimension
+      ~VAMPModel.expectation
+      ~VAMPModel.get_model_params
+      ~VAMPModel.load
+      ~VAMPModel.save
+      ~VAMPModel.score
+      ~VAMPModel.set_model_params
+      ~VAMPModel.update_model_params
+   
+   
+
+   
+   
+   .. rubric:: Attributes
+
+   .. autosummary::
+   
+      ~VAMPModel.C00
+      ~VAMPModel.C0t
+      ~VAMPModel.Ctt
+      ~VAMPModel.U
+      ~VAMPModel.V
+      ~VAMPModel.cumvar
+      ~VAMPModel.scaling
+      ~VAMPModel.singular_values
+   
+   

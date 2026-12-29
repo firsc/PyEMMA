@@ -1,0 +1,44 @@
+﻿pyemma.msm.PCCA
+===============
+
+.. currentmodule:: pyemma.msm
+
+.. autoclass:: PCCA
+
+   
+   .. automethod:: __init__
+
+   
+   .. rubric:: Methods
+
+   .. autosummary::
+   
+      ~PCCA.__init__
+      ~PCCA.copy
+      ~PCCA.get_params
+      ~PCCA.load
+      ~PCCA.save
+      ~PCCA.set_params
+   
+   
+
+   
+   
+   .. rubric:: Attributes
+
+   .. autosummary::
+   
+      ~PCCA.assignments
+      ~PCCA.coarse_grained_stationary_probability
+      ~PCCA.coarse_grained_transition_matrix
+      ~PCCA.memberships
+      ~PCCA.metastable_assignment
+      ~PCCA.metastable_distributions
+      ~PCCA.metastable_sets
+      ~PCCA.n_metastable
+      ~PCCA.output_probabilities
+      ~PCCA.sets
+      ~PCCA.stationary_probability
+      ~PCCA.transition_matrix
+   
+   

@@ -1,0 +1,6 @@
+﻿pyemma.msm.bayesian\_hidden\_markov\_model
+==========================================
+
+.. currentmodule:: pyemma.msm
+
+.. autofunction:: bayesian_hidden_markov_model

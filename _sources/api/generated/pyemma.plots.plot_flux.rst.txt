@@ -1,0 +1,6 @@
+﻿pyemma.plots.plot\_flux
+=======================
+
+.. currentmodule:: pyemma.plots
+
+.. autofunction:: plot_flux

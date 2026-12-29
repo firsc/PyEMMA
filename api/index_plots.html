@@ -1,0 +1,207 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Plotting package &mdash; PyEMMA 2.5.12.post1 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=03e43079" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=a451b40b" />
+
+  
+    <link rel="shortcut icon" href="../_static/favicon.ico"/>
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=c11fe85a"></script>
+      <script src="../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script crossorigin="anonymous" integrity="sha256-Ae2Vz/4ePdIu6ZyI/5ZGsYnb+m0JlOmKPjt6XZ9JJkA=" src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="pyemma.plots.plot_implied_timescales" href="generated/pyemma.plots.plot_implied_timescales.html" />
+    <link rel="prev" title="pyemma.thermo.TRAM" href="generated/thermo-estimators/pyemma.thermo.TRAM.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            PyEMMA
+              <img src="../_static/emma-logo.png" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+<li class="toctree-l1"><a class="reference internal" href="../INSTALL.html">Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Configuration.html">Runtime Configuration</a></li>
+</ul>
+<ul class="current">
+<li class="toctree-l1 current"><a class="reference internal" href="index.html">Documentation</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="index_coor.html">Coordinates package (pyemma.coordinates)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="index_msm.html">Markov State Models package (pyemma.msm)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="index_thermo.html">Thermo package (pyemma.thermo)</a></li>
+<li class="toctree-l2 current"><a class="current reference internal" href="#">Plotting package</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#plots-plotting-tools-pyemma-plots">plots - Plotting tools (<code class="xref py py-mod docutils literal notranslate"><span class="pre">pyemma.plots</span></code>)</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#user-api">User-API</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#classes">Classes</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="index_serialization.html">Model serialization</a></li>
+</ul>
+</li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../tutorial.html">Learn PyEMMA</a></li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../CHANGELOG.html">Changelog</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../DEVELOPMENT.html">Developer’s Guide</a></li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../legal.html">License</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">PyEMMA</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="index.html">Documentation</a></li>
+      <li class="breadcrumb-item active">Plotting package</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../_sources/api/index_plots.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="plotting-package">
+<span id="ref-plotting"></span><h1>Plotting package<a class="headerlink" href="#plotting-package" title="Link to this heading"></a></h1>
+<p>The <em>plots</em> package provides tools to plot scientific data generated by pyEMMA</p>
+<section id="plots-plotting-tools-pyemma-plots">
+<span id="module-pyemma.plots"></span><h2>plots - Plotting tools (<a class="reference internal" href="#module-pyemma.plots" title="pyemma.plots"><code class="xref py py-mod docutils literal notranslate"><span class="pre">pyemma.plots</span></code></a>)<a class="headerlink" href="#plots-plotting-tools-pyemma-plots" title="Link to this heading"></a></h2>
+<section id="user-api">
+<h3>User-API<a class="headerlink" href="#user-api" title="Link to this heading"></a></h3>
+<p><strong>Graph plots</strong></p>
+<table class="autosummary longtable docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="generated/pyemma.plots.plot_implied_timescales.html#pyemma.plots.plot_implied_timescales" title="pyemma.plots.plot_implied_timescales"><code class="xref py py-obj docutils literal notranslate"><span class="pre">plot_implied_timescales</span></code></a>(ITS[, ax, outfile, ...])</p></td>
+<td><p>Implied timescale plot</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="generated/pyemma.plots.plot_cktest.html#pyemma.plots.plot_cktest" title="pyemma.plots.plot_cktest"><code class="xref py py-obj docutils literal notranslate"><span class="pre">plot_cktest</span></code></a>(cktest[, figsize, diag, y01, ...])</p></td>
+<td><p>Plot of Chapman-Kolmogorov test</p></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Contour plots</strong></p>
+<table class="autosummary longtable docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="generated/pyemma.plots.plot_density.html#pyemma.plots.plot_density" title="pyemma.plots.plot_density"><code class="xref py py-obj docutils literal notranslate"><span class="pre">plot_density</span></code></a>(xall, yall[, ax, cmap, ...])</p></td>
+<td><p>Plot a two-dimensional density map using a histogram of scattered data.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="generated/pyemma.plots.plot_free_energy.html#pyemma.plots.plot_free_energy" title="pyemma.plots.plot_free_energy"><code class="xref py py-obj docutils literal notranslate"><span class="pre">plot_free_energy</span></code></a>(xall, yall[, weights, ax, ...])</p></td>
+<td><p>Plot a two-dimensional free energy map using a histogram of scattered data.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="generated/pyemma.plots.plot_contour.html#pyemma.plots.plot_contour" title="pyemma.plots.plot_contour"><code class="xref py py-obj docutils literal notranslate"><span class="pre">plot_contour</span></code></a>(xall, yall, zall[, ax, cmap, ...])</p></td>
+<td><p>Plot a two-dimensional contour map by interpolating scattered data on a grid.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="generated/pyemma.plots.plot_state_map.html#pyemma.plots.plot_state_map" title="pyemma.plots.plot_state_map"><code class="xref py py-obj docutils literal notranslate"><span class="pre">plot_state_map</span></code></a>(xall, yall, states[, ax, ...])</p></td>
+<td><p>Plot a two-dimensional contour map of states by interpolating labels of scattered data on a grid.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="generated/pyemma.plots.scatter_contour.html#pyemma.plots.scatter_contour" title="pyemma.plots.scatter_contour"><code class="xref py py-obj docutils literal notranslate"><span class="pre">scatter_contour</span></code></a>(x, y, z[, ncontours, ...])</p></td>
+<td><p>Contour plot on scattered data (x,y,z) and plots the positions of the points (x,y) on top.</p></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Network plots</strong></p>
+<table class="autosummary longtable docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="generated/pyemma.plots.plot_markov_model.html#pyemma.plots.plot_markov_model" title="pyemma.plots.plot_markov_model"><code class="xref py py-obj docutils literal notranslate"><span class="pre">plot_markov_model</span></code></a>(P[, pos, state_sizes, ...])</p></td>
+<td><p>Network representation of MSM transition matrix</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="generated/pyemma.plots.plot_flux.html#pyemma.plots.plot_flux" title="pyemma.plots.plot_flux"><code class="xref py py-obj docutils literal notranslate"><span class="pre">plot_flux</span></code></a>(flux[, pos, state_sizes, ...])</p></td>
+<td><p>Network representation of reactive flux</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="generated/pyemma.plots.plot_network.html#pyemma.plots.plot_network" title="pyemma.plots.plot_network"><code class="xref py py-obj docutils literal notranslate"><span class="pre">plot_network</span></code></a>(weights[, pos, xpos, ypos, ...])</p></td>
+<td><p>Network representation of given matrix</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="classes">
+<h3>Classes<a class="headerlink" href="#classes" title="Link to this heading"></a></h3>
+<table class="autosummary longtable docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="generated/pyemma.plots.NetworkPlot.html#pyemma.plots.NetworkPlot" title="pyemma.plots.NetworkPlot"><code class="xref py py-obj docutils literal notranslate"><span class="pre">NetworkPlot</span></code></a>(A[, pos, xpos, ypos, ax])</p></td>
+<td><p>Plot of network with nodes and arcs</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+<div class="toctree-wrapper compound">
+</div>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="generated/thermo-estimators/pyemma.thermo.TRAM.html" class="btn btn-neutral float-left" title="pyemma.thermo.TRAM" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="generated/pyemma.plots.plot_implied_timescales.html" class="btn btn-neutral float-right" title="pyemma.plots.plot_implied_timescales" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2015-2019 CMB-group.
+      <span class="lastupdated">Last updated on Dec 29, 2026.
+      </span></p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

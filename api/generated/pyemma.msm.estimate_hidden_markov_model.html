@@ -1,0 +1,704 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>pyemma.msm.estimate_hidden_markov_model &mdash; PyEMMA 2.5.12.post1 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=03e43079" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../../_static/custom.css?v=a451b40b" />
+
+  
+    <link rel="shortcut icon" href="../../_static/favicon.ico"/>
+      <script src="../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../_static/documentation_options.js?v=c11fe85a"></script>
+      <script src="../../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script crossorigin="anonymous" integrity="sha256-Ae2Vz/4ePdIu6ZyI/5ZGsYnb+m0JlOmKPjt6XZ9JJkA=" src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
+      <script>window.MathJax = {"tex": {"inlineMath": [["$", "$"], ["\\(", "\\)"]], "processEscapes": true}, "options": {"ignoreHtmlClass": "tex2jax_ignore|mathjax_ignore|document", "processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+      <script defer="defer" src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.5/MathJax.js?config=TeX-AMS-MML_HTMLorMML"></script>
+    <script src="../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="pyemma.msm.bayesian_hidden_markov_model" href="pyemma.msm.bayesian_hidden_markov_model.html" />
+    <link rel="prev" title="pyemma.msm.timescales_hmsm" href="pyemma.msm.timescales_hmsm.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../index.html" class="icon icon-home">
+            PyEMMA
+              <img src="../../_static/emma-logo.png" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+<li class="toctree-l1"><a class="reference internal" href="../../INSTALL.html">Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../Configuration.html">Runtime Configuration</a></li>
+</ul>
+<ul class="current">
+<li class="toctree-l1 current"><a class="reference internal" href="../index.html">Documentation</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="../index_coor.html">Coordinates package (pyemma.coordinates)</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="../index_msm.html">Markov State Models package (pyemma.msm)</a><ul class="current">
+<li class="toctree-l3 current"><a class="reference internal" href="../index_msm.html#user-functions">User Functions</a><ul class="current">
+<li class="toctree-l4"><a class="reference internal" href="pyemma.msm.markov_model.html">pyemma.msm.markov_model</a></li>
+<li class="toctree-l4"><a class="reference internal" href="pyemma.msm.timescales_msm.html">pyemma.msm.timescales_msm</a></li>
+<li class="toctree-l4"><a class="reference internal" href="pyemma.msm.its.html">pyemma.msm.its</a></li>
+<li class="toctree-l4"><a class="reference internal" href="pyemma.msm.estimate_markov_model.html">pyemma.msm.estimate_markov_model</a></li>
+<li class="toctree-l4"><a class="reference internal" href="pyemma.msm.bayesian_markov_model.html">pyemma.msm.bayesian_markov_model</a></li>
+<li class="toctree-l4"><a class="reference internal" href="pyemma.msm.tpt.html">pyemma.msm.tpt</a></li>
+<li class="toctree-l4"><a class="reference internal" href="pyemma.msm.timescales_hmsm.html">pyemma.msm.timescales_hmsm</a></li>
+<li class="toctree-l4 current"><a class="current reference internal" href="#">pyemma.msm.estimate_hidden_markov_model</a></li>
+<li class="toctree-l4"><a class="reference internal" href="pyemma.msm.bayesian_hidden_markov_model.html">pyemma.msm.bayesian_hidden_markov_model</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../index_msm.html#msm-classes">MSM classes</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../index_thermo.html">Thermo package (pyemma.thermo)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../index_plots.html">Plotting package</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../index_serialization.html">Model serialization</a></li>
+</ul>
+</li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../tutorial.html">Learn PyEMMA</a></li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../CHANGELOG.html">Changelog</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../DEVELOPMENT.html">Developer’s Guide</a></li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../legal.html">License</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../index.html">PyEMMA</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../index.html">Documentation</a></li>
+          <li class="breadcrumb-item"><a href="../index_msm.html">Markov State Models package (pyemma.msm)</a></li>
+      <li class="breadcrumb-item active">pyemma.msm.estimate_hidden_markov_model</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../../_sources/api/generated/pyemma.msm.estimate_hidden_markov_model.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="pyemma-msm-estimate-hidden-markov-model">
+<h1>pyemma.msm.estimate_hidden_markov_model<a class="headerlink" href="#pyemma-msm-estimate-hidden-markov-model" title="Link to this heading"></a></h1>
+<dl class="py function">
+<dt class="sig sig-object py" id="pyemma.msm.estimate_hidden_markov_model">
+<span class="sig-prename descclassname"><span class="pre">pyemma.msm.</span></span><span class="sig-name descname"><span class="pre">estimate_hidden_markov_model</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">dtrajs</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">nstates</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">lag</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">reversible</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">stationary</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">connectivity</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">mincount_connectivity</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'1/n'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">separate</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">observe_nonempty</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">stride</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">dt_traj</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'1</span> <span class="pre">step'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">accuracy</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.001</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">maxit</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1000</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#pyemma.msm.estimate_hidden_markov_model" title="Link to this definition"></a></dt>
+<dd><p>Estimates a Hidden Markov state model from discrete trajectories</p>
+<p>Returns a <a class="reference internal" href="pyemma.msm.MaximumLikelihoodHMSM.html#pyemma.msm.MaximumLikelihoodHMSM" title="pyemma.msm.MaximumLikelihoodHMSM"><code class="xref py py-class docutils literal notranslate"><span class="pre">MaximumLikelihoodHMSM</span></code></a> that contains a transition
+matrix between a few (hidden) metastable states. Each metastable state has
+a probability distribution of visiting the discrete ‘microstates’ contained
+in the input trajectories. The resulting object is a hidden Markov model
+that allows to compute a large number of quantities.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>dtrajs</strong> (<em>list containing ndarrays</em><em>(</em><em>dtype=int</em><em>) or </em><em>ndarray</em><em>(</em><em>n</em><em>, </em><em>dtype=int</em><em>)</em>) – discrete trajectories, stored as integer ndarrays (arbitrary size)
+or a single ndarray for only one trajectory.</p></li>
+<li><p><strong>lag</strong> (<em>int</em>) – lagtime for the MSM estimation in multiples of trajectory steps</p></li>
+<li><p><strong>nstates</strong> (<em>int</em>) – the number of metastable states in the resulting HMM</p></li>
+<li><p><strong>reversible</strong> (<em>bool</em><em>, </em><em>optional</em><em>, </em><em>default = True</em>) – If true compute reversible MSM, else non-reversible MSM</p></li>
+<li><p><strong>stationary</strong> (<em>bool</em><em>, </em><em>optional</em><em>, </em><em>default=False</em>) – If True, the initial distribution of hidden states is self-consistently
+computed as the stationary distribution of the transition matrix. If False,
+it will be estimated from the starting states. Only set this to true if
+you’re sure that the observation trajectories are initiated from a global
+equilibrium distribution.</p></li>
+<li><p><strong>connectivity</strong> (<em>str</em><em>, </em><em>optional</em><em>, </em><em>default = None</em>) – <p>Defines if the resulting HMM will be defined on all hidden states or on
+a connected subset. Connectivity is defined by counting only
+transitions with at least mincount_connectivity counts.
+If a subset of states is used, all estimated quantities (transition
+matrix, stationary distribution, etc) are only defined on this subset
+and are correspondingly smaller than nstates.
+Following modes are available:
+* None or ‘all’ : The active set is the full set of states.</p>
+<blockquote>
+<div><p>Estimation is done on all weakly connected subsets separately. The
+resulting transition matrix may be disconnected.</p>
+</div></blockquote>
+<ul>
+<li><p>’largest’ : The active set is the largest reversibly connected set.</p></li>
+<li><dl class="simple">
+<dt>’populous’<span class="classifier">The active set is the reversibly connected set with</span></dt><dd><p>most counts.</p>
+</dd>
+</dl>
+</li>
+</ul>
+</p></li>
+<li><p><strong>mincount_connectivity</strong> (<em>float</em><em> or </em><em>'1/n'</em>) – minimum number of counts to consider a connection between two states.
+Counts lower than that will count zero in the connectivity check and
+may thus separate the resulting transition matrix. The default
+evaluates to 1/nstates.</p></li>
+<li><p><strong>separate</strong> (<em>None</em><em> or </em><em>iterable</em><em> of </em><em>int</em>) – Force the given set of observed states to stay in a separate hidden state.
+The remaining nstates-1 states will be assigned by a metastable decomposition.</p></li>
+<li><p><strong>observe_nonempty</strong> (<em>bool</em>) – If True, will restricted the observed states to the states that have
+at least one observation in the lagged input trajectories.</p></li>
+<li><p><strong>dt_traj</strong> (<em>str</em><em>, </em><em>optional</em><em>, </em><em>default='1 step'</em>) – <p>Description of the physical time corresponding to the trajectory time
+step. May be used by analysis algorithms such as plotting tools to
+pretty-print the axes. By default ‘1 step’, i.e. there is no physical
+time unit. Specify by a number, whitespace and unit. Permitted units
+are (* is an arbitrary string):</p>
+<div class="line-block">
+<div class="line">’fs’,  ‘femtosecond*’</div>
+<div class="line">’ps’,  ‘picosecond*’</div>
+<div class="line">’ns’,  ‘nanosecond*’</div>
+<div class="line">’us’,  ‘microsecond*’</div>
+<div class="line">’ms’,  ‘millisecond*’</div>
+<div class="line">’s’,   ‘second*’</div>
+</div>
+</p></li>
+<li><p><strong>accuracy</strong> (<em>float</em>) – convergence threshold for EM iteration. When two the likelihood does
+not increase by more than accuracy, the iteration is stopped
+successfully.</p></li>
+<li><p><strong>maxit</strong> (<em>int</em>) – stopping criterion for EM iteration. When so many iterations are
+performed without reaching the requested accuracy, the iteration is
+stopped without convergence (a warning is given)</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>hmsm</strong> – Estimator object containing the HMSM and estimation information.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="pyemma.msm.MaximumLikelihoodHMSM.html#pyemma.msm.MaximumLikelihoodHMSM" title="pyemma.msm.MaximumLikelihoodHMSM"><code class="xref py py-class docutils literal notranslate"><span class="pre">MaximumLikelihoodHMSM</span></code></a></p>
+</dd>
+</dl>
+<p class="rubric">Example</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">pyemma</span><span class="w"> </span><span class="kn">import</span> <span class="n">msm</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">np</span><span class="o">.</span><span class="n">set_printoptions</span><span class="p">(</span><span class="n">precision</span><span class="o">=</span><span class="mi">3</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">dtrajs</span> <span class="o">=</span> <span class="p">[[</span><span class="mi">0</span><span class="p">,</span><span class="mi">1</span><span class="p">,</span><span class="mi">2</span><span class="p">,</span><span class="mi">2</span><span class="p">,</span><span class="mi">2</span><span class="p">,</span><span class="mi">2</span><span class="p">,</span><span class="mi">1</span><span class="p">,</span><span class="mi">2</span><span class="p">,</span><span class="mi">2</span><span class="p">,</span><span class="mi">2</span><span class="p">,</span><span class="mi">1</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">],</span> <span class="p">[</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">1</span><span class="p">,</span><span class="mi">1</span><span class="p">,</span><span class="mi">2</span><span class="p">,</span><span class="mi">2</span><span class="p">,</span><span class="mi">2</span><span class="p">,</span><span class="mi">2</span><span class="p">,</span><span class="mi">2</span><span class="p">,</span><span class="mi">2</span><span class="p">,</span><span class="mi">2</span><span class="p">,</span><span class="mi">1</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">]]</span>  <span class="c1"># two trajectories</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">mm</span> <span class="o">=</span> <span class="n">msm</span><span class="o">.</span><span class="n">estimate_hidden_markov_model</span><span class="p">(</span><span class="n">dtrajs</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">2</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>We have estimated a 2x2 hidden transition matrix between the metastable
+states:</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">mm</span><span class="o">.</span><span class="n">transition_matrix</span><span class="p">)</span>
+<span class="go">[[ 0.684  0.316]</span>
+<span class="go"> [ 0.242  0.758]]</span>
+</pre></div>
+</div>
+<p>With the equilibrium distribution:</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">mm</span><span class="o">.</span><span class="n">stationary_distribution</span><span class="p">)</span>
+<span class="go">[ 0.43...  0.56...]</span>
+</pre></div>
+</div>
+<p>The observed states are the three discrete clusters that we have in our
+discrete trajectory:</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">mm</span><span class="o">.</span><span class="n">observable_set</span><span class="p">)</span>
+<span class="go">[0 1 2]</span>
+</pre></div>
+</div>
+<p>The metastable distributions (mm.metastable_distributions), or equivalently
+the observation probabilities are the probability to be in a given cluster
+(‘microstate’) if we are in one of the hidden metastable states.
+So it’s a 2 x 3 matrix:</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">mm</span><span class="o">.</span><span class="n">observation_probabilities</span><span class="p">)</span>
+<span class="go">[[ 0.9620883   0.0379117   0.        ]</span>
+<span class="go"> [ 0.          0.28014352  0.71985648]]</span>
+</pre></div>
+</div>
+<p>The first metastable state ist mostly in cluster 0, and a little bit in the
+transition state cluster 1. The second metastable state is less well
+defined, but mostly in cluster 2 and less prominently in the transition
+state cluster 1.</p>
+<p>We can print the lifetimes of the metastable states:</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">mm</span><span class="o">.</span><span class="n">lifetimes</span><span class="p">)</span>
+<span class="go">[ 5...  7...]</span>
+</pre></div>
+</div>
+<p>And the timescale of the hidden transition matrix - now we only have one
+relaxation timescale:</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">mm</span><span class="o">.</span><span class="n">timescales</span><span class="p">())</span>
+<span class="go">[ 2.4...]</span>
+</pre></div>
+</div>
+<p>The mean first passage times can also be computed between metastable states:</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">mm</span><span class="o">.</span><span class="n">mfpt</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">))</span>
+<span class="go">6.3...</span>
+</pre></div>
+</div>
+<dl class="py class">
+<dt class="sig sig-object py" id="pyemma.msm.estimators.maximum_likelihood_hmsm.MaximumLikelihoodHMSM">
+<em class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">pyemma.msm.estimators.maximum_likelihood_hmsm.</span></span><span class="sig-name descname"><span class="pre">MaximumLikelihoodHMSM</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">args</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#pyemma.msm.estimators.maximum_likelihood_hmsm.MaximumLikelihoodHMSM" title="Link to this definition"></a></dt>
+<dd><p>Maximum likelihood estimator for a Hidden MSM given a MSM</p>
+<p class="rubric">Methods</p>
+<table class="autosummary longtable docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="#pyemma.msm.estimators.maximum_likelihood_hmsm.MaximumLikelihoodHMSM.cktest" title="pyemma.msm.estimators.maximum_likelihood_hmsm.MaximumLikelihoodHMSM.cktest"><code class="xref py py-obj docutils literal notranslate"><span class="pre">cktest</span></code></a>([mlags, conf, err_est, n_jobs, ...])</p></td>
+<td><p>Conducts a Chapman-Kolmogorow test.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">committor_backward</span></code>(A, B)</p></td>
+<td><p>Backward committor from set A to set B</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">committor_forward</span></code>(A, B)</p></td>
+<td><p>Forward committor (also known as p_fold or splitting probability) from set A to set B</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">correlation</span></code>(a[, b, maxtime, k, ncv])</p></td>
+<td><p>Time-correlation for equilibrium experiment.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">eigenvalues</span></code>([k])</p></td>
+<td><p>Compute the transition matrix eigenvalues</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">eigenvectors_left</span></code>([k])</p></td>
+<td><p>Compute the left transition matrix eigenvectors</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">eigenvectors_right</span></code>([k])</p></td>
+<td><p>Compute the right transition matrix eigenvectors</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">estimate</span></code>(X, **params)</p></td>
+<td><p>Estimates the model given the data X</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">expectation</span></code>(a)</p></td>
+<td><p>Equilibrium expectation value of a given observable.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">fingerprint_correlation</span></code>(a[, b, k, ncv])</p></td>
+<td><p>Dynamical fingerprint for equilibrium time-correlation experiment.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">fingerprint_relaxation</span></code>(p0, a[, k, ncv])</p></td>
+<td><p>Dynamical fingerprint for perturbation/relaxation experiment.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">fit</span></code>(X[, y])</p></td>
+<td><p>Estimates parameters - for compatibility with sklearn.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">get_model_params</span></code>([deep])</p></td>
+<td><p>Get parameters for this model.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">get_params</span></code>([deep])</p></td>
+<td><p>Get parameters for this estimator.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">load</span></code>(file_name[, model_name])</p></td>
+<td><p>Loads a previously saved PyEMMA object from disk.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">mfpt</span></code>(A, B)</p></td>
+<td><p>Mean first passage times from set A to set B, in units of the input trajectory time step</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">pcca</span></code>(m)</p></td>
+<td><p>Runs PCCA++ <a href="#id12"><span class="problematic" id="id1">[1]_</span></a> to compute a metastable decomposition of MSM states</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">propagate</span></code>(p0, k)</p></td>
+<td><p>Propagates the initial distribution p0 k times</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">relaxation</span></code>(p0, a[, maxtime, k, ncv])</p></td>
+<td><p>Simulates a perturbation-relaxation experiment.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#pyemma.msm.estimators.maximum_likelihood_hmsm.MaximumLikelihoodHMSM.sample_by_observation_probabilities" title="pyemma.msm.estimators.maximum_likelihood_hmsm.MaximumLikelihoodHMSM.sample_by_observation_probabilities"><code class="xref py py-obj docutils literal notranslate"><span class="pre">sample_by_observation_probabilities</span></code></a>(nsample)</p></td>
+<td><p>Generates samples according to the current observation probability distribution</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">save</span></code>(file_name[, model_name, overwrite, ...])</p></td>
+<td><p>saves the current state of this object to given file and name.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">set_model_params</span></code>([P, pobs, pi, reversible, ...])</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">set_params</span></code>(**params)</p></td>
+<td><p>Set the parameters of this estimator.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">simulate</span></code>(N[, start, stop, dt])</p></td>
+<td><p>Generates a realization of the Hidden Markov Model</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#pyemma.msm.estimators.maximum_likelihood_hmsm.MaximumLikelihoodHMSM.submodel" title="pyemma.msm.estimators.maximum_likelihood_hmsm.MaximumLikelihoodHMSM.submodel"><code class="xref py py-obj docutils literal notranslate"><span class="pre">submodel</span></code></a>([states, obs, ...])</p></td>
+<td><p>Returns a HMM with restricted state space</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#pyemma.msm.estimators.maximum_likelihood_hmsm.MaximumLikelihoodHMSM.submodel_disconnect" title="pyemma.msm.estimators.maximum_likelihood_hmsm.MaximumLikelihoodHMSM.submodel_disconnect"><code class="xref py py-obj docutils literal notranslate"><span class="pre">submodel_disconnect</span></code></a>([mincount_connectivity])</p></td>
+<td><p>Disconnects sets of hidden states that are barely connected</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#pyemma.msm.estimators.maximum_likelihood_hmsm.MaximumLikelihoodHMSM.submodel_largest" title="pyemma.msm.estimators.maximum_likelihood_hmsm.MaximumLikelihoodHMSM.submodel_largest"><code class="xref py py-obj docutils literal notranslate"><span class="pre">submodel_largest</span></code></a>([strong, mincount_connectivity])</p></td>
+<td><p>Returns the largest connected sub-HMM (convenience function)</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#pyemma.msm.estimators.maximum_likelihood_hmsm.MaximumLikelihoodHMSM.submodel_populous" title="pyemma.msm.estimators.maximum_likelihood_hmsm.MaximumLikelihoodHMSM.submodel_populous"><code class="xref py py-obj docutils literal notranslate"><span class="pre">submodel_populous</span></code></a>([strong, ...])</p></td>
+<td><p>Returns the most populous connected sub-HMM (convenience function)</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">timescales</span></code>([k])</p></td>
+<td><p>The relaxation timescales corresponding to the eigenvalues</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#pyemma.msm.estimators.maximum_likelihood_hmsm.MaximumLikelihoodHMSM.trajectory_weights" title="pyemma.msm.estimators.maximum_likelihood_hmsm.MaximumLikelihoodHMSM.trajectory_weights"><code class="xref py py-obj docutils literal notranslate"><span class="pre">trajectory_weights</span></code></a>()</p></td>
+<td><p>Uses the HMSM to assign a probability weight to each trajectory frame.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">transition_matrix_obs</span></code>([k])</p></td>
+<td><p>Computes the transition matrix between observed states</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">update_model_params</span></code>(**params)</p></td>
+<td><p>Update given model parameter if they are set to specific values</p></td>
+</tr>
+</tbody>
+</table>
+<p class="rubric">Attributes</p>
+<table class="autosummary longtable docutils align-default">
+<tbody>
+</tbody>
+</table>
+<dl class="py property">
+<dt class="sig sig-object py" id="pyemma.msm.estimators.maximum_likelihood_hmsm.MaximumLikelihoodHMSM.active_set">
+<em class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">active_set</span></span><a class="headerlink" href="#pyemma.msm.estimators.maximum_likelihood_hmsm.MaximumLikelihoodHMSM.active_set" title="Link to this definition"></a></dt>
+<dd><p>The active set of hidden states on which all hidden state computations are done</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="pyemma.msm.estimators.maximum_likelihood_hmsm.MaximumLikelihoodHMSM.cktest">
+<span class="sig-name descname"><span class="pre">cktest</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">mlags</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">10</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">conf</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.95</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">err_est</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">n_jobs</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">show_progress</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#pyemma.msm.estimators.maximum_likelihood_hmsm.MaximumLikelihoodHMSM.cktest" title="Link to this definition"></a></dt>
+<dd><p>Conducts a Chapman-Kolmogorow test.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>mlags</strong> (<em>int</em><em> or </em><em>int-array</em><em>, </em><em>default=10</em>) – multiples of lag times for testing the Model, e.g. range(10).
+A single int will trigger a range, i.e. mlags=10 maps to
+mlags=range(10). The setting None will choose mlags automatically
+according to the longest available trajectory</p></li>
+<li><p><strong>conf</strong> (<em>float</em><em>, </em><em>optional</em><em>, </em><em>default = 0.95</em>) – confidence interval</p></li>
+<li><p><strong>err_est</strong> (<em>bool</em><em>, </em><em>default=False</em>) – compute errors also for all estimations (computationally expensive)
+If False, only the prediction will get error bars, which is often
+sufficient to validate a model.</p></li>
+<li><p><strong>n_jobs</strong> (<em>int</em><em>, </em><em>default=None</em>) – how many jobs to use during calculation</p></li>
+<li><p><strong>show_progress</strong> (<em>bool</em><em>, </em><em>default=True</em>) – Show progressbars for calculation?</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>cktest</strong></p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="pyemma.msm.ChapmanKolmogorovValidator.html#pyemma.msm.ChapmanKolmogorovValidator" title="pyemma.msm.ChapmanKolmogorovValidator"><code class="xref py py-class docutils literal notranslate"><span class="pre">ChapmanKolmogorovValidator</span></code></a></p>
+</dd>
+</dl>
+<p class="rubric">References</p>
+<p>This is an adaption of the Chapman-Kolmogorov Test described in detail
+in <a href="#id13"><span class="problematic" id="id2">[1]_</span></a> to Hidden MSMs as described in <a href="#id14"><span class="problematic" id="id3">[2]_</span></a>.</p>
+<aside class="footnote-list brackets">
+<aside class="footnote brackets" id="id4" role="doc-footnote">
+<span class="label"><span class="fn-bracket">[</span>1<span class="fn-bracket">]</span></span>
+<p>Prinz, J H, H Wu, M Sarich, B Keller, M Senne, M Held, J D
+Chodera, C Schuette and F Noe. 2011. Markov models of
+molecular kinetics: Generation and validation. J Chem Phys
+134: 174105</p>
+</aside>
+<aside class="footnote brackets" id="id5" role="doc-footnote">
+<span class="label"><span class="fn-bracket">[</span>2<span class="fn-bracket">]</span></span>
+<p>F. Noe, H. Wu, J.-H. Prinz and N. Plattner: Projected and hidden
+Markov models for calculating kinetics and metastable states of complex
+molecules. J. Chem. Phys. 139, 184114 (2013)</p>
+</aside>
+</aside>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="pyemma.msm.estimators.maximum_likelihood_hmsm.MaximumLikelihoodHMSM.discrete_trajectories_full">
+<em class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">discrete_trajectories_full</span></span><a class="headerlink" href="#pyemma.msm.estimators.maximum_likelihood_hmsm.MaximumLikelihoodHMSM.discrete_trajectories_full" title="Link to this definition"></a></dt>
+<dd><p>A list of integer arrays with the original trajectories.</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="pyemma.msm.estimators.maximum_likelihood_hmsm.MaximumLikelihoodHMSM.discrete_trajectories_lagged">
+<em class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">discrete_trajectories_lagged</span></span><a class="headerlink" href="#pyemma.msm.estimators.maximum_likelihood_hmsm.MaximumLikelihoodHMSM.discrete_trajectories_lagged" title="Link to this definition"></a></dt>
+<dd><p>Transformed original trajectories that are used as an input into the HMM estimation</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="pyemma.msm.estimators.maximum_likelihood_hmsm.MaximumLikelihoodHMSM.discrete_trajectories_obs">
+<em class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">discrete_trajectories_obs</span></span><a class="headerlink" href="#pyemma.msm.estimators.maximum_likelihood_hmsm.MaximumLikelihoodHMSM.discrete_trajectories_obs" title="Link to this definition"></a></dt>
+<dd><p>A list of integer arrays with the discrete trajectories mapped to the observation mode used.
+When using observe_active = True, the indexes will be given on the MSM active set. Frames that are not in the
+observation set will be -1. When observe_active = False, this attribute is identical to
+discrete_trajectories_full</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="pyemma.msm.estimators.maximum_likelihood_hmsm.MaximumLikelihoodHMSM.dt_traj">
+<em class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">dt_traj</span></span><a class="headerlink" href="#pyemma.msm.estimators.maximum_likelihood_hmsm.MaximumLikelihoodHMSM.dt_traj" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="pyemma.msm.estimators.maximum_likelihood_hmsm.MaximumLikelihoodHMSM.dtrajs_full">
+<em class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">dtrajs_full</span></span><a class="headerlink" href="#pyemma.msm.estimators.maximum_likelihood_hmsm.MaximumLikelihoodHMSM.dtrajs_full" title="Link to this definition"></a></dt>
+<dd><p>A list of integer arrays with the original trajectories.</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="pyemma.msm.estimators.maximum_likelihood_hmsm.MaximumLikelihoodHMSM.dtrajs_lagged">
+<em class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">dtrajs_lagged</span></span><a class="headerlink" href="#pyemma.msm.estimators.maximum_likelihood_hmsm.MaximumLikelihoodHMSM.dtrajs_lagged" title="Link to this definition"></a></dt>
+<dd><p>Transformed original trajectories that are used as an input into the HMM estimation</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="pyemma.msm.estimators.maximum_likelihood_hmsm.MaximumLikelihoodHMSM.dtrajs_obs">
+<em class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">dtrajs_obs</span></span><a class="headerlink" href="#pyemma.msm.estimators.maximum_likelihood_hmsm.MaximumLikelihoodHMSM.dtrajs_obs" title="Link to this definition"></a></dt>
+<dd><p>A list of integer arrays with the discrete trajectories mapped to the observation mode used.
+When using observe_active = True, the indexes will be given on the MSM active set. Frames that are not in the
+observation set will be -1. When observe_active = False, this attribute is identical to
+discrete_trajectories_full</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="pyemma.msm.estimators.maximum_likelihood_hmsm.MaximumLikelihoodHMSM.lagtime">
+<em class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">lagtime</span></span><a class="headerlink" href="#pyemma.msm.estimators.maximum_likelihood_hmsm.MaximumLikelihoodHMSM.lagtime" title="Link to this definition"></a></dt>
+<dd><p>The lag time in steps</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="pyemma.msm.estimators.maximum_likelihood_hmsm.MaximumLikelihoodHMSM.msm_init">
+<em class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">msm_init</span></span><a class="headerlink" href="#pyemma.msm.estimators.maximum_likelihood_hmsm.MaximumLikelihoodHMSM.msm_init" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="pyemma.msm.estimators.maximum_likelihood_hmsm.MaximumLikelihoodHMSM.nstates">
+<em class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">nstates</span></span><a class="headerlink" href="#pyemma.msm.estimators.maximum_likelihood_hmsm.MaximumLikelihoodHMSM.nstates" title="Link to this definition"></a></dt>
+<dd><p>Number of active states on which all computations and estimations are done</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="pyemma.msm.estimators.maximum_likelihood_hmsm.MaximumLikelihoodHMSM.nstates_obs">
+<em class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">nstates_obs</span></span><a class="headerlink" href="#pyemma.msm.estimators.maximum_likelihood_hmsm.MaximumLikelihoodHMSM.nstates_obs" title="Link to this definition"></a></dt>
+<dd><p>Number of states in discrete trajectories</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="pyemma.msm.estimators.maximum_likelihood_hmsm.MaximumLikelihoodHMSM.observable_set">
+<em class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">observable_set</span></span><a class="headerlink" href="#pyemma.msm.estimators.maximum_likelihood_hmsm.MaximumLikelihoodHMSM.observable_set" title="Link to this definition"></a></dt>
+<dd><p>The active set of states on which all computations and estimations will be done</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="pyemma.msm.estimators.maximum_likelihood_hmsm.MaximumLikelihoodHMSM.observable_state_indexes">
+<em class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">observable_state_indexes</span></span><a class="headerlink" href="#pyemma.msm.estimators.maximum_likelihood_hmsm.MaximumLikelihoodHMSM.observable_state_indexes" title="Link to this definition"></a></dt>
+<dd><p>Ensures that the observable states are indexed and returns the indices</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="pyemma.msm.estimators.maximum_likelihood_hmsm.MaximumLikelihoodHMSM.sample_by_observation_probabilities">
+<span class="sig-name descname"><span class="pre">sample_by_observation_probabilities</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">nsample</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#pyemma.msm.estimators.maximum_likelihood_hmsm.MaximumLikelihoodHMSM.sample_by_observation_probabilities" title="Link to this definition"></a></dt>
+<dd><p>Generates samples according to the current observation probability distribution</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>nsample</strong> (<em>int</em>) – Number of samples per distribution. If replace = False, the number of returned samples per state could be
+smaller if less than nsample indexes are available for a state.</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>indexes</strong> – List of the sampled indices by distribution.
+Each element is an index array with a number of rows equal to nsample, with rows consisting of a
+tuple (i, t), where i is the index of the trajectory and t is the time index within the trajectory.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>length m list of ndarray( (nsample, 2) )</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="pyemma.msm.estimators.maximum_likelihood_hmsm.MaximumLikelihoodHMSM.submodel">
+<span class="sig-name descname"><span class="pre">submodel</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">states</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">obs</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">mincount_connectivity</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'1/n'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">inplace</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#pyemma.msm.estimators.maximum_likelihood_hmsm.MaximumLikelihoodHMSM.submodel" title="Link to this definition"></a></dt>
+<dd><p>Returns a HMM with restricted state space</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>states</strong> (<em>None</em><em>, </em><em>str</em><em> or </em><em>int-array</em>) – Hidden states to restrict the model to. In addition to specifying
+the subset, possible options are:
+* None : all states - don’t restrict
+* ‘populous-strong’ : strongly connected subset with maximum counts
+* ‘populous-weak’ : weakly connected subset with maximum counts
+* ‘largest-strong’ : strongly connected subset with maximum size
+* ‘largest-weak’ : weakly connected subset with maximum size</p></li>
+<li><p><strong>obs</strong> (<em>None</em><em>, </em><em>str</em><em> or </em><em>int-array</em>) – Observed states to restrict the model to. In addition to specifying
+an array with the state labels to be observed, possible options are:
+* None : all states - don’t restrict
+* ‘nonempty’ : all states with at least one observation in the estimator</p></li>
+<li><p><strong>mincount_connectivity</strong> (<em>float</em><em> or </em><em>'1/n'</em>) – minimum number of counts to consider a connection between two states.
+Counts lower than that will count zero in the connectivity check and
+may thus separate the resulting transition matrix. Default value:
+1/nstates.</p></li>
+<li><p><strong>inplace</strong> (<em>Bool</em>) – if True, submodel is estimated in-place, overwriting the original
+estimator and possibly discarding information. Default value: False</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>hmm</strong> – The restricted HMM.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>HMM</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="pyemma.msm.estimators.maximum_likelihood_hmsm.MaximumLikelihoodHMSM.submodel_disconnect">
+<span class="sig-name descname"><span class="pre">submodel_disconnect</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">mincount_connectivity</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'1/n'</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#pyemma.msm.estimators.maximum_likelihood_hmsm.MaximumLikelihoodHMSM.submodel_disconnect" title="Link to this definition"></a></dt>
+<dd><p>Disconnects sets of hidden states that are barely connected</p>
+<p>Runs a connectivity check excluding all transition counts below
+mincount_connectivity. The transition matrix and stationary distribution
+will be re-estimated. Note that the resulting transition matrix
+may have both strongly and weakly connected subsets.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>mincount_connectivity</strong> (<em>float</em><em> or </em><em>'1/n'</em>) – minimum number of counts to consider a connection between two states.
+Counts lower than that will count zero in the connectivity check and
+may thus separate the resulting transition matrix. The default
+evaluates to 1/nstates.</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>hmm</strong> – The restricted HMM.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>HMM</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="pyemma.msm.estimators.maximum_likelihood_hmsm.MaximumLikelihoodHMSM.submodel_largest">
+<span class="sig-name descname"><span class="pre">submodel_largest</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">strong</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">mincount_connectivity</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'1/n'</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#pyemma.msm.estimators.maximum_likelihood_hmsm.MaximumLikelihoodHMSM.submodel_largest" title="Link to this definition"></a></dt>
+<dd><p>Returns the largest connected sub-HMM (convenience function)</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>hmm</strong> – The restricted HMM.</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>HMM</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="pyemma.msm.estimators.maximum_likelihood_hmsm.MaximumLikelihoodHMSM.submodel_populous">
+<span class="sig-name descname"><span class="pre">submodel_populous</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">strong</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">mincount_connectivity</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'1/n'</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#pyemma.msm.estimators.maximum_likelihood_hmsm.MaximumLikelihoodHMSM.submodel_populous" title="Link to this definition"></a></dt>
+<dd><p>Returns the most populous connected sub-HMM (convenience function)</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>hmm</strong> – The restricted HMM.</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>HMM</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="pyemma.msm.estimators.maximum_likelihood_hmsm.MaximumLikelihoodHMSM.trajectory_weights">
+<span class="sig-name descname"><span class="pre">trajectory_weights</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#pyemma.msm.estimators.maximum_likelihood_hmsm.MaximumLikelihoodHMSM.trajectory_weights" title="Link to this definition"></a></dt>
+<dd><p>Uses the HMSM to assign a probability weight to each trajectory frame.</p>
+<p>This is a powerful function for the calculation of arbitrary observables in the trajectories one has
+started the analysis with. The stationary probability of the MSM will be used to reweigh all states.
+Returns a list of weight arrays, one for each trajectory, and with a number of elements equal to
+trajectory frames. Given <span class="math notranslate nohighlight">\(N\)</span> trajectories of lengths <span class="math notranslate nohighlight">\(T_1\)</span> to <span class="math notranslate nohighlight">\(T_N\)</span>, this function
+returns corresponding weights:</p>
+<div class="math notranslate nohighlight">
+\[(w_{1,1}, ..., w_{1,T_1}), (w_{N,1}, ..., w_{N,T_N})\]</div>
+<p>that are normalized to one:</p>
+<div class="math notranslate nohighlight">
+\[\sum_{i=1}^N \sum_{t=1}^{T_i} w_{i,t} = 1\]</div>
+<p>Suppose you are interested in computing the expectation value of a function <span class="math notranslate nohighlight">\(a(x)\)</span>, where <span class="math notranslate nohighlight">\(x\)</span>
+are your input configurations. Use this function to compute the weights of all input configurations and
+obtain the estimated expectation by:</p>
+<div class="math notranslate nohighlight">
+\[\langle a \rangle = \sum_{i=1}^N \sum_{t=1}^{T_i} w_{i,t} a(x_{i,t})\]</div>
+<p>Or if you are interested in computing the time-lagged correlation between functions <span class="math notranslate nohighlight">\(a(x)\)</span> and
+<span class="math notranslate nohighlight">\(b(x)\)</span> you could do:</p>
+<div class="math notranslate nohighlight">
+\[\langle a(t) b(t+\tau) \rangle_t = \sum_{i=1}^N \sum_{t=1}^{T_i} w_{i,t} a(x_{i,t}) a(x_{i,t+\tau})\]</div>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p><ul class="simple">
+<li><p>The normalized trajectory weights. Given <span class="math notranslate nohighlight">\(N\)</span> trajectories of lengths <span class="math notranslate nohighlight">\(T_1\)</span> to <span class="math notranslate nohighlight">\(T_N\)</span>,</p></li>
+<li><p><em>returns the corresponding weights</em></p></li>
+<li><p><em>.. math::</em> – (w_{1,1}, …, w_{1,T_1}), (w_{N,1}, …, w_{N,T_N})</p></li>
+</ul>
+</p>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+<p class="rubric">References</p>
+<p><a href="#id15"><span class="problematic" id="id6">[1]_</span></a> is an excellent review of estimation algorithms for discrete Hidden
+Markov Models. This function estimates a discrete HMM on the discrete
+input states using the Baum-Welch algorithm <a href="#id16"><span class="problematic" id="id7">[2]_</span></a>. We use a
+maximum-likelihood Markov state model to initialize the HMM estimation as
+described in <a class="footnote-reference brackets" href="#id11" id="id8" role="doc-noteref"><span class="fn-bracket">[</span>3<span class="fn-bracket">]</span></a>.</p>
+<aside class="footnote-list brackets">
+<aside class="footnote brackets" id="id9" role="doc-footnote">
+<span class="label"><span class="fn-bracket">[</span>1<span class="fn-bracket">]</span></span>
+<p>L. R. Rabiner: A Tutorial on Hidden Markov Models and Selected
+Applications in Speech Recognition. Proc. IEEE 77, 257-286 (1989)</p>
+</aside>
+<aside class="footnote brackets" id="id10" role="doc-footnote">
+<span class="label"><span class="fn-bracket">[</span>2<span class="fn-bracket">]</span></span>
+<p>L. Baum, T. Petrie, G. Soules and N. Weiss N: A maximization
+technique occurring in the statistical analysis of probabilistic
+functions of Markov chains. Ann. Math. Statist. 41, 164-171 (1970)</p>
+</aside>
+<aside class="footnote brackets" id="id11" role="doc-footnote">
+<span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id8">3</a><span class="fn-bracket">]</span></span>
+<p>F. Noe, H. Wu, J.-H. Prinz and N. Plattner: Projected and hidden
+Markov models for calculating kinetics and  metastable states of
+complex molecules. J. Chem. Phys. 139, 184114 (2013)</p>
+</aside>
+</aside>
+</dd></dl>
+
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="pyemma.msm.timescales_hmsm.html" class="btn btn-neutral float-left" title="pyemma.msm.timescales_hmsm" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="pyemma.msm.bayesian_hidden_markov_model.html" class="btn btn-neutral float-right" title="pyemma.msm.bayesian_hidden_markov_model" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2015-2019 CMB-group.
+      <span class="lastupdated">Last updated on Dec 29, 2026.
+      </span></p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

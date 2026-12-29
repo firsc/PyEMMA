@@ -1,0 +1,261 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>pyemma.coordinates.transform.VAMPChapmanKolmogorovValidator &mdash; PyEMMA 2.5.12.post1 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=03e43079" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../../_static/custom.css?v=a451b40b" />
+
+  
+    <link rel="shortcut icon" href="../../_static/favicon.ico"/>
+      <script src="../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../_static/documentation_options.js?v=c11fe85a"></script>
+      <script src="../../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script crossorigin="anonymous" integrity="sha256-Ae2Vz/4ePdIu6ZyI/5ZGsYnb+m0JlOmKPjt6XZ9JJkA=" src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
+    <script src="../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="&lt;no title&gt;" href="../coordinates.pipelines.html" />
+    <link rel="prev" title="pyemma.coordinates.transform.VAMPModel" href="pyemma.coordinates.transform.VAMPModel.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../index.html" class="icon icon-home">
+            PyEMMA
+              <img src="../../_static/emma-logo.png" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+<li class="toctree-l1"><a class="reference internal" href="../../INSTALL.html">Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../Configuration.html">Runtime Configuration</a></li>
+</ul>
+<ul class="current">
+<li class="toctree-l1 current"><a class="reference internal" href="../index.html">Documentation</a><ul class="current">
+<li class="toctree-l2 current"><a class="reference internal" href="../index_coor.html">Coordinates package (pyemma.coordinates)</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="../index_coor.html#user-api">User API</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../index_coor.html#classes">Classes</a></li>
+<li class="toctree-l3 current"><a class="reference internal" href="../index_coor.html#implementation">Implementation</a><ul class="current">
+<li class="toctree-l4"><a class="reference internal" href="../coordinates.clustering.html">clustering - Algorithms (<code class="xref py py-mod docutils literal notranslate"><span class="pre">pyemma.coordinates.clustering</span></code>)</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../coordinates.data.html">data - Data and input/output utilities (<code class="xref py py-mod docutils literal notranslate"><span class="pre">pyemma.coordinates.data</span></code>)</a></li>
+<li class="toctree-l4 current"><a class="reference internal" href="../coordinates.transform.html">transform - Transformation Utilities (<code class="xref py py-mod docutils literal notranslate"><span class="pre">pyemma.coordinates.transform</span></code>)</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../index_msm.html">Markov State Models package (pyemma.msm)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../index_thermo.html">Thermo package (pyemma.thermo)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../index_plots.html">Plotting package</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../index_serialization.html">Model serialization</a></li>
+</ul>
+</li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../tutorial.html">Learn PyEMMA</a></li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../CHANGELOG.html">Changelog</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../DEVELOPMENT.html">Developer’s Guide</a></li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../legal.html">License</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../index.html">PyEMMA</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../index.html">Documentation</a></li>
+          <li class="breadcrumb-item"><a href="../index_coor.html">Coordinates package (pyemma.coordinates)</a></li>
+          <li class="breadcrumb-item"><a href="../coordinates.transform.html">transform - Transformation Utilities (<code class="xref py py-mod docutils literal notranslate"><span class="pre">pyemma.coordinates.transform</span></code>)</a></li>
+      <li class="breadcrumb-item active">pyemma.coordinates.transform.VAMPChapmanKolmogorovValidator</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../../_sources/api/generated/pyemma.coordinates.transform.VAMPChapmanKolmogorovValidator.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="pyemma-coordinates-transform-vampchapmankolmogorovvalidator">
+<h1>pyemma.coordinates.transform.VAMPChapmanKolmogorovValidator<a class="headerlink" href="#pyemma-coordinates-transform-vampchapmankolmogorovvalidator" title="Link to this heading"></a></h1>
+<dl class="py class">
+<dt class="sig sig-object py" id="pyemma.coordinates.transform.VAMPChapmanKolmogorovValidator">
+<em class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">pyemma.coordinates.transform.</span></span><span class="sig-name descname"><span class="pre">VAMPChapmanKolmogorovValidator</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">args</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#pyemma.coordinates.transform.VAMPChapmanKolmogorovValidator" title="Link to this definition"></a></dt>
+<dd><dl class="py method">
+<dt class="sig sig-object py" id="pyemma.coordinates.transform.VAMPChapmanKolmogorovValidator.__init__">
+<span class="sig-name descname"><span class="pre">__init__</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">test_model</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">test_estimator</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">observables</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">statistics</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">observables_mean_free</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">statistics_mean_free</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">mlags</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">10</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">n_jobs</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">show_progress</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#pyemma.coordinates.transform.VAMPChapmanKolmogorovValidator.__init__" title="Link to this definition"></a></dt>
+<dd><div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>It is recommended that you create this object by calling the
+<em class="xref py py-obj">cktest</em> method of a VAMP object created with
+<a class="reference internal" href="pyemma.coordinates.vamp.html#pyemma.coordinates.vamp" title="pyemma.coordinates.vamp"><code class="xref py py-func docutils literal notranslate"><span class="pre">vamp</span></code></a>.</p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>test_model</strong> (<em>Model</em>) – Model with the smallest lag time. Is used to make predictions
+for larger lag times.</p></li>
+<li><p><strong>test_estimator</strong> (<em>Estimator</em>) – Parametrized Estimator that has produced the model.
+Is used as a prototype for estimating models at higher lag times.</p></li>
+<li><p><strong>observables</strong> (<em>np.ndarray</em><em>(</em><em>(</em><em>input_dimension</em><em>, </em><em>n_observables</em><em>)</em><em>)</em>) – Coefficients that express one or multiple observables in
+the basis of the input features.</p></li>
+<li><p><strong>statistics</strong> (<em>np.ndarray</em><em>(</em><em>(</em><em>input_dimension</em><em>, </em><em>n_statistics</em><em>)</em><em>)</em>) – Coefficients that express one or multiple statistics in
+the basis of the input features.</p></li>
+<li><p><strong>observables_mean_free</strong> (<em>bool</em><em>, </em><em>default=False</em>) – If true, coefficients in <em class="xref py py-obj">observables</em> refer to the input
+features with feature means removed.
+If false, coefficients in <em class="xref py py-obj">observables</em> refer to the
+unmodified input features.</p></li>
+<li><p><strong>statistics_mean_free</strong> (<em>bool</em><em>, </em><em>default=False</em>) – If true, coefficients in <code class="xref py py-obj docutils literal notranslate"><span class="pre">statistics</span></code> refer to the input
+features with feature means removed.
+If false, coefficients in <code class="xref py py-obj docutils literal notranslate"><span class="pre">statistics</span></code> refer to the
+unmodified input features.</p></li>
+<li><p><strong>mlags</strong> (<em>int</em><em> or </em><em>int-array</em><em>, </em><em>default=10</em>) – multiples of lag times for testing the Model, e.g. range(10).
+A single int will trigger a range, i.e. mlags=10 maps to
+mlags=range(10).
+Note that you need to be able to do a model prediction for each
+of these lag time multiples, e.g. the value 0 only make sense
+if model.expectation(lag_multiple=0) will work.</p></li>
+<li><p><strong>n_jobs</strong> (<em>int</em><em>, </em><em>default=None</em>) – how many jobs to use during calculation</p></li>
+<li><p><strong>show_progress</strong> (<em>bool</em><em>, </em><em>default=True</em>) – Show progressbars for calculation?</p></li>
+</ul>
+</dd>
+</dl>
+<p class="rubric">Notes</p>
+<p>The object can be plotted with <a class="reference internal" href="pyemma.plots.plot_cktest.html#pyemma.plots.plot_cktest" title="pyemma.plots.plot_cktest"><code class="xref py py-func docutils literal notranslate"><span class="pre">plot_cktest</span></code></a>
+with the option <em class="xref py py-obj">y01=False</em>.</p>
+</dd></dl>
+
+<p class="rubric">Methods</p>
+<table class="autosummary longtable docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="#pyemma.coordinates.transform.VAMPChapmanKolmogorovValidator.__init__" title="pyemma.coordinates.transform.VAMPChapmanKolmogorovValidator.__init__"><code class="xref py py-obj docutils literal notranslate"><span class="pre">__init__</span></code></a>(test_model, test_estimator, ...[, ...])</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">estimate</span></code>(X, **params)</p></td>
+<td><p>Estimates the model given the data X</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">fit</span></code>(X[, y])</p></td>
+<td><p>Estimates parameters - for compatibility with sklearn.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">get_params</span></code>([deep])</p></td>
+<td><p>Get parameters for this estimator.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">load</span></code>(file_name[, model_name])</p></td>
+<td><p>Loads a previously saved PyEMMA object from disk.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">save</span></code>(file_name[, model_name, overwrite, ...])</p></td>
+<td><p>saves the current state of this object to given file and name.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">set_params</span></code>(**params)</p></td>
+<td><p>Set the parameters of this estimator.</p></td>
+</tr>
+</tbody>
+</table>
+<p class="rubric">Attributes</p>
+<table class="autosummary longtable docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">estimates</span></code></p></td>
+<td><p>Returns estimates at different lagtimes</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">estimates_conf</span></code></p></td>
+<td><p>Returns the confidence intervals of the estimates at different lagtimes (if available).</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">lagtimes</span></code></p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">logger</span></code></p></td>
+<td><p>The logger for this class instance</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">model</span></code></p></td>
+<td><p>The model estimated by this Estimator</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">n_jobs</span></code></p></td>
+<td><p>Returns number of jobs/threads to use during assignment of data.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">name</span></code></p></td>
+<td><p>The name of this instance</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">predictions</span></code></p></td>
+<td><p>Returns tested model predictions at different lagtimes</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">predictions_conf</span></code></p></td>
+<td><p>Returns the confidence intervals of the estimates at different lagtimes (if available)</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">show_progress</span></code></p></td>
+<td><p>whether to show the progress of heavy calculations on this object.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">statistics</span></code></p></td>
+<td><p></p></td>
+</tr>
+</tbody>
+</table>
+</dd></dl>
+
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="pyemma.coordinates.transform.VAMPModel.html" class="btn btn-neutral float-left" title="pyemma.coordinates.transform.VAMPModel" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="../coordinates.pipelines.html" class="btn btn-neutral float-right" title="&lt;no title&gt;" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2015-2019 CMB-group.
+      <span class="lastupdated">Last updated on Dec 29, 2026.
+      </span></p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

@@ -1,0 +1,6 @@
+﻿pyemma.thermo.tram
+==================
+
+.. currentmodule:: pyemma.thermo
+
+.. autofunction:: tram

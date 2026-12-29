@@ -1,0 +1,6 @@
+﻿pyemma.thermo.wham
+==================
+
+.. currentmodule:: pyemma.thermo
+
+.. autofunction:: wham

@@ -1,0 +1,56 @@
+﻿pyemma.coordinates.data.\_base.transformer.StreamingTransformer
+===============================================================
+
+.. currentmodule:: pyemma.coordinates.data._base.transformer
+
+.. autoclass:: StreamingTransformer
+
+   
+   .. automethod:: __init__
+
+   
+   .. rubric:: Methods
+
+   .. autosummary::
+   
+      ~StreamingTransformer.__init__
+      ~StreamingTransformer.describe
+      ~StreamingTransformer.dimension
+      ~StreamingTransformer.fit_transform
+      ~StreamingTransformer.get_output
+      ~StreamingTransformer.iterator
+      ~StreamingTransformer.n_chunks
+      ~StreamingTransformer.n_frames_total
+      ~StreamingTransformer.number_of_trajectories
+      ~StreamingTransformer.output_type
+      ~StreamingTransformer.trajectory_length
+      ~StreamingTransformer.trajectory_lengths
+      ~StreamingTransformer.transform
+      ~StreamingTransformer.write_to_csv
+      ~StreamingTransformer.write_to_hdf5
+   
+   
+
+   
+   
+   .. rubric:: Attributes
+
+   .. autosummary::
+   
+      ~StreamingTransformer.chunksize
+      ~StreamingTransformer.data_producer
+      ~StreamingTransformer.default_chunksize
+      ~StreamingTransformer.filenames
+      ~StreamingTransformer.in_memory
+      ~StreamingTransformer.is_random_accessible
+      ~StreamingTransformer.is_reader
+      ~StreamingTransformer.logger
+      ~StreamingTransformer.name
+      ~StreamingTransformer.ndim
+      ~StreamingTransformer.ntraj
+      ~StreamingTransformer.ra_itraj_cuboid
+      ~StreamingTransformer.ra_itraj_jagged
+      ~StreamingTransformer.ra_itraj_linear
+      ~StreamingTransformer.ra_linear
+   
+   

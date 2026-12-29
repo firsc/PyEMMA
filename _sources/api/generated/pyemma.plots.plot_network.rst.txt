@@ -1,0 +1,6 @@
+﻿pyemma.plots.plot\_network
+==========================
+
+.. currentmodule:: pyemma.plots
+
+.. autofunction:: plot_network

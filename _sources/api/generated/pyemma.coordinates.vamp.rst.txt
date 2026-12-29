@@ -1,0 +1,6 @@
+﻿pyemma.coordinates.vamp
+=======================
+
+.. currentmodule:: pyemma.coordinates
+
+.. autofunction:: vamp

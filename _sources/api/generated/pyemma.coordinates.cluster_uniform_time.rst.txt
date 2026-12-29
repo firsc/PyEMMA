@@ -1,0 +1,6 @@
+﻿pyemma.coordinates.cluster\_uniform\_time
+=========================================
+
+.. currentmodule:: pyemma.coordinates
+
+.. autofunction:: cluster_uniform_time

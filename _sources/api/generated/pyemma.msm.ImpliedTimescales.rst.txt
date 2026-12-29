@@ -1,0 +1,53 @@
+﻿pyemma.msm.ImpliedTimescales
+============================
+
+.. currentmodule:: pyemma.msm
+
+.. autoclass:: ImpliedTimescales
+
+   
+   .. automethod:: __init__
+
+   
+   .. rubric:: Methods
+
+   .. autosummary::
+   
+      ~ImpliedTimescales.__init__
+      ~ImpliedTimescales.estimate
+      ~ImpliedTimescales.fit
+      ~ImpliedTimescales.get_params
+      ~ImpliedTimescales.get_sample_conf
+      ~ImpliedTimescales.get_sample_mean
+      ~ImpliedTimescales.get_sample_std
+      ~ImpliedTimescales.get_timescales
+      ~ImpliedTimescales.load
+      ~ImpliedTimescales.save
+      ~ImpliedTimescales.set_params
+   
+   
+
+   
+   
+   .. rubric:: Attributes
+
+   .. autosummary::
+   
+      ~ImpliedTimescales.estimators
+      ~ImpliedTimescales.fraction_of_frames
+      ~ImpliedTimescales.lags
+      ~ImpliedTimescales.lagtimes
+      ~ImpliedTimescales.logger
+      ~ImpliedTimescales.model
+      ~ImpliedTimescales.models
+      ~ImpliedTimescales.n_jobs
+      ~ImpliedTimescales.name
+      ~ImpliedTimescales.nits
+      ~ImpliedTimescales.number_of_timescales
+      ~ImpliedTimescales.sample_mean
+      ~ImpliedTimescales.sample_std
+      ~ImpliedTimescales.samples_available
+      ~ImpliedTimescales.timescales
+      ~ImpliedTimescales.timescales_samples
+   
+   

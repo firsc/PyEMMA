@@ -1,0 +1,225 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>pyemma.plots.plot_network &mdash; PyEMMA 2.5.12.post1 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=03e43079" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../../_static/custom.css?v=a451b40b" />
+
+  
+    <link rel="shortcut icon" href="../../_static/favicon.ico"/>
+      <script src="../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../_static/documentation_options.js?v=c11fe85a"></script>
+      <script src="../../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script crossorigin="anonymous" integrity="sha256-Ae2Vz/4ePdIu6ZyI/5ZGsYnb+m0JlOmKPjt6XZ9JJkA=" src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
+    <script src="../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="pyemma.plots.NetworkPlot" href="pyemma.plots.NetworkPlot.html" />
+    <link rel="prev" title="pyemma.plots.plot_flux" href="pyemma.plots.plot_flux.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../index.html" class="icon icon-home">
+            PyEMMA
+              <img src="../../_static/emma-logo.png" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+<li class="toctree-l1"><a class="reference internal" href="../../INSTALL.html">Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../Configuration.html">Runtime Configuration</a></li>
+</ul>
+<ul class="current">
+<li class="toctree-l1 current"><a class="reference internal" href="../index.html">Documentation</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="../index_coor.html">Coordinates package (pyemma.coordinates)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../index_msm.html">Markov State Models package (pyemma.msm)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../index_thermo.html">Thermo package (pyemma.thermo)</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="../index_plots.html">Plotting package</a><ul class="current">
+<li class="toctree-l3 current"><a class="reference internal" href="../index_plots.html#plots-plotting-tools-pyemma-plots">plots - Plotting tools (<code class="xref py py-mod docutils literal notranslate"><span class="pre">pyemma.plots</span></code>)</a><ul class="current">
+<li class="toctree-l4 current"><a class="reference internal" href="../index_plots.html#user-api">User-API</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../index_plots.html#classes">Classes</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../index_serialization.html">Model serialization</a></li>
+</ul>
+</li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../tutorial.html">Learn PyEMMA</a></li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../CHANGELOG.html">Changelog</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../DEVELOPMENT.html">Developer’s Guide</a></li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../legal.html">License</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../index.html">PyEMMA</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../index.html">Documentation</a></li>
+          <li class="breadcrumb-item"><a href="../index_plots.html">Plotting package</a></li>
+      <li class="breadcrumb-item active">pyemma.plots.plot_network</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../../_sources/api/generated/pyemma.plots.plot_network.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="pyemma-plots-plot-network">
+<h1>pyemma.plots.plot_network<a class="headerlink" href="#pyemma-plots-plot-network" title="Link to this heading"></a></h1>
+<dl class="py function">
+<dt class="sig sig-object py" id="pyemma.plots.plot_network">
+<span class="sig-prename descclassname"><span class="pre">pyemma.plots.</span></span><span class="sig-name descname"><span class="pre">plot_network</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">weights</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">pos</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">xpos</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">ypos</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">state_sizes</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">state_scale</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">state_colors</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'#ff5500'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">state_labels</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'auto'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">arrow_scale</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">arrow_curvature</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">arrow_labels</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'weights'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">arrow_label_format</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'%2.e'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">max_width</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">12</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">max_height</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">12</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">figpadding</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.2</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">attribute_to_plot</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'net_flux'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">show_frame</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">xticks</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">yticks</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">ax</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">textkwargs</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#pyemma.plots.plot_network" title="Link to this definition"></a></dt>
+<dd><p>Network representation of given matrix</p>
+<p>This visualization is not optimized for large networks. It is meant to be
+used for the visualization of small models with up to 10-20 states. If used
+with large network, the automatic node positioning will be very slow and
+may still look ugly.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>weights</strong> (<em>ndarray</em><em>(</em><em>n</em><em>, </em><em>n</em><em>)</em>) – weight matrix</p></li>
+<li><p><strong>pos</strong> (<em>ndarray</em><em>(</em><em>n</em><em>,</em><em>2</em><em>)</em><em>, </em><em>optional</em><em>, </em><em>default=None</em>) – User-defined positions to draw the states on.</p></li>
+<li><p><strong>xpos</strong> (<em>ndarray</em><em>(</em><em>n</em><em>,</em><em>)</em><em>, </em><em>optional</em><em>, </em><em>default=None</em>) – Fixes the x positions while the y positions are optimized</p></li>
+<li><p><strong>ypos</strong> (<em>ndarray</em><em>(</em><em>n</em><em>,</em><em>)</em><em>, </em><em>optional</em><em>, </em><em>default=None</em>) – Fixes the y positions while the x positions are optimized</p></li>
+<li><p><strong>state_sizes</strong> (<em>ndarray</em><em>(</em><em>n</em><em>)</em><em>, </em><em>optional</em><em>, </em><em>default=None</em>) – User-defined areas of the discs drawn for each state. If not given, the
+stationary probability of P will be used</p></li>
+<li><p><strong>state_colors</strong> (<em>string</em><em>, </em><em>ndarray</em><em>(</em><em>n</em><em>)</em><em>, or </em><em>list</em><em>, </em><em>optional</em><em>, </em><em>default='#ff5500'</em><em> (</em><em>orange</em><em>)</em>) – <dl class="simple">
+<dt>string :</dt><dd><p>a Hex code for a single color used for all states</p>
+</dd>
+<dt>array :</dt><dd><p>n values in [0,1] which will result in a grayscale plot</p>
+</dd>
+<dt>list :</dt><dd><p>of len = nstates, with a color for each state. The list can mix strings, RGB values and
+hex codes, e.g. <code class="xref py py-obj docutils literal notranslate"><span class="pre">state_colors</span></code> = [‘g’, ‘red’, [.23, .34, .35], ‘#ff5500’] is
+possible.</p>
+</dd>
+</dl>
+</p></li>
+<li><p><strong>state_labels</strong> (<em>list</em><em> of </em><em>strings</em><em>, </em><em>optional</em><em>, </em><em>default is 'auto'</em>) – A list with a label for each state, to be displayed at the center
+of each node/state. If left to ‘auto’, the labels are automatically set to the state
+indices.</p></li>
+<li><p><strong>arrow_scale</strong> (<em>float</em><em>, </em><em>optional</em><em>, </em><em>default=1.0</em>) – Relative arrow scale. Set to a value different from 1 to increase or
+decrease the arrow width.</p></li>
+<li><p><strong>arrow_curvature</strong> (<em>float</em><em>, </em><em>optional</em><em>, </em><em>default=1.0</em>) – Relative arrow curvature. Set to a value different from 1 to make arrows
+more or less curved.</p></li>
+<li><p><strong>arrow_labels</strong> (<em>'weights'</em><em>, </em><em>None</em><em> or </em><em>a ndarray</em><em>(</em><em>n</em><em>,</em><em>n</em><em>) </em><em>with label strings. Optional</em><em>, </em><em>default='weights'</em>) – Strings to be placed upon arrows. If None, no labels will be used. If
+‘weights’, the elements of P will be used. If a matrix of strings is
+given by the user these will be used.</p></li>
+<li><p><strong>arrow_label_format</strong> (<em>str</em><em>, </em><em>optional</em><em>, </em><em>default='%10.2f'</em>) – The numeric format to print the arrow labels</p></li>
+<li><p><strong>max_width</strong> (<em>int</em><em> (</em><em>default = 12</em><em>)</em>) – The maximum figure width</p></li>
+<li><p><strong>max_height</strong> (<em>int</em><em> (</em><em>default = 12</em><em>)</em>) – The maximum figure height</p></li>
+<li><p><strong>figpadding</strong> (<em>float</em><em> (</em><em>default = 0.2</em><em>)</em>) – The relative figure size used for the padding</p></li>
+<li><p><strong>show_frame</strong> (<em>boolean</em><em> (</em><em>default=False</em><em>)</em>) – Draw a frame around the network.</p></li>
+<li><p><strong>xticks</strong> (<em>boolean</em><em> (</em><em>default=False</em><em>)</em>) – Show x ticks</p></li>
+<li><p><strong>yticks</strong> (<em>boolean</em><em> (</em><em>default=False</em><em>)</em>) – Show y ticks</p></li>
+<li><p><strong>ax</strong> (<em>matplotlib Axes object</em><em>, </em><em>optional</em><em>, </em><em>default=None</em>) – The axes to plot to. When set to None a new Axes (and Figure) object will be used.</p></li>
+<li><p><strong>textkwargs</strong> (<em>optional argument for the text</em><em> of </em><em>the state and arrow labels.</em>) – See <a class="reference external" href="http://matplotlib.org/api/text_api.html#matplotlib.text.Text">http://matplotlib.org/api/text_api.html#matplotlib.text.Text</a> for more info. The
+parameter ‘size’ refers to the size of the state and arrow labels and overwrites the
+matplotlib default. The parameter ‘arrow_label_size’ is only used for the arrow labels;
+please note that ‘arrow_label_size’ is not part of matplotlib.text.Text’s set of parameters
+and will raise an exception when passed to matplotlib.text.Text directly.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>(fig, pos)</strong> – Axes instances containing the plot. Use pyplot.show() to display it.
+The positions of states. Can be used later to plot a different network
+representation (e.g. the flux).</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>matpotlib.Figure instance, ndarray</p>
+</dd>
+</dl>
+<p class="rubric">Examples</p>
+<p>We define first define a reactive flux by taking the following transition
+matrix and computing TPT from state 2 to 3</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">P</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([[</span><span class="mf">0.8</span><span class="p">,</span>  <span class="mf">0.15</span><span class="p">,</span> <span class="mf">0.05</span><span class="p">,</span>  <span class="mf">0.0</span><span class="p">,</span>  <span class="mf">0.0</span><span class="p">],</span>
+<span class="gp">... </span>              <span class="p">[</span><span class="mf">0.1</span><span class="p">,</span>  <span class="mf">0.75</span><span class="p">,</span> <span class="mf">0.05</span><span class="p">,</span> <span class="mf">0.05</span><span class="p">,</span> <span class="mf">0.05</span><span class="p">],</span>
+<span class="gp">... </span>              <span class="p">[</span><span class="mf">0.05</span><span class="p">,</span>  <span class="mf">0.1</span><span class="p">,</span>  <span class="mf">0.8</span><span class="p">,</span>  <span class="mf">0.0</span><span class="p">,</span>  <span class="mf">0.05</span><span class="p">],</span>
+<span class="gp">... </span>              <span class="p">[</span><span class="mf">0.0</span><span class="p">,</span>  <span class="mf">0.2</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">,</span>  <span class="mf">0.8</span><span class="p">,</span>  <span class="mf">0.0</span><span class="p">],</span>
+<span class="gp">... </span>              <span class="p">[</span><span class="mf">0.0</span><span class="p">,</span>  <span class="mf">0.02</span><span class="p">,</span> <span class="mf">0.02</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">,</span>  <span class="mf">0.96</span><span class="p">]])</span>
+</pre></div>
+</div>
+<p>Scale the flux by 100 is basically a change of units to get numbers close
+to 1 (avoid printing many zeros). Now we visualize the flux:</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">plot_network</span><span class="p">(</span><span class="n">P</span><span class="p">)</span>
+<span class="go">(&lt;...Figure..., array...)</span>
+</pre></div>
+</div>
+</dd></dl>
+
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="pyemma.plots.plot_flux.html" class="btn btn-neutral float-left" title="pyemma.plots.plot_flux" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="pyemma.plots.NetworkPlot.html" class="btn btn-neutral float-right" title="pyemma.plots.NetworkPlot" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2015-2019 CMB-group.
+      <span class="lastupdated">Last updated on Dec 29, 2026.
+      </span></p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

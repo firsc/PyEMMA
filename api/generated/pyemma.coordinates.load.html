@@ -1,0 +1,250 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>pyemma.coordinates.load &mdash; PyEMMA 2.5.12.post1 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=03e43079" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../../_static/custom.css?v=a451b40b" />
+
+  
+    <link rel="shortcut icon" href="../../_static/favicon.ico"/>
+      <script src="../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../_static/documentation_options.js?v=c11fe85a"></script>
+      <script src="../../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script crossorigin="anonymous" integrity="sha256-Ae2Vz/4ePdIu6ZyI/5ZGsYnb+m0JlOmKPjt6XZ9JJkA=" src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
+    <script src="../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="pyemma.coordinates.source" href="pyemma.coordinates.source.html" />
+    <link rel="prev" title="pyemma.coordinates.featurizer" href="pyemma.coordinates.featurizer.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../index.html" class="icon icon-home">
+            PyEMMA
+              <img src="../../_static/emma-logo.png" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+<li class="toctree-l1"><a class="reference internal" href="../../INSTALL.html">Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../Configuration.html">Runtime Configuration</a></li>
+</ul>
+<ul class="current">
+<li class="toctree-l1 current"><a class="reference internal" href="../index.html">Documentation</a><ul class="current">
+<li class="toctree-l2 current"><a class="reference internal" href="../index_coor.html">Coordinates package (pyemma.coordinates)</a><ul class="current">
+<li class="toctree-l3 current"><a class="reference internal" href="../index_coor.html#user-api">User API</a><ul class="current">
+<li class="toctree-l4"><a class="reference internal" href="pyemma.coordinates.featurizer.html">pyemma.coordinates.featurizer</a></li>
+<li class="toctree-l4 current"><a class="current reference internal" href="#">pyemma.coordinates.load</a></li>
+<li class="toctree-l4"><a class="reference internal" href="pyemma.coordinates.source.html">pyemma.coordinates.source</a></li>
+<li class="toctree-l4"><a class="reference internal" href="pyemma.coordinates.combine_sources.html">pyemma.coordinates.combine_sources</a></li>
+<li class="toctree-l4"><a class="reference internal" href="pyemma.coordinates.pipeline.html">pyemma.coordinates.pipeline</a></li>
+<li class="toctree-l4"><a class="reference internal" href="pyemma.coordinates.discretizer.html">pyemma.coordinates.discretizer</a></li>
+<li class="toctree-l4"><a class="reference internal" href="pyemma.coordinates.save_traj.html">pyemma.coordinates.save_traj</a></li>
+<li class="toctree-l4"><a class="reference internal" href="pyemma.coordinates.save_trajs.html">pyemma.coordinates.save_trajs</a></li>
+<li class="toctree-l4"><a class="reference internal" href="pyemma.coordinates.covariance_lagged.html">pyemma.coordinates.covariance_lagged</a></li>
+<li class="toctree-l4"><a class="reference internal" href="pyemma.coordinates.pca.html">pyemma.coordinates.pca</a></li>
+<li class="toctree-l4"><a class="reference internal" href="pyemma.coordinates.tica.html">pyemma.coordinates.tica</a></li>
+<li class="toctree-l4"><a class="reference internal" href="pyemma.coordinates.vamp.html">pyemma.coordinates.vamp</a></li>
+<li class="toctree-l4"><a class="reference internal" href="pyemma.coordinates.cluster_kmeans.html">pyemma.coordinates.cluster_kmeans</a></li>
+<li class="toctree-l4"><a class="reference internal" href="pyemma.coordinates.cluster_mini_batch_kmeans.html">pyemma.coordinates.cluster_mini_batch_kmeans</a></li>
+<li class="toctree-l4"><a class="reference internal" href="pyemma.coordinates.cluster_regspace.html">pyemma.coordinates.cluster_regspace</a></li>
+<li class="toctree-l4"><a class="reference internal" href="pyemma.coordinates.cluster_uniform_time.html">pyemma.coordinates.cluster_uniform_time</a></li>
+<li class="toctree-l4"><a class="reference internal" href="pyemma.coordinates.assign_to_centers.html">pyemma.coordinates.assign_to_centers</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../index_coor.html#classes">Classes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../index_coor.html#implementation">Implementation</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../index_msm.html">Markov State Models package (pyemma.msm)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../index_thermo.html">Thermo package (pyemma.thermo)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../index_plots.html">Plotting package</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../index_serialization.html">Model serialization</a></li>
+</ul>
+</li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../tutorial.html">Learn PyEMMA</a></li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../CHANGELOG.html">Changelog</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../DEVELOPMENT.html">Developer’s Guide</a></li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../legal.html">License</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../index.html">PyEMMA</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../index.html">Documentation</a></li>
+          <li class="breadcrumb-item"><a href="../index_coor.html">Coordinates package (pyemma.coordinates)</a></li>
+      <li class="breadcrumb-item active">pyemma.coordinates.load</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../../_sources/api/generated/pyemma.coordinates.load.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="pyemma-coordinates-load">
+<h1>pyemma.coordinates.load<a class="headerlink" href="#pyemma-coordinates-load" title="Link to this heading"></a></h1>
+<dl class="py function">
+<dt class="sig sig-object py" id="pyemma.coordinates.load">
+<span class="sig-prename descclassname"><span class="pre">pyemma.coordinates.</span></span><span class="sig-name descname"><span class="pre">load</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">trajfiles</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">features</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">top</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">stride</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">chunksize</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kw</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#pyemma.coordinates.load" title="Link to this definition"></a></dt>
+<dd><p>Loads coordinate features into memory.</p>
+<p>If your memory is not big enough consider the use of <strong>pipeline</strong>, or use
+the stride option to subsample the data.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>trajfiles</strong> (<em>str</em><em>, </em><em>list</em><em> of </em><em>str</em><em> or </em><em>nested list</em><em> (</em><em>one level</em><em>) of </em><em>str</em>) – <p>A filename or a list of filenames to trajectory files that can be
+processed by pyemma. Both molecular dynamics trajectory files and raw
+data files (tabulated ASCII or binary) can be loaded.</p>
+<dl class="simple">
+<dt>If a nested list of filenames is given, eg.:</dt><dd><p>[[‘traj1_0.xtc’, ‘traj1_1.xtc’], ‘traj2_full.xtc’], [‘traj3_0.xtc, …]]</p>
+</dd>
+</dl>
+<p>the grouped fragments will be treated as a joint trajectory.</p>
+<p>When molecular dynamics trajectory files are loaded either a featurizer
+must be specified (for reading specific quantities such as distances or
+dihedrals), or a topology file (in that case only Cartesian coordinates
+will be read). In the latter case, the resulting feature vectors will
+have length 3N for each trajectory frame, with N being the number of
+atoms and (x1, y1, z1, x2, y2, z2, …) being the sequence of
+coordinates in the vector.</p>
+<p>Molecular dynamics trajectory files are loaded through mdtraj (<a class="reference external" href="http://mdtraj.org/latest/">http://mdtraj.org/latest/</a>),
+and can possess any of the mdtraj-compatible trajectory formats
+including:</p>
+<blockquote>
+<div><ul>
+<li><p>CHARMM/NAMD (.dcd)</p></li>
+<li><p>Gromacs (.xtc)</p></li>
+<li><p>Gromacs (.trr)</p></li>
+<li><p>AMBER (.binpos)</p></li>
+<li><p>AMBER (.netcdf)</p></li>
+<li><p>TINKER (.arc),</p></li>
+<li><p>MDTRAJ (.hdf5)</p></li>
+<li><p>LAMMPS trajectory format (.lammpstrj)</p></li>
+</ul>
+</div></blockquote>
+<p>Raw data can be in the following format:</p>
+<blockquote>
+<div><ul>
+<li><p>tabulated ASCII (.dat, .txt)</p></li>
+<li><p>binary python (.npy, .npz)</p></li>
+</ul>
+</div></blockquote>
+</p></li>
+<li><p><strong>features</strong> (<a class="reference internal" href="pyemma.coordinates.data.MDFeaturizer.html#pyemma.coordinates.data.MDFeaturizer" title="pyemma.coordinates.data.MDFeaturizer"><em>MDFeaturizer</em></a><em>, </em><em>optional</em><em>, </em><em>default = None</em>) – a featurizer object specifying how molecular dynamics files should
+be read (e.g. intramolecular distances, angles, dihedrals, etc).</p></li>
+<li><p><strong>top</strong> (<em>str</em><em>, </em><em>mdtraj.Trajectory</em><em> or </em><em>mdtraj.Topology</em><em>, </em><em>optional</em><em>, </em><em>default = None</em>) – A molecular topology file, e.g. in PDB (.pdb) format or an already
+loaded mdtraj.Topology object. If it is an mdtraj.Trajectory object, the topology
+will be extracted from it.</p></li>
+<li><p><strong>stride</strong> (<em>int</em><em>, </em><em>optional</em><em>, </em><em>default = 1</em>) – Load only every stride’th frame. By default, every frame is loaded</p></li>
+<li><p><strong>chunksize</strong> (<em>int</em><em>, </em><em>default=None</em>) – Number of data frames to process at once. Choose a higher value here,
+to optimize thread usage and gain processing speed. If None is passed,
+use the default value of the underlying reader/data source. Choose zero to
+disable chunking at all.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>data</strong> – If a single filename was given as an input (and unless the format is
+.npz), the return will be a single ndarray of size (T, d), where T is
+the number of time steps in the trajectory and d is the number of features
+(coordinates, observables). When reading from molecular dynamics data
+without a specific featurizer, each feature vector will have size d=3N
+and will hold the Cartesian coordinates in the sequence
+(x1, y1, z1, x2, y2, z2, …).
+If multiple filenames were given, or if the file is a .npz holding
+multiple arrays, the result is a list of appropriately shaped arrays</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>ndarray or list of ndarray</p>
+</dd>
+</dl>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<dl class="simple">
+<dt><a class="reference internal" href="pyemma.coordinates.source.html#pyemma.coordinates.source" title="pyemma.coordinates.source"><code class="xref py py-func docutils literal notranslate"><span class="pre">pyemma.coordinates.source()</span></code></a></dt><dd><p>if your memory is not big enough, specify data source and put it into your transformation or clustering algorithms instead of the loaded data. This will stream the data and save memory on the cost of longer processing times.</p>
+</dd>
+</dl>
+</div>
+<p class="rubric">Examples</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">pyemma.coordinates</span><span class="w"> </span><span class="kn">import</span> <span class="n">load</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">files</span> <span class="o">=</span> <span class="p">[</span><span class="s1">'traj01.xtc'</span><span class="p">,</span> <span class="s1">'traj02.xtc'</span><span class="p">]</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">output</span> <span class="o">=</span> <span class="n">load</span><span class="p">(</span><span class="n">files</span><span class="p">,</span> <span class="n">top</span><span class="o">=</span><span class="s1">'my_structure.pdb'</span><span class="p">)</span>
+</pre></div>
+</div>
+</dd></dl>
+
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="pyemma.coordinates.featurizer.html" class="btn btn-neutral float-left" title="pyemma.coordinates.featurizer" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="pyemma.coordinates.source.html" class="btn btn-neutral float-right" title="pyemma.coordinates.source" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2015-2019 CMB-group.
+      <span class="lastupdated">Last updated on Dec 29, 2026.
+      </span></p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

@@ -1,0 +1,598 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Model selection and validation &mdash; PyEMMA 2.5.12.post1 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=03e43079" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/custom.css?v=a451b40b" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/nbsphinx-code-cells.css?v=2aa19091" />
+
+  
+    <link rel="shortcut icon" href="../../../_static/favicon.ico"/>
+      <script src="../../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../../_static/documentation_options.js?v=c11fe85a"></script>
+      <script src="../../../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../../../_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script crossorigin="anonymous" integrity="sha256-Ae2Vz/4ePdIu6ZyI/5ZGsYnb+m0JlOmKPjt6XZ9JJkA=" src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
+      <script>window.MathJax = {"tex": {"inlineMath": [["$", "$"], ["\\(", "\\)"]], "processEscapes": true}, "options": {"ignoreHtmlClass": "tex2jax_ignore|mathjax_ignore|document", "processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+      <script defer="defer" src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.5/MathJax.js?config=TeX-AMS-MML_HTMLorMML"></script>
+    <script src="../../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../search.html" />
+    <link rel="next" title="Transition path theory" href="../tpt/tpt.html" />
+    <link rel="prev" title="Input feature selection" href="../feature_selection/feature_selection.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../../index.html" class="icon icon-home">
+            PyEMMA
+              <img src="../../../_static/emma-logo.png" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../INSTALL.html">Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../Configuration.html">Runtime Configuration</a></li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../api/index.html">Documentation</a></li>
+</ul>
+<ul class="current">
+<li class="toctree-l1 current"><a class="reference internal" href="../../../tutorial.html">Learn PyEMMA</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="../../../tutorial.html#jupyter-notebook-tutorials">Jupyter notebook tutorials</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="../../../tutorial.html#workshop-video-tutorials">Workshop video tutorials</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="../../../tutorial.html#workshop">2018 Workshop</a></li>
+<li class="toctree-l3 current"><a class="reference internal" href="../../../tutorial.html#id2">2017 Workshop</a><ul class="current">
+<li class="toctree-l4 current"><a class="reference internal" href="../../../ipython.html">Legacy Jupyter Notebook Tutorials</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../CHANGELOG.html">Changelog</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../DEVELOPMENT.html">Developer’s Guide</a></li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../legal.html">License</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../../index.html">PyEMMA</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../../../tutorial.html">Learn PyEMMA</a></li>
+          <li class="breadcrumb-item"><a href="../../../ipython.html">Legacy Jupyter Notebook Tutorials</a></li>
+      <li class="breadcrumb-item active">Model selection and validation</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../../../_sources/legacy-notebooks/methods/model_selection_validation/model_selection_validation.ipynb.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="Model-selection-and-validation">
+<h1>Model selection and validation<a class="headerlink" href="#Model-selection-and-validation" title="Link to this heading"></a></h1>
+<p>In this notebook we will study how to select the lag time of Markov state models or Hidden Markov models, and how the models can be validated in order to decide whether they can be used in order to make reliable predictions about the long-term kinetics of the molecular system studied.</p>
+<p>We start with a few general imports and settings</p>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[1]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="o">%</span><span class="k">pylab</span> inline
+<span class="kn">from</span><span class="w"> </span><span class="nn">pyemma</span><span class="w"> </span><span class="kn">import</span> <span class="n">msm</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">pyemma.plots</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">mplt</span>
+<span class="n">matplotlib</span><span class="o">.</span><span class="n">rcParams</span><span class="o">.</span><span class="n">update</span><span class="p">({</span><span class="s1">'font.size'</span><span class="p">:</span> <span class="mi">14</span><span class="p">})</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<div class="highlight"><pre>
+Populating the interactive namespace from numpy and matplotlib
+</pre></div></div>
+</div>
+<div class="nbinput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[2]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># load double well data</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">pyemma.datasets</span>
+<span class="n">double_well_data</span> <span class="o">=</span> <span class="n">pyemma</span><span class="o">.</span><span class="n">datasets</span><span class="o">.</span><span class="n">load_2well_discrete</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+<section id="Draw-double-well-and-discretization">
+<h2>Draw double well and discretization<a class="headerlink" href="#Draw-double-well-and-discretization" title="Link to this heading"></a></h2>
+<p>We will use simulation data generated for a double-well potential. This data is part of the standard datasets in PyEMMA. In this notebook, we compare two discretizations: An excellent discretization with six states (‘good discretization’), and a poor two-state discretization where the dividing surface is far away from the transition state (‘bad discretization’).</p>
+<p>Let’s look at the double well potential and these two discretizations:</p>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[3]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">matplotlib</span><span class="o">.</span><span class="n">rcParams</span><span class="o">.</span><span class="n">update</span><span class="p">({</span><span class="s1">'font.size'</span><span class="p">:</span> <span class="mi">10</span><span class="p">})</span>
+<span class="n">fig</span><span class="p">,</span> <span class="n">axis</span> <span class="o">=</span> <span class="n">subplots</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span><span class="mi">2</span><span class="p">))</span>
+<span class="n">P</span> <span class="o">=</span> <span class="n">double_well_data</span><span class="o">.</span><span class="n">transition_matrix</span>
+<span class="n">mu</span> <span class="o">=</span> <span class="n">msm</span><span class="o">.</span><span class="n">markov_model</span><span class="p">(</span><span class="n">P</span><span class="p">)</span><span class="o">.</span><span class="n">stationary_distribution</span>
+<span class="n">E</span> <span class="o">=</span> <span class="o">-</span><span class="n">np</span><span class="o">.</span><span class="n">log</span><span class="p">(</span><span class="n">mu</span><span class="p">)</span>
+<span class="c1"># plot 1</span>
+<span class="n">i</span> <span class="o">=</span> <span class="mi">0</span>
+<span class="n">axis</span><span class="p">[</span><span class="n">i</span><span class="p">]</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="s1">'good discretization'</span><span class="p">)</span>
+<span class="n">axis</span><span class="p">[</span><span class="n">i</span><span class="p">]</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">E</span><span class="o">-</span><span class="mf">2.0</span><span class="p">,</span> <span class="n">linewidth</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s1">'black'</span><span class="p">)</span>
+<span class="n">axis</span><span class="p">[</span><span class="n">i</span><span class="p">]</span><span class="o">.</span><span class="n">fill_between</span><span class="p">(</span><span class="nb">range</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">E</span><span class="p">)),</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">E</span><span class="p">)),</span> <span class="n">E</span><span class="o">-</span><span class="mf">2.0</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s1">'lightgrey'</span><span class="p">)</span>
+<span class="n">axis</span><span class="p">[</span><span class="n">i</span><span class="p">]</span><span class="o">.</span><span class="n">set_xlim</span><span class="p">(</span><span class="mi">20</span><span class="p">,</span><span class="mi">80</span><span class="p">);</span> <span class="n">axis</span><span class="p">[</span><span class="n">i</span><span class="p">]</span><span class="o">.</span><span class="n">set_xlabel</span><span class="p">(</span><span class="s1">'x'</span><span class="p">);</span> <span class="n">axis</span><span class="p">[</span><span class="n">i</span><span class="p">]</span><span class="o">.</span><span class="n">set_ylim</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span><span class="mi">8</span><span class="p">);</span> <span class="n">axis</span><span class="p">[</span><span class="n">i</span><span class="p">]</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="s1">'free energy / kT'</span><span class="p">)</span>
+<span class="k">for</span> <span class="n">b</span> <span class="ow">in</span> <span class="p">[</span><span class="mi">40</span><span class="p">,</span> <span class="mi">45</span><span class="p">,</span> <span class="mi">50</span><span class="p">,</span> <span class="mi">55</span><span class="p">,</span> <span class="mi">60</span><span class="p">]:</span>
+    <span class="n">axis</span><span class="p">[</span><span class="n">i</span><span class="p">]</span><span class="o">.</span><span class="n">plot</span><span class="p">([</span><span class="n">b</span><span class="p">,</span> <span class="n">b</span><span class="p">],</span> <span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">8</span><span class="p">],</span> <span class="n">linewidth</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span> <span class="n">linestyle</span><span class="o">=</span><span class="s1">'dashed'</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s1">'black'</span><span class="p">)</span>
+<span class="c1"># plot 2</span>
+<span class="n">i</span> <span class="o">=</span> <span class="mi">1</span>
+<span class="n">axis</span><span class="p">[</span><span class="n">i</span><span class="p">]</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="s1">'bad discretization'</span><span class="p">)</span>
+<span class="n">axis</span><span class="p">[</span><span class="n">i</span><span class="p">]</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">E</span><span class="o">-</span><span class="mf">2.0</span><span class="p">,</span> <span class="n">linewidth</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s1">'black'</span><span class="p">)</span>
+<span class="n">axis</span><span class="p">[</span><span class="n">i</span><span class="p">]</span><span class="o">.</span><span class="n">fill_between</span><span class="p">(</span><span class="nb">range</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">E</span><span class="p">)),</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">E</span><span class="p">)),</span> <span class="n">E</span><span class="o">-</span><span class="mf">2.0</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s1">'lightgrey'</span><span class="p">)</span>
+<span class="n">axis</span><span class="p">[</span><span class="n">i</span><span class="p">]</span><span class="o">.</span><span class="n">set_xlim</span><span class="p">(</span><span class="mi">20</span><span class="p">,</span><span class="mi">80</span><span class="p">);</span> <span class="n">axis</span><span class="p">[</span><span class="n">i</span><span class="p">]</span><span class="o">.</span><span class="n">set_xlabel</span><span class="p">(</span><span class="s1">'x'</span><span class="p">);</span> <span class="n">axis</span><span class="p">[</span><span class="n">i</span><span class="p">]</span><span class="o">.</span><span class="n">set_ylim</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span><span class="mi">8</span><span class="p">);</span> <span class="n">axis</span><span class="p">[</span><span class="n">i</span><span class="p">]</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="s1">'free energy / kT'</span><span class="p">)</span>
+<span class="n">axis</span><span class="p">[</span><span class="n">i</span><span class="p">]</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="s1">''</span><span class="p">);</span> <span class="n">axis</span><span class="p">[</span><span class="n">i</span><span class="p">]</span><span class="o">.</span><span class="n">yaxis</span><span class="o">.</span><span class="n">set_ticklabels</span><span class="p">([]);</span>
+<span class="n">axis</span><span class="p">[</span><span class="n">i</span><span class="p">]</span><span class="o">.</span><span class="n">plot</span><span class="p">([</span><span class="mi">40</span><span class="p">,</span> <span class="mi">40</span><span class="p">],</span> <span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">8</span><span class="p">],</span> <span class="n">linewidth</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span> <span class="n">linestyle</span><span class="o">=</span><span class="s1">'dashed'</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s1">'black'</span><span class="p">)</span>
+<span class="c1">#</span>
+<span class="n">savefig</span><span class="p">(</span><span class="s1">'figs/fig_selval_ab.png'</span><span class="p">,</span> <span class="n">bbox_inches</span><span class="o">=</span><span class="s1">'tight'</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area stderr docutils container">
+<div class="highlight"><pre>
+~/miniconda/lib/python2.7/site-packages/matplotlib/collections.py:590: FutureWarning: elementwise comparison failed; returning scalar instead, but in the future will perform elementwise comparison
+  if self._edgecolors == str(&#39;face&#39;):
+</pre></div></div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<img alt="../../../_images/legacy-notebooks_methods_model_selection_validation_model_selection_validation_4_1.png" src="../../../_images/legacy-notebooks_methods_model_selection_validation_model_selection_validation_4_1.png" />
+</div>
+</div>
+</section>
+<section id="Timescales:-MSM">
+<h2>Timescales: MSM<a class="headerlink" href="#Timescales:-MSM" title="Link to this heading"></a></h2>
+<p>First we want to build Markov state models. Since the discretization is given, the only parameter that still needs to be selected is the lag time. Both the discretization and the lag time are crucial for the approximation quality of a Markov state model [1,2].</p>
+<p>One common approach to select a lagtime is to compute the relaxation timescales implied by the estimated Markov state model [3], shortly called implied timescales:</p>
+<p>$ t_i = -<span class="math">\tau `/ :nbsphinx-math:</span>ln <cite>| :nbsphinx-math:</cite>lambda`_i (<span class="math">\tau</span>)| $</p>
+<p>where <span class="math notranslate nohighlight">\(\lambda_i(\tau)\)</span> are the eigenvalues of the Markov state model estimated at lag time <span class="math notranslate nohighlight">\(\tau\)</span>. As the relaxation timescales are physical properties of the system the implied timescales should be independent of the lag time tau. In practice, this will not be fulfilled for short lag times due to discretization errors [2]. It will neither be fulfilled for very long lag times exceeding the implied timescales as the Markov model eigenvalues are then essentially resulting from the
+projection on random vectors [4].</p>
+<div class="nbinput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[4]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">its_good_msm</span> <span class="o">=</span> <span class="n">msm</span><span class="o">.</span><span class="n">timescales_msm</span><span class="p">([</span><span class="n">double_well_data</span><span class="o">.</span><span class="n">dtraj_T100K_dt10_n6good</span><span class="p">],</span> <span class="n">lags</span> <span class="o">=</span> <span class="mi">100</span><span class="p">)</span>
+<span class="n">its_bad_msm</span> <span class="o">=</span> <span class="n">msm</span><span class="o">.</span><span class="n">timescales_msm</span><span class="p">([</span><span class="n">double_well_data</span><span class="o">.</span><span class="n">dtraj_T100K_dt10_n2bad</span><span class="p">],</span> <span class="n">lags</span> <span class="o">=</span> <span class="mi">100</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<p>Plotting these implied timescales already show that the good discretization converges at a lag time of about 20-40 steps to a timescale somewhat about 300, while the bad discretization doesn’t appear to converge. According to the variational principle of conformation dynamics [5], we know in principle that the model with longer timescales are preferable, so at this point we might select the first discretization and a lag time of 20-40 steps…</p>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[5]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">fig</span><span class="p">,</span> <span class="n">axis</span> <span class="o">=</span> <span class="n">subplots</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span><span class="mi">2</span><span class="p">))</span>
+<span class="n">mplt</span><span class="o">.</span><span class="n">plot_implied_timescales</span><span class="p">(</span><span class="n">its_good_msm</span><span class="p">,</span> <span class="n">ax</span><span class="o">=</span><span class="n">axis</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">ylog</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+<span class="n">ylim</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">400</span><span class="p">);</span> <span class="n">axis</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="s1">'good discretization'</span><span class="p">)</span>
+<span class="n">mplt</span><span class="o">.</span><span class="n">plot_implied_timescales</span><span class="p">(</span><span class="n">its_bad_msm</span><span class="p">,</span> <span class="n">ax</span><span class="o">=</span><span class="n">axis</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span> <span class="n">ylog</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+<span class="n">ylim</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">400</span><span class="p">);</span> <span class="n">ylabel</span><span class="p">(</span><span class="s1">''</span><span class="p">);</span> <span class="n">axis</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="s1">'bad discretization'</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[5]:
+</pre></div>
+</div>
+<div class="output_area docutils container">
+<div class="highlight"><pre>
+&lt;matplotlib.text.Text at 0x7f2d8ba49350&gt;
+</pre></div></div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<img alt="../../../_images/legacy-notebooks_methods_model_selection_validation_model_selection_validation_9_1.png" src="../../../_images/legacy-notebooks_methods_model_selection_validation_model_selection_validation_9_1.png" />
+</div>
+</div>
+<p>However, we don’t know if the observations below are statistically significant. In particular, if only knew the bad discretization, it would be difficult to decide based on the plot above whether the implied timescale is sufficiently flat at any of the shown lag times. For this reason we compute the implied timescales including statistical errors. This option will use Bayesian transition matrix sampling as described in [6].</p>
+<div class="nbinput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[6]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">its_good_bmsm</span> <span class="o">=</span> <span class="n">msm</span><span class="o">.</span><span class="n">timescales_msm</span><span class="p">([</span><span class="n">double_well_data</span><span class="o">.</span><span class="n">dtraj_T100K_dt10_n6good</span><span class="p">],</span> <span class="n">lags</span> <span class="o">=</span> <span class="mi">100</span><span class="p">,</span> <span class="n">errors</span><span class="o">=</span><span class="s1">'bayes'</span><span class="p">)</span>
+<span class="n">its_bad_bmsm</span> <span class="o">=</span> <span class="n">msm</span><span class="o">.</span><span class="n">timescales_msm</span><span class="p">([</span><span class="n">double_well_data</span><span class="o">.</span><span class="n">dtraj_T100K_dt10_n2bad</span><span class="p">],</span> <span class="n">lags</span> <span class="o">=</span> <span class="mi">100</span><span class="p">,</span> <span class="n">errors</span><span class="o">=</span><span class="s1">'bayes'</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<p>Now we see that the uncertainties (by default two sigma’s = 95% confidence are shown) are small compared to the tau-dependent changes of the timescales in the bad discretization and we can reject that discretization even without knowing about the good discretization. The good discretization has a timescale that is indistinguishable from a constant af lag times of about 30 steps or longer.</p>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[7]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">matplotlib</span><span class="o">.</span><span class="n">rcParams</span><span class="o">.</span><span class="n">update</span><span class="p">({</span><span class="s1">'font.size'</span><span class="p">:</span> <span class="mi">10</span><span class="p">})</span>
+<span class="n">fig</span><span class="p">,</span> <span class="n">axis</span> <span class="o">=</span> <span class="n">subplots</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span><span class="mi">2</span><span class="p">))</span>
+<span class="c1">#</span>
+<span class="n">mplt</span><span class="o">.</span><span class="n">plot_implied_timescales</span><span class="p">(</span><span class="n">its_good_bmsm</span><span class="p">,</span> <span class="n">ax</span><span class="o">=</span><span class="n">axis</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">ylog</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+<span class="n">axis</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">set_ylim</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">500</span><span class="p">);</span>
+<span class="n">axis</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="s1">'good discretization'</span><span class="p">)</span>
+<span class="c1">#</span>
+<span class="n">mplt</span><span class="o">.</span><span class="n">plot_implied_timescales</span><span class="p">(</span><span class="n">its_bad_bmsm</span><span class="p">,</span> <span class="n">ax</span><span class="o">=</span><span class="n">axis</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span> <span class="n">ylog</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+<span class="n">axis</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">set_ylim</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">500</span><span class="p">);</span> <span class="n">axis</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="s1">''</span><span class="p">);</span> <span class="n">axis</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">yaxis</span><span class="o">.</span><span class="n">set_ticklabels</span><span class="p">([]);</span>
+<span class="n">axis</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="s1">'bad discretization'</span><span class="p">)</span>
+<span class="c1">#</span>
+<span class="n">savefig</span><span class="p">(</span><span class="s1">'figs/fig_selval_cd.png'</span><span class="p">,</span> <span class="n">bbox_inches</span><span class="o">=</span><span class="s1">'tight'</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<img alt="../../../_images/legacy-notebooks_methods_model_selection_validation_model_selection_validation_13_0.png" src="../../../_images/legacy-notebooks_methods_model_selection_validation_model_selection_validation_13_0.png" />
+</div>
+</div>
+</section>
+<section id="Timescales:-HMSM">
+<h2>Timescales: HMSM<a class="headerlink" href="#Timescales:-HMSM" title="Link to this heading"></a></h2>
+<p>Now, let us use a different model: a discrete Hidden Markov model (HMM) [7]. For metastable systems such as this one, discrete HMMs can be shown to be excellent approximations to PMMs, that are exact descriptions of the non-Markovian dynamics on discretized state spaces for metastable dynamics [8]. We estimate the HMM as described in [8], which involves to first estimate a coarse-grained Markov state model and then running a HMM estimation on top of it. This is a bit slower than MSM estimation:</p>
+<div class="nbinput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[8]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">its_good_hmm</span> <span class="o">=</span> <span class="n">msm</span><span class="o">.</span><span class="n">timescales_hmsm</span><span class="p">([</span><span class="n">double_well_data</span><span class="o">.</span><span class="n">dtraj_T100K_dt10_n6good</span><span class="p">],</span> <span class="mi">2</span><span class="p">,</span> <span class="n">lags</span> <span class="o">=</span> <span class="mi">100</span><span class="p">)</span>
+<span class="n">its_bad_hmm</span> <span class="o">=</span> <span class="n">msm</span><span class="o">.</span><span class="n">timescales_hmsm</span><span class="p">([</span><span class="n">double_well_data</span><span class="o">.</span><span class="n">dtraj_T100K_dt10_n2bad</span><span class="p">],</span> <span class="mi">2</span><span class="p">,</span> <span class="n">lags</span> <span class="o">=</span> <span class="mi">100</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<p>Now the good discretization seems to converge much faster, and to a timescale that is a little bit larger than that of the MSM model. Even the bad discretization reaches similar timescales, after about 40 steps, where the MSM on the same discretization was completely hopeless.</p>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[9]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">fig</span><span class="p">,</span> <span class="n">axis</span> <span class="o">=</span> <span class="n">subplots</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span><span class="mi">2</span><span class="p">))</span>
+<span class="n">mplt</span><span class="o">.</span><span class="n">plot_implied_timescales</span><span class="p">(</span><span class="n">its_good_hmm</span><span class="p">,</span> <span class="n">ax</span><span class="o">=</span><span class="n">axis</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">ylog</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+<span class="n">ylim</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">400</span><span class="p">);</span> <span class="n">axis</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="s1">'good discretization'</span><span class="p">)</span>
+<span class="n">mplt</span><span class="o">.</span><span class="n">plot_implied_timescales</span><span class="p">(</span><span class="n">its_bad_hmm</span><span class="p">,</span> <span class="n">ax</span><span class="o">=</span><span class="n">axis</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span> <span class="n">ylog</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+<span class="n">ylim</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">400</span><span class="p">);</span> <span class="n">ylabel</span><span class="p">(</span><span class="s1">''</span><span class="p">);</span> <span class="n">axis</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="s1">'bad discretization'</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[9]:
+</pre></div>
+</div>
+<div class="output_area docutils container">
+<div class="highlight"><pre>
+&lt;matplotlib.text.Text at 0x7f2d6d97fa90&gt;
+</pre></div></div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<img alt="../../../_images/legacy-notebooks_methods_model_selection_validation_model_selection_validation_18_1.png" src="../../../_images/legacy-notebooks_methods_model_selection_validation_model_selection_validation_18_1.png" />
+</div>
+</div>
+<p>But let’s compute statistical errors to see if these observations are significant. We do this by using the algorithms described in [9].</p>
+<div class="nbinput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[10]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">its_good_bhmm</span> <span class="o">=</span> <span class="n">msm</span><span class="o">.</span><span class="n">timescales_hmsm</span><span class="p">([</span><span class="n">double_well_data</span><span class="o">.</span><span class="n">dtraj_T100K_dt10_n6good</span><span class="p">],</span> <span class="mi">2</span><span class="p">,</span> <span class="n">lags</span> <span class="o">=</span> <span class="mi">100</span><span class="p">,</span> <span class="n">errors</span><span class="o">=</span><span class="s1">'bayes'</span><span class="p">)</span>
+<span class="n">its_bad_bhmm</span> <span class="o">=</span> <span class="n">msm</span><span class="o">.</span><span class="n">timescales_hmsm</span><span class="p">([</span><span class="n">double_well_data</span><span class="o">.</span><span class="n">dtraj_T100K_dt10_n2bad</span><span class="p">],</span> <span class="mi">2</span><span class="p">,</span> <span class="n">lags</span> <span class="o">=</span> <span class="mi">100</span><span class="p">,</span> <span class="n">errors</span><span class="o">=</span><span class="s1">'bayes'</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<p>We see that the slightly higher timescale estimate compared to the MSM is not statistically significant. However, the HMMs are useable for lag times of about 5 steps for the good and 10 steps for the bad discretization.</p>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[11]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">matplotlib</span><span class="o">.</span><span class="n">rcParams</span><span class="o">.</span><span class="n">update</span><span class="p">({</span><span class="s1">'font.size'</span><span class="p">:</span> <span class="mi">10</span><span class="p">})</span>
+<span class="n">fig</span><span class="p">,</span> <span class="n">axis</span> <span class="o">=</span> <span class="n">subplots</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span><span class="mi">2</span><span class="p">))</span>
+<span class="c1">#</span>
+<span class="n">mplt</span><span class="o">.</span><span class="n">plot_implied_timescales</span><span class="p">(</span><span class="n">its_good_bhmm</span><span class="p">,</span> <span class="n">ax</span><span class="o">=</span><span class="n">axis</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">ylog</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+<span class="n">axis</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">set_ylim</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">500</span><span class="p">);</span>
+<span class="n">axis</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="s1">'good discretization'</span><span class="p">)</span>
+<span class="c1">#axis[0].text(-22, 540, 'g)', fontsize=16)</span>
+<span class="c1">#</span>
+<span class="n">mplt</span><span class="o">.</span><span class="n">plot_implied_timescales</span><span class="p">(</span><span class="n">its_bad_bhmm</span><span class="p">,</span> <span class="n">ax</span><span class="o">=</span><span class="n">axis</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span> <span class="n">ylog</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+<span class="n">axis</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">set_ylim</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">500</span><span class="p">);</span> <span class="n">axis</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="s1">''</span><span class="p">);</span> <span class="n">axis</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">yaxis</span><span class="o">.</span><span class="n">set_ticklabels</span><span class="p">([]);</span> <span class="c1"># axis[1].set_title('bad discretization')</span>
+<span class="n">axis</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="s1">'bad discretization'</span><span class="p">)</span>
+<span class="c1">#axis[1].text(-10, 540, 'h)', fontsize=16)</span>
+<span class="c1">#</span>
+<span class="n">savefig</span><span class="p">(</span><span class="s1">'figs/fig_selval_gh.png'</span><span class="p">,</span> <span class="n">bbox_inches</span><span class="o">=</span><span class="s1">'tight'</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<img alt="../../../_images/legacy-notebooks_methods_model_selection_validation_model_selection_validation_22_0.png" src="../../../_images/legacy-notebooks_methods_model_selection_validation_model_selection_validation_22_0.png" />
+</div>
+</div>
+</section>
+<section id="Chapman-Kolmogorov-Test">
+<h2>Chapman-Kolmogorov Test<a class="headerlink" href="#Chapman-Kolmogorov-Test" title="Link to this heading"></a></h2>
+<p>Implied timescales can help to make the lag time decision, but they are not very strong tests of the validity of the model, because they only look at eigenvalues, while there is a lot of information in the eigenvectors. The Chapman-Kolmogorov Test as described in [1] is much stronger. In PyEMMA we have generalized the concept of the Chapman-Kolmogorov Test in order to be able to test various different models. The idea is: given a model estimated at lag time <span class="math notranslate nohighlight">\(\tau\)</span>, let’s make a prediction
+of a model quantity for lag time <span class="math notranslate nohighlight">\(k \tau\)</span>, and let’s compare that to an independently estimated a model at <span class="math notranslate nohighlight">\(k \tau\)</span>. The standard cktest computes the transition probability between metastable states for different lag times.</p>
+<p>So let’s do MSM estimates at a (conservative) lag time of 40 steps.</p>
+<div class="nbinput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[12]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">MLMSM_good</span> <span class="o">=</span> <span class="n">msm</span><span class="o">.</span><span class="n">estimate_markov_model</span><span class="p">([</span><span class="n">double_well_data</span><span class="o">.</span><span class="n">dtraj_T100K_dt10_n6good</span><span class="p">],</span> <span class="mi">40</span><span class="p">)</span>
+<span class="n">ck_good_msm</span> <span class="o">=</span> <span class="n">MLMSM_good</span><span class="o">.</span><span class="n">cktest</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span>
+<span class="n">MLMSM_bad</span> <span class="o">=</span> <span class="n">msm</span><span class="o">.</span><span class="n">estimate_markov_model</span><span class="p">([</span><span class="n">double_well_data</span><span class="o">.</span><span class="n">dtraj_T100K_dt10_n2bad</span><span class="p">],</span> <span class="mi">40</span><span class="p">)</span>
+<span class="n">ck_bad_msm</span> <span class="o">=</span> <span class="n">MLMSM_bad</span><span class="o">.</span><span class="n">cktest</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<p>Let’s plot the result. This looks pretty good.</p>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[13]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">mplt</span><span class="o">.</span><span class="n">plot_cktest</span><span class="p">(</span><span class="n">ck_good_msm</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[13]:
+</pre></div>
+</div>
+<div class="output_area docutils container">
+<div class="highlight"><pre>
+(&lt;matplotlib.figure.Figure at 0x7f2d6da359d0&gt;,
+ array([[&lt;matplotlib.axes._subplots.AxesSubplot object at 0x7f2d8bd6de50&gt;,
+         &lt;matplotlib.axes._subplots.AxesSubplot object at 0x7f2d6d3ef110&gt;],
+        [&lt;matplotlib.axes._subplots.AxesSubplot object at 0x7f2d6d36c050&gt;,
+         &lt;matplotlib.axes._subplots.AxesSubplot object at 0x7f2d6d34c050&gt;]], dtype=object))
+</pre></div></div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<img alt="../../../_images/legacy-notebooks_methods_model_selection_validation_model_selection_validation_26_1.png" src="../../../_images/legacy-notebooks_methods_model_selection_validation_model_selection_validation_26_1.png" />
+</div>
+</div>
+<p>Wherease the comparison for the bad discretization is clearly a failure:</p>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[14]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">mplt</span><span class="o">.</span><span class="n">plot_cktest</span><span class="p">(</span><span class="n">ck_bad_msm</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[14]:
+</pre></div>
+</div>
+<div class="output_area docutils container">
+<div class="highlight"><pre>
+(&lt;matplotlib.figure.Figure at 0x7f2d8b8edd50&gt;,
+ array([[&lt;matplotlib.axes._subplots.AxesSubplot object at 0x7f2d8bf6bcd0&gt;,
+         &lt;matplotlib.axes._subplots.AxesSubplot object at 0x7f2d6d229790&gt;],
+        [&lt;matplotlib.axes._subplots.AxesSubplot object at 0x7f2d8b9372d0&gt;,
+         &lt;matplotlib.axes._subplots.AxesSubplot object at 0x7f2d6d200490&gt;]], dtype=object))
+</pre></div></div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<img alt="../../../_images/legacy-notebooks_methods_model_selection_validation_model_selection_validation_28_1.png" src="../../../_images/legacy-notebooks_methods_model_selection_validation_model_selection_validation_28_1.png" />
+</div>
+</div>
+<p>But again, without error bars this is a bit like reading tea leaves. We didn’t get errors from the cktest above, because the estimated models are just single-point models, in this case Maximum likelihood estimates. So there was no information about statistical errors available and thus could not be plotted.</p>
+<p>In order to display statistical errors we have to estimate MSMs with errors. We do this again using Bayesian MSMs [6]:</p>
+<div class="nbinput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[15]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">BMSM_good</span> <span class="o">=</span> <span class="n">msm</span><span class="o">.</span><span class="n">bayesian_markov_model</span><span class="p">([</span><span class="n">double_well_data</span><span class="o">.</span><span class="n">dtraj_T100K_dt10_n6good</span><span class="p">],</span> <span class="mi">40</span><span class="p">)</span>
+<span class="n">ck_good_bmsm</span> <span class="o">=</span> <span class="n">BMSM_good</span><span class="o">.</span><span class="n">cktest</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="n">mlags</span><span class="o">=</span><span class="mi">11</span><span class="p">)</span>
+<span class="n">BMSM_bad</span> <span class="o">=</span> <span class="n">msm</span><span class="o">.</span><span class="n">bayesian_markov_model</span><span class="p">([</span><span class="n">double_well_data</span><span class="o">.</span><span class="n">dtraj_T100K_dt10_n2bad</span><span class="p">],</span> <span class="mi">40</span><span class="p">)</span>
+<span class="n">ck_bad_bmsm</span> <span class="o">=</span> <span class="n">BMSM_bad</span><span class="o">.</span><span class="n">cktest</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="n">mlags</span><span class="o">=</span><span class="mi">11</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<p>Et voilà, now we see the uncertainties (for the prediction - if we want it for the estimation too, we have to ask for that in the cktest function) and we have an agreement within the error. So this MSM is acceptable and can be further analyzed.</p>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[16]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">matplotlib</span><span class="o">.</span><span class="n">rcParams</span><span class="o">.</span><span class="n">update</span><span class="p">({</span><span class="s1">'font.size'</span><span class="p">:</span> <span class="mi">16</span><span class="p">})</span>
+<span class="n">fig</span><span class="p">,</span> <span class="n">axes</span> <span class="o">=</span> <span class="n">mplt</span><span class="o">.</span><span class="n">plot_cktest</span><span class="p">(</span><span class="n">ck_good_bmsm</span><span class="p">,</span> <span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">7</span><span class="p">,</span> <span class="mi">5</span><span class="p">),</span> <span class="n">padding_between</span><span class="o">=</span><span class="mf">0.13</span><span class="p">,</span> <span class="n">padding_top</span><span class="o">=</span><span class="mf">0.13</span><span class="p">)</span>
+<span class="n">axes</span><span class="p">[</span><span class="mi">0</span><span class="p">,</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">xaxis</span><span class="o">.</span><span class="n">set_ticks</span><span class="p">([</span><span class="mi">0</span><span class="p">,</span><span class="mi">100</span><span class="p">,</span><span class="mi">200</span><span class="p">,</span><span class="mi">300</span><span class="p">])</span>
+<span class="n">axes</span><span class="p">[</span><span class="mi">1</span><span class="p">,</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">xaxis</span><span class="o">.</span><span class="n">set_ticks</span><span class="p">([</span><span class="mi">0</span><span class="p">,</span><span class="mi">100</span><span class="p">,</span><span class="mi">200</span><span class="p">,</span><span class="mi">300</span><span class="p">])</span>
+<span class="c1">#fig.text(-0.075, 0.88, 'c)', fontsize=28)</span>
+<span class="c1">#</span>
+<span class="n">savefig</span><span class="p">(</span><span class="s1">'figs/fig_selval_e.png'</span><span class="p">,</span> <span class="n">bbox_inches</span><span class="o">=</span><span class="s1">'tight'</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<img alt="../../../_images/legacy-notebooks_methods_model_selection_validation_model_selection_validation_32_0.png" src="../../../_images/legacy-notebooks_methods_model_selection_validation_model_selection_validation_32_0.png" />
+</div>
+</div>
+<p>While the cktest also fails within statistical error for the bad discretization. So we can’t trust this MSM.</p>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[17]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">matplotlib</span><span class="o">.</span><span class="n">rcParams</span><span class="o">.</span><span class="n">update</span><span class="p">({</span><span class="s1">'font.size'</span><span class="p">:</span> <span class="mi">16</span><span class="p">})</span>
+<span class="n">fig</span><span class="p">,</span> <span class="n">axes</span> <span class="o">=</span> <span class="n">mplt</span><span class="o">.</span><span class="n">plot_cktest</span><span class="p">(</span><span class="n">ck_bad_bmsm</span><span class="p">,</span> <span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">7</span><span class="p">,</span> <span class="mi">5</span><span class="p">),</span> <span class="n">padding_between</span><span class="o">=</span><span class="mf">0.13</span><span class="p">,</span> <span class="n">padding_top</span><span class="o">=</span><span class="mf">0.13</span><span class="p">)</span>
+<span class="n">axes</span><span class="p">[</span><span class="mi">0</span><span class="p">,</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">xaxis</span><span class="o">.</span><span class="n">set_ticks</span><span class="p">([</span><span class="mi">0</span><span class="p">,</span><span class="mi">100</span><span class="p">,</span><span class="mi">200</span><span class="p">,</span><span class="mi">300</span><span class="p">])</span>
+<span class="n">axes</span><span class="p">[</span><span class="mi">1</span><span class="p">,</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">xaxis</span><span class="o">.</span><span class="n">set_ticks</span><span class="p">([</span><span class="mi">0</span><span class="p">,</span><span class="mi">100</span><span class="p">,</span><span class="mi">200</span><span class="p">,</span><span class="mi">300</span><span class="p">])</span>
+<span class="c1">#fig.text(-0.075, 0.88, 'd)', fontsize=28)</span>
+<span class="c1">#</span>
+<span class="n">savefig</span><span class="p">(</span><span class="s1">'figs/fig_selval_f.png'</span><span class="p">,</span> <span class="n">bbox_inches</span><span class="o">=</span><span class="s1">'tight'</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<img alt="../../../_images/legacy-notebooks_methods_model_selection_validation_model_selection_validation_34_0.png" src="../../../_images/legacy-notebooks_methods_model_selection_validation_model_selection_validation_34_0.png" />
+</div>
+</div>
+<p>Now, let’s do the same trick for the HMMs, and let’s use a lag time of 5 steps which should work for the good, but not for the bad discretization. We want statistical errors, so we directly estimate a Bayesian HMM. This step is slow!</p>
+<div class="nbinput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[18]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">BHMM_good</span> <span class="o">=</span> <span class="n">msm</span><span class="o">.</span><span class="n">bayesian_hidden_markov_model</span><span class="p">([</span><span class="n">double_well_data</span><span class="o">.</span><span class="n">dtraj_T100K_dt10_n6good</span><span class="p">],</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">5</span><span class="p">)</span>
+<span class="n">ck_good_bhmm</span> <span class="o">=</span> <span class="n">BHMM_good</span><span class="o">.</span><span class="n">cktest</span><span class="p">(</span><span class="n">mlags</span><span class="o">=</span><span class="mi">80</span><span class="p">)</span>
+<span class="n">BHMM_bad</span> <span class="o">=</span> <span class="n">msm</span><span class="o">.</span><span class="n">bayesian_hidden_markov_model</span><span class="p">([</span><span class="n">double_well_data</span><span class="o">.</span><span class="n">dtraj_T100K_dt10_n2bad</span><span class="p">],</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">5</span><span class="p">)</span>
+<span class="n">ck_bad_bhmm</span> <span class="o">=</span> <span class="n">BHMM_bad</span><span class="o">.</span><span class="n">cktest</span><span class="p">(</span><span class="n">mlags</span><span class="o">=</span><span class="mi">80</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<p>Indeed we get a nice agreement within the error for the good discretization. So we can accept this HMM:</p>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[19]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">matplotlib</span><span class="o">.</span><span class="n">rcParams</span><span class="o">.</span><span class="n">update</span><span class="p">({</span><span class="s1">'font.size'</span><span class="p">:</span> <span class="mi">16</span><span class="p">})</span>
+<span class="n">fig</span><span class="p">,</span> <span class="n">axes</span> <span class="o">=</span> <span class="n">mplt</span><span class="o">.</span><span class="n">plot_cktest</span><span class="p">(</span><span class="n">ck_good_bhmm</span><span class="p">,</span> <span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">7</span><span class="p">,</span> <span class="mi">5</span><span class="p">),</span> <span class="n">padding_between</span><span class="o">=</span><span class="mf">0.13</span><span class="p">,</span> <span class="n">padding_top</span><span class="o">=</span><span class="mf">0.13</span><span class="p">)</span>
+<span class="n">axes</span><span class="p">[</span><span class="mi">0</span><span class="p">,</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">xaxis</span><span class="o">.</span><span class="n">set_ticks</span><span class="p">([</span><span class="mi">0</span><span class="p">,</span><span class="mi">100</span><span class="p">,</span><span class="mi">200</span><span class="p">,</span><span class="mi">300</span><span class="p">])</span>
+<span class="n">axes</span><span class="p">[</span><span class="mi">1</span><span class="p">,</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">xaxis</span><span class="o">.</span><span class="n">set_ticks</span><span class="p">([</span><span class="mi">0</span><span class="p">,</span><span class="mi">100</span><span class="p">,</span><span class="mi">200</span><span class="p">,</span><span class="mi">300</span><span class="p">])</span>
+<span class="c1">#fig.text(-0.075, 0.88, 'g)', fontsize=24)</span>
+<span class="c1">#</span>
+<span class="n">savefig</span><span class="p">(</span><span class="s1">'figs/fig_selval_i.png'</span><span class="p">,</span> <span class="n">bbox_inches</span><span class="o">=</span><span class="s1">'tight'</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<img alt="../../../_images/legacy-notebooks_methods_model_selection_validation_model_selection_validation_38_0.png" src="../../../_images/legacy-notebooks_methods_model_selection_validation_model_selection_validation_38_0.png" />
+</div>
+</div>
+<p>While the HMM with the bad discretization fails. Note that the implied timescales did not indicate that we could use a lag time of five steps. If we used a lag time of 10 or 20 steps, the HMM on the bad discretization would be acceptable.</p>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[20]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">matplotlib</span><span class="o">.</span><span class="n">rcParams</span><span class="o">.</span><span class="n">update</span><span class="p">({</span><span class="s1">'font.size'</span><span class="p">:</span> <span class="mi">16</span><span class="p">})</span>
+<span class="n">fig</span><span class="p">,</span> <span class="n">axes</span> <span class="o">=</span> <span class="n">mplt</span><span class="o">.</span><span class="n">plot_cktest</span><span class="p">(</span><span class="n">ck_bad_bhmm</span><span class="p">,</span> <span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">7</span><span class="p">,</span> <span class="mi">5</span><span class="p">),</span> <span class="n">padding_between</span><span class="o">=</span><span class="mf">0.13</span><span class="p">,</span> <span class="n">padding_top</span><span class="o">=</span><span class="mf">0.13</span><span class="p">)</span>
+<span class="n">axes</span><span class="p">[</span><span class="mi">0</span><span class="p">,</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">xaxis</span><span class="o">.</span><span class="n">set_ticks</span><span class="p">([</span><span class="mi">0</span><span class="p">,</span><span class="mi">100</span><span class="p">,</span><span class="mi">200</span><span class="p">,</span><span class="mi">300</span><span class="p">])</span>
+<span class="n">axes</span><span class="p">[</span><span class="mi">1</span><span class="p">,</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">xaxis</span><span class="o">.</span><span class="n">set_ticks</span><span class="p">([</span><span class="mi">0</span><span class="p">,</span><span class="mi">100</span><span class="p">,</span><span class="mi">200</span><span class="p">,</span><span class="mi">300</span><span class="p">])</span>
+<span class="c1">#fig.text(-0.075, 0.88, 'h)', fontsize=24)</span>
+<span class="c1">#</span>
+<span class="n">savefig</span><span class="p">(</span><span class="s1">'figs/fig_selval_j.png'</span><span class="p">,</span> <span class="n">bbox_inches</span><span class="o">=</span><span class="s1">'tight'</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<img alt="../../../_images/legacy-notebooks_methods_model_selection_validation_model_selection_validation_40_0.png" src="../../../_images/legacy-notebooks_methods_model_selection_validation_model_selection_validation_40_0.png" />
+</div>
+</div>
+</section>
+<section id="References">
+<h2>References<a class="headerlink" href="#References" title="Link to this heading"></a></h2>
+<p>[1] Prinz, J.-H., H. Wu, M. Sarich, B. G. Keller, M. Senne, M. Held, J. D. Chodera, Ch. Schütte and F. Noé: Markov models of molecular kinetics: Generation and Validation. J. Chem. Phys. 134, 174105 (2011)</p>
+<p>[2] Sarich, M., F. Noé, Ch. Schütte: On the Approximation Quality of Markov State Models. Multiscale Model. Simul. 8, 1154-1177 (2010)</p>
+<p>[3] Swope, W. C., J. W. Pitera and F. Suits: Describing protein folding kinetics by molecular dynamics simulations: 1. Theory, J. Phys. Chem. B. 108, 6571-6581 (2004)</p>
+<p>[4] Beauchamp, K. A., R. McGibbon, Y. S. Lin and V. S. Pande: Simple few-state models reveal hidden complexity in protein folding. Proc. Natl. Acad. Sci. USA 109, 17807-17813 (2012)</p>
+<p>[5] Noé, F. and F. Nüske: A variational approach to modeling slow processes in stochastic dynamical systems. SIAM Multiscale Model. Simul. 11. 635-655 (2013).</p>
+<p>[6] Trendelkamp-Schroer, B., H. Wu, F. Paul and F. Noé: Estimation and uncertainty of reversible Markov models. arxiv.org/pdf/1507.05990 (2015)</p>
+<p>[7] Rabiner, L. R.: A tutorial on hidden markov models and selected applications in speech recognition. Proc. IEEE 77, 257–286 (1989)</p>
+<p>[8] Noé, F., H. Wu, J.-H. Prinz and N. Plattner, N.: Projected and Hidden Markov Models for calculating kinetics and metastable states of complex molecules. J. Chem. Phys. 139, 184114 (2013)</p>
+<p>[9] Chodera, J. D., P. Elms, F. Noé, B. Keller, C. M. Kaiser, A. Ewall-Wice, S. Marqusee, C. Bustamante, N. Singhal Hinrichs: Bayesian hidden Markov model analysis of single-molecule force spectroscopy: Characterizing kinetics under measurement uncertainty. <a class="reference external" href="http://arxiv.org/abs/1108.1430">http://arxiv.org/abs/1108.1430</a>.</p>
+<div class="nbinput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[ ]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span>
+</pre></div>
+</div>
+</div>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="../feature_selection/feature_selection.html" class="btn btn-neutral float-left" title="Input feature selection" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="../tpt/tpt.html" class="btn btn-neutral float-right" title="Transition path theory" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2015-2019 CMB-group.
+      <span class="lastupdated">Last updated on Dec 29, 2026.
+      </span></p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

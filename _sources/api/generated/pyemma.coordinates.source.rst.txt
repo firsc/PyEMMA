@@ -1,0 +1,6 @@
+﻿pyemma.coordinates.source
+=========================
+
+.. currentmodule:: pyemma.coordinates
+
+.. autofunction:: source

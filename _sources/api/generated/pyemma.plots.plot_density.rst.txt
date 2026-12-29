@@ -1,0 +1,6 @@
+﻿pyemma.plots.plot\_density
+==========================
+
+.. currentmodule:: pyemma.plots
+
+.. autofunction:: plot_density

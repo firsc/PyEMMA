@@ -1,0 +1,59 @@
+﻿pyemma.coordinates.data.FeatureReader
+=====================================
+
+.. currentmodule:: pyemma.coordinates.data
+
+.. autoclass:: FeatureReader
+
+   
+   .. automethod:: __init__
+
+   
+   .. rubric:: Methods
+
+   .. autosummary::
+   
+      ~FeatureReader.__init__
+      ~FeatureReader.describe
+      ~FeatureReader.dimension
+      ~FeatureReader.get_output
+      ~FeatureReader.iterator
+      ~FeatureReader.load
+      ~FeatureReader.n_chunks
+      ~FeatureReader.n_frames_total
+      ~FeatureReader.number_of_trajectories
+      ~FeatureReader.output_type
+      ~FeatureReader.save
+      ~FeatureReader.supports_format
+      ~FeatureReader.trajectory_length
+      ~FeatureReader.trajectory_lengths
+      ~FeatureReader.write_to_csv
+      ~FeatureReader.write_to_hdf5
+   
+   
+
+   
+   
+   .. rubric:: Attributes
+
+   .. autosummary::
+   
+      ~FeatureReader.SUPPORTED_RANDOM_ACCESS_FORMATS
+      ~FeatureReader.chunksize
+      ~FeatureReader.data_producer
+      ~FeatureReader.default_chunksize
+      ~FeatureReader.filenames
+      ~FeatureReader.in_memory
+      ~FeatureReader.is_random_accessible
+      ~FeatureReader.is_reader
+      ~FeatureReader.logger
+      ~FeatureReader.name
+      ~FeatureReader.ndim
+      ~FeatureReader.ntraj
+      ~FeatureReader.ra_itraj_cuboid
+      ~FeatureReader.ra_itraj_jagged
+      ~FeatureReader.ra_itraj_linear
+      ~FeatureReader.ra_linear
+      ~FeatureReader.trajfiles
+   
+   

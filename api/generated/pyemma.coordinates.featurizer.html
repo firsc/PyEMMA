@@ -1,0 +1,886 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>pyemma.coordinates.featurizer &mdash; PyEMMA 2.5.12.post1 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=03e43079" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../../_static/custom.css?v=a451b40b" />
+
+  
+    <link rel="shortcut icon" href="../../_static/favicon.ico"/>
+      <script src="../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../_static/documentation_options.js?v=c11fe85a"></script>
+      <script src="../../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script crossorigin="anonymous" integrity="sha256-Ae2Vz/4ePdIu6ZyI/5ZGsYnb+m0JlOmKPjt6XZ9JJkA=" src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
+    <script src="../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="pyemma.coordinates.load" href="pyemma.coordinates.load.html" />
+    <link rel="prev" title="Coordinates package (pyemma.coordinates)" href="../index_coor.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../index.html" class="icon icon-home">
+            PyEMMA
+              <img src="../../_static/emma-logo.png" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+<li class="toctree-l1"><a class="reference internal" href="../../INSTALL.html">Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../Configuration.html">Runtime Configuration</a></li>
+</ul>
+<ul class="current">
+<li class="toctree-l1 current"><a class="reference internal" href="../index.html">Documentation</a><ul class="current">
+<li class="toctree-l2 current"><a class="reference internal" href="../index_coor.html">Coordinates package (pyemma.coordinates)</a><ul class="current">
+<li class="toctree-l3 current"><a class="reference internal" href="../index_coor.html#user-api">User API</a><ul class="current">
+<li class="toctree-l4 current"><a class="current reference internal" href="#">pyemma.coordinates.featurizer</a></li>
+<li class="toctree-l4"><a class="reference internal" href="pyemma.coordinates.load.html">pyemma.coordinates.load</a></li>
+<li class="toctree-l4"><a class="reference internal" href="pyemma.coordinates.source.html">pyemma.coordinates.source</a></li>
+<li class="toctree-l4"><a class="reference internal" href="pyemma.coordinates.combine_sources.html">pyemma.coordinates.combine_sources</a></li>
+<li class="toctree-l4"><a class="reference internal" href="pyemma.coordinates.pipeline.html">pyemma.coordinates.pipeline</a></li>
+<li class="toctree-l4"><a class="reference internal" href="pyemma.coordinates.discretizer.html">pyemma.coordinates.discretizer</a></li>
+<li class="toctree-l4"><a class="reference internal" href="pyemma.coordinates.save_traj.html">pyemma.coordinates.save_traj</a></li>
+<li class="toctree-l4"><a class="reference internal" href="pyemma.coordinates.save_trajs.html">pyemma.coordinates.save_trajs</a></li>
+<li class="toctree-l4"><a class="reference internal" href="pyemma.coordinates.covariance_lagged.html">pyemma.coordinates.covariance_lagged</a></li>
+<li class="toctree-l4"><a class="reference internal" href="pyemma.coordinates.pca.html">pyemma.coordinates.pca</a></li>
+<li class="toctree-l4"><a class="reference internal" href="pyemma.coordinates.tica.html">pyemma.coordinates.tica</a></li>
+<li class="toctree-l4"><a class="reference internal" href="pyemma.coordinates.vamp.html">pyemma.coordinates.vamp</a></li>
+<li class="toctree-l4"><a class="reference internal" href="pyemma.coordinates.cluster_kmeans.html">pyemma.coordinates.cluster_kmeans</a></li>
+<li class="toctree-l4"><a class="reference internal" href="pyemma.coordinates.cluster_mini_batch_kmeans.html">pyemma.coordinates.cluster_mini_batch_kmeans</a></li>
+<li class="toctree-l4"><a class="reference internal" href="pyemma.coordinates.cluster_regspace.html">pyemma.coordinates.cluster_regspace</a></li>
+<li class="toctree-l4"><a class="reference internal" href="pyemma.coordinates.cluster_uniform_time.html">pyemma.coordinates.cluster_uniform_time</a></li>
+<li class="toctree-l4"><a class="reference internal" href="pyemma.coordinates.assign_to_centers.html">pyemma.coordinates.assign_to_centers</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../index_coor.html#classes">Classes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../index_coor.html#implementation">Implementation</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../index_msm.html">Markov State Models package (pyemma.msm)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../index_thermo.html">Thermo package (pyemma.thermo)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../index_plots.html">Plotting package</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../index_serialization.html">Model serialization</a></li>
+</ul>
+</li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../tutorial.html">Learn PyEMMA</a></li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../CHANGELOG.html">Changelog</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../DEVELOPMENT.html">Developer’s Guide</a></li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../legal.html">License</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../index.html">PyEMMA</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../index.html">Documentation</a></li>
+          <li class="breadcrumb-item"><a href="../index_coor.html">Coordinates package (pyemma.coordinates)</a></li>
+      <li class="breadcrumb-item active">pyemma.coordinates.featurizer</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../../_sources/api/generated/pyemma.coordinates.featurizer.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="pyemma-coordinates-featurizer">
+<h1>pyemma.coordinates.featurizer<a class="headerlink" href="#pyemma-coordinates-featurizer" title="Link to this heading"></a></h1>
+<dl class="py function">
+<dt class="sig sig-object py" id="pyemma.coordinates.featurizer">
+<span class="sig-prename descclassname"><span class="pre">pyemma.coordinates.</span></span><span class="sig-name descname"><span class="pre">featurizer</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">topfile</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#pyemma.coordinates.featurizer" title="Link to this definition"></a></dt>
+<dd><p>Featurizer to select features from MD data.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>topfile</strong> (<em>str</em><em> or </em><em>mdtraj.Topology instance</em>) – path to topology file (e.g pdb file) or a mdtraj.Topology object</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>feat</strong></p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="#pyemma.coordinates.data.featurization.featurizer.MDFeaturizer" title="pyemma.coordinates.data.featurization.featurizer.MDFeaturizer"><code class="xref py py-class docutils literal notranslate"><span class="pre">Featurizer</span></code></a></p>
+</dd>
+</dl>
+<p class="rubric">Examples</p>
+<p>Create a featurizer and add backbone torsion angles to active features.
+Then use it in <a class="reference internal" href="pyemma.coordinates.source.html#pyemma.coordinates.source" title="pyemma.coordinates.source"><code class="xref py py-func docutils literal notranslate"><span class="pre">source()</span></code></a></p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">pyemma.coordinates</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">feat</span> <span class="o">=</span> <span class="n">pyemma</span><span class="o">.</span><span class="n">coordinates</span><span class="o">.</span><span class="n">featurizer</span><span class="p">(</span><span class="s1">'my_protein.pdb'</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">feat</span><span class="o">.</span><span class="n">add_backbone_torsions</span><span class="p">()</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">reader</span> <span class="o">=</span> <span class="n">pyemma</span><span class="o">.</span><span class="n">coordinates</span><span class="o">.</span><span class="n">source</span><span class="p">([</span><span class="s2">"my_traj01.xtc"</span><span class="p">,</span> <span class="s2">"my_traj02.xtc"</span><span class="p">],</span> <span class="n">features</span><span class="o">=</span><span class="n">feat</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>or</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">traj</span> <span class="o">=</span> <span class="n">mdtraj</span><span class="o">.</span><span class="n">load</span><span class="p">(</span><span class="s1">'my_protein.pdb'</span><span class="p">)</span> <span class="c1">#</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">feat</span> <span class="o">=</span> <span class="n">pyemma</span><span class="o">.</span><span class="n">coordinates</span><span class="o">.</span><span class="n">featurizer</span><span class="p">(</span><span class="n">traj</span><span class="o">.</span><span class="n">topology</span><span class="p">)</span>
+</pre></div>
+</div>
+<dl class="py class">
+<dt class="sig sig-object py" id="pyemma.coordinates.data.featurization.featurizer.MDFeaturizer">
+<em class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">pyemma.coordinates.data.featurization.featurizer.</span></span><span class="sig-name descname"><span class="pre">MDFeaturizer</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">args</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#pyemma.coordinates.data.featurization.featurizer.MDFeaturizer" title="Link to this definition"></a></dt>
+<dd><p>Extracts features from MD trajectories.</p>
+<p class="rubric">Methods</p>
+<table class="autosummary longtable docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="#pyemma.coordinates.data.featurization.featurizer.MDFeaturizer.add_all" title="pyemma.coordinates.data.featurization.featurizer.MDFeaturizer.add_all"><code class="xref py py-obj docutils literal notranslate"><span class="pre">add_all</span></code></a>([reference, atom_indices, ...])</p></td>
+<td><p>Adds all atom coordinates to the feature list.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#pyemma.coordinates.data.featurization.featurizer.MDFeaturizer.add_angles" title="pyemma.coordinates.data.featurization.featurizer.MDFeaturizer.add_angles"><code class="xref py py-obj docutils literal notranslate"><span class="pre">add_angles</span></code></a>(indexes[, deg, cossin, periodic])</p></td>
+<td><p>Adds the list of angles to the feature list</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#pyemma.coordinates.data.featurization.featurizer.MDFeaturizer.add_backbone_torsions" title="pyemma.coordinates.data.featurization.featurizer.MDFeaturizer.add_backbone_torsions"><code class="xref py py-obj docutils literal notranslate"><span class="pre">add_backbone_torsions</span></code></a>([selstr, deg, cossin, ...])</p></td>
+<td><p>Adds all backbone phi/psi angles or the ones specified in <code class="xref py py-obj docutils literal notranslate"><span class="pre">selstr</span></code> to the feature list.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#pyemma.coordinates.data.featurization.featurizer.MDFeaturizer.add_chi1_torsions" title="pyemma.coordinates.data.featurization.featurizer.MDFeaturizer.add_chi1_torsions"><code class="xref py py-obj docutils literal notranslate"><span class="pre">add_chi1_torsions</span></code></a>([selstr, deg, cossin, ...])</p></td>
+<td><p>Adds all chi1 angles or the ones specified in <code class="xref py py-obj docutils literal notranslate"><span class="pre">selstr</span></code> to the feature list.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#pyemma.coordinates.data.featurization.featurizer.MDFeaturizer.add_contacts" title="pyemma.coordinates.data.featurization.featurizer.MDFeaturizer.add_contacts"><code class="xref py py-obj docutils literal notranslate"><span class="pre">add_contacts</span></code></a>(indices[, indices2, threshold, ...])</p></td>
+<td><p>Adds the contacts to the feature list.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#pyemma.coordinates.data.featurization.featurizer.MDFeaturizer.add_custom_feature" title="pyemma.coordinates.data.featurization.featurizer.MDFeaturizer.add_custom_feature"><code class="xref py py-obj docutils literal notranslate"><span class="pre">add_custom_feature</span></code></a>(feature)</p></td>
+<td><p>Adds a custom feature to the feature list.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#pyemma.coordinates.data.featurization.featurizer.MDFeaturizer.add_custom_func" title="pyemma.coordinates.data.featurization.featurizer.MDFeaturizer.add_custom_func"><code class="xref py py-obj docutils literal notranslate"><span class="pre">add_custom_func</span></code></a>(func, dim, *args, **kwargs)</p></td>
+<td><p>adds a user defined function to extract features</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#pyemma.coordinates.data.featurization.featurizer.MDFeaturizer.add_dihedrals" title="pyemma.coordinates.data.featurization.featurizer.MDFeaturizer.add_dihedrals"><code class="xref py py-obj docutils literal notranslate"><span class="pre">add_dihedrals</span></code></a>(indexes[, deg, cossin, periodic])</p></td>
+<td><p>Adds the list of dihedrals to the feature list</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#pyemma.coordinates.data.featurization.featurizer.MDFeaturizer.add_distances" title="pyemma.coordinates.data.featurization.featurizer.MDFeaturizer.add_distances"><code class="xref py py-obj docutils literal notranslate"><span class="pre">add_distances</span></code></a>(indices[, periodic, indices2])</p></td>
+<td><p>Adds the distances between atoms to the feature list.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#pyemma.coordinates.data.featurization.featurizer.MDFeaturizer.add_distances_ca" title="pyemma.coordinates.data.featurization.featurizer.MDFeaturizer.add_distances_ca"><code class="xref py py-obj docutils literal notranslate"><span class="pre">add_distances_ca</span></code></a>([periodic, excluded_neighbors])</p></td>
+<td><p>Adds the distances between all Ca's to the feature list.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#pyemma.coordinates.data.featurization.featurizer.MDFeaturizer.add_group_COM" title="pyemma.coordinates.data.featurization.featurizer.MDFeaturizer.add_group_COM"><code class="xref py py-obj docutils literal notranslate"><span class="pre">add_group_COM</span></code></a>(group_definitions[, ref_geom, ...])</p></td>
+<td><p>Adds the centers of mass (COM) in cartesian coordinates of a group or groups of atoms.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#pyemma.coordinates.data.featurization.featurizer.MDFeaturizer.add_group_mindist" title="pyemma.coordinates.data.featurization.featurizer.MDFeaturizer.add_group_mindist"><code class="xref py py-obj docutils literal notranslate"><span class="pre">add_group_mindist</span></code></a>(group_definitions[, ...])</p></td>
+<td><p>Adds the minimum distance between groups of atoms to the feature list.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#pyemma.coordinates.data.featurization.featurizer.MDFeaturizer.add_inverse_distances" title="pyemma.coordinates.data.featurization.featurizer.MDFeaturizer.add_inverse_distances"><code class="xref py py-obj docutils literal notranslate"><span class="pre">add_inverse_distances</span></code></a>(indices[, periodic, ...])</p></td>
+<td><p>Adds the inverse distances between atoms to the feature list.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#pyemma.coordinates.data.featurization.featurizer.MDFeaturizer.add_minrmsd_to_ref" title="pyemma.coordinates.data.featurization.featurizer.MDFeaturizer.add_minrmsd_to_ref"><code class="xref py py-obj docutils literal notranslate"><span class="pre">add_minrmsd_to_ref</span></code></a>(ref[, ref_frame, ...])</p></td>
+<td><p>Adds the minimum root-mean-square-deviation (minrmsd) with respect to a reference structure to the feature list.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#pyemma.coordinates.data.featurization.featurizer.MDFeaturizer.add_residue_COM" title="pyemma.coordinates.data.featurization.featurizer.MDFeaturizer.add_residue_COM"><code class="xref py py-obj docutils literal notranslate"><span class="pre">add_residue_COM</span></code></a>(residue_indices[, scheme, ...])</p></td>
+<td><p>Adds a per-residue center of mass (COM) in cartesian coordinates.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#pyemma.coordinates.data.featurization.featurizer.MDFeaturizer.add_residue_mindist" title="pyemma.coordinates.data.featurization.featurizer.MDFeaturizer.add_residue_mindist"><code class="xref py py-obj docutils literal notranslate"><span class="pre">add_residue_mindist</span></code></a>([residue_pairs, scheme, ...])</p></td>
+<td><p>Adds the minimum distance between residues to the feature list.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#pyemma.coordinates.data.featurization.featurizer.MDFeaturizer.add_selection" title="pyemma.coordinates.data.featurization.featurizer.MDFeaturizer.add_selection"><code class="xref py py-obj docutils literal notranslate"><span class="pre">add_selection</span></code></a>(indexes[, reference, ...])</p></td>
+<td><p>Adds the coordinates of the selected atom indexes to the feature list.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#pyemma.coordinates.data.featurization.featurizer.MDFeaturizer.add_sidechain_torsions" title="pyemma.coordinates.data.featurization.featurizer.MDFeaturizer.add_sidechain_torsions"><code class="xref py py-obj docutils literal notranslate"><span class="pre">add_sidechain_torsions</span></code></a>([selstr, deg, ...])</p></td>
+<td><p>Adds all side chain torsion angles or the ones specified in <code class="xref py py-obj docutils literal notranslate"><span class="pre">selstr</span></code> to the feature list.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#pyemma.coordinates.data.featurization.featurizer.MDFeaturizer.describe" title="pyemma.coordinates.data.featurization.featurizer.MDFeaturizer.describe"><code class="xref py py-obj docutils literal notranslate"><span class="pre">describe</span></code></a>()</p></td>
+<td><p>Returns a list of strings, one for each feature selected, with human-readable descriptions of the features.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#pyemma.coordinates.data.featurization.featurizer.MDFeaturizer.dimension" title="pyemma.coordinates.data.featurization.featurizer.MDFeaturizer.dimension"><code class="xref py py-obj docutils literal notranslate"><span class="pre">dimension</span></code></a>()</p></td>
+<td><p>current dimension due to selected features</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">load</span></code>(file_name[, model_name])</p></td>
+<td><p>Loads a previously saved PyEMMA object from disk.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#pyemma.coordinates.data.featurization.featurizer.MDFeaturizer.pairs" title="pyemma.coordinates.data.featurization.featurizer.MDFeaturizer.pairs"><code class="xref py py-obj docutils literal notranslate"><span class="pre">pairs</span></code></a>(sel[, excluded_neighbors])</p></td>
+<td><p>Creates all pairs between indexes.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#pyemma.coordinates.data.featurization.featurizer.MDFeaturizer.remove_all_custom_funcs" title="pyemma.coordinates.data.featurization.featurizer.MDFeaturizer.remove_all_custom_funcs"><code class="xref py py-obj docutils literal notranslate"><span class="pre">remove_all_custom_funcs</span></code></a>()</p></td>
+<td><p>Remove all instances of CustomFeature from the active feature list.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">save</span></code>(file_name[, model_name, overwrite, ...])</p></td>
+<td><p>saves the current state of this object to given file and name.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#pyemma.coordinates.data.featurization.featurizer.MDFeaturizer.select" title="pyemma.coordinates.data.featurization.featurizer.MDFeaturizer.select"><code class="xref py py-obj docutils literal notranslate"><span class="pre">select</span></code></a>(selstring)</p></td>
+<td><p>Returns the indexes of atoms matching the given selection</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#pyemma.coordinates.data.featurization.featurizer.MDFeaturizer.select_Backbone" title="pyemma.coordinates.data.featurization.featurizer.MDFeaturizer.select_Backbone"><code class="xref py py-obj docutils literal notranslate"><span class="pre">select_Backbone</span></code></a>()</p></td>
+<td><p>Returns the indexes of backbone C, CA and N atoms</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#pyemma.coordinates.data.featurization.featurizer.MDFeaturizer.select_Ca" title="pyemma.coordinates.data.featurization.featurizer.MDFeaturizer.select_Ca"><code class="xref py py-obj docutils literal notranslate"><span class="pre">select_Ca</span></code></a>()</p></td>
+<td><p>Returns the indexes of all Ca-atoms</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#pyemma.coordinates.data.featurization.featurizer.MDFeaturizer.select_Heavy" title="pyemma.coordinates.data.featurization.featurizer.MDFeaturizer.select_Heavy"><code class="xref py py-obj docutils literal notranslate"><span class="pre">select_Heavy</span></code></a>([exclude_symmetry_related])</p></td>
+<td><p>Returns the indexes of all heavy atoms (Mass &gt;= 2), optionally excluding symmetry-related heavy atoms.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#pyemma.coordinates.data.featurization.featurizer.MDFeaturizer.transform" title="pyemma.coordinates.data.featurization.featurizer.MDFeaturizer.transform"><code class="xref py py-obj docutils literal notranslate"><span class="pre">transform</span></code></a>(traj)</p></td>
+<td><p>Maps an mdtraj Trajectory object to the selected output features</p></td>
+</tr>
+</tbody>
+</table>
+<p class="rubric">Attributes</p>
+<table class="autosummary longtable docutils align-default">
+<tbody>
+</tbody>
+</table>
+<dl class="py method">
+<dt class="sig sig-object py" id="pyemma.coordinates.data.featurization.featurizer.MDFeaturizer.add_all">
+<span class="sig-name descname"><span class="pre">add_all</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">reference</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">atom_indices</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">ref_atom_indices</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#pyemma.coordinates.data.featurization.featurizer.MDFeaturizer.add_all" title="Link to this definition"></a></dt>
+<dd><p>Adds all atom coordinates to the feature list.
+The coordinates are flattened as follows: [x1, y1, z1, x2, y2, z2, …]</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>reference</strong> (<em>mdtraj.Trajectory</em><em> or </em><em>None</em><em>, </em><em>default=None</em>) – if given, all data is being aligned to the given reference with Trajectory.superpose</p></li>
+<li><p><strong>atom_indices</strong> (<em>array_like</em><em>, or </em><em>None</em>) – The indices of the atoms to superpose. If not
+supplied, all atoms will be used.</p></li>
+<li><p><strong>ref_atom_indices</strong> (<em>array_like</em><em>, or </em><em>None</em>) – Use these atoms on the reference structure. If not supplied,
+the same atom indices will be used for this trajectory and the
+reference one.</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="pyemma.coordinates.data.featurization.featurizer.MDFeaturizer.add_angles">
+<span class="sig-name descname"><span class="pre">add_angles</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">indexes</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">deg</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">cossin</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">periodic</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#pyemma.coordinates.data.featurization.featurizer.MDFeaturizer.add_angles" title="Link to this definition"></a></dt>
+<dd><p>Adds the list of angles to the feature list</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>indexes</strong> (<em>np.ndarray</em><em>, </em><em>shape=</em><em>(</em><em>num_pairs</em><em>, </em><em>3</em><em>)</em><em>, </em><em>dtype=int</em>) – an array with triplets of atom indices</p></li>
+<li><p><strong>deg</strong> (<em>bool</em><em>, </em><em>optional</em><em>, </em><em>default = False</em>) – If False (default), angles will be computed in radians.
+If True, angles will be computed in degrees.</p></li>
+<li><p><strong>cossin</strong> (<em>bool</em><em>, </em><em>optional</em><em>, </em><em>default = False</em>) – If True, each angle will be returned as a pair of (sin(x), cos(x)).
+This is useful, if you calculate the mean (e.g TICA/PCA, clustering)
+in that space.</p></li>
+<li><p><strong>periodic</strong> (<em>bool</em><em>, </em><em>optional</em><em>, </em><em>default = True</em>) – If <em class="xref py py-obj">periodic</em> is True and the trajectory contains unitcell
+information, we will treat dihedrals that cross periodic images
+using the minimum image convention.</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="pyemma.coordinates.data.featurization.featurizer.MDFeaturizer.add_backbone_torsions">
+<span class="sig-name descname"><span class="pre">add_backbone_torsions</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">selstr</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">deg</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">cossin</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">periodic</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#pyemma.coordinates.data.featurization.featurizer.MDFeaturizer.add_backbone_torsions" title="Link to this definition"></a></dt>
+<dd><p>Adds all backbone phi/psi angles or the ones specified in <code class="xref py py-obj docutils literal notranslate"><span class="pre">selstr</span></code> to the feature list.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>selstr</strong> (<em>str</em><em>, </em><em>optional</em><em>, </em><em>default = &quot;&quot;</em>) – selection string specifying the atom selection used to specify a specific set of backbone angles
+If “” (default), all phi/psi angles found in the topology will be computed</p></li>
+<li><p><strong>deg</strong> (<em>bool</em><em>, </em><em>optional</em><em>, </em><em>default = False</em>) – If False (default), angles will be computed in radians.
+If True, angles will be computed in degrees.</p></li>
+<li><p><strong>cossin</strong> (<em>bool</em><em>, </em><em>optional</em><em>, </em><em>default = False</em>) – If True, each angle will be returned as a pair of (sin(x), cos(x)).
+This is useful, if you calculate the mean (e.g TICA/PCA, clustering)
+in that space.</p></li>
+<li><p><strong>periodic</strong> (<em>bool</em><em>, </em><em>optional</em><em>, </em><em>default = True</em>) – If <em class="xref py py-obj">periodic</em> is True and the trajectory contains unitcell
+information, we will treat dihedrals that cross periodic images
+using the minimum image convention.</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="pyemma.coordinates.data.featurization.featurizer.MDFeaturizer.add_chi1_torsions">
+<span class="sig-name descname"><span class="pre">add_chi1_torsions</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">selstr</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">''</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">deg</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">cossin</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">periodic</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#pyemma.coordinates.data.featurization.featurizer.MDFeaturizer.add_chi1_torsions" title="Link to this definition"></a></dt>
+<dd><p>Adds all chi1 angles or the ones specified in <code class="xref py py-obj docutils literal notranslate"><span class="pre">selstr</span></code> to the feature list.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>selstr</strong> (<em>str</em><em>, </em><em>optional</em><em>, </em><em>default = &quot;&quot;</em>) – selection string specifying the atom selection used to specify a specific set of backbone angles
+If “” (default), all chi1 angles found in the topology will be computed</p></li>
+<li><p><strong>deg</strong> (<em>bool</em><em>, </em><em>optional</em><em>, </em><em>default = False</em>) – If False (default), angles will be computed in radians.
+If True, angles will be computed in degrees.</p></li>
+<li><p><strong>cossin</strong> (<em>bool</em><em>, </em><em>optional</em><em>, </em><em>default = False</em>) – If True, each angle will be returned as a pair of (sin(x), cos(x)).
+This is useful, if you calculate the mean (e.g TICA/PCA, clustering)
+in that space.</p></li>
+<li><p><strong>periodic</strong> (<em>bool</em><em>, </em><em>optional</em><em>, </em><em>default = True</em>) – If <em class="xref py py-obj">periodic</em> is True and the trajectory contains unitcell
+information, we will treat dihedrals that cross periodic images
+using the minimum image convention.</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="pyemma.coordinates.data.featurization.featurizer.MDFeaturizer.add_contacts">
+<span class="sig-name descname"><span class="pre">add_contacts</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">indices</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">indices2</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">threshold</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.3</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">periodic</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">count_contacts</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#pyemma.coordinates.data.featurization.featurizer.MDFeaturizer.add_contacts" title="Link to this definition"></a></dt>
+<dd><p>Adds the contacts to the feature list.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>indices</strong> (<em>can be</em><em> of </em><em>two types:</em>) – <dl class="simple">
+<dt>ndarray((n, 2), dtype=int):</dt><dd><p>n x 2 array with the pairs of atoms between which the contacts shall be computed</p>
+</dd>
+<dt>iterable of integers (either list or ndarray(n, dtype=int)):</dt><dd><p>indices (not pairs of indices) of the atoms between which the contacts shall be computed.</p>
+</dd>
+</dl>
+</p></li>
+<li><p><strong>indices2</strong> (<em>iterable</em><em> of </em><em>integers</em><em> (</em><em>either list</em><em> or </em><em>ndarray</em><em>(</em><em>n</em><em>, </em><em>dtype=int</em><em>)</em><em>)</em><em>, </em><em>optional:</em>) – Only has effect if <code class="xref py py-obj docutils literal notranslate"><span class="pre">indices</span></code> is an iterable of integers. Instead of the above behaviour,
+only the contacts between the atoms in <code class="xref py py-obj docutils literal notranslate"><span class="pre">indices</span></code> and <code class="xref py py-obj docutils literal notranslate"><span class="pre">indices2</span></code> will be computed.</p></li>
+<li><p><strong>threshold</strong> (<em>float</em><em>, </em><em>optional</em><em>, </em><em>default = .3</em>) – distances below this threshold (in nm) will result in a feature 1.0, distances above will result in 0.0.
+The default is set to .3 nm (3 Angstrom)</p></li>
+<li><p><strong>periodic</strong> (<em>boolean</em><em>, </em><em>default True</em>) – use the minimum image convention if unitcell information is available</p></li>
+<li><p><strong>count_contacts</strong> (<em>boolean</em><em>, </em><em>default False</em>) – If set to true, this feature will return the number of formed contacts (and not feature values with either 1.0 or 0)
+The ouput of this feature will be of shape (Nt,1), and not (Nt, nr_of_contacts)</p></li>
+</ul>
+</dd>
+</dl>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>When using the <em>iterable of integers</em> input, <code class="xref py py-obj docutils literal notranslate"><span class="pre">indices</span></code> and <code class="xref py py-obj docutils literal notranslate"><span class="pre">indices2</span></code>
+will be sorted numerically and made unique before converting them to a pairlist.
+Please look carefully at the output of <a class="reference internal" href="#pyemma.coordinates.data.featurization.featurizer.MDFeaturizer.describe" title="pyemma.coordinates.data.featurization.featurizer.MDFeaturizer.describe"><code class="xref py py-func docutils literal notranslate"><span class="pre">describe()</span></code></a> to see what features exactly have been added.</p>
+</div>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="pyemma.coordinates.data.featurization.featurizer.MDFeaturizer.add_custom_feature">
+<span class="sig-name descname"><span class="pre">add_custom_feature</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">feature</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#pyemma.coordinates.data.featurization.featurizer.MDFeaturizer.add_custom_feature" title="Link to this definition"></a></dt>
+<dd><p>Adds a custom feature to the feature list.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>feature</strong> (<em>object</em>) – an object with interface like CustomFeature (map, describe methods)</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="pyemma.coordinates.data.featurization.featurizer.MDFeaturizer.add_custom_func">
+<span class="sig-name descname"><span class="pre">add_custom_func</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">func</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">dim</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">args</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#pyemma.coordinates.data.featurization.featurizer.MDFeaturizer.add_custom_func" title="Link to this definition"></a></dt>
+<dd><p>adds a user defined function to extract features</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>func</strong> (<em>function</em>) – a user-defined function, which accepts mdtraj.Trajectory object as
+first parameter and as many optional and named arguments as desired.
+Has to return a numpy.ndarray ndim=2.</p></li>
+<li><p><strong>dim</strong> (<em>int</em>) – output dimension of <code class="xref py py-obj docutils literal notranslate"><span class="pre">function</span></code></p></li>
+<li><p><strong>description</strong> (<em>str</em><em> or </em><em>None</em>) – a message for the describe feature list.</p></li>
+<li><p><strong>args</strong> (<em>any number</em><em> of </em><em>positional arguments</em>) – these have to be in the same order as <code class="xref py py-obj docutils literal notranslate"><span class="pre">func</span></code> is expecting them</p></li>
+<li><p><strong>kwargs</strong> (<em>dictionary</em>) – named arguments passed to func</p></li>
+</ul>
+</dd>
+</dl>
+<p class="rubric">Notes</p>
+<p>You can pass a description list to describe the output of your function by element,
+by passing a list of strings with the same lengths as dimensions.
+Alternatively a single element list or str will be expanded to match the output dimension.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="pyemma.coordinates.data.featurization.featurizer.MDFeaturizer.add_dihedrals">
+<span class="sig-name descname"><span class="pre">add_dihedrals</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">indexes</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">deg</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">cossin</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">periodic</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#pyemma.coordinates.data.featurization.featurizer.MDFeaturizer.add_dihedrals" title="Link to this definition"></a></dt>
+<dd><p>Adds the list of dihedrals to the feature list</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>indexes</strong> (<em>np.ndarray</em><em>, </em><em>shape=</em><em>(</em><em>num_pairs</em><em>, </em><em>4</em><em>)</em><em>, </em><em>dtype=int</em>) – an array with quadruplets of atom indices</p></li>
+<li><p><strong>deg</strong> (<em>bool</em><em>, </em><em>optional</em><em>, </em><em>default = False</em>) – If False (default), angles will be computed in radians.
+If True, angles will be computed in degrees.</p></li>
+<li><p><strong>cossin</strong> (<em>bool</em><em>, </em><em>optional</em><em>, </em><em>default = False</em>) – If True, each angle will be returned as a pair of (sin(x), cos(x)).
+This is useful, if you calculate the mean (e.g TICA/PCA, clustering)
+in that space.</p></li>
+<li><p><strong>periodic</strong> (<em>bool</em><em>, </em><em>optional</em><em>, </em><em>default = True</em>) – If <em class="xref py py-obj">periodic</em> is True and the trajectory contains unitcell
+information, we will treat dihedrals that cross periodic images
+using the minimum image convention.</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="pyemma.coordinates.data.featurization.featurizer.MDFeaturizer.add_distances">
+<span class="sig-name descname"><span class="pre">add_distances</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">indices</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">periodic</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">indices2</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#pyemma.coordinates.data.featurization.featurizer.MDFeaturizer.add_distances" title="Link to this definition"></a></dt>
+<dd><p>Adds the distances between atoms to the feature list.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>indices</strong> (<em>can be</em><em> of </em><em>two types:</em>) – <dl class="simple">
+<dt>ndarray((n, 2), dtype=int):</dt><dd><p>n x 2 array with the pairs of atoms between which the distances shall be computed</p>
+</dd>
+<dt>iterable of integers (either list or ndarray(n, dtype=int)):</dt><dd><p>indices (not pairs of indices) of the atoms between which the distances shall be computed.</p>
+</dd>
+</dl>
+</p></li>
+<li><p><strong>periodic</strong> (<em>optional</em><em>, </em><em>boolean</em><em>, </em><em>default is True</em>) – If periodic is True and the trajectory contains unitcell information,
+distances will be computed under the minimum image convention.</p></li>
+<li><p><strong>indices2</strong> (<em>iterable</em><em> of </em><em>integers</em><em> (</em><em>either list</em><em> or </em><em>ndarray</em><em>(</em><em>n</em><em>, </em><em>dtype=int</em><em>)</em><em>)</em><em>, </em><em>optional:</em>) – Only has effect if <code class="xref py py-obj docutils literal notranslate"><span class="pre">indices</span></code> is an iterable of integers. Instead of the above behaviour,
+only the distances between the atoms in <code class="xref py py-obj docutils literal notranslate"><span class="pre">indices</span></code> and <code class="xref py py-obj docutils literal notranslate"><span class="pre">indices2</span></code> will be computed.</p></li>
+</ul>
+</dd>
+</dl>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>When using the iterable of integers input, <code class="xref py py-obj docutils literal notranslate"><span class="pre">indices</span></code> and <code class="xref py py-obj docutils literal notranslate"><span class="pre">indices2</span></code>
+will be sorted numerically and made unique before converting them to a pairlist.
+Please look carefully at the output of <a class="reference internal" href="#pyemma.coordinates.data.featurization.featurizer.MDFeaturizer.describe" title="pyemma.coordinates.data.featurization.featurizer.MDFeaturizer.describe"><code class="xref py py-func docutils literal notranslate"><span class="pre">describe()</span></code></a> to see what features exactly have been added.</p>
+</div>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="pyemma.coordinates.data.featurization.featurizer.MDFeaturizer.add_distances_ca">
+<span class="sig-name descname"><span class="pre">add_distances_ca</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">periodic</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">excluded_neighbors</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">2</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#pyemma.coordinates.data.featurization.featurizer.MDFeaturizer.add_distances_ca" title="Link to this definition"></a></dt>
+<dd><p>Adds the distances between all Ca’s to the feature list.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>periodic</strong> (<em>boolean</em><em>, </em><em>default is True</em>) – Use the minimum image convetion when computing distances</p></li>
+<li><p><strong>excluded_neighbors</strong> (<em>int</em><em>, </em><em>default is 2</em>) – Number of exclusions when compiling the list of pairs. Two CA-atoms are considered
+neighbors if they belong to adjacent residues.</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="pyemma.coordinates.data.featurization.featurizer.MDFeaturizer.add_group_COM">
+<span class="sig-name descname"><span class="pre">add_group_COM</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">group_definitions</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">ref_geom</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">image_molecules</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">mass_weighted</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#pyemma.coordinates.data.featurization.featurizer.MDFeaturizer.add_group_COM" title="Link to this definition"></a></dt>
+<dd><p>Adds the centers of mass (COM) in cartesian coordinates of a group or groups of atoms.
+If these group definitions coincide directly with residues, use <a class="reference internal" href="#pyemma.coordinates.data.featurization.featurizer.MDFeaturizer.add_residue_COM" title="pyemma.coordinates.data.featurization.featurizer.MDFeaturizer.add_residue_COM"><code class="xref py py-obj docutils literal notranslate"><span class="pre">add_residue_COM</span></code></a> instead. No periodic
+boundaries are taken into account.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>group_definitions</strong> (<em>iterable</em><em> of </em><em>integers</em>) – List of the groups of atom indices for which the COM will be computed. The atoms are zero-indexed.</p></li>
+<li><p><strong>ref_geom</strong> (<code class="xref py py-obj docutils literal notranslate"><span class="pre">mdtraj.Trajectory</span></code>, default is None) – The coordinates can be centered to a reference geometry before computing the COM.</p></li>
+<li><p><strong>image_molecules</strong> (<em>boolean</em><em>, </em><em>default is False</em>) – The method traj.image_molecules will be called before computing averages. The method tries to correct
+for molecules broken across periodic boundary conditions, but can be time consuming. See
+<a class="reference external" href="http://mdtraj.org/latest/api/generated/mdtraj.Trajectory.html#mdtraj.Trajectory.image_molecules">http://mdtraj.org/latest/api/generated/mdtraj.Trajectory.html#mdtraj.Trajectory.image_molecules</a>
+for more details</p></li>
+<li><p><strong>mass_weighted</strong> (<em>boolean</em><em>, </em><em>default is True</em>) – Set to False if you want the geometric center and not the COM</p></li>
+</ul>
+</dd>
+</dl>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Centering (with <code class="xref py py-obj docutils literal notranslate"><span class="pre">ref_geom</span></code>) and imaging (<code class="xref py py-obj docutils literal notranslate"><span class="pre">image_molecules=True</span></code>) the trajectories can sometimes be time consuming. Consider doing that to your trajectory-files prior to the featurization.</p>
+</div>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="pyemma.coordinates.data.featurization.featurizer.MDFeaturizer.add_group_mindist">
+<span class="sig-name descname"><span class="pre">add_group_mindist</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">group_definitions</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">group_pairs</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'all'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">threshold</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">periodic</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">count_contacts</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#pyemma.coordinates.data.featurization.featurizer.MDFeaturizer.add_group_mindist" title="Link to this definition"></a></dt>
+<dd><p>Adds the minimum distance between groups of atoms to the feature list. If the groups of
+atoms are identical to residues, use <code class="xref py py-obj docutils literal notranslate"><span class="pre">add_residue_mindist</span></code>.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>group_definitions</strong> (<em>list</em><em> of </em><em>1D-arrays/iterables containing the group definitions via atom indices.</em>) – If there is only one group_definition, it is assumed the minimum distance within this group (excluding the
+self-distance) is wanted. In this case, <code class="xref py py-obj docutils literal notranslate"><span class="pre">group_pairs</span></code> is ignored.</p></li>
+<li><p><strong>group_pairs</strong> (<em>Can be</em><em> of </em><em>two types:</em>) – <dl class="simple">
+<dt>‘all’</dt><dd><p>Computes minimum distances between all pairs of groups contained in the group definitions</p>
+</dd>
+<dt>ndarray((n, 2), dtype=int):</dt><dd><p>n x 2 array with the pairs of groups for which the minimum distances will be computed.</p>
+</dd>
+</dl>
+</p></li>
+<li><p><strong>threshold</strong> (<em>float</em><em>, </em><em>optional</em><em>, </em><em>default is None</em>) – distances below this threshold (in nm) will result in a feature 1.0, distances above will result in 0.0. If
+left to None, the numerical value will be returned</p></li>
+<li><p><strong>periodic</strong> (<em>bool</em><em>, </em><em>optional</em><em>, </em><em>default = True</em>) – If <em class="xref py py-obj">periodic</em> is True and the trajectory contains unitcell
+information, we will treat dihedrals that cross periodic images
+using the minimum image convention.</p></li>
+<li><p><strong>count_contacts</strong> (<em>bool</em><em>, </em><em>optional</em><em>, </em><em>default = False</em>) – If set to True, this feature will return the number of formed contacts (and not feature values with
+either 1.0 or 0). The ouput of this feature will be of shape (Nt,1), and not (Nt, nr_of_contacts).
+Requires threshold to be set.</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="pyemma.coordinates.data.featurization.featurizer.MDFeaturizer.add_inverse_distances">
+<span class="sig-name descname"><span class="pre">add_inverse_distances</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">indices</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">periodic</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">indices2</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#pyemma.coordinates.data.featurization.featurizer.MDFeaturizer.add_inverse_distances" title="Link to this definition"></a></dt>
+<dd><p>Adds the inverse distances between atoms to the feature list.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>indices</strong> (<em>can be</em><em> of </em><em>two types:</em>) – <dl class="simple">
+<dt>ndarray((n, 2), dtype=int):</dt><dd><p>n x 2 array with the pairs of atoms between which the inverse distances shall be computed</p>
+</dd>
+<dt>iterable of integers (either list or ndarray(n, dtype=int)):</dt><dd><p>indices (not pairs of indices) of the atoms between which the inverse distances shall be computed.</p>
+</dd>
+</dl>
+</p></li>
+<li><p><strong>periodic</strong> (<em>optional</em><em>, </em><em>boolean</em><em>, </em><em>default is True</em>) – If periodic is True and the trajectory contains unitcell information,
+distances will be computed under the minimum image convention.</p></li>
+<li><p><strong>indices2</strong> (<em>iterable</em><em> of </em><em>integers</em><em> (</em><em>either list</em><em> or </em><em>ndarray</em><em>(</em><em>n</em><em>, </em><em>dtype=int</em><em>)</em><em>)</em><em>, </em><em>optional:</em>) – Only has effect if <code class="xref py py-obj docutils literal notranslate"><span class="pre">indices</span></code> is an iterable of integers. Instead of the above behaviour,
+only the inverse distances between the atoms in <code class="xref py py-obj docutils literal notranslate"><span class="pre">indices</span></code> and <code class="xref py py-obj docutils literal notranslate"><span class="pre">indices2</span></code> will be computed.</p></li>
+</ul>
+</dd>
+</dl>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>When using the <em>iterable of integers</em> input, <code class="xref py py-obj docutils literal notranslate"><span class="pre">indices</span></code> and <code class="xref py py-obj docutils literal notranslate"><span class="pre">indices2</span></code>
+will be sorted numerically and made unique before converting them to a pairlist.
+Please look carefully at the output of <a class="reference internal" href="#pyemma.coordinates.data.featurization.featurizer.MDFeaturizer.describe" title="pyemma.coordinates.data.featurization.featurizer.MDFeaturizer.describe"><code class="xref py py-func docutils literal notranslate"><span class="pre">describe()</span></code></a> to see what features exactly have been added.</p>
+</div>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="pyemma.coordinates.data.featurization.featurizer.MDFeaturizer.add_minrmsd_to_ref">
+<span class="sig-name descname"><span class="pre">add_minrmsd_to_ref</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">ref</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">ref_frame</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">atom_indices</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">precentered</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#pyemma.coordinates.data.featurization.featurizer.MDFeaturizer.add_minrmsd_to_ref" title="Link to this definition"></a></dt>
+<dd><p>Adds the minimum root-mean-square-deviation (minrmsd) with respect to a reference structure to the feature list.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>ref</strong> – <p>Reference structure for computing the minrmsd. Can be of two types:</p>
+<blockquote>
+<div><ol class="arabic simple">
+<li><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">mdtraj.Trajectory</span></code> object</p></li>
+<li><p>filename for mdtraj to load. In this case, only the <code class="xref py py-obj docutils literal notranslate"><span class="pre">ref_frame</span></code> of that file will be used.</p></li>
+</ol>
+</div></blockquote>
+</p></li>
+<li><p><strong>ref_frame</strong> (<em>integer</em><em>, </em><em>default=0</em>) – Reference frame of the filename specified in <code class="xref py py-obj docutils literal notranslate"><span class="pre">ref</span></code>.
+This parameter has no effect if <code class="xref py py-obj docutils literal notranslate"><span class="pre">ref</span></code> is not a filename.</p></li>
+<li><p><strong>atom_indices</strong> (<em>array_like</em><em>, </em><em>default=None</em>) – <p>Atoms that will be used for:</p>
+<blockquote>
+<div><ol class="arabic simple">
+<li><p>aligning the target and reference geometries.</p></li>
+<li><p>computing rmsd after the alignment.</p></li>
+</ol>
+</div></blockquote>
+<p>If left to None, all atoms of <code class="xref py py-obj docutils literal notranslate"><span class="pre">ref</span></code> will be used.</p>
+</p></li>
+<li><p><strong>precentered</strong> (<em>bool</em><em>, </em><em>default=False</em>) – Use this boolean at your own risk to let mdtraj know that the target conformations are already
+centered at the origin, i.e., their (uniformly weighted) center of mass lies at the origin.
+This will speed up the computation of the rmsd.</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="pyemma.coordinates.data.featurization.featurizer.MDFeaturizer.add_residue_COM">
+<span class="sig-name descname"><span class="pre">add_residue_COM</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">residue_indices</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">scheme</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'all'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">ref_geom</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">image_molecules</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">mass_weighted</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#pyemma.coordinates.data.featurization.featurizer.MDFeaturizer.add_residue_COM" title="Link to this definition"></a></dt>
+<dd><p>Adds a per-residue center of mass (COM) in cartesian coordinates.
+No periodic boundaries are taken into account.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>residue_indices</strong> (<em>iterable</em><em> of </em><em>integers</em>) – The residue indices for which the COM will be computed. These are always zero-indexed that <strong>are not
+necessarily</strong> the residue sequence record of the topology (resSeq). resSeq indices start at least at 1
+but can depend on the topology. See <a class="reference external" href="http://mdtraj.org/latest/atom_selection.html">http://mdtraj.org/latest/atom_selection.html</a> for more details.</p></li>
+<li><p><strong>scheme</strong> (<em>str</em><em>, </em><em>default is 'all'</em>) – What atoms contribute to the COM computation. The supported keywords are:
+‘all’, ‘backbone’, ‘sidechain’ . If the scheme yields no atoms for some residue, the selection
+falls back to ‘all’ for that residue.</p></li>
+<li><p><strong>ref_geom</strong> (obj:<code class="xref py py-obj docutils literal notranslate"><span class="pre">mdtraj.Trajectory</span></code>, default is None) – The coordinates can be centered to a reference geometry before computing the COM.</p></li>
+<li><p><strong>image_molecules</strong> (<em>boolean</em><em>, </em><em>default is False</em>) – The method traj.image_molecules will be called before computing averages. The method tries to correct
+for molecules broken across periodic boundary conditions, but can be time consuming. See
+<a class="reference external" href="http://mdtraj.org/latest/api/generated/mdtraj.Trajectory.html#mdtraj.Trajectory.image_molecules">http://mdtraj.org/latest/api/generated/mdtraj.Trajectory.html#mdtraj.Trajectory.image_molecules</a>
+for more details</p></li>
+<li><p><strong>mass_weighted</strong> (<em>boolean</em><em>, </em><em>default is True</em>) – Set to False if you want the geometric center and not the COM</p></li>
+</ul>
+</dd>
+</dl>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Centering (with <code class="xref py py-obj docutils literal notranslate"><span class="pre">ref_geom</span></code>) and imaging (<code class="xref py py-obj docutils literal notranslate"><span class="pre">image_molecules=True</span></code>) the trajectories can sometimes be time consuming. Consider doing that to your trajectory-files prior to the featurization.</p>
+</div>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="pyemma.coordinates.data.featurization.featurizer.MDFeaturizer.add_residue_mindist">
+<span class="sig-name descname"><span class="pre">add_residue_mindist</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">residue_pairs</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'all'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">scheme</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'closest-heavy'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">ignore_nonprotein</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">threshold</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">periodic</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">count_contacts</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#pyemma.coordinates.data.featurization.featurizer.MDFeaturizer.add_residue_mindist" title="Link to this definition"></a></dt>
+<dd><p>Adds the minimum distance between residues to the feature list. See below how
+the minimum distance can be defined. If the topology generated out of <code class="xref py py-obj docutils literal notranslate"><span class="pre">topfile</span></code>
+contains information on periodic boundary conditions, the minimum image convention
+will be used when computing distances.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>residue_pairs</strong> (<em>can be</em><em> of </em><em>two types:</em>) – <dl class="simple">
+<dt>‘all’</dt><dd><p>Computes distances between all pairs of residues excluding first and second neighbors</p>
+</dd>
+<dt>ndarray((n, 2), dtype=int):</dt><dd><p>n x 2 array with the pairs residues for which distances will be computed</p>
+</dd>
+</dl>
+</p></li>
+<li><p><strong>scheme</strong> (<em>'ca'</em><em>, </em><em>'closest'</em><em>, </em><em>'closest-heavy'</em><em>, </em><em>default is closest-heavy</em>) – Within a residue, determines the sub-group atoms that will be considered when computing distances</p></li>
+<li><p><strong>ignore_nonprotein</strong> (<em>boolean</em><em>, </em><em>default True</em>) – Ignore residues that are not of protein type (e.g. water molecules, post-traslational modifications etc)</p></li>
+<li><p><strong>threshold</strong> (<em>float</em><em>, </em><em>optional</em><em>, </em><em>default is None</em>) – distances below this threshold (in nm) will result in a feature 1.0, distances above will result in 0.0. If
+left to None, the numerical value will be returned</p></li>
+<li><p><strong>periodic</strong> (<em>bool</em><em>, </em><em>optional</em><em>, </em><em>default = True</em>) – If <em class="xref py py-obj">periodic</em> is True and the trajectory contains unitcell
+information, we will treat dihedrals that cross periodic images
+using the minimum image convention.</p></li>
+<li><p><strong>count_contacts</strong> (<em>bool</em><em>, </em><em>optional</em><em>, </em><em>default = False</em>) – If set to True, this feature will return the number of formed contacts (and not feature values with
+either 1.0 or 0). The ouput of this feature will be of shape (Nt,1), and not (Nt, nr_of_contacts).
+Requires threshold to be set.</p></li>
+</ul>
+</dd>
+</dl>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Using <code class="xref py py-obj docutils literal notranslate"><span class="pre">scheme</span></code> = ‘closest’ or ‘closest-heavy’ with <code class="xref py py-obj docutils literal notranslate"><span class="pre">residue</span> <span class="pre">pairs</span></code> = ‘all’
+will compute nearly all interatomic distances, for every frame, before extracting the closest pairs.
+This can be very time consuming. Those schemes are intended to be used with a subset of residues chosen
+via <code class="xref py py-obj docutils literal notranslate"><span class="pre">residue_pairs</span></code>.</p>
+</div>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="pyemma.coordinates.data.featurization.featurizer.MDFeaturizer.add_selection">
+<span class="sig-name descname"><span class="pre">add_selection</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">indexes</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">reference</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">atom_indices</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">ref_atom_indices</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#pyemma.coordinates.data.featurization.featurizer.MDFeaturizer.add_selection" title="Link to this definition"></a></dt>
+<dd><p>Adds the coordinates of the selected atom indexes to the feature list.
+The coordinates of the selection [1, 2, …] are flattened as follows: [x1, y1, z1, x2, y2, z2, …]</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>indexes</strong> (<em>ndarray</em><em>(</em><em>(</em><em>n</em><em>)</em><em>, </em><em>dtype=int</em><em>)</em>) – array with selected atom indexes</p></li>
+<li><p><strong>reference</strong> (<em>mdtraj.Trajectory</em><em> or </em><em>None</em><em>, </em><em>default=None</em>) – if given, all data is being aligned to the given reference with Trajectory.superpose</p></li>
+<li><p><strong>atom_indices</strong> (<em>array_like</em><em>, or </em><em>None</em>) – The indices of the atoms to superpose. If not
+supplied, all atoms will be used.</p></li>
+<li><p><strong>ref_atom_indices</strong> (<em>array_like</em><em>, or </em><em>None</em>) – Use these atoms on the reference structure. If not supplied,
+the same atom indices will be used for this trajectory and the
+reference one.</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="pyemma.coordinates.data.featurization.featurizer.MDFeaturizer.add_sidechain_torsions">
+<span class="sig-name descname"><span class="pre">add_sidechain_torsions</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">selstr</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">deg</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">cossin</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">periodic</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">which</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'all'</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#pyemma.coordinates.data.featurization.featurizer.MDFeaturizer.add_sidechain_torsions" title="Link to this definition"></a></dt>
+<dd><p>Adds all side chain torsion angles or the ones specified in <code class="xref py py-obj docutils literal notranslate"><span class="pre">selstr</span></code> to the feature list.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>selstr</strong> (<em>str</em><em>, </em><em>optional</em><em>, </em><em>default=None</em>) – selection string specifying the atom selection used to specify a specific set of backbone angles
+If “” (default), all chi1 angles found in the topology will be computed</p></li>
+<li><p><strong>deg</strong> (<em>bool</em><em>, </em><em>optional</em><em>, </em><em>default=False</em>) – If False (default), angles will be computed in radians.
+If True, angles will be computed in degrees.</p></li>
+<li><p><strong>cossin</strong> (<em>bool</em><em>, </em><em>optional</em><em>, </em><em>default=False</em>) – If True, each angle will be returned as a pair of (sin(x), cos(x)).
+This is useful, if you calculate the mean (e.g TICA/PCA, clustering)
+in that space.</p></li>
+<li><p><strong>periodic</strong> (<em>bool</em><em>, </em><em>optional</em><em>, </em><em>default=True</em>) – If <em class="xref py py-obj">periodic</em> is True and the trajectory contains unitcell
+information, we will treat dihedrals that cross periodic images
+using the minimum image convention.</p></li>
+<li><p><strong>which</strong> (<em>str</em><em> or </em><em>list</em><em> of </em><em>str</em><em>, </em><em>default='all'</em>) – one or combination of (‘all’, ‘chi1’, ‘chi2’, ‘chi3’, ‘chi4’, ‘chi5’)</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="pyemma.coordinates.data.featurization.featurizer.MDFeaturizer.describe">
+<span class="sig-name descname"><span class="pre">describe</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#pyemma.coordinates.data.featurization.featurizer.MDFeaturizer.describe" title="Link to this definition"></a></dt>
+<dd><p>Returns a list of strings, one for each feature selected,
+with human-readable descriptions of the features.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>labels</strong> – An ordered list of strings, one for each feature selected,
+with human-readable descriptions of the features.</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>list of str</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="pyemma.coordinates.data.featurization.featurizer.MDFeaturizer.dimension">
+<span class="sig-name descname"><span class="pre">dimension</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#pyemma.coordinates.data.featurization.featurizer.MDFeaturizer.dimension" title="Link to this definition"></a></dt>
+<dd><p>current dimension due to selected features</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>dim</strong> – total dimension due to all selection features</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>int</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="pyemma.coordinates.data.featurization.featurizer.MDFeaturizer.pairs">
+<em class="property"><span class="k"><span class="pre">static</span></span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">pairs</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">sel</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">excluded_neighbors</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#pyemma.coordinates.data.featurization.featurizer.MDFeaturizer.pairs" title="Link to this definition"></a></dt>
+<dd><p>Creates all pairs between indexes. Will exclude closest neighbors up to <code class="xref py py-obj docutils literal notranslate"><span class="pre">excluded_neighbors</span></code>
+The self-pair (i,i) is always excluded</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>sel</strong> (<em>ndarray</em><em>(</em><em>(</em><em>n</em><em>)</em><em>, </em><em>dtype=int</em><em>)</em>) – array with selected atom indexes</p></li>
+<li><p><strong>excluded_neighbors</strong> (<em>int</em><em>, </em><em>default = 0</em>) – number of neighbors that will be excluded when creating the pairs</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>sel</strong> – m x 2 array with all pair indexes between different atoms that are at least <code class="xref py py-obj docutils literal notranslate"><span class="pre">excluded_neighbors</span></code>
+indexes apart, i.e. if i is the index of an atom, the pairs [i,i-2], [i,i-1], [i,i], [i,i+1], [i,i+2], will
+not be in <code class="xref py py-obj docutils literal notranslate"><span class="pre">sel</span></code> (n=excluded_neighbors) if <code class="xref py py-obj docutils literal notranslate"><span class="pre">excluded_neighbors</span></code> = 2.
+Moreover, the list is non-redundant,i.e. if [i,j] is in sel, then [j,i] is not.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>ndarray((m,2), dtype=int)</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="pyemma.coordinates.data.featurization.featurizer.MDFeaturizer.remove_all_custom_funcs">
+<span class="sig-name descname"><span class="pre">remove_all_custom_funcs</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#pyemma.coordinates.data.featurization.featurizer.MDFeaturizer.remove_all_custom_funcs" title="Link to this definition"></a></dt>
+<dd><p>Remove all instances of CustomFeature from the active feature list.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="pyemma.coordinates.data.featurization.featurizer.MDFeaturizer.select">
+<span class="sig-name descname"><span class="pre">select</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">selstring</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#pyemma.coordinates.data.featurization.featurizer.MDFeaturizer.select" title="Link to this definition"></a></dt>
+<dd><p>Returns the indexes of atoms matching the given selection</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>selstring</strong> (<em>str</em>) – Selection string. See mdtraj documentation for details:
+<a class="reference external" href="http://mdtraj.org/latest/atom_selection.html">http://mdtraj.org/latest/atom_selection.html</a></p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>indexes</strong> – array with selected atom indexes</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>ndarray((n), dtype=int)</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="pyemma.coordinates.data.featurization.featurizer.MDFeaturizer.select_Backbone">
+<span class="sig-name descname"><span class="pre">select_Backbone</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#pyemma.coordinates.data.featurization.featurizer.MDFeaturizer.select_Backbone" title="Link to this definition"></a></dt>
+<dd><p>Returns the indexes of backbone C, CA and N atoms</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>indexes</strong> – array with selected atom indexes</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>ndarray((n), dtype=int)</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="pyemma.coordinates.data.featurization.featurizer.MDFeaturizer.select_Ca">
+<span class="sig-name descname"><span class="pre">select_Ca</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#pyemma.coordinates.data.featurization.featurizer.MDFeaturizer.select_Ca" title="Link to this definition"></a></dt>
+<dd><p>Returns the indexes of all Ca-atoms</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>indexes</strong> – array with selected atom indexes</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>ndarray((n), dtype=int)</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="pyemma.coordinates.data.featurization.featurizer.MDFeaturizer.select_Heavy">
+<span class="sig-name descname"><span class="pre">select_Heavy</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">exclude_symmetry_related</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#pyemma.coordinates.data.featurization.featurizer.MDFeaturizer.select_Heavy" title="Link to this definition"></a></dt>
+<dd><p>Returns the indexes of all heavy atoms (Mass &gt;= 2),
+optionally excluding symmetry-related heavy atoms.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>exclude_symmetry_related</strong> (<em>boolean</em><em>, </em><em>default=False</em>) – if True, exclude symmetry-related heavy atoms.</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>indexes</strong> – array with selected atom indexes</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>ndarray((n), dtype=int)</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="pyemma.coordinates.data.featurization.featurizer.MDFeaturizer.topologyfile">
+<em class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">topologyfile</span></span><a class="headerlink" href="#pyemma.coordinates.data.featurization.featurizer.MDFeaturizer.topologyfile" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="pyemma.coordinates.data.featurization.featurizer.MDFeaturizer.transform">
+<span class="sig-name descname"><span class="pre">transform</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">traj</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#pyemma.coordinates.data.featurization.featurizer.MDFeaturizer.transform" title="Link to this definition"></a></dt>
+<dd><p>Maps an mdtraj Trajectory object to the selected output features</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>traj</strong> (<em>mdtraj Trajectory</em>) – Trajectory object used as an input</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>out</strong> – Output features: For each of T time steps in the given trajectory,
+a vector with all n output features selected.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>ndarray((T, n), dtype=float32)</p>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+</dd></dl>
+
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="../index_coor.html" class="btn btn-neutral float-left" title="Coordinates package (pyemma.coordinates)" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="pyemma.coordinates.load.html" class="btn btn-neutral float-right" title="pyemma.coordinates.load" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2015-2019 CMB-group.
+      <span class="lastupdated">Last updated on Dec 29, 2026.
+      </span></p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

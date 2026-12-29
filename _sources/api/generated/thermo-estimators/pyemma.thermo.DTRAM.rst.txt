@@ -1,0 +1,60 @@
+﻿pyemma.thermo.DTRAM
+===================
+
+.. currentmodule:: pyemma.thermo
+
+.. autoclass:: DTRAM
+
+   
+   .. automethod:: __init__
+
+   
+   .. rubric:: Methods
+
+   .. autosummary::
+   
+      ~DTRAM.__init__
+      ~DTRAM.estimate
+      ~DTRAM.expectation
+      ~DTRAM.fit
+      ~DTRAM.get_model_params
+      ~DTRAM.get_params
+      ~DTRAM.load
+      ~DTRAM.log_likelihood
+      ~DTRAM.meval
+      ~DTRAM.save
+      ~DTRAM.set_model_params
+      ~DTRAM.set_params
+      ~DTRAM.update_model_params
+   
+   
+
+   
+   
+   .. rubric:: Attributes
+
+   .. autosummary::
+   
+      ~DTRAM.active_set
+      ~DTRAM.dt_traj
+      ~DTRAM.f
+      ~DTRAM.f_full_state
+      ~DTRAM.force_constants
+      ~DTRAM.free_energies
+      ~DTRAM.free_energies_full_state
+      ~DTRAM.label
+      ~DTRAM.logger
+      ~DTRAM.model
+      ~DTRAM.msm
+      ~DTRAM.name
+      ~DTRAM.nstates
+      ~DTRAM.nstates_full
+      ~DTRAM.pi
+      ~DTRAM.pi_full_state
+      ~DTRAM.stationary_distribution
+      ~DTRAM.stationary_distribution_full_state
+      ~DTRAM.temperatures
+      ~DTRAM.umbrella_centers
+      ~DTRAM.unbiased_state
+   
+   

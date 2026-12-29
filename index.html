@@ -1,0 +1,292 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="./">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PyEMMA - Emma’s Markov Model Algorithms &mdash; PyEMMA 2.5.12.post1 documentation</title>
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=03e43079" />
+      <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="_static/custom.css?v=a451b40b" />
+
+  
+    <link rel="shortcut icon" href="_static/favicon.ico"/>
+      <script src="_static/jquery.js?v=5d32c60e"></script>
+      <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="_static/documentation_options.js?v=c11fe85a"></script>
+      <script src="_static/doctools.js?v=9bcbadda"></script>
+      <script src="_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script crossorigin="anonymous" integrity="sha256-Ae2Vz/4ePdIu6ZyI/5ZGsYnb+m0JlOmKPjt6XZ9JJkA=" src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
+    <script src="_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="next" title="Installation" href="INSTALL.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="#" class="icon icon-home">
+            PyEMMA
+              <img src="_static/emma-logo.png" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+<li class="toctree-l1"><a class="reference internal" href="INSTALL.html">Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Configuration.html">Runtime Configuration</a></li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="api/index.html">Documentation</a></li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="tutorial.html">Learn PyEMMA</a></li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="CHANGELOG.html">Changelog</a></li>
+<li class="toctree-l1"><a class="reference internal" href="DEVELOPMENT.html">Developer’s Guide</a></li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="legal.html">License</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="#">PyEMMA</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="#" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">PyEMMA - Emma’s Markov Model Algorithms</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="_sources/index.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="pyemma-emma-s-markov-model-algorithms">
+<h1>PyEMMA - Emma’s Markov Model Algorithms<a class="headerlink" href="#pyemma-emma-s-markov-model-algorithms" title="Link to this heading"></a></h1>
+<p>PyEMMA is a Python library for the estimation, validation and analysis Markov models
+of molecular kinetics and other kinetic and thermodynamic models from molecular dynamics (MD)
+data.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>This is the documentation of an unofficial <a class="reference external" href="https://github.com/firsc/PyEMMA">fork</a> of PyEMMA,
+updated to run on Python 3.12 and newer. The original project is no longer maintained; its authors
+point to <a class="reference external" href="https://github.com/deeptime-ml/deeptime">deeptime</a> as an alternative.</p>
+</div>
+<p>Currently, PyEMMA has the following main features - please check out the IPython Tutorials for
+examples:</p>
+<ul class="simple">
+<li><p>Featurization and MD trajectory input. Can read all commonly used MD formats.</p></li>
+<li><p>Time-lagged independent component analysis (TICA).</p></li>
+<li><p>Clustering / state space discretization.</p></li>
+<li><p>Markov state model (MSM) estimation and validation and Bayesian estimation of MSMs.</p></li>
+<li><p>Computing Metastable states and structures with Perron-cluster cluster analysis (PCCA).</p></li>
+<li><p>Systematic coarse-graining of MSMs to transition models with few states.</p></li>
+<li><p>Hidden Markov Models (HMM) and Bayesian estimation for HMMs.</p></li>
+<li><p>Extensive analysis options for MSMs and HMMs, e.g. calculation of committors, mean first passage times,
+transition rates, experimental expectation values and time-correlation functions, etc.</p></li>
+<li><p>Transition Path Theory (TPT).</p></li>
+<li><p>Plotting functions for data visualization and production of publishable figures.</p></li>
+</ul>
+<p>Technical features:</p>
+<ul class="simple">
+<li><p>Code is implemented in Python (3.12 or newer), C and C++.</p></li>
+<li><p>This fork has been tested on Linux (x86_64) only.</p></li>
+<li><p>MD data can be either loaded (fast processing but high memory requirements) or streamed (slower processing but
+low memory requirements).</p></li>
+<li><p>Modular and flexible object structure, consisting of data Transformers, model Estimators and Models.</p></li>
+<li><p>Basic compatibility with <a class="reference external" href="http://scikit-learn.org/">scikit-learn</a>. More complete compatibility will follow.</p></li>
+<li><p>Code is hosted at <a class="reference external" href="https://github.com/firsc/PyEMMA">GitHub</a> under the Lesser GNU public license (LGPL).</p></li>
+</ul>
+<section id="citation-doi-for-citing-pyemma">
+<h2>Citation <a class="reference external" href="https://dx.doi.org/10.1021/acs.jctc.5b00743"><img alt="DOI for Citing PyEMMA" src="_images/pyemma_paper_doi.svg" /></a><a class="headerlink" href="#citation-doi-for-citing-pyemma" title="Link to this heading"></a></h2>
+<p>If you use PyEMMA in scientific software, please cite the following paper:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="nd">@article</span><span class="p">{</span><span class="n">scherer_pyemma_2015</span><span class="p">,</span>
+        <span class="n">author</span> <span class="o">=</span> <span class="p">{</span><span class="n">Scherer</span><span class="p">,</span> <span class="n">Martin</span> <span class="n">K</span><span class="o">.</span> <span class="ow">and</span> <span class="n">Trendelkamp</span><span class="o">-</span><span class="n">Schroer</span><span class="p">,</span> <span class="n">Benjamin</span>
+                  <span class="ow">and</span> <span class="n">Paul</span><span class="p">,</span> <span class="n">Fabian</span> <span class="ow">and</span> <span class="n">Pérez</span><span class="o">-</span><span class="n">Hernández</span><span class="p">,</span> <span class="n">Guillermo</span> <span class="ow">and</span> <span class="n">Hoffmann</span><span class="p">,</span> <span class="n">Moritz</span> <span class="ow">and</span>
+                  <span class="n">Plattner</span><span class="p">,</span> <span class="n">Nuria</span> <span class="ow">and</span> <span class="n">Wehmeyer</span><span class="p">,</span> <span class="n">Christoph</span> <span class="ow">and</span> <span class="n">Prinz</span><span class="p">,</span> <span class="n">Jan</span><span class="o">-</span><span class="n">Hendrik</span> <span class="ow">and</span> <span class="n">Noé</span><span class="p">,</span> <span class="n">Frank</span><span class="p">},</span>
+        <span class="n">title</span> <span class="o">=</span> <span class="p">{{</span><span class="n">PyEMMA</span><span class="p">}</span> <span class="mi">2</span><span class="p">:</span> <span class="p">{</span><span class="n">A</span><span class="p">}</span> <span class="p">{</span><span class="n">Software</span><span class="p">}</span> <span class="p">{</span><span class="n">Package</span><span class="p">}</span> <span class="k">for</span> <span class="p">{</span><span class="n">Estimation</span><span class="p">},</span>
+                 <span class="p">{</span><span class="n">Validation</span><span class="p">},</span> <span class="ow">and</span> <span class="p">{</span><span class="n">Analysis</span><span class="p">}</span> <span class="n">of</span> <span class="p">{</span><span class="n">Markov</span><span class="p">}</span> <span class="p">{</span><span class="n">Models</span><span class="p">}},</span>
+        <span class="n">journal</span> <span class="o">=</span> <span class="p">{</span><span class="n">Journal</span> <span class="n">of</span> <span class="n">Chemical</span> <span class="n">Theory</span> <span class="ow">and</span> <span class="n">Computation</span><span class="p">},</span>
+        <span class="n">volume</span> <span class="o">=</span> <span class="p">{</span><span class="mi">11</span><span class="p">},</span>
+        <span class="n">pages</span> <span class="o">=</span> <span class="p">{</span><span class="mi">5525</span><span class="o">-</span><span class="mi">5542</span><span class="p">},</span>
+        <span class="n">year</span> <span class="o">=</span> <span class="p">{</span><span class="mi">2015</span><span class="p">},</span>
+        <span class="n">issn</span> <span class="o">=</span> <span class="p">{</span><span class="mi">1549</span><span class="o">-</span><span class="mi">9618</span><span class="p">},</span>
+        <span class="n">shorttitle</span> <span class="o">=</span> <span class="p">{{</span><span class="n">PyEMMA</span><span class="p">}</span> <span class="mi">2</span><span class="p">},</span>
+        <span class="n">url</span> <span class="o">=</span> <span class="p">{</span><span class="n">http</span><span class="p">:</span><span class="o">//</span><span class="n">dx</span><span class="o">.</span><span class="n">doi</span><span class="o">.</span><span class="n">org</span><span class="o">/</span><span class="mf">10.1021</span><span class="o">/</span><span class="n">acs</span><span class="o">.</span><span class="n">jctc</span><span class="mf">.5</span><span class="n">b00743</span><span class="p">},</span>
+        <span class="n">doi</span> <span class="o">=</span> <span class="p">{</span><span class="mf">10.1021</span><span class="o">/</span><span class="n">acs</span><span class="o">.</span><span class="n">jctc</span><span class="mf">.5</span><span class="n">b00743</span><span class="p">},</span>
+        <span class="n">urldate</span> <span class="o">=</span> <span class="p">{</span><span class="mi">2015</span><span class="o">-</span><span class="mi">10</span><span class="o">-</span><span class="mi">19</span><span class="p">},</span>
+        <span class="n">month</span> <span class="o">=</span> <span class="nb">oct</span><span class="p">,</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+</section>
+<section id="installation">
+<h2>Installation<a class="headerlink" href="#installation" title="Link to this heading"></a></h2>
+<div class="toctree-wrapper compound">
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="INSTALL.html">Installation</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="INSTALL.html#known-limitations">Known limitations</a></li>
+<li class="toctree-l2"><a class="reference internal" href="INSTALL.html#for-developers">For Developers</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="Configuration.html">Runtime Configuration</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="Configuration.html#examples">Examples</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Configuration.html#configuration-values">Configuration values</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Configuration.html#parallel-setup">Parallel setup</a></li>
+</ul>
+</li>
+</ul>
+</div>
+</section>
+<section id="documentation">
+<h2>Documentation<a class="headerlink" href="#documentation" title="Link to this heading"></a></h2>
+<div class="toctree-wrapper compound">
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="api/index.html">Documentation</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="api/index_coor.html">Coordinates package (pyemma.coordinates)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="api/index_msm.html">Markov State Models package (pyemma.msm)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="api/index_thermo.html">Thermo package (pyemma.thermo)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="api/index_plots.html">Plotting package</a></li>
+<li class="toctree-l2"><a class="reference internal" href="api/index_serialization.html">Model serialization</a></li>
+</ul>
+</li>
+</ul>
+</div>
+</section>
+<section id="tutorials">
+<h2>Tutorials<a class="headerlink" href="#tutorials" title="Link to this heading"></a></h2>
+<div class="toctree-wrapper compound">
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="tutorial.html">Learn PyEMMA</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="tutorial.html#jupyter-notebook-tutorials">Jupyter notebook tutorials</a></li>
+<li class="toctree-l2"><a class="reference internal" href="tutorial.html#workshop-video-tutorials">Workshop video tutorials</a></li>
+</ul>
+</li>
+</ul>
+</div>
+</section>
+<section id="development">
+<h2>Development<a class="headerlink" href="#development" title="Link to this heading"></a></h2>
+<div class="toctree-wrapper compound">
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="CHANGELOG.html">Changelog</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="CHANGELOG.html#id1">2.5.8 (??-??-????)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="CHANGELOG.html#id2">2.5.7 (9-24-2019)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="CHANGELOG.html#id3">2.5.6 (05-24-2019)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="CHANGELOG.html#id4">2.5.5 (02-13-2019)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="CHANGELOG.html#id5">2.5.4 (07-20-2018)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="CHANGELOG.html#id8">2.5.3 (06-28-2018)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="CHANGELOG.html#id9">2.5.2 (04-10-2018)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="CHANGELOG.html#id10">2.5.1 (02-17-2018)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="CHANGELOG.html#id11">2.5 (02-09-2018)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="CHANGELOG.html#id12">2.4 (05-19-2017)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="CHANGELOG.html#id13">2.3.2 (2-19-2017)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="CHANGELOG.html#id16">2.3.1 (2-6-2017)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="CHANGELOG.html#id17">2.3 (1-6-2017)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="CHANGELOG.html#id18">2.2.7 (10-21-16)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="CHANGELOG.html#id19">2.2.6 (9-23-16)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="CHANGELOG.html#id20">2.2.5 (9-21-16)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="CHANGELOG.html#id21">2.2.4 (9-20-16)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="CHANGELOG.html#id22">2.2.3 (7-28-16)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="CHANGELOG.html#id23">2.2.2 (7-14-16)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="CHANGELOG.html#id24">2.2.1 (6-21-16)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="CHANGELOG.html#id25">2.2 (5-17-16)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="CHANGELOG.html#id26">2.1.1 (4-18-2016)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="CHANGELOG.html#id27">2.1 (3-29-2016)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="CHANGELOG.html#id28">2.0.4 (2-9-2016)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="CHANGELOG.html#id29">2.0.3 (1-29-2016)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="CHANGELOG.html#id30">2.0.2 (11-9-2015)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="CHANGELOG.html#id31">2.0.1 (9-3-2015)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="CHANGELOG.html#id32">2.0 (9-1-2015)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="CHANGELOG.html#id33">1.2.2 (7-27-2015)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="CHANGELOG.html#id34">1.2.1 (5-28-2015)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="CHANGELOG.html#id35">1.2 (4-14-2015)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="CHANGELOG.html#id36">1.1.2 (3-18-2015)</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="DEVELOPMENT.html">Developer’s Guide</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="DEVELOPMENT.html#setting-up">Setting up</a></li>
+<li class="toctree-l2"><a class="reference internal" href="DEVELOPMENT.html#testing">Testing</a></li>
+<li class="toctree-l2"><a class="reference internal" href="DEVELOPMENT.html#documentation">Documentation</a></li>
+</ul>
+</li>
+</ul>
+</div>
+</section>
+<section id="license">
+<h2>License<a class="headerlink" href="#license" title="Link to this heading"></a></h2>
+<div class="toctree-wrapper compound">
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="legal.html">License</a></li>
+</ul>
+</div>
+</section>
+<section id="indices-and-tables">
+<h2>Indices and tables<a class="headerlink" href="#indices-and-tables" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p><a class="reference internal" href="genindex.html"><span class="std std-ref">Index</span></a></p></li>
+<li><p><a class="reference internal" href="py-modindex.html"><span class="std std-ref">Module Index</span></a></p></li>
+<li><p><a class="reference internal" href="search.html"><span class="std std-ref">Search Page</span></a></p></li>
+</ul>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="INSTALL.html" class="btn btn-neutral float-right" title="Installation" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2015-2019 CMB-group.
+      <span class="lastupdated">Last updated on Dec 29, 2026.
+      </span></p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

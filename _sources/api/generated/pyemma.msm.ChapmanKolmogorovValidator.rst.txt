@@ -1,0 +1,46 @@
+﻿pyemma.msm.ChapmanKolmogorovValidator
+=====================================
+
+.. currentmodule:: pyemma.msm
+
+.. autoclass:: ChapmanKolmogorovValidator
+
+   
+   .. automethod:: __init__
+
+   
+   .. rubric:: Methods
+
+   .. autosummary::
+   
+      ~ChapmanKolmogorovValidator.__init__
+      ~ChapmanKolmogorovValidator.estimate
+      ~ChapmanKolmogorovValidator.fit
+      ~ChapmanKolmogorovValidator.get_params
+      ~ChapmanKolmogorovValidator.load
+      ~ChapmanKolmogorovValidator.save
+      ~ChapmanKolmogorovValidator.set_params
+   
+   
+
+   
+   
+   .. rubric:: Attributes
+
+   .. autosummary::
+   
+      ~ChapmanKolmogorovValidator.estimates
+      ~ChapmanKolmogorovValidator.estimates_conf
+      ~ChapmanKolmogorovValidator.lagtimes
+      ~ChapmanKolmogorovValidator.logger
+      ~ChapmanKolmogorovValidator.memberships
+      ~ChapmanKolmogorovValidator.model
+      ~ChapmanKolmogorovValidator.n_jobs
+      ~ChapmanKolmogorovValidator.name
+      ~ChapmanKolmogorovValidator.predictions
+      ~ChapmanKolmogorovValidator.predictions_conf
+      ~ChapmanKolmogorovValidator.show_progress
+      ~ChapmanKolmogorovValidator.test_estimator
+      ~ChapmanKolmogorovValidator.test_model
+   
+   

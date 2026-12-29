@@ -1,0 +1,1105 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>08 - Common problems &amp; bad data situations &mdash; PyEMMA 2.5.12.post1 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=03e43079" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../../_static/custom.css?v=a451b40b" />
+      <link rel="stylesheet" type="text/css" href="../../_static/nbsphinx-code-cells.css?v=2aa19091" />
+
+  
+    <link rel="shortcut icon" href="../../_static/favicon.ico"/>
+      <script src="../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../_static/documentation_options.js?v=c11fe85a"></script>
+      <script src="../../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script crossorigin="anonymous" integrity="sha256-Ae2Vz/4ePdIu6ZyI/5ZGsYnb+m0JlOmKPjt6XZ9JJkA=" src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
+      <script>window.MathJax = {"tex": {"inlineMath": [["$", "$"], ["\\(", "\\)"]], "processEscapes": true}, "options": {"ignoreHtmlClass": "tex2jax_ignore|mathjax_ignore|document", "processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+      <script defer="defer" src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.5/MathJax.js?config=TeX-AMS-MML_HTMLorMML"></script>
+    <script src="../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="Legacy Jupyter Notebook Tutorials" href="../../ipython.html" />
+    <link rel="prev" title="07 - Hidden Markov state models (HMMs)" href="07-hidden-markov-state-models.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../index.html" class="icon icon-home">
+            PyEMMA
+              <img src="../../_static/emma-logo.png" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+<li class="toctree-l1"><a class="reference internal" href="../../INSTALL.html">Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../Configuration.html">Runtime Configuration</a></li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../api/index.html">Documentation</a></li>
+</ul>
+<ul class="current">
+<li class="toctree-l1 current"><a class="reference internal" href="../../tutorial.html">Learn PyEMMA</a><ul class="current">
+<li class="toctree-l2 current"><a class="reference internal" href="../../tutorial.html#jupyter-notebook-tutorials">Jupyter notebook tutorials</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="00-pentapeptide-showcase.html">00 - Showcase pentapeptide: a PyEMMA walkthrough</a></li>
+<li class="toctree-l3"><a class="reference internal" href="01-data-io-and-featurization.html">01 - Data-I/O and featurization</a></li>
+<li class="toctree-l3"><a class="reference internal" href="02-dimension-reduction-and-discretization.html">02 - Dimension reduction and discretization</a></li>
+<li class="toctree-l3"><a class="reference internal" href="03-msm-estimation-and-validation.html">03 - MSM estimation and validation</a></li>
+<li class="toctree-l3"><a class="reference internal" href="04-msm-analysis.html">04 - MSM analysis</a></li>
+<li class="toctree-l3"><a class="reference internal" href="05-pcca-tpt.html">05 - PCCA and TPT analysis</a></li>
+<li class="toctree-l3"><a class="reference internal" href="06-expectations-and-observables.html">06 - Expectations and observables</a></li>
+<li class="toctree-l3"><a class="reference internal" href="07-hidden-markov-state-models.html">07 - Hidden Markov state models (HMMs)</a></li>
+<li class="toctree-l3 current"><a class="current reference internal" href="#">08 - Common problems &amp; bad data situations</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#Case-1:-preprocessed,-two-dimensional-data-(toy-model)">Case 1: preprocessed, two-dimensional data (toy model)</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#Case-2:-low-dimensional-molecular-dynamics-data-(alanine-dipeptide)">Case 2: low-dimensional molecular dynamics data (alanine dipeptide)</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#Wrapping-up">Wrapping up</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../tutorial.html#workshop-video-tutorials">Workshop video tutorials</a></li>
+</ul>
+</li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../CHANGELOG.html">Changelog</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../DEVELOPMENT.html">Developer’s Guide</a></li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../legal.html">License</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../index.html">PyEMMA</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../../tutorial.html">Learn PyEMMA</a></li>
+      <li class="breadcrumb-item active">08 - Common problems &amp; bad data situations</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../../_sources/tutorials/notebooks/08-common-problems.ipynb.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>Where this page shows computed figures and numbers, they come from <strong>regenerated stand-in
+simulations</strong>, not from the original tutorial data, which could not be retrieved. Numbers,
+plots and conclusions quoted in the text may therefore not match them.</p>
+</div>
+<section id="08---Common-problems-&amp;-bad-data-situations">
+<h1>08 - Common problems &amp; bad data situations<a class="headerlink" href="#08---Common-problems-&-bad-data-situations" title="Link to this heading"></a></h1>
+<p><img alt="Creative Commons Licence" src="https://i.creativecommons.org/l/by/4.0/88x31.png" /></p>
+<p>In this notebook, we will revise common problems that might come up when dealing with real-world data.</p>
+<p>Maintainers: <a class="reference external" href="https://github.com/thempel">&#64;thempel</a>, <a class="reference external" href="https://github.com/cwehmeyer">&#64;cwehmeyer</a>, <a class="reference external" href="https://github.com/marscher">&#64;marscher</a>, <a class="reference external" href="https://github.com/psolsson">&#64;psolsson</a></p>
+<p><strong>Remember</strong>:</p>
+<ul class="simple">
+<li><p>to run the currently highlighted cell, hold ⇧ Shift and press ⏎ Enter;</p></li>
+<li><p>to get help for a specific function, place the cursor within the function’s brackets, hold ⇧ Shift, and press ⇥ Tab;</p></li>
+<li><p>you can find the full documentation at <a class="reference external" href="http://www.pyemma.org">PyEMMA.org</a>.</p></li>
+</ul>
+<hr class="docutils" />
+<p>Most problems in Markov modeling of MD data arise from bad sampling combined with a poor discretization. For estimating a Markov model, it is required to have a connected data set, i.e., we must have observed each process we want to describe in both directions. PyEMMA checks if this requirement is fulfilled but, however, in certain situations this might be less obvious.</p>
+<div class="nbinput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[1]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="o">%</span><span class="k">matplotlib</span> inline
+<span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib.pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">plt</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">mdshare</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">pyemma</span>
+</pre></div>
+</div>
+</div>
+<section id="Case-1:-preprocessed,-two-dimensional-data-(toy-model)">
+<h2>Case 1: preprocessed, two-dimensional data (toy model)<a class="headerlink" href="#Case-1:-preprocessed,-two-dimensional-data-(toy-model)" title="Link to this heading"></a></h2>
+<section id="well-sampled-double-well-potential">
+<h3>well-sampled double-well potential<a class="headerlink" href="#well-sampled-double-well-potential" title="Link to this heading"></a></h3>
+<p>Let’s again have a look at the double-well potential. Since we are only interested in the problematic situations here, we will simplify our data a bit and work with a 1D projection.</p>
+<div class="nbinput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[2]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">file</span> <span class="o">=</span> <span class="n">mdshare</span><span class="o">.</span><span class="n">fetch</span><span class="p">(</span><span class="s1">'hmm-doublewell-2d-100k.npz'</span><span class="p">,</span> <span class="n">working_directory</span><span class="o">=</span><span class="s1">'data'</span><span class="p">)</span>
+<span class="k">with</span> <span class="n">np</span><span class="o">.</span><span class="n">load</span><span class="p">(</span><span class="n">file</span><span class="p">)</span> <span class="k">as</span> <span class="n">fh</span><span class="p">:</span>
+    <span class="n">data</span> <span class="o">=</span> <span class="p">[</span><span class="n">fh</span><span class="p">[</span><span class="s1">'trajectory'</span><span class="p">][:,</span> <span class="mi">1</span><span class="p">]]</span>
+</pre></div>
+</div>
+</div>
+<p>Since this particular example is simple enough, we can define a plotting function that combines histograms with trajectory data:</p>
+<div class="nbinput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[3]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">plot_1D_histogram_trajectories</span><span class="p">(</span><span class="n">data</span><span class="p">,</span> <span class="n">cluster</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">max_traj_length</span><span class="o">=</span><span class="mi">200</span><span class="p">,</span> <span class="n">ax</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+    <span class="k">if</span> <span class="n">ax</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="n">fig</span><span class="p">,</span> <span class="n">ax</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">()</span>
+    <span class="k">for</span> <span class="n">n</span><span class="p">,</span> <span class="n">_traj</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">data</span><span class="p">):</span>
+        <span class="n">ax</span><span class="o">.</span><span class="n">hist</span><span class="p">(</span><span class="n">_traj</span><span class="p">,</span> <span class="n">bins</span><span class="o">=</span><span class="mi">30</span><span class="p">,</span> <span class="n">alpha</span><span class="o">=</span><span class="mf">.33</span><span class="p">,</span> <span class="n">density</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s1">'C</span><span class="si">{}</span><span class="s1">'</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">n</span><span class="p">));</span>
+    <span class="n">ylims</span> <span class="o">=</span> <span class="n">ax</span><span class="o">.</span><span class="n">get_ylim</span><span class="p">()</span>
+    <span class="n">xlims</span> <span class="o">=</span> <span class="n">ax</span><span class="o">.</span><span class="n">get_xlim</span><span class="p">()</span>
+    <span class="k">for</span> <span class="n">n</span><span class="p">,</span> <span class="n">_traj</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">data</span><span class="p">):</span>
+        <span class="n">ax</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span>
+            <span class="n">_traj</span><span class="p">[:</span><span class="nb">min</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">_traj</span><span class="p">),</span> <span class="n">max_traj_length</span><span class="p">)],</span>
+            <span class="n">np</span><span class="o">.</span><span class="n">linspace</span><span class="p">(</span><span class="o">*</span><span class="n">ylims</span><span class="p">,</span> <span class="nb">min</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">_traj</span><span class="p">),</span> <span class="n">max_traj_length</span><span class="p">)),</span>
+            <span class="n">alpha</span><span class="o">=</span><span class="mf">0.6</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s1">'C</span><span class="si">{}</span><span class="s1">'</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">n</span><span class="p">),</span> <span class="n">label</span><span class="o">=</span><span class="s1">'traj </span><span class="si">{}</span><span class="s1">'</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">n</span><span class="p">))</span>
+        <span class="k">if</span> <span class="n">cluster</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="n">ax</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span>
+                <span class="n">cluster</span><span class="o">.</span><span class="n">clustercenters</span><span class="p">[</span><span class="n">cluster</span><span class="o">.</span><span class="n">dtrajs</span><span class="p">[</span><span class="n">n</span><span class="p">][:</span><span class="nb">min</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">_traj</span><span class="p">),</span> <span class="n">max_traj_length</span><span class="p">)],</span> <span class="mi">0</span><span class="p">],</span>
+                <span class="n">np</span><span class="o">.</span><span class="n">linspace</span><span class="p">(</span><span class="o">*</span><span class="n">ylims</span><span class="p">,</span> <span class="nb">min</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">_traj</span><span class="p">),</span> <span class="n">max_traj_length</span><span class="p">)),</span>
+                <span class="s1">'.-'</span><span class="p">,</span> <span class="n">alpha</span><span class="o">=</span><span class="mf">.6</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s1">'dtraj </span><span class="si">{}</span><span class="s1">'</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">n</span><span class="p">),</span> <span class="n">linewidth</span><span class="o">=</span><span class="mf">.3</span><span class="p">)</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">annotate</span><span class="p">(</span>
+        <span class="s1">''</span><span class="p">,</span> <span class="n">xy</span><span class="o">=</span><span class="p">(</span><span class="mf">0.8500001</span> <span class="o">*</span> <span class="n">xlims</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span> <span class="mf">0.7</span> <span class="o">*</span> <span class="n">ylims</span><span class="p">[</span><span class="mi">1</span><span class="p">]),</span> <span class="n">xytext</span><span class="o">=</span><span class="p">(</span><span class="mf">0.85</span> <span class="o">*</span> <span class="n">xlims</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span> <span class="mf">0.3</span> <span class="o">*</span> <span class="n">ylims</span><span class="p">[</span><span class="mi">1</span><span class="p">]),</span>
+        <span class="n">arrowprops</span><span class="o">=</span><span class="nb">dict</span><span class="p">(</span><span class="n">fc</span><span class="o">=</span><span class="s1">'C0'</span><span class="p">,</span> <span class="n">ec</span><span class="o">=</span><span class="s1">'None'</span><span class="p">,</span> <span class="n">alpha</span><span class="o">=</span><span class="mf">0.6</span><span class="p">,</span> <span class="n">width</span><span class="o">=</span><span class="mi">2</span><span class="p">))</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">text</span><span class="p">(</span><span class="mf">0.86</span> <span class="o">*</span> <span class="n">xlims</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span> <span class="mf">0.5</span> <span class="o">*</span> <span class="n">ylims</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span> <span class="s1">'$x(time)$'</span><span class="p">,</span> <span class="n">ha</span><span class="o">=</span><span class="s1">'left'</span><span class="p">,</span> <span class="n">va</span><span class="o">=</span><span class="s1">'center'</span><span class="p">,</span> <span class="n">rotation</span><span class="o">=</span><span class="mi">90</span><span class="p">)</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">set_xlabel</span><span class="p">(</span><span class="s1">'TICA coordinate'</span><span class="p">)</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="s1">'histogram counts &amp; trajectory time'</span><span class="p">)</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">legend</span><span class="p">(</span><span class="n">loc</span><span class="o">=</span><span class="mi">2</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<p>As a reference, we visualize the histogram of this well-sampled trajectory along with the first <span class="math notranslate nohighlight">\(200\)</span> steps (left panel) and the MSM implied timescales (right panel):</p>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[4]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">fig</span><span class="p">,</span> <span class="n">axes</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="mi">4</span><span class="p">))</span>
+
+<span class="n">cluster</span> <span class="o">=</span> <span class="n">pyemma</span><span class="o">.</span><span class="n">coordinates</span><span class="o">.</span><span class="n">cluster_regspace</span><span class="p">(</span><span class="n">data</span><span class="p">,</span> <span class="n">dmin</span><span class="o">=</span><span class="mf">0.05</span><span class="p">)</span>
+
+<span class="n">plot_1D_histogram_trajectories</span><span class="p">(</span><span class="n">data</span><span class="p">,</span> <span class="n">cluster</span><span class="o">=</span><span class="n">cluster</span><span class="p">,</span> <span class="n">ax</span><span class="o">=</span><span class="n">axes</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span>
+
+<span class="n">lags</span> <span class="o">=</span> <span class="p">[</span><span class="n">i</span> <span class="o">+</span> <span class="mi">1</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">10</span><span class="p">)]</span>
+<span class="n">its</span> <span class="o">=</span> <span class="n">pyemma</span><span class="o">.</span><span class="n">msm</span><span class="o">.</span><span class="n">its</span><span class="p">(</span><span class="n">cluster</span><span class="o">.</span><span class="n">dtrajs</span><span class="p">,</span> <span class="n">lags</span><span class="o">=</span><span class="n">lags</span><span class="p">)</span>
+<span class="n">pyemma</span><span class="o">.</span><span class="n">plots</span><span class="o">.</span><span class="n">plot_implied_timescales</span><span class="p">(</span><span class="n">its</span><span class="p">,</span> <span class="n">marker</span><span class="o">=</span><span class="s1">'o'</span><span class="p">,</span> <span class="n">ax</span><span class="o">=</span><span class="n">axes</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span> <span class="n">nits</span><span class="o">=</span><span class="mi">4</span><span class="p">)</span>
+<span class="n">fig</span><span class="o">.</span><span class="n">tight_layout</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area stderr docutils container">
+<div class="highlight"><pre>
+&lt;cell&gt;:3: PyEMMA_DeprecationWarning: Call to deprecated function &#34;cluster_regspace&#34;. Called from &lt;cell&gt; line 3. Use deeptime.clustering.RegularSpace instead.
+  cluster = pyemma.coordinates.cluster_regspace(data, dmin=0.05)
+</pre></div></div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<img alt="../../_images/tutorials_notebooks_08-common-problems_7_1.png" src="../../_images/tutorials_notebooks_08-common-problems_7_1.png" />
+</div>
+</div>
+<p>We see a nice, reversibly connected trajectory. That means we have sampled transitions between the basins in both directions that are correctly resolved by the discretization. As we see from the almost perfect overlay of discrete and continuous trajectory, nearly no discretization error is made.</p>
+</section>
+<section id="irreversibly-connected-double-well-trajectories">
+<h3>irreversibly connected double-well trajectories<a class="headerlink" href="#irreversibly-connected-double-well-trajectories" title="Link to this heading"></a></h3>
+<p>In MD simulations, we often face the problem that a process is sampled only in one direction. For example, consider protein-protein binding. The unbinding might take on the order of seconds to minutes and is thus difficult to sample. We will have a look what happens with the MSM in this case.</p>
+<p>Our example are two trajectories sampled from a double-well potential, each started in a different basin. They will be color coded.</p>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[5]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">file</span> <span class="o">=</span> <span class="n">mdshare</span><span class="o">.</span><span class="n">fetch</span><span class="p">(</span><span class="s1">'doublewell_oneway.npy'</span><span class="p">,</span> <span class="n">working_directory</span><span class="o">=</span><span class="s1">'data'</span><span class="p">)</span>
+<span class="n">data</span> <span class="o">=</span> <span class="p">[</span><span class="n">trj</span> <span class="k">for</span> <span class="n">trj</span> <span class="ow">in</span> <span class="n">np</span><span class="o">.</span><span class="n">load</span><span class="p">(</span><span class="n">file</span><span class="p">)]</span>
+
+<span class="n">plot_1D_histogram_trajectories</span><span class="p">(</span><span class="n">data</span><span class="p">,</span> <span class="n">max_traj_length</span><span class="o">=</span><span class="n">data</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<img alt="../../_images/tutorials_notebooks_08-common-problems_9_0.png" src="../../_images/tutorials_notebooks_08-common-problems_9_0.png" />
+</div>
+</div>
+<p>We note that the orange trajectory does not leave its potential well while the blue trajectory does overcome the barrier exactly once.</p>
+<p>⚠️ Even though we have sampled one direction of the process, we do not sample the way out of one of the potential wells, thus effectively finding a sink state in our data.</p>
+<p>Let’s have a look at the MSM. Since in higher dimensions, we often face the problem of poor discretization, we will simulate this situation by using too few cluster centers.</p>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[6]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">cluster_fine</span> <span class="o">=</span> <span class="n">pyemma</span><span class="o">.</span><span class="n">coordinates</span><span class="o">.</span><span class="n">cluster_regspace</span><span class="p">(</span><span class="n">data</span><span class="p">,</span> <span class="n">dmin</span><span class="o">=</span><span class="mf">0.1</span><span class="p">)</span>
+<span class="n">cluster_poor</span> <span class="o">=</span> <span class="n">pyemma</span><span class="o">.</span><span class="n">coordinates</span><span class="o">.</span><span class="n">cluster_regspace</span><span class="p">(</span><span class="n">data</span><span class="p">,</span> <span class="n">dmin</span><span class="o">=</span><span class="mf">0.7</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">cluster_fine</span><span class="o">.</span><span class="n">n_clusters</span><span class="p">,</span> <span class="n">cluster_poor</span><span class="o">.</span><span class="n">n_clusters</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area stderr docutils container">
+<div class="highlight"><pre>
+&lt;cell&gt;:1: PyEMMA_DeprecationWarning: Call to deprecated function &#34;cluster_regspace&#34;. Called from &lt;cell&gt; line 1. Use deeptime.clustering.RegularSpace instead.
+  cluster_fine = pyemma.coordinates.cluster_regspace(data, dmin=0.1)
+&lt;cell&gt;:2: PyEMMA_DeprecationWarning: Call to deprecated function &#34;cluster_regspace&#34;. Called from &lt;cell&gt; line 2. Use deeptime.clustering.RegularSpace instead.
+  cluster_poor = pyemma.coordinates.cluster_regspace(data, dmin=0.7)
+</pre></div></div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<div class="highlight"><pre>
+26 5
+</pre></div></div>
+</div>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[7]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">fig</span><span class="p">,</span> <span class="n">axes</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="mi">8</span><span class="p">),</span> <span class="n">sharey</span><span class="o">=</span><span class="s1">'col'</span><span class="p">)</span>
+<span class="k">for</span> <span class="n">cluster</span><span class="p">,</span> <span class="n">ax</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">([</span><span class="n">cluster_poor</span><span class="p">,</span> <span class="n">cluster_fine</span><span class="p">],</span> <span class="n">axes</span><span class="p">):</span>
+    <span class="n">plot_1D_histogram_trajectories</span><span class="p">(</span><span class="n">data</span><span class="p">,</span> <span class="n">cluster</span><span class="o">=</span><span class="n">cluster</span><span class="p">,</span> <span class="n">max_traj_length</span><span class="o">=</span><span class="n">data</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">ax</span><span class="o">=</span><span class="n">ax</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span>
+    <span class="n">its</span> <span class="o">=</span> <span class="n">pyemma</span><span class="o">.</span><span class="n">msm</span><span class="o">.</span><span class="n">its</span><span class="p">(</span><span class="n">cluster</span><span class="o">.</span><span class="n">dtrajs</span><span class="p">,</span> <span class="n">lags</span><span class="o">=</span><span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">10</span><span class="p">,</span> <span class="mi">100</span><span class="p">,</span> <span class="mi">200</span><span class="p">,</span> <span class="mi">300</span><span class="p">,</span> <span class="mi">500</span><span class="p">,</span> <span class="mi">800</span><span class="p">,</span> <span class="mi">1000</span><span class="p">])</span>
+    <span class="n">pyemma</span><span class="o">.</span><span class="n">plots</span><span class="o">.</span><span class="n">plot_implied_timescales</span><span class="p">(</span><span class="n">its</span><span class="p">,</span> <span class="n">marker</span><span class="o">=</span><span class="s1">'o'</span><span class="p">,</span> <span class="n">ax</span><span class="o">=</span><span class="n">ax</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span> <span class="n">nits</span><span class="o">=</span><span class="mi">4</span><span class="p">)</span>
+<span class="n">axes</span><span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="s1">'poor discretization'</span><span class="p">)</span>
+<span class="n">axes</span><span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="s1">'fine discretization'</span><span class="p">)</span>
+<span class="n">fig</span><span class="o">.</span><span class="n">tight_layout</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<img alt="../../_images/tutorials_notebooks_08-common-problems_12_0.png" src="../../_images/tutorials_notebooks_08-common-problems_12_0.png" />
+</div>
+</div>
+<section id="What-do-we-see?">
+<h4>What do we see?<a class="headerlink" href="#What-do-we-see?" title="Link to this heading"></a></h4>
+<ol class="arabic simple">
+<li><p>We observe implied timescales that even look converged in the fine discretization case.</p></li>
+<li><p>With poor clustering, the process cannot be resolved any more, i.e., the ITS does not convergence before the lag time exceeds the implied time scale.</p></li>
+</ol>
+<p>The obvious question is, what is the process that can be observed in the fine discretization case? PyEMMA checks for disconnectivity and thus should not find the process between the two wells. We follow this question by taking a look at the first eigenvector, which corresponds to that process.</p>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[8]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">msm</span> <span class="o">=</span> <span class="n">pyemma</span><span class="o">.</span><span class="n">msm</span><span class="o">.</span><span class="n">estimate_markov_model</span><span class="p">(</span><span class="n">cluster_fine</span><span class="o">.</span><span class="n">dtrajs</span><span class="p">,</span> <span class="mi">200</span><span class="p">)</span>
+<span class="n">fig</span><span class="p">,</span> <span class="n">ax</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">()</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span>
+    <span class="n">cluster_fine</span><span class="o">.</span><span class="n">clustercenters</span><span class="p">[</span><span class="n">msm</span><span class="o">.</span><span class="n">active_set</span><span class="p">,</span> <span class="mi">0</span><span class="p">],</span>
+    <span class="n">msm</span><span class="o">.</span><span class="n">eigenvectors_right</span><span class="p">()[:,</span> <span class="mi">1</span><span class="p">],</span>
+    <span class="s1">'o:'</span><span class="p">,</span>
+    <span class="n">label</span><span class="o">=</span><span class="s1">'first eigvec'</span><span class="p">)</span>
+<span class="n">tx</span> <span class="o">=</span> <span class="n">ax</span><span class="o">.</span><span class="n">twinx</span><span class="p">()</span>
+<span class="n">tx</span><span class="o">.</span><span class="n">hist</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">concatenate</span><span class="p">(</span><span class="n">data</span><span class="p">),</span> <span class="n">bins</span><span class="o">=</span><span class="mi">30</span><span class="p">,</span> <span class="n">alpha</span><span class="o">=</span><span class="mf">0.33</span><span class="p">)</span>
+<span class="n">tx</span><span class="o">.</span><span class="n">set_yticklabels</span><span class="p">([])</span>
+<span class="n">tx</span><span class="o">.</span><span class="n">set_yticks</span><span class="p">([])</span>
+<span class="n">fig</span><span class="o">.</span><span class="n">legend</span><span class="p">()</span>
+<span class="n">fig</span><span class="o">.</span><span class="n">tight_layout</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<img alt="../../_images/tutorials_notebooks_08-common-problems_14_0.png" src="../../_images/tutorials_notebooks_08-common-problems_14_0.png" />
+</div>
+</div>
+<p>We observe a process which is entirely taking place in the left potential well. How come? PyEMMA estimates MSMs only on the largest connected set because they are only defined on connected sets. In this particular example, the largest connected set is the microstates in the left potential well. That means that we find a transition between the right and the left side of this well. This is not wrong, it might just be non-informative or even irrelevant.</p>
+<p>The set of microstates which is used for the MSM estimation is stored in the MSM object <code class="docutils literal notranslate"><span class="pre">msm</span></code> and can be retrieved via <code class="docutils literal notranslate"><span class="pre">.active_set</span></code>.</p>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[9]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="nb">print</span><span class="p">(</span><span class="s1">'Active set: </span><span class="si">{}</span><span class="s1">'</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">msm</span><span class="o">.</span><span class="n">active_set</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s1">'Active state fraction: </span><span class="si">{:.2}</span><span class="s1">'</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">msm</span><span class="o">.</span><span class="n">active_state_fraction</span><span class="p">))</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<div class="highlight"><pre>
+Active set: [12 13 14 15 16 17 18 19 20 21 22 23 24 25]
+Active state fraction: 0.54
+</pre></div></div>
+</div>
+<p>In this example we clearly see that some states are missing.</p>
+</section>
+</section>
+<section id="disconnected-double-well-trajectories-with-cross-overs">
+<h3>disconnected double-well trajectories with cross-overs<a class="headerlink" href="#disconnected-double-well-trajectories-with-cross-overs" title="Link to this heading"></a></h3>
+<p>This example covers the worst-case scenario. We have two trajectories that live in two separated wells and never transition to the other one. Due to a very bad clustering, we believe that the data is connected. This can happen if we cluster a large dataset in very high dimensions where it is especially difficult to debug.</p>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[10]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">file</span> <span class="o">=</span> <span class="n">mdshare</span><span class="o">.</span><span class="n">fetch</span><span class="p">(</span><span class="s1">'doublewell_disconnected.npy'</span><span class="p">,</span> <span class="n">working_directory</span><span class="o">=</span><span class="s1">'data'</span><span class="p">)</span>
+<span class="n">data</span> <span class="o">=</span> <span class="p">[</span><span class="n">trj</span> <span class="k">for</span> <span class="n">trj</span> <span class="ow">in</span> <span class="n">np</span><span class="o">.</span><span class="n">load</span><span class="p">(</span><span class="n">file</span><span class="p">)]</span>
+
+<span class="n">plot_1D_histogram_trajectories</span><span class="p">(</span><span class="n">data</span><span class="p">,</span> <span class="n">max_traj_length</span><span class="o">=</span><span class="n">data</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<img alt="../../_images/tutorials_notebooks_08-common-problems_18_0.png" src="../../_images/tutorials_notebooks_08-common-problems_18_0.png" />
+</div>
+</div>
+<p>We, again, compare a reasonable to a deliberately poor discretization:</p>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[11]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">cluster_fine</span> <span class="o">=</span> <span class="n">pyemma</span><span class="o">.</span><span class="n">coordinates</span><span class="o">.</span><span class="n">cluster_regspace</span><span class="p">(</span><span class="n">data</span><span class="p">,</span> <span class="n">dmin</span><span class="o">=</span><span class="mf">0.1</span><span class="p">)</span>
+<span class="n">cluster_poor</span> <span class="o">=</span> <span class="n">pyemma</span><span class="o">.</span><span class="n">coordinates</span><span class="o">.</span><span class="n">cluster_regspace</span><span class="p">(</span><span class="n">data</span><span class="p">,</span> <span class="n">dmin</span><span class="o">=</span><span class="mf">0.7</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">cluster_fine</span><span class="o">.</span><span class="n">n_clusters</span><span class="p">,</span> <span class="n">cluster_poor</span><span class="o">.</span><span class="n">n_clusters</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<div class="highlight"><pre>
+24 3
+</pre></div></div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area stderr docutils container">
+<div class="highlight"><pre>
+&lt;cell&gt;:1: PyEMMA_DeprecationWarning: Call to deprecated function &#34;cluster_regspace&#34;. Called from &lt;cell&gt; line 1. Use deeptime.clustering.RegularSpace instead.
+  cluster_fine = pyemma.coordinates.cluster_regspace(data, dmin=0.1)
+&lt;cell&gt;:2: PyEMMA_DeprecationWarning: Call to deprecated function &#34;cluster_regspace&#34;. Called from &lt;cell&gt; line 2. Use deeptime.clustering.RegularSpace instead.
+  cluster_poor = pyemma.coordinates.cluster_regspace(data, dmin=0.7)
+</pre></div></div>
+</div>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[12]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">fig</span><span class="p">,</span> <span class="n">axes</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="mi">8</span><span class="p">),</span> <span class="n">sharey</span><span class="o">=</span><span class="s1">'col'</span><span class="p">)</span>
+<span class="k">for</span> <span class="n">cluster</span><span class="p">,</span> <span class="n">ax</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">([</span><span class="n">cluster_poor</span><span class="p">,</span> <span class="n">cluster_fine</span><span class="p">],</span> <span class="n">axes</span><span class="p">):</span>
+    <span class="n">plot_1D_histogram_trajectories</span><span class="p">(</span><span class="n">data</span><span class="p">,</span> <span class="n">cluster</span><span class="o">=</span><span class="n">cluster</span><span class="p">,</span> <span class="n">max_traj_length</span><span class="o">=</span><span class="n">data</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">ax</span><span class="o">=</span><span class="n">ax</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span>
+    <span class="n">its</span> <span class="o">=</span> <span class="n">pyemma</span><span class="o">.</span><span class="n">msm</span><span class="o">.</span><span class="n">its</span><span class="p">(</span><span class="n">cluster</span><span class="o">.</span><span class="n">dtrajs</span><span class="p">,</span> <span class="n">lags</span><span class="o">=</span><span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">10</span><span class="p">,</span> <span class="mi">100</span><span class="p">,</span> <span class="mi">200</span><span class="p">,</span> <span class="mi">300</span><span class="p">,</span> <span class="mi">500</span><span class="p">,</span> <span class="mi">800</span><span class="p">,</span> <span class="mi">1000</span><span class="p">])</span>
+    <span class="n">pyemma</span><span class="o">.</span><span class="n">plots</span><span class="o">.</span><span class="n">plot_implied_timescales</span><span class="p">(</span><span class="n">its</span><span class="p">,</span> <span class="n">marker</span><span class="o">=</span><span class="s1">'o'</span><span class="p">,</span> <span class="n">ax</span><span class="o">=</span><span class="n">ax</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span> <span class="n">nits</span><span class="o">=</span><span class="mi">4</span><span class="p">)</span>
+<span class="n">axes</span><span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="s1">'poor discretization'</span><span class="p">)</span>
+<span class="n">axes</span><span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="s1">'fine discretization'</span><span class="p">)</span>
+<span class="n">fig</span><span class="o">.</span><span class="n">tight_layout</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<img alt="../../_images/tutorials_notebooks_08-common-problems_21_0.png" src="../../_images/tutorials_notebooks_08-common-problems_21_0.png" />
+</div>
+</div>
+<section id="id1">
+<h4>What do we see?<a class="headerlink" href="#id1" title="Link to this heading"></a></h4>
+<ol class="arabic simple">
+<li><p>With the fine discretization, we observe some timescales that are converged. These are most probably processes within one of the wells, similar to the ones we saw before.</p></li>
+<li><p>The poor discretization induces a large error and describes artificial short visits to the other basin.</p></li>
+<li><p>The timescales in the poor discretization are much higher but not converged.</p></li>
+</ol>
+<p>The reason for the high timescales in 3) are in fact the artificial cross-over events created by the poor discretization. This process was not actually sampled and is an artifact of bad clustering. Let’s look at it in more detail and see what happens if we estimate an MSM and even compute metastable states with PCCA++.</p>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[13]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">msm</span> <span class="o">=</span> <span class="n">pyemma</span><span class="o">.</span><span class="n">msm</span><span class="o">.</span><span class="n">estimate_markov_model</span><span class="p">(</span><span class="n">cluster_poor</span><span class="o">.</span><span class="n">dtrajs</span><span class="p">,</span> <span class="mi">200</span><span class="p">)</span>
+
+<span class="n">nstates</span> <span class="o">=</span> <span class="mi">2</span>
+<span class="n">msm</span><span class="o">.</span><span class="n">pcca</span><span class="p">(</span><span class="n">nstates</span><span class="p">)</span>
+
+<span class="n">index_order</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">argsort</span><span class="p">(</span><span class="n">cluster_poor</span><span class="o">.</span><span class="n">clustercenters</span><span class="p">[:,</span> <span class="mi">0</span><span class="p">])</span>
+
+<span class="n">fig</span><span class="p">,</span> <span class="n">axes</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">12</span><span class="p">,</span> <span class="mi">3</span><span class="p">))</span>
+<span class="n">axes</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span>
+    <span class="n">cluster_poor</span><span class="o">.</span><span class="n">clustercenters</span><span class="p">[</span><span class="n">index_order</span><span class="p">,</span> <span class="mi">0</span><span class="p">],</span>
+    <span class="n">msm</span><span class="o">.</span><span class="n">eigenvectors_right</span><span class="p">()[</span><span class="n">index_order</span><span class="p">,</span> <span class="mi">1</span><span class="p">],</span>
+    <span class="s1">'o:'</span><span class="p">,</span>
+    <span class="n">label</span><span class="o">=</span><span class="s1">'1st eigvec'</span><span class="p">)</span>
+<span class="n">axes</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="s1">'first eigenvector'</span><span class="p">)</span>
+<span class="k">for</span> <span class="n">n</span><span class="p">,</span> <span class="n">metastable_distribution</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">msm</span><span class="o">.</span><span class="n">metastable_distributions</span><span class="p">):</span>
+    <span class="n">axes</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">step</span><span class="p">(</span>
+        <span class="n">cluster_poor</span><span class="o">.</span><span class="n">clustercenters</span><span class="p">[</span><span class="n">index_order</span><span class="p">,</span> <span class="mi">0</span><span class="p">],</span>
+        <span class="n">metastable_distribution</span><span class="p">[</span><span class="n">index_order</span><span class="p">],</span>
+        <span class="s1">':'</span><span class="p">,</span>
+        <span class="n">label</span><span class="o">=</span><span class="s1">'md state </span><span class="si">{}</span><span class="s1">'</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">n</span> <span class="o">+</span> <span class="mi">1</span><span class="p">),</span>
+        <span class="n">where</span><span class="o">=</span><span class="s1">'mid'</span><span class="p">)</span>
+<span class="n">axes</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="s1">'metastable distributions (md)'</span><span class="p">)</span>
+<span class="n">axes</span><span class="p">[</span><span class="mi">2</span><span class="p">]</span><span class="o">.</span><span class="n">step</span><span class="p">(</span>
+    <span class="n">cluster_poor</span><span class="o">.</span><span class="n">clustercenters</span><span class="p">[</span><span class="n">index_order</span><span class="p">,</span> <span class="mi">0</span><span class="p">],</span>
+    <span class="n">msm</span><span class="o">.</span><span class="n">pi</span><span class="p">[</span><span class="n">index_order</span><span class="p">],</span>
+    <span class="s1">'k--'</span><span class="p">,</span>
+    <span class="n">label</span><span class="o">=</span><span class="sa">r</span><span class="s1">'$\pi$'</span><span class="p">,</span>
+    <span class="n">where</span><span class="o">=</span><span class="s1">'mid'</span><span class="p">)</span>
+<span class="n">axes</span><span class="p">[</span><span class="mi">2</span><span class="p">]</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="sa">r</span><span class="s1">'stationary distribution $\pi$'</span><span class="p">)</span>
+<span class="k">for</span> <span class="n">ax</span> <span class="ow">in</span> <span class="n">axes</span><span class="p">:</span>
+    <span class="n">tx</span> <span class="o">=</span> <span class="n">ax</span><span class="o">.</span><span class="n">twinx</span><span class="p">()</span>
+    <span class="n">tx</span><span class="o">.</span><span class="n">hist</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">concatenate</span><span class="p">(</span><span class="n">data</span><span class="p">),</span> <span class="n">bins</span><span class="o">=</span><span class="mi">30</span><span class="p">,</span> <span class="n">alpha</span><span class="o">=</span><span class="mf">0.33</span><span class="p">)</span>
+    <span class="n">tx</span><span class="o">.</span><span class="n">set_yticklabels</span><span class="p">([])</span>
+    <span class="n">tx</span><span class="o">.</span><span class="n">set_yticks</span><span class="p">([])</span>
+<span class="n">fig</span><span class="o">.</span><span class="n">legend</span><span class="p">(</span><span class="n">loc</span><span class="o">=</span><span class="mi">7</span><span class="p">)</span>
+<span class="n">fig</span><span class="o">.</span><span class="n">tight_layout</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<img alt="../../_images/tutorials_notebooks_08-common-problems_23_0.png" src="../../_images/tutorials_notebooks_08-common-problems_23_0.png" />
+</div>
+</div>
+<p>We observe that the first eigenvector represents a process that does not exist, i.e., is an artifact. Nevertheless, the PCCA++ algorithm can separate metastable states in a way we would expect. It finds the two disconnected states. However, the stationary distribution yields arbitrary results.</p>
+</section>
+<section id="How-to-detect-disconnectivity?">
+<h4>How to detect disconnectivity?<a class="headerlink" href="#How-to-detect-disconnectivity?" title="Link to this heading"></a></h4>
+<p>Generally, hidden Markov models (HMMs) are much more reliable because they come with an additional layer of hidden states. Cross-over events are thus unlikely to be counted as “real” transitions. Thus, it is a good idea to estimate an HMM. What happens if we try to estimate a two state HMM on the same, poorly discretized data?</p>
+<p>⚠️ It is important to note that the HMM estimation is initialized from the PCCA++ metastable states that we already analyzed.</p>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[14]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">hmm</span> <span class="o">=</span> <span class="n">pyemma</span><span class="o">.</span><span class="n">msm</span><span class="o">.</span><span class="n">estimate_hidden_markov_model</span><span class="p">(</span><span class="n">cluster_poor</span><span class="o">.</span><span class="n">dtrajs</span><span class="p">,</span> <span class="n">nstates</span><span class="p">,</span> <span class="n">msm</span><span class="o">.</span><span class="n">lag</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<div class="highlight"><pre>
+<span class="ansi-red-fg">---------------------------------------------------------------------------</span>
+<span class="ansi-red-fg">ValueError</span>                                Traceback (most recent call last)
+<span class="ansi-cyan-fg">Cell</span><span class="ansi-cyan-fg"> </span><span class="ansi-green-fg">In[14]</span><span class="ansi-green-fg">, line 1</span>
+<span class="ansi-green-fg">----&gt; </span><span class="ansi-green-fg">1</span> hmm = pyemma.msm.estimate_hidden_markov_model(cluster_poor.dtrajs, nstates, msm.lag)
+
+<span class="ansi-cyan-fg">File </span><span class="ansi-green-fg">&lt;pyemma&gt;/pyemma/msm/api.py:1215</span>, in <span class="ansi-cyan-fg">estimate_hidden_markov_model</span><span class="ansi-blue-fg">(dtrajs, nstates, lag, reversible, stationary, connectivity, mincount_connectivity, separate, observe_nonempty, stride, dt_traj, accuracy, maxit)</span>
+<span class="ansi-green-fg">   1209</span> hmsm_estimator = _ML_HMSM(lag=lag, nstates=nstates, reversible=reversible, stationary=stationary,
+<span class="ansi-green-fg">   1210</span>                           msm_init=<span class="ansi-yellow-fg">&#39;</span><span class="ansi-yellow-fg">largest-strong</span><span class="ansi-yellow-fg">&#39;</span>,
+<span class="ansi-green-fg">   1211</span>                           connectivity=connectivity, mincount_connectivity=mincount_connectivity, separate=separate,
+<span class="ansi-green-fg">   1212</span>                           observe_nonempty=observe_nonempty, stride=stride, dt_traj=dt_traj,
+<span class="ansi-green-fg">   1213</span>                           accuracy=accuracy, maxit=maxit)
+<span class="ansi-green-fg">   1214</span> <span style="color: rgb(95,135,135)"># run estimation</span>
+<span class="ansi-green-fg">-&gt; </span><span class="ansi-green-fg">1215</span> <span class="ansi-bold" style="color: rgb(0,135,0)">return</span> <span class="ansi-black-fg ansi-yellow-bg">hmsm_estimator</span><span class="ansi-black-fg ansi-yellow-bg">.</span><span class="ansi-black-fg ansi-yellow-bg">estimate</span><span class="ansi-black-fg ansi-yellow-bg">(</span><span class="ansi-black-fg ansi-yellow-bg">dtrajs</span><span class="ansi-black-fg ansi-yellow-bg">)</span>
+
+<span class="ansi-cyan-fg">File </span><span class="ansi-green-fg">&lt;pyemma&gt;/pyemma/_base/estimator.py:418</span>, in <span class="ansi-cyan-fg">Estimator.estimate</span><span class="ansi-blue-fg">(self, X, **params)</span>
+<span class="ansi-green-fg">    416</span> <span class="ansi-bold" style="color: rgb(0,135,0)">if</span> params:
+<span class="ansi-green-fg">    417</span>     <span style="color: rgb(0,135,0)">self</span>.set_params(**params)
+<span class="ansi-green-fg">--&gt; </span><span class="ansi-green-fg">418</span> <span style="color: rgb(0,135,0)">self</span>._model = <span class="ansi-black-fg ansi-yellow-bg">self</span><span class="ansi-black-fg ansi-yellow-bg">.</span><span class="ansi-black-fg ansi-yellow-bg">_estimate</span><span class="ansi-black-fg ansi-yellow-bg">(</span><span class="ansi-black-fg ansi-yellow-bg">X</span><span class="ansi-black-fg ansi-yellow-bg">)</span>
+<span class="ansi-green-fg">    419</span> <span style="color: rgb(95,135,135)"># ensure _estimate returned something</span>
+<span class="ansi-green-fg">    420</span> <span class="ansi-bold" style="color: rgb(0,135,0)">assert</span> <span style="color: rgb(0,135,0)">self</span>._model <span class="ansi-bold" style="color: rgb(175,0,255)">is</span> <span class="ansi-bold" style="color: rgb(175,0,255)">not</span> <span class="ansi-bold" style="color: rgb(0,135,0)">None</span>
+
+<span class="ansi-cyan-fg">File </span><span class="ansi-green-fg">&lt;pyemma&gt;/pyemma/msm/estimators/maximum_likelihood_hmsm.py:267</span>, in <span class="ansi-cyan-fg">MaximumLikelihoodHMSM._estimate</span><span class="ansi-blue-fg">(self, dtrajs)</span>
+<span class="ansi-green-fg">    265</span> <span style="color: rgb(0,135,0)">self</span>._observable_set = _np.arange(<span style="color: rgb(0,135,0)">self</span>._nstates_obs)
+<span class="ansi-green-fg">    266</span> <span style="color: rgb(0,135,0)">self</span>._dtrajs_obs = dtrajs
+<span class="ansi-green-fg">--&gt; </span><span class="ansi-green-fg">267</span> <span class="ansi-black-fg ansi-yellow-bg">self</span><span class="ansi-black-fg ansi-yellow-bg">.</span><span class="ansi-black-fg ansi-yellow-bg">set_model_params</span><span class="ansi-black-fg ansi-yellow-bg">(</span><span class="ansi-black-fg ansi-yellow-bg">P</span><span class="ansi-black-fg ansi-yellow-bg">=</span><span class="ansi-black-fg ansi-yellow-bg">transition_matrix</span><span class="ansi-black-fg ansi-yellow-bg">,</span><span class="ansi-black-fg ansi-yellow-bg"> </span><span class="ansi-black-fg ansi-yellow-bg">pobs</span><span class="ansi-black-fg ansi-yellow-bg">=</span><span class="ansi-black-fg ansi-yellow-bg">observation_probabilities</span><span class="ansi-black-fg ansi-yellow-bg">,</span>
+<span class="ansi-green-fg">    268</span> <span class="ansi-black-fg ansi-yellow-bg">                      </span><span class="ansi-black-fg ansi-yellow-bg">reversible</span><span class="ansi-black-fg ansi-yellow-bg">=</span><span class="ansi-black-fg ansi-yellow-bg">self</span><span class="ansi-black-fg ansi-yellow-bg">.</span><span class="ansi-black-fg ansi-yellow-bg">reversible</span><span class="ansi-black-fg ansi-yellow-bg">,</span><span class="ansi-black-fg ansi-yellow-bg"> </span><span class="ansi-black-fg ansi-yellow-bg">dt_model</span><span class="ansi-black-fg ansi-yellow-bg">=</span><span class="ansi-black-fg ansi-yellow-bg">self</span><span class="ansi-black-fg ansi-yellow-bg">.</span><span class="ansi-black-fg ansi-yellow-bg">timestep_traj</span><span class="ansi-black-fg ansi-yellow-bg">.</span><span class="ansi-black-fg ansi-yellow-bg">get_scaled</span><span class="ansi-black-fg ansi-yellow-bg">(</span><span class="ansi-black-fg ansi-yellow-bg">self</span><span class="ansi-black-fg ansi-yellow-bg">.</span><span class="ansi-black-fg ansi-yellow-bg">lag</span><span class="ansi-black-fg ansi-yellow-bg">)</span><span class="ansi-black-fg ansi-yellow-bg">)</span>
+<span class="ansi-green-fg">    270</span> <span style="color: rgb(95,135,135)"># TODO: perhaps remove connectivity and just rely on .submodel()?</span>
+<span class="ansi-green-fg">    271</span> <span style="color: rgb(95,135,135)"># deal with connectivity</span>
+<span class="ansi-green-fg">    272</span> states_subset = <span class="ansi-bold" style="color: rgb(0,135,0)">None</span>
+
+<span class="ansi-cyan-fg">File </span><span class="ansi-green-fg">&lt;pyemma&gt;/pyemma/msm/models/hmsm.py:89</span>, in <span class="ansi-cyan-fg">HMSM.set_model_params</span><span class="ansi-blue-fg">(self, P, pobs, pi, reversible, dt_model, neig, tol)</span>
+<span class="ansi-green-fg">     61</span> <span class="ansi-bold" style="color: rgb(0,135,0)">def</span><span style="color: rgb(188,188,188)"> </span><span class="ansi-blue-fg">set_model_params</span>(<span style="color: rgb(0,135,0)">self</span>, P=<span class="ansi-bold" style="color: rgb(0,135,0)">None</span>, pobs=<span class="ansi-bold" style="color: rgb(0,135,0)">None</span>, pi=<span class="ansi-bold" style="color: rgb(0,135,0)">None</span>, reversible=<span class="ansi-bold" style="color: rgb(0,135,0)">None</span>, dt_model=<span class="ansi-yellow-fg">&#39;</span><span class="ansi-yellow-fg">1 step</span><span class="ansi-yellow-fg">&#39;</span>, neig=<span class="ansi-bold" style="color: rgb(0,135,0)">None</span>, tol=<span class="ansi-green-fg">1e-8</span>):
+<span class="ansi-green-fg">     62</span> <span style="color: rgb(188,188,188)">    </span><span class="ansi-yellow-fg">&#34;&#34;&#34;</span>
+<span class="ansi-green-fg">     63</span>
+<span class="ansi-green-fg">     64</span> <span class="ansi-yellow-fg">    Parameters</span>
+<span class="ansi-green-fg">   (...)</span><span class="ansi-green-fg">     87</span>
+<span class="ansi-green-fg">     88</span> <span class="ansi-yellow-fg">    &#34;&#34;&#34;</span>
+<span class="ansi-green-fg">---&gt; </span><span class="ansi-green-fg">89</span>     <span class="ansi-black-fg ansi-yellow-bg">_MSM</span><span class="ansi-black-fg ansi-yellow-bg">.</span><span class="ansi-black-fg ansi-yellow-bg">set_model_params</span><span class="ansi-black-fg ansi-yellow-bg">(</span><span class="ansi-black-fg ansi-yellow-bg">self</span><span class="ansi-black-fg ansi-yellow-bg">,</span><span class="ansi-black-fg ansi-yellow-bg"> </span><span class="ansi-black-fg ansi-yellow-bg">P</span><span class="ansi-black-fg ansi-yellow-bg">=</span><span class="ansi-black-fg ansi-yellow-bg">P</span><span class="ansi-black-fg ansi-yellow-bg">,</span><span class="ansi-black-fg ansi-yellow-bg"> </span><span class="ansi-black-fg ansi-yellow-bg">pi</span><span class="ansi-black-fg ansi-yellow-bg">=</span><span class="ansi-black-fg ansi-yellow-bg">pi</span><span class="ansi-black-fg ansi-yellow-bg">,</span><span class="ansi-black-fg ansi-yellow-bg"> </span><span class="ansi-black-fg ansi-yellow-bg">reversible</span><span class="ansi-black-fg ansi-yellow-bg">=</span><span class="ansi-black-fg ansi-yellow-bg">reversible</span><span class="ansi-black-fg ansi-yellow-bg">,</span><span class="ansi-black-fg ansi-yellow-bg"> </span><span class="ansi-black-fg ansi-yellow-bg">dt_model</span><span class="ansi-black-fg ansi-yellow-bg">=</span><span class="ansi-black-fg ansi-yellow-bg">dt_model</span><span class="ansi-black-fg ansi-yellow-bg">,</span><span class="ansi-black-fg ansi-yellow-bg"> </span><span class="ansi-black-fg ansi-yellow-bg">neig</span><span class="ansi-black-fg ansi-yellow-bg">=</span><span class="ansi-black-fg ansi-yellow-bg">neig</span><span class="ansi-black-fg ansi-yellow-bg">,</span><span class="ansi-black-fg ansi-yellow-bg"> </span><span class="ansi-black-fg ansi-yellow-bg">tol</span><span class="ansi-black-fg ansi-yellow-bg">=</span><span class="ansi-black-fg ansi-yellow-bg">tol</span><span class="ansi-black-fg ansi-yellow-bg">)</span>
+<span class="ansi-green-fg">     90</span>     <span style="color: rgb(95,135,135)"># set P and derived quantities if available</span>
+<span class="ansi-green-fg">     91</span>     <span class="ansi-bold" style="color: rgb(0,135,0)">if</span> pobs <span class="ansi-bold" style="color: rgb(175,0,255)">is</span> <span class="ansi-bold" style="color: rgb(175,0,255)">not</span> <span class="ansi-bold" style="color: rgb(0,135,0)">None</span>:
+<span class="ansi-green-fg">     92</span>         <span style="color: rgb(95,135,135)"># check and save copy of output probability</span>
+
+<span class="ansi-cyan-fg">File </span><span class="ansi-green-fg">&lt;pyemma&gt;/pyemma/msm/models/msm.py:159</span>, in <span class="ansi-cyan-fg">MSM.set_model_params</span><span class="ansi-blue-fg">(self, P, pi, reversible, dt_model, neig, tol)</span>
+<span class="ansi-green-fg">    157</span> <span style="color: rgb(0,135,0)">self</span>.update_model_params(P=P)
+<span class="ansi-green-fg">    158</span> <span style="color: rgb(95,135,135)"># pi might be derived from P, if None was given.</span>
+<span class="ansi-green-fg">--&gt; </span><span class="ansi-green-fg">159</span> <span class="ansi-black-fg ansi-yellow-bg">self</span><span class="ansi-black-fg ansi-yellow-bg">.</span><span class="ansi-black-fg ansi-yellow-bg">update_model_params</span><span class="ansi-black-fg ansi-yellow-bg">(</span><span class="ansi-black-fg ansi-yellow-bg">pi</span><span class="ansi-black-fg ansi-yellow-bg">=</span><span class="ansi-black-fg ansi-yellow-bg">pi</span><span class="ansi-black-fg ansi-yellow-bg">,</span><span class="ansi-black-fg ansi-yellow-bg"> </span><span class="ansi-black-fg ansi-yellow-bg">dt_model</span><span class="ansi-black-fg ansi-yellow-bg">=</span><span class="ansi-black-fg ansi-yellow-bg">dt_model</span><span class="ansi-black-fg ansi-yellow-bg">,</span><span class="ansi-black-fg ansi-yellow-bg"> </span><span class="ansi-black-fg ansi-yellow-bg">neig</span><span class="ansi-black-fg ansi-yellow-bg">=</span><span class="ansi-black-fg ansi-yellow-bg">neig</span><span class="ansi-black-fg ansi-yellow-bg">)</span>
+
+<span class="ansi-cyan-fg">File </span><span class="ansi-green-fg">&lt;pyemma&gt;/pyemma/_base/model.py:79</span>, in <span class="ansi-cyan-fg">Model.update_model_params</span><span class="ansi-blue-fg">(self, **params)</span>
+<span class="ansi-green-fg">     77</span> <span class="ansi-bold" style="color: rgb(0,135,0)">for</span> key, value <span class="ansi-bold" style="color: rgb(175,0,255)">in</span> params.items():
+<span class="ansi-green-fg">     78</span>     <span class="ansi-bold" style="color: rgb(0,135,0)">if</span> <span class="ansi-bold" style="color: rgb(175,0,255)">not</span> <span style="color: rgb(0,135,0)">hasattr</span>(<span style="color: rgb(0,135,0)">self</span>, key):
+<span class="ansi-green-fg">---&gt; </span><span class="ansi-green-fg">79</span>         <span class="ansi-black-fg ansi-yellow-bg">setattr</span><span class="ansi-black-fg ansi-yellow-bg">(</span><span class="ansi-black-fg ansi-yellow-bg">self</span><span class="ansi-black-fg ansi-yellow-bg">,</span><span class="ansi-black-fg ansi-yellow-bg"> </span><span class="ansi-black-fg ansi-yellow-bg">key</span><span class="ansi-black-fg ansi-yellow-bg">,</span><span class="ansi-black-fg ansi-yellow-bg"> </span><span class="ansi-black-fg ansi-yellow-bg">value</span><span class="ansi-black-fg ansi-yellow-bg">)</span>  <span style="color: rgb(95,135,135)"># set parameter for the first time.</span>
+<span class="ansi-green-fg">     80</span>     <span class="ansi-bold" style="color: rgb(0,135,0)">elif</span> <span style="color: rgb(0,135,0)">getattr</span>(<span style="color: rgb(0,135,0)">self</span>, key) <span class="ansi-bold" style="color: rgb(175,0,255)">is</span> <span class="ansi-bold" style="color: rgb(0,135,0)">None</span>:
+<span class="ansi-green-fg">     81</span>         <span style="color: rgb(0,135,0)">setattr</span>(<span style="color: rgb(0,135,0)">self</span>, key, value)  <span style="color: rgb(95,135,135)"># update because this parameter is still None.</span>
+
+<span class="ansi-cyan-fg">File </span><span class="ansi-green-fg">&lt;pyemma&gt;/pyemma/msm/models/msm.py:304</span>, in <span class="ansi-cyan-fg">MSM.pi</span><span class="ansi-blue-fg">(self, value)</span>
+<span class="ansi-green-fg">    302</span> <span class="ansi-bold" style="color: rgb(0,135,0)">if</span> value <span class="ansi-bold" style="color: rgb(175,0,255)">is</span> <span class="ansi-bold" style="color: rgb(0,135,0)">None</span> <span class="ansi-bold" style="color: rgb(175,0,255)">and</span> <span style="color: rgb(0,135,0)">self</span>.P <span class="ansi-bold" style="color: rgb(175,0,255)">is</span> <span class="ansi-bold" style="color: rgb(175,0,255)">not</span> <span class="ansi-bold" style="color: rgb(0,135,0)">None</span>:
+<span class="ansi-green-fg">    303</span>     <span class="ansi-bold" style="color: rgb(0,135,0)">from</span><span style="color: rgb(188,188,188)"> </span><span class="ansi-blue-intense-fg ansi-bold">deeptime</span><span class="ansi-blue-intense-fg ansi-bold">.</span><span class="ansi-blue-intense-fg ansi-bold">markov</span><span class="ansi-blue-intense-fg ansi-bold">.</span><span class="ansi-blue-intense-fg ansi-bold">tools</span><span class="ansi-blue-intense-fg ansi-bold">.</span><span class="ansi-blue-intense-fg ansi-bold">analysis</span><span style="color: rgb(188,188,188)"> </span><span class="ansi-bold" style="color: rgb(0,135,0)">import</span> stationary_distribution
+<span class="ansi-green-fg">--&gt; </span><span class="ansi-green-fg">304</span>     value = <span class="ansi-black-fg ansi-yellow-bg">stationary_distribution</span><span class="ansi-black-fg ansi-yellow-bg">(</span><span class="ansi-black-fg ansi-yellow-bg">self</span><span class="ansi-black-fg ansi-yellow-bg">.</span><span class="ansi-black-fg ansi-yellow-bg">P</span><span class="ansi-black-fg ansi-yellow-bg">,</span><span class="ansi-black-fg ansi-yellow-bg"> </span><span class="ansi-black-fg ansi-yellow-bg">tol</span><span class="ansi-black-fg ansi-yellow-bg">=</span><span class="ansi-black-fg ansi-yellow-bg">self</span><span class="ansi-black-fg ansi-yellow-bg">.</span><span class="ansi-black-fg ansi-yellow-bg">tol</span><span class="ansi-black-fg ansi-yellow-bg">)</span>
+<span class="ansi-green-fg">    305</span> <span class="ansi-bold" style="color: rgb(0,135,0)">elif</span> value <span class="ansi-bold" style="color: rgb(175,0,255)">is</span> <span class="ansi-bold" style="color: rgb(175,0,255)">not</span> <span class="ansi-bold" style="color: rgb(0,135,0)">None</span>:
+<span class="ansi-green-fg">    306</span>     <span style="color: rgb(95,135,135)"># check sum is one</span>
+<span class="ansi-green-fg">    307</span>     _np.testing.assert_allclose(_np.sum(value), <span class="ansi-green-fg">1</span>, atol=<span class="ansi-green-fg">1e-14</span>)
+
+<span class="ansi-cyan-fg">File </span><span class="ansi-green-fg">&lt;python-env&gt;/lib/python3.12/site-packages/deeptime/markov/tools/analysis/_stationary_vector.py:184</span>, in <span class="ansi-cyan-fg">stationary_distribution</span><span class="ansi-blue-fg">(T, ncv, mode, check_inputs, tol)</span>
+<span class="ansi-green-fg">    181</span>         <span class="ansi-bold" style="color: rgb(0,135,0)">raise</span> <span class="ansi-bold" style="color: rgb(215,95,95)">ValueError</span>(<span class="ansi-yellow-fg">&#34;</span><span class="ansi-yellow-fg">Input matrix is not a transition matrix. </span><span class="ansi-yellow-fg">&#34;</span>
+<span class="ansi-green-fg">    182</span>                          <span class="ansi-yellow-fg">&#34;</span><span class="ansi-yellow-fg">Cannot compute stationary distribution</span><span class="ansi-yellow-fg">&#34;</span>)
+<span class="ansi-green-fg">    183</span>     <span class="ansi-bold" style="color: rgb(0,135,0)">if</span> <span class="ansi-bold" style="color: rgb(175,0,255)">not</span> is_connected(T, directed=<span class="ansi-bold" style="color: rgb(0,135,0)">False</span>):
+<span class="ansi-green-fg">--&gt; </span><span class="ansi-green-fg">184</span>         <span class="ansi-bold" style="color: rgb(0,135,0)">raise</span> <span class="ansi-bold" style="color: rgb(215,95,95)">ValueError</span>(<span class="ansi-yellow-fg">&#34;</span><span class="ansi-yellow-fg">Input matrix is not weakly connected. </span><span class="ansi-yellow-fg">&#34;</span>
+<span class="ansi-green-fg">    185</span>                          <span class="ansi-yellow-fg">&#34;</span><span class="ansi-yellow-fg">Therefore it has no unique stationary </span><span class="ansi-yellow-fg">&#34;</span>
+<span class="ansi-green-fg">    186</span>                          <span class="ansi-yellow-fg">&#34;</span><span class="ansi-yellow-fg">distribution. Separate disconnected components </span><span class="ansi-yellow-fg">&#34;</span>
+<span class="ansi-green-fg">    187</span>                          <span class="ansi-yellow-fg">&#34;</span><span class="ansi-yellow-fg">and handle them separately</span><span class="ansi-yellow-fg">&#34;</span>)
+<span class="ansi-green-fg">    189</span> <span class="ansi-bold" style="color: rgb(0,135,0)">assert</span> mode <span class="ansi-bold" style="color: rgb(175,0,255)">in</span> stationary_distribution.valid_modes, <span class="ansi-yellow-fg">f</span><span class="ansi-yellow-fg">&#34;</span><span class="ansi-yellow-fg">Mode must be one of </span><span class="ansi-bold" style="color: rgb(175,95,135)">{</span>stationary_distribution.valid_modes<span class="ansi-bold" style="color: rgb(175,95,135)">}</span><span class="ansi-yellow-fg">.</span><span class="ansi-yellow-fg">&#34;</span>
+<span class="ansi-green-fg">    190</span> use_backward, use_eigenvector = <span class="ansi-bold" style="color: rgb(0,135,0)">True</span>, <span class="ansi-bold" style="color: rgb(0,135,0)">True</span>
+
+<span class="ansi-red-fg">ValueError</span>: Input matrix is not weakly connected. Therefore it has no unique stationary distribution. Separate disconnected components and handle them separately
+</pre></div></div>
+</div>
+<p>We are getting an error message which already explains what is going wrong, i.e., that the (macro-) states are not connected and thus no unique stationary distribution can be estimated. This is equivalent to having two eigenvalues of magnitude 1 or an implied timescale of infinity which is what we observe in the implied timescales plot.</p>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[15]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">its</span> <span class="o">=</span> <span class="n">pyemma</span><span class="o">.</span><span class="n">msm</span><span class="o">.</span><span class="n">timescales_hmsm</span><span class="p">(</span><span class="n">cluster_poor</span><span class="o">.</span><span class="n">dtrajs</span><span class="p">,</span> <span class="n">nstates</span><span class="p">,</span> <span class="n">lags</span><span class="o">=</span><span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">4</span><span class="p">,</span> <span class="mi">10</span><span class="p">,</span> <span class="mi">100</span><span class="p">])</span>
+<span class="n">pyemma</span><span class="o">.</span><span class="n">plots</span><span class="o">.</span><span class="n">plot_implied_timescales</span><span class="p">(</span><span class="n">its</span><span class="p">,</span> <span class="n">marker</span><span class="o">=</span><span class="s1">'o'</span><span class="p">,</span> <span class="n">ylog</span><span class="o">=</span><span class="kc">True</span><span class="p">);</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<div class="highlight"><pre>
+29-12-26 12:42:37 pyemma.msm.estimators.maximum_likelihood_hmsm.MaximumLikelihoodHMSM[0] WARNING  Ignored error during estimation: Input matrix is not weakly connected. Therefore it has no unique stationary distribution. Separate disconnected components and handle them separately
+29-12-26 12:42:37 pyemma.msm.estimators.maximum_likelihood_hmsm.MaximumLikelihoodHMSM[0] WARNING  Ignored error during estimation: Input matrix is not weakly connected. Therefore it has no unique stationary distribution. Separate disconnected components and handle them separately
+29-12-26 12:42:37 pyemma.msm.estimators.implied_timescales.ImpliedTimescales[22] WARNING  Estimation has failed at lagtimes: [ 10 100]. Details:
+[&#39;Error at lag time 10: Input matrix is not weakly connected. Therefore it has &#39;
+ &#39;no unique stationary distribution. Separate disconnected components and &#39;
+ &#39;handle them separately&#39;,
+ &#39;Error at lag time 100: Input matrix is not weakly connected. Therefore it &#39;
+ &#39;has no unique stationary distribution. Separate disconnected components and &#39;
+ &#39;handle them separately&#39;]
+</pre></div></div>
+</div>
+<div class="nboutput docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area stderr docutils container">
+<div class="highlight"><pre>
+WARNING:pyemma.msm.estimators.implied_timescales.ImpliedTimescales[22]:Estimation has failed at lagtimes: [ 10 100]. Details:
+[&#39;Error at lag time 10: Input matrix is not weakly connected. Therefore it has &#39;
+ &#39;no unique stationary distribution. Separate disconnected components and &#39;
+ &#39;handle them separately&#39;,
+ &#39;Error at lag time 100: Input matrix is not weakly connected. Therefore it &#39;
+ &#39;has no unique stationary distribution. Separate disconnected components and &#39;
+ &#39;handle them separately&#39;]
+WARNING:pyemma.msm.estimators.implied_timescales.ImpliedTimescales[22]:Some timescales could not be computed. Timescales array is smaller than expected or contains NaNs
+</pre></div></div>
+</div>
+<div class="nboutput docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<div class="highlight"><pre>
+29-12-26 12:42:37 pyemma.msm.estimators.implied_timescales.ImpliedTimescales[22] WARNING  Some timescales could not be computed. Timescales array is smaller than expected or contains NaNs
+</pre></div></div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<img alt="../../_images/tutorials_notebooks_08-common-problems_27_3.png" src="../../_images/tutorials_notebooks_08-common-problems_27_3.png" />
+</div>
+</div>
+<p>As we see, the requested timescales above <span class="math notranslate nohighlight">\(4\)</span> steps could not be computed because the underlying HMM is disconnected, i.e., the corresponding timescales are infinity. The implied timescales that could be computed are most likely the same process that we observed from the fine clustering before, i.e., jumps within one basin.</p>
+<p>In general, it is a non-trivial problem to show that processes were not sampled reversibly. In our experience, HMMs are a good choice here, even though situations can occur where they might not detect the problem as easily as in this example.</p>
+<p>### poorly sampled double-well trajectories</p>
+<p>Let’s now assume that everything worked out fine but our sampling is somewhat poor. This is a realistic scenario when dealing with large systems that were well-sampled but still contain only few events of interest. We expect that our trajectories are just long enough to sample a certain process but are too short to capture them with a large lag time. To rule out discretization issues and to make the example clear, we use the full data set for discretization.</p>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[16]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">file</span> <span class="o">=</span> <span class="n">mdshare</span><span class="o">.</span><span class="n">fetch</span><span class="p">(</span><span class="s1">'hmm-doublewell-2d-100k.npz'</span><span class="p">,</span> <span class="n">working_directory</span><span class="o">=</span><span class="s1">'data'</span><span class="p">)</span>
+<span class="k">with</span> <span class="n">np</span><span class="o">.</span><span class="n">load</span><span class="p">(</span><span class="n">file</span><span class="p">)</span> <span class="k">as</span> <span class="n">fh</span><span class="p">:</span>
+    <span class="n">data</span> <span class="o">=</span> <span class="p">[</span><span class="n">fh</span><span class="p">[</span><span class="s1">'trajectory'</span><span class="p">][:,</span> <span class="mi">1</span><span class="p">]]</span>
+<span class="n">cluster</span> <span class="o">=</span> <span class="n">pyemma</span><span class="o">.</span><span class="n">coordinates</span><span class="o">.</span><span class="n">cluster_regspace</span><span class="p">(</span><span class="n">data</span><span class="p">,</span> <span class="n">dmin</span><span class="o">=</span><span class="mf">0.05</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area stderr docutils container">
+<div class="highlight"><pre>
+&lt;cell&gt;:4: PyEMMA_DeprecationWarning: Call to deprecated function &#34;cluster_regspace&#34;. Called from &lt;cell&gt; line 4. Use deeptime.clustering.RegularSpace instead.
+  cluster = pyemma.coordinates.cluster_regspace(data, dmin=0.05)
+</pre></div></div>
+</div>
+<p>We want to simulate a process that happens on a timescale that is on the order of magnitude of the trajectory length. To do so, we choose <code class="docutils literal notranslate"><span class="pre">n_trajs</span></code> chunks from the full data set that contain <code class="docutils literal notranslate"><span class="pre">traj_length</span></code> steps by splitting the original trajectory:</p>
+<div class="nbinput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[17]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">traj_length</span> <span class="o">=</span> <span class="mi">10</span>
+<span class="n">n_trajs</span> <span class="o">=</span> <span class="mi">50</span>
+
+<span class="n">data_short_trajs</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="n">data</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">reshape</span><span class="p">((</span><span class="n">data</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">//</span> <span class="n">traj_length</span><span class="p">,</span> <span class="n">traj_length</span><span class="p">)))[:</span><span class="n">n_trajs</span><span class="p">]</span>
+<span class="n">dtrajs_short</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="n">cluster</span><span class="o">.</span><span class="n">dtrajs</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">reshape</span><span class="p">((</span><span class="n">data</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">//</span> <span class="n">traj_length</span><span class="p">,</span> <span class="n">traj_length</span><span class="p">)))[:</span><span class="n">n_trajs</span><span class="p">]</span>
+</pre></div>
+</div>
+</div>
+<p>Now, let’s plot the trajectories (left panel) and estimate implied timescales (right panel) as above. Since we know the true ITS of this process, we visualize it as a dotted line.</p>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[18]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">fig</span><span class="p">,</span> <span class="n">axes</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="mi">4</span><span class="p">))</span>
+
+<span class="k">for</span> <span class="n">n</span><span class="p">,</span> <span class="n">_traj</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">data_short_trajs</span><span class="p">):</span>
+    <span class="n">axes</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">_traj</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">linspace</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="n">_traj</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span> <span class="o">+</span> <span class="n">n</span><span class="p">)</span>
+
+<span class="n">lags</span> <span class="o">=</span> <span class="p">[</span><span class="n">i</span> <span class="o">+</span> <span class="mi">1</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">9</span><span class="p">)]</span>
+
+<span class="n">its</span> <span class="o">=</span> <span class="n">pyemma</span><span class="o">.</span><span class="n">msm</span><span class="o">.</span><span class="n">its</span><span class="p">(</span><span class="n">dtrajs_short</span><span class="p">,</span> <span class="n">lags</span><span class="o">=</span><span class="n">lags</span><span class="p">)</span>
+<span class="n">pyemma</span><span class="o">.</span><span class="n">plots</span><span class="o">.</span><span class="n">plot_implied_timescales</span><span class="p">(</span><span class="n">its</span><span class="p">,</span> <span class="n">marker</span><span class="o">=</span><span class="s1">'o'</span><span class="p">,</span> <span class="n">ax</span><span class="o">=</span><span class="n">axes</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span> <span class="n">nits</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+<span class="n">its_reference</span> <span class="o">=</span> <span class="n">pyemma</span><span class="o">.</span><span class="n">msm</span><span class="o">.</span><span class="n">its</span><span class="p">(</span><span class="n">cluster</span><span class="o">.</span><span class="n">dtrajs</span><span class="p">,</span> <span class="n">lags</span><span class="o">=</span><span class="n">lags</span><span class="p">)</span>
+<span class="n">pyemma</span><span class="o">.</span><span class="n">plots</span><span class="o">.</span><span class="n">plot_implied_timescales</span><span class="p">(</span><span class="n">its_reference</span><span class="p">,</span> <span class="n">linestyle</span><span class="o">=</span><span class="s1">':'</span><span class="p">,</span> <span class="n">ax</span><span class="o">=</span><span class="n">axes</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span> <span class="n">nits</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+<span class="n">fig</span><span class="o">.</span><span class="n">tight_layout</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<div class="highlight"><pre>
+29-12-26 12:42:39 pyemma.msm.estimators.implied_timescales.ImpliedTimescales[26] WARNING  Some timescales could not be computed. Timescales array is smaller than expected or contains NaNs
+</pre></div></div>
+</div>
+<div class="nboutput docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area stderr docutils container">
+<div class="highlight"><pre>
+WARNING:pyemma.msm.estimators.implied_timescales.ImpliedTimescales[26]:Some timescales could not be computed. Timescales array is smaller than expected or contains NaNs
+</pre></div></div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<img alt="../../_images/tutorials_notebooks_08-common-problems_33_2.png" src="../../_images/tutorials_notebooks_08-common-problems_33_2.png" />
+</div>
+</div>
+<p>We note that the slowest process is clearly contained in the data chunks and is reversibly sampled (left panel, short trajectory pieces color coded and stacked). Due to very short trajectories, we find that this process can only be captured at a very short MSM lag time (right panel). Above that interval, the slowest timescale diverges. Luckily, here we know that it is already converged at <span class="math notranslate nohighlight">\(\tau = 1\)</span>, so we estimate an MSM:</p>
+<div class="nbinput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[19]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">msm_short_trajectories</span> <span class="o">=</span> <span class="n">pyemma</span><span class="o">.</span><span class="n">msm</span><span class="o">.</span><span class="n">estimate_markov_model</span><span class="p">(</span><span class="n">dtrajs_short</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<p>Let’s now have a look at the CK-test:</p>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[20]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">pyemma</span><span class="o">.</span><span class="n">plots</span><span class="o">.</span><span class="n">plot_cktest</span><span class="p">(</span><span class="n">msm_short_trajectories</span><span class="o">.</span><span class="n">cktest</span><span class="p">(</span><span class="mi">2</span><span class="p">),</span> <span class="n">marker</span><span class="o">=</span><span class="s1">'.'</span><span class="p">);</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area stderr docutils container">
+<div class="highlight"><pre>
+&lt;python-env&gt;/lib/python3.12/site-packages/deeptime/markov/tools/analysis/_api.py:256: UserWarning: truncated eigendecomposition to contain 47 components
+  warnings.warn(&#39;truncated eigendecomposition to contain %s components&#39; % new_k, category=UserWarning)
+&lt;python-env&gt;/lib/python3.12/site-packages/deeptime/markov/tools/analysis/_api.py:256: UserWarning: truncated eigendecomposition to contain 44 components
+  warnings.warn(&#39;truncated eigendecomposition to contain %s components&#39; % new_k, category=UserWarning)
+&lt;python-env&gt;/lib/python3.12/site-packages/deeptime/markov/tools/analysis/_api.py:256: UserWarning: truncated eigendecomposition to contain 38 components
+  warnings.warn(&#39;truncated eigendecomposition to contain %s components&#39; % new_k, category=UserWarning)
+&lt;python-env&gt;/lib/python3.12/site-packages/deeptime/markov/tools/analysis/_api.py:256: UserWarning: truncated eigendecomposition to contain 36 components
+  warnings.warn(&#39;truncated eigendecomposition to contain %s components&#39; % new_k, category=UserWarning)
+&lt;python-env&gt;/lib/python3.12/site-packages/deeptime/markov/tools/analysis/_api.py:256: UserWarning: truncated eigendecomposition to contain 34 components
+  warnings.warn(&#39;truncated eigendecomposition to contain %s components&#39; % new_k, category=UserWarning)
+&lt;python-env&gt;/lib/python3.12/site-packages/deeptime/markov/tools/analysis/_api.py:256: UserWarning: truncated eigendecomposition to contain 21 components
+  warnings.warn(&#39;truncated eigendecomposition to contain %s components&#39; % new_k, category=UserWarning)
+&lt;python-env&gt;/lib/python3.12/site-packages/deeptime/markov/tools/analysis/_api.py:256: UserWarning: truncated eigendecomposition to contain 5 components
+  warnings.warn(&#39;truncated eigendecomposition to contain %s components&#39; % new_k, category=UserWarning)
+</pre></div></div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<img alt="../../_images/tutorials_notebooks_08-common-problems_37_1.png" src="../../_images/tutorials_notebooks_08-common-problems_37_1.png" />
+</div>
+</div>
+<p>As already discussed, we cannot expect new estimates above a certain lag time to agree with the model prediction due to too short trajectories. Indeed, we find that new estimates and model predictions diverge at very high lag times. This does not necessarily mean that the model at <span class="math notranslate nohighlight">\(\tau=1\)</span> is wrong and in this particular case, we can even explain the divergence and find that it fits to the implied timescales divergence.</p>
+<p>This example mirrors another incarnation of the sampling problem: Working with large systems, we often have comparably short trajectories with few rare events. Thus, implied timescales convergence can often be achieved only in a certain interval and CK-tests will not converge up to arbitrary multiples of the lag time. It is the responsibility of the modeler to interpret these results and to ensure that a valid model can be obtained from the data.</p>
+<p>Please note that this is only a special case of a failed CK test. More general information about CK tests and what it means if it fails are explained in <a class="reference internal" href="03-msm-estimation-and-validation.html"><span class="doc">Notebook 03 ➜ 📓</span></a>.</p>
+</section>
+</section>
+</section>
+<section id="Case-2:-low-dimensional-molecular-dynamics-data-(alanine-dipeptide)">
+<h2>Case 2: low-dimensional molecular dynamics data (alanine dipeptide)<a class="headerlink" href="#Case-2:-low-dimensional-molecular-dynamics-data-(alanine-dipeptide)" title="Link to this heading"></a></h2>
+<p>In this example, we will show how an ill-conducted TICA analysis can yield results that look metastable in the 2D histogram, but in fact are not describing the slow dynamics. Please note that this was deliberately broken with a nonsensical TICA-lagtime of almost trajectory length, which is 250 ns.</p>
+<p>We start off with adding all atom coordinates. That is a non-optimal choice because it artificially blows up the dimensionality, but might still be a reasonable choice depending on the problem. A well-conducted TICA projection can extract the slow coordinates, as we will see at the end of this example.</p>
+<div class="nbinput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[21]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">pdb</span> <span class="o">=</span> <span class="n">mdshare</span><span class="o">.</span><span class="n">fetch</span><span class="p">(</span><span class="s1">'alanine-dipeptide-nowater.pdb'</span><span class="p">,</span> <span class="n">working_directory</span><span class="o">=</span><span class="s1">'data'</span><span class="p">)</span>
+<span class="n">files</span> <span class="o">=</span> <span class="n">mdshare</span><span class="o">.</span><span class="n">fetch</span><span class="p">(</span><span class="s1">'alanine-dipeptide-*-250ns-nowater.xtc'</span><span class="p">,</span> <span class="n">working_directory</span><span class="o">=</span><span class="s1">'data'</span><span class="p">)</span>
+<span class="n">feat</span> <span class="o">=</span> <span class="n">pyemma</span><span class="o">.</span><span class="n">coordinates</span><span class="o">.</span><span class="n">featurizer</span><span class="p">(</span><span class="n">pdb</span><span class="p">)</span>
+
+<span class="n">feat</span><span class="o">.</span><span class="n">add_all</span><span class="p">()</span>
+<span class="n">data</span> <span class="o">=</span> <span class="n">pyemma</span><span class="o">.</span><span class="n">coordinates</span><span class="o">.</span><span class="n">load</span><span class="p">(</span><span class="n">files</span><span class="p">,</span> <span class="n">features</span><span class="o">=</span><span class="n">feat</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<p>TICA analysis is conducted with an extremely high lag time of almost <span class="math notranslate nohighlight">\(249.9\)</span> ns. We map down to two dimensions.</p>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[22]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">tica</span> <span class="o">=</span> <span class="n">pyemma</span><span class="o">.</span><span class="n">coordinates</span><span class="o">.</span><span class="n">tica</span><span class="p">(</span><span class="n">data</span><span class="p">,</span> <span class="n">lag</span><span class="o">=</span><span class="n">data</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">-</span> <span class="mi">100</span><span class="p">,</span> <span class="n">dim</span><span class="o">=</span><span class="mi">2</span><span class="p">)</span>
+<span class="n">tica_output</span> <span class="o">=</span> <span class="n">tica</span><span class="o">.</span><span class="n">get_output</span><span class="p">()</span>
+
+<span class="n">pyemma</span><span class="o">.</span><span class="n">plots</span><span class="o">.</span><span class="n">plot_free_energy</span><span class="p">(</span><span class="o">*</span><span class="n">np</span><span class="o">.</span><span class="n">concatenate</span><span class="p">(</span><span class="n">tica_output</span><span class="p">)</span><span class="o">.</span><span class="n">T</span><span class="p">,</span> <span class="n">legacy</span><span class="o">=</span><span class="kc">False</span><span class="p">);</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area stderr docutils container">
+<div class="highlight"><pre>
+&lt;cell&gt;:1: PyEMMA_DeprecationWarning: Call to deprecated function &#34;tica&#34;. Called from &lt;cell&gt; line 1. Use deeptime.decomposition.TICA instead.
+  tica = pyemma.coordinates.tica(data, lag=data[0].shape[0] - 100, dim=2)
+</pre></div></div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<img alt="../../_images/tutorials_notebooks_08-common-problems_41_1.png" src="../../_images/tutorials_notebooks_08-common-problems_41_1.png" />
+</div>
+</div>
+<p>In the free energy plot, we recognize two defined basins that are nicely separated by the first TICA component. We thus continue with a discretization of this space and estimate MSM implied timescales.</p>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[23]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">cluster</span> <span class="o">=</span> <span class="n">pyemma</span><span class="o">.</span><span class="n">coordinates</span><span class="o">.</span><span class="n">cluster_kmeans</span><span class="p">(</span><span class="n">tica_output</span><span class="p">,</span> <span class="n">k</span><span class="o">=</span><span class="mi">200</span><span class="p">,</span> <span class="n">max_iter</span><span class="o">=</span><span class="mi">30</span><span class="p">,</span> <span class="n">stride</span><span class="o">=</span><span class="mi">100</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area stderr docutils container">
+<div class="highlight"><pre>
+&lt;cell&gt;:1: PyEMMA_DeprecationWarning: Call to deprecated function &#34;cluster_kmeans&#34;. Called from &lt;cell&gt; line 1. Use deeptime.clustering.KMeans instead.
+  cluster = pyemma.coordinates.cluster_kmeans(tica_output, k=200, max_iter=30, stride=100)
+</pre></div></div>
+</div>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[24]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">its</span> <span class="o">=</span> <span class="n">pyemma</span><span class="o">.</span><span class="n">msm</span><span class="o">.</span><span class="n">its</span><span class="p">(</span><span class="n">cluster</span><span class="o">.</span><span class="n">dtrajs</span><span class="p">,</span> <span class="n">lags</span><span class="o">=</span><span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">5</span><span class="p">,</span> <span class="mi">10</span><span class="p">,</span> <span class="mi">20</span><span class="p">,</span> <span class="mi">30</span><span class="p">,</span> <span class="mi">50</span><span class="p">])</span>
+<span class="n">pyemma</span><span class="o">.</span><span class="n">plots</span><span class="o">.</span><span class="n">plot_implied_timescales</span><span class="p">(</span><span class="n">its</span><span class="p">,</span> <span class="n">marker</span><span class="o">=</span><span class="s1">'o'</span><span class="p">,</span> <span class="n">units</span><span class="o">=</span><span class="s1">'ps'</span><span class="p">,</span> <span class="n">nits</span><span class="o">=</span><span class="mi">3</span><span class="p">);</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<img alt="../../_images/tutorials_notebooks_08-common-problems_44_0.png" src="../../_images/tutorials_notebooks_08-common-problems_44_0.png" />
+</div>
+</div>
+<p>Indeed, we observe a converged implied timescale. In this example we already know that it is way lower than expected, but in the general case we are unaware of the real dynamics of the system.</p>
+<p>Thus, we estimate an MSM at lag time $20 $ ps. Coarse graining and validation will be done with <span class="math notranslate nohighlight">\(2\)</span> metastable states since we found <span class="math notranslate nohighlight">\(2\)</span> basins in the free energy landscape and have one slow process in the ITS plot.</p>
+<div class="nbinput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[25]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">msm</span> <span class="o">=</span> <span class="n">pyemma</span><span class="o">.</span><span class="n">msm</span><span class="o">.</span><span class="n">estimate_markov_model</span><span class="p">(</span><span class="n">cluster</span><span class="o">.</span><span class="n">dtrajs</span><span class="p">,</span> <span class="mi">20</span><span class="p">)</span>
+
+<span class="n">nstates</span> <span class="o">=</span> <span class="mi">2</span>
+<span class="n">msm</span><span class="o">.</span><span class="n">pcca</span><span class="p">(</span><span class="n">nstates</span><span class="p">);</span>
+</pre></div>
+</div>
+</div>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[26]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">stride</span> <span class="o">=</span> <span class="mi">10</span>
+<span class="n">metastable_trajs_strided</span> <span class="o">=</span> <span class="p">[</span><span class="n">msm</span><span class="o">.</span><span class="n">metastable_assignments</span><span class="p">[</span><span class="n">dtrj</span><span class="p">[::</span><span class="n">stride</span><span class="p">]]</span> <span class="k">for</span> <span class="n">dtrj</span> <span class="ow">in</span> <span class="n">cluster</span><span class="o">.</span><span class="n">dtrajs</span><span class="p">]</span>
+<span class="n">tica_output_strided</span> <span class="o">=</span> <span class="p">[</span><span class="n">i</span><span class="p">[::</span><span class="n">stride</span><span class="p">]</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="n">tica_output</span><span class="p">]</span>
+<span class="n">_</span><span class="p">,</span> <span class="n">_</span><span class="p">,</span> <span class="n">misc</span> <span class="o">=</span> <span class="n">pyemma</span><span class="o">.</span><span class="n">plots</span><span class="o">.</span><span class="n">plot_state_map</span><span class="p">(</span><span class="o">*</span><span class="n">np</span><span class="o">.</span><span class="n">concatenate</span><span class="p">(</span><span class="n">tica_output_strided</span><span class="p">)</span><span class="o">.</span><span class="n">T</span><span class="p">,</span>
+                                         <span class="n">np</span><span class="o">.</span><span class="n">concatenate</span><span class="p">(</span><span class="n">metastable_trajs_strided</span><span class="p">));</span>
+<span class="n">misc</span><span class="p">[</span><span class="s1">'cbar'</span><span class="p">]</span><span class="o">.</span><span class="n">set_ticklabels</span><span class="p">(</span><span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="n">nstates</span> <span class="o">+</span> <span class="mi">1</span><span class="p">))</span>  <span class="c1"># set state numbers 1 ... nstates</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<img alt="../../_images/tutorials_notebooks_08-common-problems_47_0.png" src="../../_images/tutorials_notebooks_08-common-problems_47_0.png" />
+</div>
+</div>
+<p>As we see, the PCCA++ algorithm is perfectly able to separate the two basins. Let’s go on with a Chapman-Kolmogorow validation.</p>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[27]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">pyemma</span><span class="o">.</span><span class="n">plots</span><span class="o">.</span><span class="n">plot_cktest</span><span class="p">(</span><span class="n">msm</span><span class="o">.</span><span class="n">cktest</span><span class="p">(</span><span class="n">nstates</span><span class="p">),</span> <span class="n">units</span><span class="o">=</span><span class="s1">'ps'</span><span class="p">);</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<img alt="../../_images/tutorials_notebooks_08-common-problems_49_0.png" src="../../_images/tutorials_notebooks_08-common-problems_49_0.png" />
+</div>
+</div>
+<p>Congratulations, we have estimated a well-validated MSM. The only question remaining is: What does it actually describe? For this, we usually extract representative structures as described in <a class="reference internal" href="00-pentapeptide-showcase.html"><span class="doc">Notebook 00 ➜ 📓</span></a>. We will not do this here but look at the metastable trajectories instead.</p>
+<p>Let’s have a look at the trajectories as assigned to PCCA++ metastable states. We have already computed them before but not looked at their time dependence.</p>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[28]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">fig</span><span class="p">,</span> <span class="n">ax</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">15</span><span class="p">,</span> <span class="mi">6</span><span class="p">),</span> <span class="n">sharey</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">sharex</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="n">ax_yticks_labels</span> <span class="o">=</span> <span class="p">[]</span>
+<span class="k">for</span> <span class="n">n</span><span class="p">,</span> <span class="n">pcca_traj</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">metastable_trajs_strided</span><span class="p">):</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="nb">range</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">pcca_traj</span><span class="p">)),</span> <span class="n">msm</span><span class="o">.</span><span class="n">n_metastable</span> <span class="o">*</span> <span class="n">n</span> <span class="o">+</span> <span class="n">pcca_traj</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s1">'k'</span><span class="p">,</span> <span class="n">linewidth</span><span class="o">=</span><span class="mf">0.3</span><span class="p">)</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">scatter</span><span class="p">(</span><span class="nb">range</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">pcca_traj</span><span class="p">)),</span> <span class="n">msm</span><span class="o">.</span><span class="n">n_metastable</span> <span class="o">*</span> <span class="n">n</span> <span class="o">+</span> <span class="n">pcca_traj</span><span class="p">,</span> <span class="n">c</span><span class="o">=</span><span class="n">pcca_traj</span><span class="p">,</span> <span class="n">s</span><span class="o">=</span><span class="mf">0.1</span><span class="p">)</span>
+    <span class="n">ax_yticks_labels</span><span class="o">.</span><span class="n">append</span><span class="p">(((</span><span class="n">msm</span><span class="o">.</span><span class="n">n_metastable</span> <span class="o">*</span> <span class="p">(</span><span class="mi">2</span> <span class="o">*</span> <span class="n">n</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span> <span class="o">-</span> <span class="mi">1</span><span class="p">)</span> <span class="o">/</span> <span class="mi">2</span><span class="p">,</span> <span class="n">n</span> <span class="o">+</span> <span class="mi">1</span><span class="p">))</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">set_yticks</span><span class="p">([</span><span class="n">l</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="k">for</span> <span class="n">l</span> <span class="ow">in</span> <span class="n">ax_yticks_labels</span><span class="p">])</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">set_yticklabels</span><span class="p">([</span><span class="nb">str</span><span class="p">(</span><span class="n">l</span><span class="p">[</span><span class="mi">1</span><span class="p">])</span> <span class="k">for</span> <span class="n">l</span> <span class="ow">in</span> <span class="n">ax_yticks_labels</span><span class="p">])</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="s1">'Trajectory #'</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">set_xlabel</span><span class="p">(</span><span class="s1">'time / </span><span class="si">{}</span><span class="s1"> ps'</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">stride</span><span class="p">))</span>
+<span class="n">fig</span><span class="o">.</span><span class="n">tight_layout</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<img alt="../../_images/tutorials_notebooks_08-common-problems_51_0.png" src="../../_images/tutorials_notebooks_08-common-problems_51_0.png" />
+</div>
+</div>
+<p>The above figure shows the metastable states visited by the trajectory over time. Each metastable state is color-coded, the trajectory is shown by the black line. This is clearly not a metastable trajectory as we would have expected.</p>
+<p>What did we do wrong? Let’s have a look at the TICA trajectories, not only the histogram!</p>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[29]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">fig</span><span class="p">,</span> <span class="n">axes</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">12</span><span class="p">,</span> <span class="mi">6</span><span class="p">),</span> <span class="n">sharex</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">sharey</span><span class="o">=</span><span class="s1">'row'</span><span class="p">)</span>
+
+<span class="k">for</span> <span class="n">n</span><span class="p">,</span> <span class="n">trj</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">tica_output</span><span class="p">):</span>
+    <span class="k">for</span> <span class="n">dim</span><span class="p">,</span> <span class="n">traj1d</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">trj</span><span class="o">.</span><span class="n">T</span><span class="p">):</span>
+        <span class="n">axes</span><span class="p">[</span><span class="n">dim</span><span class="p">,</span> <span class="n">n</span><span class="p">]</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">traj1d</span><span class="p">[::</span><span class="n">stride</span><span class="p">],</span> <span class="n">linewidth</span><span class="o">=</span><span class="mf">.5</span><span class="p">)</span>
+<span class="k">for</span> <span class="n">ax</span> <span class="ow">in</span> <span class="n">axes</span><span class="p">[</span><span class="mi">1</span><span class="p">]:</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">set_xlabel</span><span class="p">(</span><span class="s1">'time / </span><span class="si">{}</span><span class="s1"> ps'</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">stride</span><span class="p">))</span>
+<span class="k">for</span> <span class="n">dim</span><span class="p">,</span> <span class="n">ax</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">axes</span><span class="p">[:,</span> <span class="mi">0</span><span class="p">]):</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="s1">'IC </span><span class="si">{}</span><span class="s1">'</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">dim</span> <span class="o">+</span> <span class="mi">1</span><span class="p">))</span>
+<span class="k">for</span> <span class="n">n</span><span class="p">,</span> <span class="n">ax</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">axes</span><span class="p">[</span><span class="mi">0</span><span class="p">]):</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="s1">'Trajectory # </span><span class="si">{}</span><span class="s1">'</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">n</span> <span class="o">+</span> <span class="mi">1</span><span class="p">))</span>
+<span class="n">fig</span><span class="o">.</span><span class="n">tight_layout</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<img alt="../../_images/tutorials_notebooks_08-common-problems_53_0.png" src="../../_images/tutorials_notebooks_08-common-problems_53_0.png" />
+</div>
+</div>
+<p>This is essentially noise, so it is not surprising that the metastable trajectories do not show significant metastability. The MSM nevertheless found a process in the above TICA components which, however, does not seem to describe any of the slow dynamics. Thus, the model is not wrong, it is just not informative.</p>
+<p>As we see in this example, it can be instructive to keep the trajectories in mind and not to rely on the histograms alone.</p>
+<p>⚠️ Histograms are no proof of metastability, they can only give us a hint towards defined states in a multi-dimensional state space which can be metastable.</p>
+<p>In this particular example, we already know the issue: the TICA lag time was deliberately chosen way too high. That’s easy to fix.</p>
+<p>Let’s now have a look at how the metastable trajectories should look for a decent model such as the one estimated in <a class="reference internal" href="05-pcca-tpt.html"><span class="doc">Notebook 05 ➜ 📓</span></a>. We will take the same input data, do a TICA transform with a realistic lag time of <span class="math notranslate nohighlight">\(10\)</span> ps, and coarse grain into <span class="math notranslate nohighlight">\(2\)</span> metastable states in order to compare with the example above.</p>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[30]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">tica</span> <span class="o">=</span> <span class="n">pyemma</span><span class="o">.</span><span class="n">coordinates</span><span class="o">.</span><span class="n">tica</span><span class="p">(</span><span class="n">data</span><span class="p">,</span> <span class="n">lag</span><span class="o">=</span><span class="mi">10</span><span class="p">,</span> <span class="n">dim</span><span class="o">=</span><span class="mi">2</span><span class="p">)</span>
+<span class="n">tica_output</span> <span class="o">=</span> <span class="n">tica</span><span class="o">.</span><span class="n">get_output</span><span class="p">()</span>
+<span class="n">cluster</span> <span class="o">=</span> <span class="n">pyemma</span><span class="o">.</span><span class="n">coordinates</span><span class="o">.</span><span class="n">cluster_kmeans</span><span class="p">(</span><span class="n">tica_output</span><span class="p">,</span> <span class="n">k</span><span class="o">=</span><span class="mi">200</span><span class="p">,</span> <span class="n">max_iter</span><span class="o">=</span><span class="mi">30</span><span class="p">,</span> <span class="n">stride</span><span class="o">=</span><span class="mi">100</span><span class="p">)</span>
+
+<span class="n">pyemma</span><span class="o">.</span><span class="n">plots</span><span class="o">.</span><span class="n">plot_free_energy</span><span class="p">(</span><span class="o">*</span><span class="n">np</span><span class="o">.</span><span class="n">concatenate</span><span class="p">(</span><span class="n">tica_output</span><span class="p">)</span><span class="o">.</span><span class="n">T</span><span class="p">,</span> <span class="n">legacy</span><span class="o">=</span><span class="kc">False</span><span class="p">);</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area stderr docutils container">
+<div class="highlight"><pre>
+&lt;cell&gt;:1: PyEMMA_DeprecationWarning: Call to deprecated function &#34;tica&#34;. Called from &lt;cell&gt; line 1. Use deeptime.decomposition.TICA instead.
+  tica = pyemma.coordinates.tica(data, lag=10, dim=2)
+&lt;cell&gt;:3: PyEMMA_DeprecationWarning: Call to deprecated function &#34;cluster_kmeans&#34;. Called from &lt;cell&gt; line 3. Use deeptime.clustering.KMeans instead.
+  cluster = pyemma.coordinates.cluster_kmeans(tica_output, k=200, max_iter=30, stride=100)
+</pre></div></div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<img alt="../../_images/tutorials_notebooks_08-common-problems_55_1.png" src="../../_images/tutorials_notebooks_08-common-problems_55_1.png" />
+</div>
+</div>
+<p>As wee see, TICA yields a very nice state separation. We will see that these states are in fact metastable.</p>
+<div class="nbinput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[31]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">msm</span> <span class="o">=</span> <span class="n">pyemma</span><span class="o">.</span><span class="n">msm</span><span class="o">.</span><span class="n">estimate_markov_model</span><span class="p">(</span><span class="n">cluster</span><span class="o">.</span><span class="n">dtrajs</span><span class="p">,</span> <span class="n">lag</span><span class="o">=</span><span class="mi">20</span><span class="p">)</span>
+<span class="n">msm</span><span class="o">.</span><span class="n">pcca</span><span class="p">(</span><span class="n">nstates</span><span class="p">);</span>
+</pre></div>
+</div>
+</div>
+<div class="nbinput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[32]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">metastable_trajs_strided</span> <span class="o">=</span> <span class="p">[</span><span class="n">msm</span><span class="o">.</span><span class="n">metastable_assignments</span><span class="p">[</span><span class="n">dtrj</span><span class="p">[::</span><span class="n">stride</span><span class="p">]]</span> <span class="k">for</span> <span class="n">dtrj</span> <span class="ow">in</span> <span class="n">cluster</span><span class="o">.</span><span class="n">dtrajs</span><span class="p">]</span>
+</pre></div>
+</div>
+</div>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[33]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">stride</span> <span class="o">=</span> <span class="mi">10</span>
+<span class="n">tica_output_strided</span> <span class="o">=</span> <span class="p">[</span><span class="n">i</span><span class="p">[::</span><span class="n">stride</span><span class="p">]</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="n">tica_output</span><span class="p">]</span>
+<span class="n">_</span><span class="p">,</span> <span class="n">_</span><span class="p">,</span> <span class="n">misc</span> <span class="o">=</span> <span class="n">pyemma</span><span class="o">.</span><span class="n">plots</span><span class="o">.</span><span class="n">plot_state_map</span><span class="p">(</span><span class="o">*</span><span class="n">np</span><span class="o">.</span><span class="n">concatenate</span><span class="p">(</span><span class="n">tica_output_strided</span><span class="p">)</span><span class="o">.</span><span class="n">T</span><span class="p">,</span>
+                                         <span class="n">np</span><span class="o">.</span><span class="n">concatenate</span><span class="p">(</span><span class="n">metastable_trajs_strided</span><span class="p">));</span>
+<span class="n">misc</span><span class="p">[</span><span class="s1">'cbar'</span><span class="p">]</span><span class="o">.</span><span class="n">set_ticklabels</span><span class="p">(</span><span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="n">nstates</span> <span class="o">+</span> <span class="mi">1</span><span class="p">))</span>  <span class="c1"># set state numbers 1 ... nstates</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<img alt="../../_images/tutorials_notebooks_08-common-problems_59_0.png" src="../../_images/tutorials_notebooks_08-common-problems_59_0.png" />
+</div>
+</div>
+<p>We note that PCCA++ separates the two basins of the free energy plot. Let’s have a look at the metastable trajectories:</p>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[34]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">fig</span><span class="p">,</span> <span class="n">ax</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">12</span><span class="p">,</span> <span class="mi">6</span><span class="p">),</span> <span class="n">sharey</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">sharex</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="n">ax_yticks_labels</span> <span class="o">=</span> <span class="p">[]</span>
+<span class="k">for</span> <span class="n">n</span><span class="p">,</span> <span class="n">pcca_traj</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">metastable_trajs_strided</span><span class="p">):</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="nb">range</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">pcca_traj</span><span class="p">)),</span> <span class="n">msm</span><span class="o">.</span><span class="n">n_metastable</span> <span class="o">*</span> <span class="n">n</span> <span class="o">+</span> <span class="n">pcca_traj</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s1">'k'</span><span class="p">,</span> <span class="n">linewidth</span><span class="o">=</span><span class="mf">0.3</span><span class="p">)</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">scatter</span><span class="p">(</span><span class="nb">range</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">pcca_traj</span><span class="p">)),</span> <span class="n">msm</span><span class="o">.</span><span class="n">n_metastable</span> <span class="o">*</span> <span class="n">n</span> <span class="o">+</span> <span class="n">pcca_traj</span><span class="p">,</span> <span class="n">c</span><span class="o">=</span><span class="n">pcca_traj</span><span class="p">,</span> <span class="n">s</span><span class="o">=</span><span class="mf">0.1</span><span class="p">)</span>
+    <span class="n">ax_yticks_labels</span><span class="o">.</span><span class="n">append</span><span class="p">(((</span><span class="n">msm</span><span class="o">.</span><span class="n">n_metastable</span> <span class="o">*</span> <span class="p">(</span><span class="mi">2</span> <span class="o">*</span> <span class="n">n</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span> <span class="o">-</span> <span class="mi">1</span><span class="p">)</span> <span class="o">/</span> <span class="mi">2</span><span class="p">,</span> <span class="n">n</span> <span class="o">+</span> <span class="mi">1</span><span class="p">))</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">set_yticks</span><span class="p">([</span><span class="n">l</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="k">for</span> <span class="n">l</span> <span class="ow">in</span> <span class="n">ax_yticks_labels</span><span class="p">])</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">set_yticklabels</span><span class="p">([</span><span class="nb">str</span><span class="p">(</span><span class="n">l</span><span class="p">[</span><span class="mi">1</span><span class="p">])</span> <span class="k">for</span> <span class="n">l</span> <span class="ow">in</span> <span class="n">ax_yticks_labels</span><span class="p">])</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="s1">'Trajectory #'</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">set_xlabel</span><span class="p">(</span><span class="s1">'time / </span><span class="si">{}</span><span class="s1"> ps'</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">stride</span><span class="p">))</span>
+<span class="n">fig</span><span class="o">.</span><span class="n">tight_layout</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<img alt="../../_images/tutorials_notebooks_08-common-problems_61_0.png" src="../../_images/tutorials_notebooks_08-common-problems_61_0.png" />
+</div>
+</div>
+<p>These trajectories show the expected behavior of a metastable trajectory, i.e., it does not quickly jump back and forth between the states.</p>
+</section>
+<section id="Wrapping-up">
+<h2>Wrapping up<a class="headerlink" href="#Wrapping-up" title="Link to this heading"></a></h2>
+<p>In this notebook, we have learned about some problems that can arise when estimating MSMs with “real world” data at simple examples. In detail, we have seen</p>
+<ul class="simple">
+<li><p>irreversibly connected dynamics and what it means for MSM estimation,</p></li>
+<li><p>fully disconnected trajectories and how to identify them,</p></li>
+<li><p>connected but poorly sampled trajectories and how convergence looks in this case,</p></li>
+<li><p>ill-conducted TICA analysis and what it yields.</p></li>
+</ul>
+<p>The most important lesson from this tutorial is that histograms, which are usually calculated in a projected space, are not a sufficient means of identifying metastability or connectedness. It is crucial to remember that the underlying trajectories play the role of ground truth for the model. Ultimately, histograms only help us to understand this ground truth but cannot provide a complete picture.</p>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="07-hidden-markov-state-models.html" class="btn btn-neutral float-left" title="07 - Hidden Markov state models (HMMs)" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="../../ipython.html" class="btn btn-neutral float-right" title="Legacy Jupyter Notebook Tutorials" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2015-2019 CMB-group.
+      <span class="lastupdated">Last updated on Dec 29, 2026.
+      </span></p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

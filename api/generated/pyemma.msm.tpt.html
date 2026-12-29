@@ -1,0 +1,457 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>pyemma.msm.tpt &mdash; PyEMMA 2.5.12.post1 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=03e43079" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../../_static/custom.css?v=a451b40b" />
+
+  
+    <link rel="shortcut icon" href="../../_static/favicon.ico"/>
+      <script src="../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../_static/documentation_options.js?v=c11fe85a"></script>
+      <script src="../../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script crossorigin="anonymous" integrity="sha256-Ae2Vz/4ePdIu6ZyI/5ZGsYnb+m0JlOmKPjt6XZ9JJkA=" src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
+      <script>window.MathJax = {"tex": {"inlineMath": [["$", "$"], ["\\(", "\\)"]], "processEscapes": true}, "options": {"ignoreHtmlClass": "tex2jax_ignore|mathjax_ignore|document", "processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+      <script defer="defer" src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.5/MathJax.js?config=TeX-AMS-MML_HTMLorMML"></script>
+    <script src="../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="pyemma.msm.timescales_hmsm" href="pyemma.msm.timescales_hmsm.html" />
+    <link rel="prev" title="pyemma.msm.bayesian_markov_model" href="pyemma.msm.bayesian_markov_model.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../index.html" class="icon icon-home">
+            PyEMMA
+              <img src="../../_static/emma-logo.png" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+<li class="toctree-l1"><a class="reference internal" href="../../INSTALL.html">Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../Configuration.html">Runtime Configuration</a></li>
+</ul>
+<ul class="current">
+<li class="toctree-l1 current"><a class="reference internal" href="../index.html">Documentation</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="../index_coor.html">Coordinates package (pyemma.coordinates)</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="../index_msm.html">Markov State Models package (pyemma.msm)</a><ul class="current">
+<li class="toctree-l3 current"><a class="reference internal" href="../index_msm.html#user-functions">User Functions</a><ul class="current">
+<li class="toctree-l4"><a class="reference internal" href="pyemma.msm.markov_model.html">pyemma.msm.markov_model</a></li>
+<li class="toctree-l4"><a class="reference internal" href="pyemma.msm.timescales_msm.html">pyemma.msm.timescales_msm</a></li>
+<li class="toctree-l4"><a class="reference internal" href="pyemma.msm.its.html">pyemma.msm.its</a></li>
+<li class="toctree-l4"><a class="reference internal" href="pyemma.msm.estimate_markov_model.html">pyemma.msm.estimate_markov_model</a></li>
+<li class="toctree-l4"><a class="reference internal" href="pyemma.msm.bayesian_markov_model.html">pyemma.msm.bayesian_markov_model</a></li>
+<li class="toctree-l4 current"><a class="current reference internal" href="#">pyemma.msm.tpt</a></li>
+<li class="toctree-l4"><a class="reference internal" href="pyemma.msm.timescales_hmsm.html">pyemma.msm.timescales_hmsm</a></li>
+<li class="toctree-l4"><a class="reference internal" href="pyemma.msm.estimate_hidden_markov_model.html">pyemma.msm.estimate_hidden_markov_model</a></li>
+<li class="toctree-l4"><a class="reference internal" href="pyemma.msm.bayesian_hidden_markov_model.html">pyemma.msm.bayesian_hidden_markov_model</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../index_msm.html#msm-classes">MSM classes</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../index_thermo.html">Thermo package (pyemma.thermo)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../index_plots.html">Plotting package</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../index_serialization.html">Model serialization</a></li>
+</ul>
+</li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../tutorial.html">Learn PyEMMA</a></li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../CHANGELOG.html">Changelog</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../DEVELOPMENT.html">Developer’s Guide</a></li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../legal.html">License</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../index.html">PyEMMA</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../index.html">Documentation</a></li>
+          <li class="breadcrumb-item"><a href="../index_msm.html">Markov State Models package (pyemma.msm)</a></li>
+      <li class="breadcrumb-item active">pyemma.msm.tpt</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../../_sources/api/generated/pyemma.msm.tpt.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="pyemma-msm-tpt">
+<h1>pyemma.msm.tpt<a class="headerlink" href="#pyemma-msm-tpt" title="Link to this heading"></a></h1>
+<dl class="py function">
+<dt class="sig sig-object py" id="pyemma.msm.tpt">
+<span class="sig-prename descclassname"><span class="pre">pyemma.msm.</span></span><span class="sig-name descname"><span class="pre">tpt</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">msmobj</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">A</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">B</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#pyemma.msm.tpt" title="Link to this definition"></a></dt>
+<dd><p>A-&gt;B reactive flux from transition path theory (TPT)</p>
+<p>The returned <a class="reference internal" href="#pyemma.msm.models.ReactiveFlux" title="pyemma.msm.models.ReactiveFlux"><code class="xref py py-class docutils literal notranslate"><span class="pre">ReactiveFlux</span></code></a> object
+can be used to extract various quantities of the flux, as well as to
+compute A -&gt; B transition pathways, their weights, and to coarse-grain
+the flux onto sets of states.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>msmobj</strong> (<a class="reference internal" href="pyemma.msm.MSM.html#pyemma.msm.MSM" title="pyemma.msm.MSM"><code class="xref py py-class docutils literal notranslate"><span class="pre">MSM</span></code></a> object) – Markov state model (MSM) object</p></li>
+<li><p><strong>A</strong> (<em>array_like</em>) – List of integer state labels for set A</p></li>
+<li><p><strong>B</strong> (<em>array_like</em>) – List of integer state labels for set B</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>tptobj</strong> – An object containing the reactive A-&gt;B flux network
+and several additional quantities, such as the stationary probability,
+committors and set definitions.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="#pyemma.msm.models.ReactiveFlux" title="pyemma.msm.models.ReactiveFlux"><code class="xref py py-class docutils literal notranslate"><span class="pre">ReactiveFlux</span></code></a> object</p>
+</dd>
+</dl>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<dl class="simple">
+<dt><a class="reference internal" href="#pyemma.msm.models.ReactiveFlux" title="pyemma.msm.models.ReactiveFlux"><code class="xref py py-class docutils literal notranslate"><span class="pre">ReactiveFlux</span></code></a></dt><dd><p>Reactive Flux model</p>
+</dd>
+</dl>
+</div>
+<dl class="py class">
+<dt class="sig sig-object py" id="pyemma.msm.models.ReactiveFlux">
+<em class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">pyemma.msm.models.</span></span><span class="sig-name descname"><span class="pre">ReactiveFlux</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">args</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#pyemma.msm.models.ReactiveFlux" title="Link to this definition"></a></dt>
+<dd><p>A-&gt;B reactive flux from transition path theory (TPT)</p>
+<p>This object describes a reactive flux, i.e. a network of fluxes from a set of source states A, to a set of
+sink states B, via a set of intermediate nodes. Every node has three properties: the stationary probability mu,
+the forward committor qplus and the backward committor qminus. Every pair of edges has the following properties:
+a flux, generally a net flux that has no unnecessary back-fluxes, and optionally a gross flux.</p>
+<p>Flux objects can be used to compute transition pathways (and their weights) from A to B, the total flux, the
+total transition rate or mean first passage time, and they can be coarse-grained onto a set discretization
+of the node set.</p>
+<p>Fluxes can be computed in EMMA using transition path theory</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>A</strong> (<em>array_like</em>) – List of integer state labels for set A</p></li>
+<li><p><strong>B</strong> (<em>array_like</em>) – List of integer state labels for set B</p></li>
+<li><p><strong>flux</strong> (<em>(</em><em>n</em><em>,</em><em>n</em><em>) </em><em>ndarray</em><em> or </em><em>scipy sparse matrix</em>) – effective or net flux of A-&gt;B pathways</p></li>
+<li><p><strong>mu</strong> (<em>(</em><em>n</em><em>,</em><em>) </em><em>ndarray</em><em> (</em><em>optional</em><em>)</em>) – Stationary vector</p></li>
+<li><p><strong>qminus</strong> (<em>(</em><em>n</em><em>,</em><em>) </em><em>ndarray</em><em> (</em><em>optional</em><em>)</em>) – Backward committor for A-&gt;B reaction</p></li>
+<li><p><strong>qplus</strong> (<em>(</em><em>n</em><em>,</em><em>) </em><em>ndarray</em><em> (</em><em>optional</em><em>)</em>) – Forward committor for A-&gt; B reaction</p></li>
+<li><p><strong>gross_flux</strong> (<em>(</em><em>n</em><em>,</em><em>n</em><em>) </em><em>ndarray</em><em> or </em><em>scipy sparse matrix</em>) – gross flux of A-&gt;B pathways, if available</p></li>
+</ul>
+</dd>
+</dl>
+<p class="rubric">Notes</p>
+<p>Reactive flux contains a flux network from educt states (A) to product states (B).</p>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><code class="xref py py-obj docutils literal notranslate"><span class="pre">deeptime.markov.tools.flux</span></code></p>
+</div>
+<p class="rubric">Methods</p>
+<table class="autosummary longtable docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="#pyemma.msm.models.ReactiveFlux.coarse_grain" title="pyemma.msm.models.ReactiveFlux.coarse_grain"><code class="xref py py-obj docutils literal notranslate"><span class="pre">coarse_grain</span></code></a>(user_sets)</p></td>
+<td><p>Coarse-grains the flux onto user-defined sets.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">copy</span></code>()</p></td>
+<td><p>Makes a deep copy of this model.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#pyemma.msm.models.ReactiveFlux.from_deeptime_model" title="pyemma.msm.models.ReactiveFlux.from_deeptime_model"><code class="xref py py-obj docutils literal notranslate"><span class="pre">from_deeptime_model</span></code></a>(m, dt_model)</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">get_params</span></code>([deep])</p></td>
+<td><p>Get the parameters.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">load</span></code>(file_name[, model_name])</p></td>
+<td><p>Loads a previously saved PyEMMA object from disk.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#pyemma.msm.models.ReactiveFlux.major_flux" title="pyemma.msm.models.ReactiveFlux.major_flux"><code class="xref py py-obj docutils literal notranslate"><span class="pre">major_flux</span></code></a>([fraction])</p></td>
+<td><p>Returns the main pathway part of the net flux comprising at most the requested fraction of the full flux.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">pathways</span></code>([fraction, maxiter])</p></td>
+<td><p>Decompose flux network into dominant reaction paths.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">save</span></code>(file_name[, model_name, overwrite, ...])</p></td>
+<td><p>saves the current state of this object to given file and name.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">set_params</span></code>(**params)</p></td>
+<td><p>Set the parameters of this estimator.</p></td>
+</tr>
+</tbody>
+</table>
+<p class="rubric">Attributes</p>
+<table class="autosummary longtable docutils align-default">
+<tbody>
+</tbody>
+</table>
+<dl class="py property">
+<dt class="sig sig-object py" id="pyemma.msm.models.ReactiveFlux.A">
+<em class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">A</span></span><a class="headerlink" href="#pyemma.msm.models.ReactiveFlux.A" title="Link to this definition"></a></dt>
+<dd><p>Returns the set of reactant (source) states.</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="pyemma.msm.models.ReactiveFlux.B">
+<em class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">B</span></span><a class="headerlink" href="#pyemma.msm.models.ReactiveFlux.B" title="Link to this definition"></a></dt>
+<dd><p>Returns the set of product (target) states</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="pyemma.msm.models.ReactiveFlux.I">
+<em class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">I</span></span><a class="headerlink" href="#pyemma.msm.models.ReactiveFlux.I" title="Link to this definition"></a></dt>
+<dd><p>Returns the set of intermediate states</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="pyemma.msm.models.ReactiveFlux.coarse_grain">
+<span class="sig-name descname"><span class="pre">coarse_grain</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">user_sets</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#pyemma.msm.models.ReactiveFlux.coarse_grain" title="Link to this definition"></a></dt>
+<dd><p>Coarse-grains the flux onto user-defined sets.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>user_sets</strong> (<em>list</em><em> of </em><em>int-iterables</em>) – sets of states that shall be distinguished in the coarse-grained flux.</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>(sets, tpt)</strong> – sets contains the sets tpt is computed on. The tpt states of the new
+tpt object correspond to these sets of states in this order. Sets might
+be identical, if the user has already provided a complete partition that
+respects the boundary between A, B and the intermediates. If not, Sets
+will have more members than provided by the user, containing the
+“remainder” states and reflecting the splitting at the A and B
+boundaries.
+tpt contains a new tpt object for the coarse-grained flux. All its
+quantities (gross_flux, net_flux, A, B, committor, backward_committor)
+are coarse-grained to sets.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>(list of int-iterables, <a class="reference internal" href="#pyemma.msm.models.ReactiveFlux" title="pyemma.msm.models.ReactiveFlux">ReactiveFlux</a>)</p>
+</dd>
+</dl>
+<p class="rubric">Notes</p>
+<p>All user-specified sets will be split (if necessary) to
+preserve the boundary between A, B and the intermediate
+states.</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="pyemma.msm.models.ReactiveFlux.committor">
+<em class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">committor</span></span><a class="headerlink" href="#pyemma.msm.models.ReactiveFlux.committor" title="Link to this definition"></a></dt>
+<dd><p>Returns the forward committor probability</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="pyemma.msm.models.ReactiveFlux.dt_model">
+<em class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">dt_model</span></span><a class="headerlink" href="#pyemma.msm.models.ReactiveFlux.dt_model" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="pyemma.msm.models.ReactiveFlux.flux">
+<em class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">flux</span></span><a class="headerlink" href="#pyemma.msm.models.ReactiveFlux.flux" title="Link to this definition"></a></dt>
+<dd><p>Returns the effective or net flux</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="pyemma.msm.models.ReactiveFlux.from_deeptime_model">
+<em class="property"><span class="k"><span class="pre">static</span></span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">from_deeptime_model</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">m</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">ReactiveFlux</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">dt_model</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#pyemma.msm.models.ReactiveFlux.from_deeptime_model" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="pyemma.msm.models.ReactiveFlux.gross_flux">
+<em class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">gross_flux</span></span><a class="headerlink" href="#pyemma.msm.models.ReactiveFlux.gross_flux" title="Link to this definition"></a></dt>
+<dd><p>Gross <span class="math notranslate nohighlight">\(A\\rightarrow B\)</span> flux. Units are <span class="math notranslate nohighlight">\(1/ \mathrm{time}\)</span>.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="pyemma.msm.models.ReactiveFlux.major_flux">
+<span class="sig-name descname"><span class="pre">major_flux</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">fraction</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.9</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#pyemma.msm.models.ReactiveFlux.major_flux" title="Link to this definition"></a></dt>
+<dd><p>Returns the main pathway part of the net flux comprising at most the requested fraction of the full flux.</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="pyemma.msm.models.ReactiveFlux.mfpt">
+<em class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">mfpt</span></span><a class="headerlink" href="#pyemma.msm.models.ReactiveFlux.mfpt" title="Link to this definition"></a></dt>
+<dd><p>Mean-first-passage-time (inverse rate) of <span class="math notranslate nohighlight">\(A\rightarrow B\)</span> transitions.</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="pyemma.msm.models.ReactiveFlux.mu">
+<em class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">mu</span></span><a class="headerlink" href="#pyemma.msm.models.ReactiveFlux.mu" title="Link to this definition"></a></dt>
+<dd><p>Returns the stationary distribution</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="pyemma.msm.models.ReactiveFlux.net_flux">
+<em class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">net_flux</span></span><a class="headerlink" href="#pyemma.msm.models.ReactiveFlux.net_flux" title="Link to this definition"></a></dt>
+<dd><p>Effective or net flux. Units are <span class="math notranslate nohighlight">\(1/ \mathrm{time}\)</span>.</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="pyemma.msm.models.ReactiveFlux.nstates">
+<em class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">nstates</span></span><a class="headerlink" href="#pyemma.msm.models.ReactiveFlux.nstates" title="Link to this definition"></a></dt>
+<dd><p>Returns the number of states.</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="pyemma.msm.models.ReactiveFlux.qminus">
+<em class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">qminus</span></span><a class="headerlink" href="#pyemma.msm.models.ReactiveFlux.qminus" title="Link to this definition"></a></dt>
+<dd><p>Returns the backward committor probability</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="pyemma.msm.models.ReactiveFlux.qplus">
+<em class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">qplus</span></span><a class="headerlink" href="#pyemma.msm.models.ReactiveFlux.qplus" title="Link to this definition"></a></dt>
+<dd><p>Returns the forward committor probability</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="pyemma.msm.models.ReactiveFlux.rate">
+<em class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">rate</span></span><a class="headerlink" href="#pyemma.msm.models.ReactiveFlux.rate" title="Link to this definition"></a></dt>
+<dd><p>Rate (inverse mfpt) of <span class="math notranslate nohighlight">\(A\\rightarrow B\)</span> transitions in units of <span class="math notranslate nohighlight">\(1/ \mathrm{time}\)</span>.</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="pyemma.msm.models.ReactiveFlux.total_flux">
+<em class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">total_flux</span></span><a class="headerlink" href="#pyemma.msm.models.ReactiveFlux.total_flux" title="Link to this definition"></a></dt>
+<dd><p>The total flux. Units are <span class="math notranslate nohighlight">\(1/ \mathrm{time}\)</span>.</p>
+</dd></dl>
+
+</dd></dl>
+
+<p class="rubric">References</p>
+<p>Transition path theory was introduced for space-continuous dynamical
+processes, such as Langevin dynamics, in <a href="#id11"><span class="problematic" id="id1">[1]_</span></a>, <a href="#id12"><span class="problematic" id="id2">[2]_</span></a> introduces discrete
+transition path theory for Markov jump processes (Master equation models,
+rate matrices) and pathway decomposition algorithms. <a href="#id13"><span class="problematic" id="id3">[3]_</span></a> introduces
+transition path theory for Markov state models (MSMs) and some analysis
+algorithms. In this function, the equations described in <a href="#id14"><span class="problematic" id="id4">[3]_</span></a> are applied.</p>
+<aside class="footnote-list brackets">
+<aside class="footnote brackets" id="id5" role="doc-footnote">
+<span class="label"><span class="fn-bracket">[</span>1<span class="fn-bracket">]</span></span>
+<p>W. E and E. Vanden-Eijnden.
+Towards a theory of transition paths.
+J. Stat. Phys. 123: 503-523 (2006)</p>
+</aside>
+<aside class="footnote brackets" id="id6" role="doc-footnote">
+<span class="label"><span class="fn-bracket">[</span>2<span class="fn-bracket">]</span></span>
+<p>P. Metzner, C. Schuette and E. Vanden-Eijnden.
+Transition Path Theory for Markov Jump Processes.
+Multiscale Model Simul 7: 1192-1219 (2009)</p>
+</aside>
+<aside class="footnote brackets" id="id7" role="doc-footnote">
+<span class="label"><span class="fn-bracket">[</span>3<span class="fn-bracket">]</span></span>
+<p>F. Noe, Ch. Schuette, E. Vanden-Eijnden, L. Reich and
+T. Weikl: Constructing the Full Ensemble of Folding Pathways
+from Short Off-Equilibrium Simulations.
+Proc. Natl. Acad. Sci. USA, 106, 19011-19016 (2009)</p>
+</aside>
+</aside>
+<p>Computes the A-&gt;B reactive flux using transition path theory (TPT)</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>T</strong> (<em>(</em><em>M</em><em>, </em><em>M</em><em>) </em><em>ndarray</em><em> or </em><em>scipy.sparse matrix</em>) – Transition matrix (default) or Rate matrix (if rate_matrix=True)</p></li>
+<li><p><strong>A</strong> (<em>array_like</em>) – List of integer state labels for set A</p></li>
+<li><p><strong>B</strong> (<em>array_like</em>) – List of integer state labels for set B</p></li>
+</ul>
+</dd>
+</dl>
+<p class="rubric">Notes</p>
+<p>The central object used in transition path theory is
+the forward and backward committor function.</p>
+<p>TPT (originally introduced in [1]) for continuous systems has a
+discrete version outlined in [2]. Here, we use the transition
+matrix formulation described in [3].</p>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><code class="xref py py-obj docutils literal notranslate"><span class="pre">deeptime.markov.tools.analysis.committor</span></code>, <a class="reference internal" href="pyemma.msm.ReactiveFlux.html#pyemma.msm.ReactiveFlux" title="pyemma.msm.ReactiveFlux"><code class="xref py py-obj docutils literal notranslate"><span class="pre">ReactiveFlux</span></code></a></p>
+</div>
+<p class="rubric">References</p>
+<aside class="footnote-list brackets">
+<aside class="footnote brackets" id="id8" role="doc-footnote">
+<span class="label"><span class="fn-bracket">[</span>1<span class="fn-bracket">]</span></span>
+<p>W. E and E. Vanden-Eijnden.
+Towards a theory of transition paths.
+J. Stat. Phys. 123: 503-523 (2006)</p>
+</aside>
+<aside class="footnote brackets" id="id9" role="doc-footnote">
+<span class="label"><span class="fn-bracket">[</span>2<span class="fn-bracket">]</span></span>
+<p>P. Metzner, C. Schuette and E. Vanden-Eijnden.
+Transition Path Theory for Markov Jump Processes.
+Multiscale Model Simul 7: 1192-1219 (2009)</p>
+</aside>
+<aside class="footnote brackets" id="id10" role="doc-footnote">
+<span class="label"><span class="fn-bracket">[</span>3<span class="fn-bracket">]</span></span>
+<p>F. Noe, Ch. Schuette, E. Vanden-Eijnden, L. Reich and T. Weikl:
+Constructing the Full Ensemble of Folding Pathways from Short Off-Equilibrium Simulations.
+Proc. Natl. Acad. Sci. USA, 106, 19011-19016 (2009)</p>
+</aside>
+</aside>
+</dd></dl>
+
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="pyemma.msm.bayesian_markov_model.html" class="btn btn-neutral float-left" title="pyemma.msm.bayesian_markov_model" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="pyemma.msm.timescales_hmsm.html" class="btn btn-neutral float-right" title="pyemma.msm.timescales_hmsm" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2015-2019 CMB-group.
+      <span class="lastupdated">Last updated on Dec 29, 2026.
+      </span></p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

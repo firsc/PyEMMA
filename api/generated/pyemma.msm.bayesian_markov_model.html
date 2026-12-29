@@ -1,0 +1,489 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>pyemma.msm.bayesian_markov_model &mdash; PyEMMA 2.5.12.post1 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=03e43079" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../../_static/custom.css?v=a451b40b" />
+
+  
+    <link rel="shortcut icon" href="../../_static/favicon.ico"/>
+      <script src="../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../_static/documentation_options.js?v=c11fe85a"></script>
+      <script src="../../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script crossorigin="anonymous" integrity="sha256-Ae2Vz/4ePdIu6ZyI/5ZGsYnb+m0JlOmKPjt6XZ9JJkA=" src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
+      <script>window.MathJax = {"tex": {"inlineMath": [["$", "$"], ["\\(", "\\)"]], "processEscapes": true}, "options": {"ignoreHtmlClass": "tex2jax_ignore|mathjax_ignore|document", "processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+      <script defer="defer" src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.5/MathJax.js?config=TeX-AMS-MML_HTMLorMML"></script>
+    <script src="../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="pyemma.msm.tpt" href="pyemma.msm.tpt.html" />
+    <link rel="prev" title="pyemma.msm.estimate_markov_model" href="pyemma.msm.estimate_markov_model.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../index.html" class="icon icon-home">
+            PyEMMA
+              <img src="../../_static/emma-logo.png" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+<li class="toctree-l1"><a class="reference internal" href="../../INSTALL.html">Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../Configuration.html">Runtime Configuration</a></li>
+</ul>
+<ul class="current">
+<li class="toctree-l1 current"><a class="reference internal" href="../index.html">Documentation</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="../index_coor.html">Coordinates package (pyemma.coordinates)</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="../index_msm.html">Markov State Models package (pyemma.msm)</a><ul class="current">
+<li class="toctree-l3 current"><a class="reference internal" href="../index_msm.html#user-functions">User Functions</a><ul class="current">
+<li class="toctree-l4"><a class="reference internal" href="pyemma.msm.markov_model.html">pyemma.msm.markov_model</a></li>
+<li class="toctree-l4"><a class="reference internal" href="pyemma.msm.timescales_msm.html">pyemma.msm.timescales_msm</a></li>
+<li class="toctree-l4"><a class="reference internal" href="pyemma.msm.its.html">pyemma.msm.its</a></li>
+<li class="toctree-l4"><a class="reference internal" href="pyemma.msm.estimate_markov_model.html">pyemma.msm.estimate_markov_model</a></li>
+<li class="toctree-l4 current"><a class="current reference internal" href="#">pyemma.msm.bayesian_markov_model</a></li>
+<li class="toctree-l4"><a class="reference internal" href="pyemma.msm.tpt.html">pyemma.msm.tpt</a></li>
+<li class="toctree-l4"><a class="reference internal" href="pyemma.msm.timescales_hmsm.html">pyemma.msm.timescales_hmsm</a></li>
+<li class="toctree-l4"><a class="reference internal" href="pyemma.msm.estimate_hidden_markov_model.html">pyemma.msm.estimate_hidden_markov_model</a></li>
+<li class="toctree-l4"><a class="reference internal" href="pyemma.msm.bayesian_hidden_markov_model.html">pyemma.msm.bayesian_hidden_markov_model</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../index_msm.html#msm-classes">MSM classes</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../index_thermo.html">Thermo package (pyemma.thermo)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../index_plots.html">Plotting package</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../index_serialization.html">Model serialization</a></li>
+</ul>
+</li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../tutorial.html">Learn PyEMMA</a></li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../CHANGELOG.html">Changelog</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../DEVELOPMENT.html">Developer’s Guide</a></li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../legal.html">License</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../index.html">PyEMMA</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../index.html">Documentation</a></li>
+          <li class="breadcrumb-item"><a href="../index_msm.html">Markov State Models package (pyemma.msm)</a></li>
+      <li class="breadcrumb-item active">pyemma.msm.bayesian_markov_model</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../../_sources/api/generated/pyemma.msm.bayesian_markov_model.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="pyemma-msm-bayesian-markov-model">
+<h1>pyemma.msm.bayesian_markov_model<a class="headerlink" href="#pyemma-msm-bayesian-markov-model" title="Link to this heading"></a></h1>
+<dl class="py function">
+<dt class="sig sig-object py" id="pyemma.msm.bayesian_markov_model">
+<span class="sig-prename descclassname"><span class="pre">pyemma.msm.</span></span><span class="sig-name descname"><span class="pre">bayesian_markov_model</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">dtrajs</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">lag</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">reversible</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">statdist</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">sparse</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">connectivity</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'largest'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">count_mode</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'effective'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">nsamples</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">100</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">conf</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.95</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">dt_traj</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'1</span> <span class="pre">step'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">show_progress</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">mincount_connectivity</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'1/n'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">core_set</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">milestoning_method</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'last_core'</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#pyemma.msm.bayesian_markov_model" title="Link to this definition"></a></dt>
+<dd><p>Bayesian Markov model estimate using Gibbs sampling of the posterior</p>
+<p>Returns a <a class="reference internal" href="pyemma.msm.BayesianMSM.html#pyemma.msm.BayesianMSM" title="pyemma.msm.BayesianMSM"><code class="xref py py-class docutils literal notranslate"><span class="pre">BayesianMSM</span></code></a> that contains the
+estimated transition matrix and allows to compute a large number of
+quantities related to Markov models as well as their statistical
+uncertainties.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>dtrajs</strong> (<em>list containing ndarrays</em><em>(</em><em>dtype=int</em><em>) or </em><em>ndarray</em><em>(</em><em>n</em><em>, </em><em>dtype=int</em><em>)</em>) – discrete trajectories, stored as integer ndarrays (arbitrary size)
+or a single ndarray for only one trajectory.</p></li>
+<li><p><strong>lag</strong> (<em>int</em>) – lagtime for the MSM estimation in multiples of trajectory steps</p></li>
+<li><p><strong>reversible</strong> (<em>bool</em><em>, </em><em>optional</em><em>, </em><em>default = True</em>) – If true compute reversible MSM, else non-reversible MSM</p></li>
+<li><p><strong>sparse</strong> (<em>bool</em><em>, </em><em>optional</em><em>, </em><em>default = False</em>) – If true compute count matrix, transition matrix and all derived
+quantities using sparse matrix algebra. In this case python sparse
+matrices will be returned by the corresponding functions instead of
+numpy arrays. This behavior is suggested for very large numbers of
+states (e.g. &gt; 4000) because it is likely to be much more efficient.</p></li>
+<li><p><strong>statdist</strong> (<em>(</em><em>M</em><em>,</em><em>) </em><em>ndarray</em><em>, </em><em>optional</em>) – Stationary vector on the full state-space. Transition matrix
+will be estimated such that statdist is its equilibrium
+distribution.</p></li>
+<li><p><strong>count_mode</strong> (<em>str</em><em>, </em><em>optional</em><em>, </em><em>default='sliding'</em>) – <p>mode to obtain count matrices from discrete trajectories. Should be
+one of:</p>
+<ul>
+<li><p>’sliding’ : A trajectory of length T will have <span class="math notranslate nohighlight">\(T-tau\)</span> counts
+at time indexes</p>
+<blockquote>
+<div><div class="math notranslate nohighlight">
+\[(0 \rightarrow \tau), (1 \rightarrow \tau+1), ..., (T-\tau-1 \rightarrow T-1)\]</div>
+</div></blockquote>
+</li>
+<li><p>’effective’ : Uses an estimate of the transition counts that are
+statistically uncorrelated. Recommended when used with a
+Bayesian MSM.</p></li>
+<li><p>’sample’ : A trajectory of length T will have <span class="math notranslate nohighlight">\(T/tau\)</span> counts
+at time indexes</p>
+<blockquote>
+<div><div class="math notranslate nohighlight">
+\[(0 \rightarrow \tau), (\tau \rightarrow 2 \tau), ..., (((T/tau)-1) \tau \rightarrow T)\]</div>
+</div></blockquote>
+</li>
+</ul>
+</p></li>
+<li><p><strong>connectivity</strong> (<em>str</em><em>, </em><em>optional</em><em>, </em><em>default = None</em>) – <p>Defines if the resulting HMM will be defined on all hidden states or on
+a connected subset. Connectivity is defined by counting only
+transitions with at least mincount_connectivity counts.
+If a subset of states is used, all estimated quantities (transition
+matrix, stationary distribution, etc) are only defined on this subset
+and are correspondingly smaller than nstates.
+Following modes are available:
+* None or ‘all’ : The active set is the full set of states.</p>
+<blockquote>
+<div><p>Estimation is done on all weakly connected subsets separately. The
+resulting transition matrix may be disconnected.</p>
+</div></blockquote>
+<ul>
+<li><p>’largest’ : The active set is the largest reversibly connected set.</p></li>
+<li><dl class="simple">
+<dt>’populous’<span class="classifier">The active set is the reversibly connected set with</span></dt><dd><p>most counts.</p>
+</dd>
+</dl>
+</li>
+</ul>
+</p></li>
+<li><p><strong>nsample</strong> (<em>int</em><em>, </em><em>optional</em><em>, </em><em>default=100</em>) – number of transition matrix samples to compute and store</p></li>
+<li><p><strong>conf</strong> (<em>float</em><em>, </em><em>optional</em><em>, </em><em>default=0.95</em>) – size of confidence intervals</p></li>
+<li><p><strong>dt_traj</strong> (<em>str</em><em>, </em><em>optional</em><em>, </em><em>default='1 step'</em>) – <p>Description of the physical time corresponding to the trajectory time
+step. May be used by analysis algorithms such as plotting tools to
+pretty-print the axes. By default ‘1 step’, i.e.  there is no physical
+time unit. Specify by a number, whitespace and unit. Permitted units
+are (* is an arbitrary string):</p>
+<div class="line-block">
+<div class="line">’fs’,  ‘femtosecond*’</div>
+<div class="line">’ps’,  ‘picosecond*’</div>
+<div class="line">’ns’,  ‘nanosecond*’</div>
+<div class="line">’us’,  ‘microsecond*’</div>
+<div class="line">’ms’,  ‘millisecond*’</div>
+<div class="line">’s’,   ‘second*’</div>
+</div>
+</p></li>
+<li><p><strong>show_progress</strong> (<em>bool</em><em>, </em><em>default=True</em>) – Show progressbars for calculation</p></li>
+<li><p><strong>mincount_connectivity</strong> (<em>float</em><em> or </em><em>'1/n'</em>) – minimum number of counts to consider a connection between two states.
+Counts lower than that will count zero in the connectivity check and
+may thus separate the resulting transition matrix. The default
+evaluates to 1/nstates.</p></li>
+<li><p><strong>core_set</strong> (<em>None</em><em> (</em><em>default</em><em>) or </em><em>array like</em><em>, </em><em>dtype=int</em>) – Definition of core set for milestoning MSMs.
+If set to None, replaces state -1 (if found in discrete trajectories) and
+performs milestone counting. No effect for Voronoi-discretized trajectories (default).
+If a list or np.ndarray is supplied, discrete trajectories will be assigned
+accordingly.</p></li>
+<li><p><strong>milestoning_method</strong> (<em>str</em>) – Method to use for counting transitions in trajectories with unassigned frames.
+Currently available:
+|  ‘last_core’,   assigns unassigned frames to last visited core</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p><ul class="simple">
+<li><p>An <a class="reference internal" href="pyemma.msm.BayesianMSM.html#pyemma.msm.BayesianMSM" title="pyemma.msm.BayesianMSM"><code class="xref py py-class docutils literal notranslate"><span class="pre">BayesianMSM</span></code></a> object containing the Bayesian MSM estimator</p></li>
+<li><p><em>and the model.</em></p></li>
+</ul>
+</p>
+</dd>
+</dl>
+<p class="rubric">Example</p>
+<p>Note that the following example is only qualitatively and not
+quantitatively reproducible because it involves random numbers.</p>
+<p>We build a Bayesian Markov model for the following two trajectories at lag
+time 2:</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">pyemma</span><span class="w"> </span><span class="kn">import</span> <span class="n">msm</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">dtrajs</span> <span class="o">=</span> <span class="p">[[</span><span class="mi">0</span><span class="p">,</span><span class="mi">1</span><span class="p">,</span><span class="mi">2</span><span class="p">,</span><span class="mi">2</span><span class="p">,</span><span class="mi">2</span><span class="p">,</span><span class="mi">2</span><span class="p">,</span><span class="mi">1</span><span class="p">,</span><span class="mi">2</span><span class="p">,</span><span class="mi">2</span><span class="p">,</span><span class="mi">2</span><span class="p">,</span><span class="mi">1</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">],</span> <span class="p">[</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">1</span><span class="p">,</span><span class="mi">1</span><span class="p">,</span><span class="mi">2</span><span class="p">,</span><span class="mi">2</span><span class="p">,</span><span class="mi">2</span><span class="p">,</span><span class="mi">2</span><span class="p">,</span><span class="mi">2</span><span class="p">,</span><span class="mi">2</span><span class="p">,</span><span class="mi">2</span><span class="p">,</span><span class="mi">1</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">]]</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">mm</span> <span class="o">=</span> <span class="n">msm</span><span class="o">.</span><span class="n">bayesian_markov_model</span><span class="p">(</span><span class="n">dtrajs</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="n">show_progress</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>The resulting Model is an MSM just like you get with estimate_markov_model
+Its transition matrix does also come from a maximum likelihood estimation,
+but it’s slightly different from the estimate_markov_mode result because
+bayesian_markov_model uses an effective count matrix with statistically
+uncorrelated counts:</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">mm</span><span class="o">.</span><span class="n">transition_matrix</span><span class="p">)</span>
+<span class="go">[[ 0.70000001  0.16463699  0.135363  ]</span>
+<span class="go"> [ 0.38169055  0.          0.61830945]</span>
+<span class="go"> [ 0.12023989  0.23690297  0.64285714]]</span>
+</pre></div>
+</div>
+<p>However bayesian_markov_model returns a SampledMSM object which is able to
+compute the probability distribution and statistical models of all methods
+that are offered by the MSM object. This works as follows. You can ask for
+the sample mean and specify the method you wanna evaluate as a string:</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">mm</span><span class="o">.</span><span class="n">sample_mean</span><span class="p">(</span><span class="s1">'transition_matrix'</span><span class="p">))</span>
+<span class="go">[[ 0.71108663  0.15947371  0.12943966]</span>
+<span class="go"> [ 0.41076105  0.          0.58923895]</span>
+<span class="go"> [ 0.13079372  0.23005443  0.63915185]]</span>
+</pre></div>
+</div>
+<p>Likewise, the standard deviation by element:</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">mm</span><span class="o">.</span><span class="n">sample_std</span><span class="p">(</span><span class="s1">'transition_matrix'</span><span class="p">))</span>
+<span class="go">[[ 0.13707029  0.09479627  0.09200214]</span>
+<span class="go"> [ 0.15247454  0.          0.15247454]</span>
+<span class="go"> [ 0.07701315  0.09385258  0.1119089 ]]</span>
+</pre></div>
+</div>
+<p>And this is the 95% (2 sigma) confidence interval. You can control the
+percentile using the conf argument in this function:</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">L</span><span class="p">,</span> <span class="n">R</span> <span class="o">=</span> <span class="n">mm</span><span class="o">.</span><span class="n">sample_conf</span><span class="p">(</span><span class="s1">'transition_matrix'</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">L</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">R</span><span class="p">)</span>
+<span class="go">[[ 0.44083423  0.03926518  0.0242113 ]</span>
+<span class="go"> [ 0.14102544  0.          0.30729828]</span>
+<span class="go"> [ 0.02440188  0.07629456  0.43682481]]</span>
+<span class="go">[[ 0.93571706  0.37522581  0.40180041]</span>
+<span class="go"> [ 0.69307665  0.          0.8649215 ]</span>
+<span class="go"> [ 0.31029752  0.44035732  0.85994006]]</span>
+</pre></div>
+</div>
+<p>If you wanna compute expectations of functions that require arguments,
+just pass these arguments as well:</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">mm</span><span class="o">.</span><span class="n">sample_std</span><span class="p">(</span><span class="s1">'mfpt'</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">2</span><span class="p">))</span>
+<span class="go">12.9049811296</span>
+</pre></div>
+</div>
+<p>And if you want to histogram the distribution or compute more complex
+statistical moment such as the covariance between different quantities,
+just get the full sample of your quantity of interest and evaluate it
+at will:</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">samples</span> <span class="o">=</span> <span class="n">mm</span><span class="o">.</span><span class="n">sample_f</span><span class="p">(</span><span class="s1">'mfpt'</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">2</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">samples</span><span class="p">[:</span><span class="mi">4</span><span class="p">])</span>
+<span class="go">[7.9763615793248155, 8.6540958274695701, 26.295326015231058, 17.909895469938899]</span>
+</pre></div>
+</div>
+<p>Internally, the SampledMSM object has 100 transition matrices (the number
+can be controlled by nsamples), that were computed by the transition matrix
+sampling method. All of the above sample functions iterate over these 100
+transition matrices and evaluate the requested function with the given
+parameters on each of them.</p>
+<dl class="py class">
+<dt class="sig sig-object py" id="pyemma.msm.estimators.bayesian_msm.BayesianMSM">
+<em class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">pyemma.msm.estimators.bayesian_msm.</span></span><span class="sig-name descname"><span class="pre">BayesianMSM</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">args</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#pyemma.msm.estimators.bayesian_msm.BayesianMSM" title="Link to this definition"></a></dt>
+<dd><p>Bayesian Markov state model estimator</p>
+<p class="rubric">Methods</p>
+<table class="autosummary longtable docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">cktest</span></code>(nsets[, memberships, mlags, conf, ...])</p></td>
+<td><p>Conducts a Chapman-Kolmogorow test.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">coarse_grain</span></code>(ncoarse)</p></td>
+<td><p>Returns a coarse-grained Markov model.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">committor_backward</span></code>(A, B)</p></td>
+<td><p>Backward committor from set A to set B</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">committor_forward</span></code>(A, B)</p></td>
+<td><p>Forward committor (also known as p_fold or splitting probability) from set A to set B</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">correlation</span></code>(a[, b, maxtime, k, ncv])</p></td>
+<td><p>Time-correlation for equilibrium experiment.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">eigenvalues</span></code>([k])</p></td>
+<td><p>Compute the transition matrix eigenvalues</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">eigenvectors_left</span></code>([k])</p></td>
+<td><p>Compute the left transition matrix eigenvectors</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">eigenvectors_right</span></code>([k])</p></td>
+<td><p>Compute the right transition matrix eigenvectors</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#pyemma.msm.estimators.bayesian_msm.BayesianMSM.estimate" title="pyemma.msm.estimators.bayesian_msm.BayesianMSM.estimate"><code class="xref py py-obj docutils literal notranslate"><span class="pre">estimate</span></code></a>(dtrajs, **kw)</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">expectation</span></code>(a)</p></td>
+<td><p>Equilibrium expectation value of a given observable.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">fingerprint_correlation</span></code>(a[, b, k, ncv])</p></td>
+<td><p>Dynamical fingerprint for equilibrium time-correlation experiment.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">fingerprint_relaxation</span></code>(p0, a[, k, ncv])</p></td>
+<td><p>Dynamical fingerprint for perturbation/relaxation experiment.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">fit</span></code>(X[, y])</p></td>
+<td><p>Estimates parameters - for compatibility with sklearn.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">generate_traj</span></code>(N[, start, stop, stride])</p></td>
+<td><p>Generates a synthetic discrete trajectory of length N and simulation time stride * lag time * N</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">get_model_params</span></code>([deep])</p></td>
+<td><p>Get parameters for this model.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">get_params</span></code>([deep])</p></td>
+<td><p>Get parameters for this estimator.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">hmm</span></code>(nhidden)</p></td>
+<td><p>Estimates a hidden Markov state model as described in <a class="footnote-reference brackets" href="#id8" id="id1" role="doc-noteref"><span class="fn-bracket">[</span>1<span class="fn-bracket">]</span></a></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">load</span></code>(file_name[, model_name])</p></td>
+<td><p>Loads a previously saved PyEMMA object from disk.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">mfpt</span></code>(A, B)</p></td>
+<td><p>Mean first passage times from set A to set B, in units of the input trajectory time step</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">pcca</span></code>(m)</p></td>
+<td><p>Runs PCCA++ <a class="footnote-reference brackets" href="#id8" id="id2" role="doc-noteref"><span class="fn-bracket">[</span>1<span class="fn-bracket">]</span></a> to compute a metastable decomposition of MSM states</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">propagate</span></code>(p0, k)</p></td>
+<td><p>Propagates the initial distribution p0 k times</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">relaxation</span></code>(p0, a[, maxtime, k, ncv])</p></td>
+<td><p>Simulates a perturbation-relaxation experiment.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">sample_by_distributions</span></code>(distributions, nsample)</p></td>
+<td><p>Generates samples according to given probability distributions</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">sample_by_state</span></code>(nsample[, subset, replace])</p></td>
+<td><p>Generates samples of the connected states.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">sample_conf</span></code>(f, *args, **kwargs)</p></td>
+<td><p>Sample confidence interval of numerical method f over all samples</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">sample_f</span></code>(f, *args, **kwargs)</p></td>
+<td><p>Evaluated method f for all samples</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">sample_mean</span></code>(f, *args, **kwargs)</p></td>
+<td><p>Sample mean of numerical method f over all samples</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">sample_std</span></code>(f, *args, **kwargs)</p></td>
+<td><p>Sample standard deviation of numerical method f over all samples</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">save</span></code>(file_name[, model_name, overwrite, ...])</p></td>
+<td><p>saves the current state of this object to given file and name.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">score</span></code>(dtrajs[, score_method, score_k])</p></td>
+<td><p>Scores the MSM using the dtrajs using the variational approach for Markov processes <a class="footnote-reference brackets" href="#id8" id="id3" role="doc-noteref"><span class="fn-bracket">[</span>1<span class="fn-bracket">]</span></a> <a href="#id9"><span class="problematic" id="id4">[2]_</span></a></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">score_cv</span></code>(dtrajs[, n, score_method, score_k])</p></td>
+<td><p>Scores the MSM using the variational approach for Markov processes <a class="footnote-reference brackets" href="#id8" id="id5" role="doc-noteref"><span class="fn-bracket">[</span>1<span class="fn-bracket">]</span></a> <a href="#id10"><span class="problematic" id="id6">[2]_</span></a> and crossvalidation <a href="#id11"><span class="problematic" id="id7">[3]_</span></a> .</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">set_model_params</span></code>([samples, conf, P, pi, ...])</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">set_params</span></code>(**params)</p></td>
+<td><p>Set the parameters of this estimator.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">simulate</span></code>(N[, start, stop, dt])</p></td>
+<td><p>Generates a realization of the Markov Model</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">timescales</span></code>([k])</p></td>
+<td><p>The relaxation timescales corresponding to the eigenvalues</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">trajectory_weights</span></code>()</p></td>
+<td><p>Uses the MSM to assign a probability weight to each trajectory frame.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">update_model_params</span></code>(**params)</p></td>
+<td><p>Update given model parameter if they are set to specific values</p></td>
+</tr>
+</tbody>
+</table>
+<p class="rubric">Attributes</p>
+<table class="autosummary longtable docutils align-default">
+<tbody>
+</tbody>
+</table>
+<dl class="py method">
+<dt class="sig sig-object py" id="pyemma.msm.estimators.bayesian_msm.BayesianMSM.estimate">
+<span class="sig-name descname"><span class="pre">estimate</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">dtrajs</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kw</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#pyemma.msm.estimators.bayesian_msm.BayesianMSM.estimate" title="Link to this definition"></a></dt>
+<dd><dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>dtrajs</strong> (<em>list containing ndarrays</em><em>(</em><em>dtype=int</em><em>) or </em><em>ndarray</em><em>(</em><em>n</em><em>, </em><em>dtype=int</em><em>)</em>) – discrete trajectories, stored as integer ndarrays (arbitrary size)
+or a single ndarray for only one trajectory.</p></li>
+<li><p><strong>kw</strong> (<em>dict</em>) – Other Parameters. See documentation of class.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>msm</strong> – Estimated Hidden Markov state model</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="pyemma.msm.BayesianMSM.html#pyemma.msm.BayesianMSM" title="pyemma.msm.BayesianMSM"><code class="xref py py-class docutils literal notranslate"><span class="pre">BayesianMSM</span></code></a></p>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+<p class="rubric">References</p>
+<aside class="footnote-list brackets">
+<aside class="footnote brackets" id="id8" role="doc-footnote">
+<span class="label"><span class="fn-bracket">[</span>1<span class="fn-bracket">]</span></span>
+<span class="backrefs">(<a role="doc-backlink" href="#id1">1</a>,<a role="doc-backlink" href="#id2">2</a>,<a role="doc-backlink" href="#id3">3</a>,<a role="doc-backlink" href="#id5">4</a>)</span>
+<p>Trendelkamp-Schroer, B, H. Wu, F. Paul and F. Noe:
+Estimation and uncertainty of reversible Markov models.
+<a class="reference external" href="http://arxiv.org/abs/1507.05990">http://arxiv.org/abs/1507.05990</a></p>
+</aside>
+</aside>
+</dd></dl>
+
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="pyemma.msm.estimate_markov_model.html" class="btn btn-neutral float-left" title="pyemma.msm.estimate_markov_model" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="pyemma.msm.tpt.html" class="btn btn-neutral float-right" title="pyemma.msm.tpt" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2015-2019 CMB-group.
+      <span class="lastupdated">Last updated on Dec 29, 2026.
+      </span></p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

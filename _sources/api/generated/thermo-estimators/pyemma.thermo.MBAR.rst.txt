@@ -1,0 +1,59 @@
+﻿pyemma.thermo.MBAR
+==================
+
+.. currentmodule:: pyemma.thermo
+
+.. autoclass:: MBAR
+
+   
+   .. automethod:: __init__
+
+   
+   .. rubric:: Methods
+
+   .. autosummary::
+   
+      ~MBAR.__init__
+      ~MBAR.estimate
+      ~MBAR.expectation
+      ~MBAR.fit
+      ~MBAR.get_model_params
+      ~MBAR.get_params
+      ~MBAR.load
+      ~MBAR.meval
+      ~MBAR.pointwise_free_energies
+      ~MBAR.save
+      ~MBAR.set_model_params
+      ~MBAR.set_params
+      ~MBAR.update_model_params
+   
+   
+
+   
+   
+   .. rubric:: Attributes
+
+   .. autosummary::
+   
+      ~MBAR.active_set
+      ~MBAR.dt_traj
+      ~MBAR.f
+      ~MBAR.f_full_state
+      ~MBAR.force_constants
+      ~MBAR.free_energies
+      ~MBAR.free_energies_full_state
+      ~MBAR.label
+      ~MBAR.logger
+      ~MBAR.model
+      ~MBAR.name
+      ~MBAR.nstates
+      ~MBAR.nstates_full
+      ~MBAR.pi
+      ~MBAR.pi_full_state
+      ~MBAR.stationary_distribution
+      ~MBAR.stationary_distribution_full_state
+      ~MBAR.temperatures
+      ~MBAR.umbrella_centers
+      ~MBAR.unbiased_state
+   
+   

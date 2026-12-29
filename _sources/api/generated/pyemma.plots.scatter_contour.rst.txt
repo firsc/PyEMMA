@@ -1,0 +1,6 @@
+﻿pyemma.plots.scatter\_contour
+=============================
+
+.. currentmodule:: pyemma.plots
+
+.. autofunction:: scatter_contour

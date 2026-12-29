@@ -1,0 +1,6 @@
+﻿pyemma.msm.estimate\_hidden\_markov\_model
+==========================================
+
+.. currentmodule:: pyemma.msm
+
+.. autofunction:: estimate_hidden_markov_model

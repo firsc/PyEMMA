@@ -1,0 +1,1253 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Augmented Markov models, a walk-through tutorial &mdash; PyEMMA 2.5.12.post1 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=03e43079" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/custom.css?v=a451b40b" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/nbsphinx-code-cells.css?v=2aa19091" />
+
+  
+    <link rel="shortcut icon" href="../../../_static/favicon.ico"/>
+      <script src="../../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../../_static/documentation_options.js?v=c11fe85a"></script>
+      <script src="../../../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../../../_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script crossorigin="anonymous" integrity="sha256-Ae2Vz/4ePdIu6ZyI/5ZGsYnb+m0JlOmKPjt6XZ9JJkA=" src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
+      <script>window.MathJax = {"tex": {"inlineMath": [["$", "$"], ["\\(", "\\)"]], "processEscapes": true}, "options": {"ignoreHtmlClass": "tex2jax_ignore|mathjax_ignore|document", "processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+      <script defer="defer" src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.5/MathJax.js?config=TeX-AMS-MML_HTMLorMML"></script>
+    <script src="../../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../search.html" />
+    <link rel="next" title="Save your models in PyEMMA" href="../storage/storage.html" />
+    <link rel="prev" title="Transition path theory" href="../tpt/tpt.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../../index.html" class="icon icon-home">
+            PyEMMA
+              <img src="../../../_static/emma-logo.png" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../INSTALL.html">Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../Configuration.html">Runtime Configuration</a></li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../api/index.html">Documentation</a></li>
+</ul>
+<ul class="current">
+<li class="toctree-l1 current"><a class="reference internal" href="../../../tutorial.html">Learn PyEMMA</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="../../../tutorial.html#jupyter-notebook-tutorials">Jupyter notebook tutorials</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="../../../tutorial.html#workshop-video-tutorials">Workshop video tutorials</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="../../../tutorial.html#workshop">2018 Workshop</a></li>
+<li class="toctree-l3 current"><a class="reference internal" href="../../../tutorial.html#id2">2017 Workshop</a><ul class="current">
+<li class="toctree-l4 current"><a class="reference internal" href="../../../ipython.html">Legacy Jupyter Notebook Tutorials</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../CHANGELOG.html">Changelog</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../DEVELOPMENT.html">Developer’s Guide</a></li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../legal.html">License</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../../index.html">PyEMMA</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../../../tutorial.html">Learn PyEMMA</a></li>
+          <li class="breadcrumb-item"><a href="../../../ipython.html">Legacy Jupyter Notebook Tutorials</a></li>
+      <li class="breadcrumb-item active">Augmented Markov models, a walk-through tutorial</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../../../_sources/legacy-notebooks/methods/amm/augmented_markov_model_walkthrough.ipynb.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="Augmented-Markov-models,-a-walk-through-tutorial">
+<h1>Augmented Markov models, a walk-through tutorial<a class="headerlink" href="#Augmented-Markov-models,-a-walk-through-tutorial" title="Link to this heading"></a></h1>
+<p>Author: Simon Olsson (<a class="reference external" href="mailto:simon&#46;olsson&#37;&#52;&#48;fu-berlin&#46;de">simon<span>&#46;</span>olsson<span>&#64;</span>fu-berlin<span>&#46;</span>de</a>) <a class="reference external" href="http://twitter.com/smnlssn">&#64;smnlssn</a></p>
+<p>Dec 2017-Jan 2018</p>
+<p>Augmented Markov models (AMM) are a flavor of Markov state models (MSM) which take into account experimental data during model estimation. Using AMMs we can partially compensate for systematic errors in empirical MD forcefields or equivalently in coarse-grained models, and thereby hopefully get more accurate physical descriptions of thermodynamics and molecular kinetics of molecular systems.</p>
+<p>In our <a class="reference external" href="http://www.pnas.org/content/114/31/8265.abstract">recent paper</a> we present the first statistical estimator of its kind, which allows for the integration of stationary expectation values as restraints. By stationary expectation value we mean</p>
+<div class="math notranslate nohighlight">
+\[\mathbf{o} = \int \mathrm{d}x\; o(x)p(x)\, , \; \, \, \, \, \,p(x)=\mathcal{Z}^{-1}\exp(-\beta E(x))\]</div>
+<p>where <span class="math notranslate nohighlight">\(\mathbf{o}\)</span> is an experimentally measured value, <span class="math notranslate nohighlight">\(o(x)\)</span> is a ‘<em>forward model</em>’ which back-computes a micro-scopic, instantaneous value of the experimental observable. Below we will given an example of such a forward model, the Karplus equation. <span class="math notranslate nohighlight">\(p(x)\)</span> is the Boltzmann distribution corresponding to the potential energy function <span class="math notranslate nohighlight">\(E(x)\)</span> and <span class="math notranslate nohighlight">\(x\)</span> is a molecular configuration. Consequently, these observables are time and ensemble averages over a large number of
+molecules, such as those obtained in bulk experiments including NMR spectroscopy.</p>
+<p>Although we currently only allow for integration of stationary observables, we anticipate to extend support to dynamic observables in the near future. In the mean-time dynamic observables from experiments such as <a class="reference external" href="http://www.pnas.org/content/108/12/4822.abstract">FRET</a> and <a class="reference external" href="http://pubs.acs.org/doi/abs/10.1021/jacs.6b09460">NMR Relaxation dispersion</a> may be used for validation. We show an example of this in the end of this notebook</p>
+<p>Special thanks to Tim Hempel, Andreas Mardt and Fabian Paul for comments on early versions of this notebook.</p>
+<section id="Prerequisites">
+<h2>Prerequisites<a class="headerlink" href="#Prerequisites" title="Link to this heading"></a></h2>
+<p>In this tutorial I assume some familiarity with MSM theory and possibly also some practical experience, such as going through <a class="reference external" href="http://www.emma-project.org/latest/generated/MSM_BPTI.html">this</a> PyEMMA tutorial. I recommend working your way through this tutorial if you are not already familiar with MSMs or if you are not familiar with PyEMMA.</p>
+</section>
+<section id="Technical-requirements">
+<h2>Technical requirements<a class="headerlink" href="#Technical-requirements" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p>Python 3</p></li>
+<li><p>PyEMMA 2.5</p></li>
+<li><p>Numpy</p></li>
+<li><p>matplotlib</p></li>
+</ul>
+</section>
+<section id="Content-of-this-notebook">
+<h2>Content of this notebook<a class="headerlink" href="#Content-of-this-notebook" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p>A quick primer to AMMs using a simple 1D double-well potential</p></li>
+<li><p>Using experimental J-couplings and MD simulations to build an AMM of the protein GB3</p></li>
+<li><p>Sanity checks and hyper-parameter optimization</p></li>
+</ul>
+<div class="nbinput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[1]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="o">%</span><span class="k">matplotlib</span> inline
+<span class="kn">import</span><span class="w"> </span><span class="nn">pyemma</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pe</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">pyemma.datasets</span><span class="w"> </span><span class="kn">import</span> <span class="n">double_well_discrete</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">matplotlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">pyplot</span> <span class="k">as</span> <span class="n">plt</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">mpl</span>
+</pre></div>
+</div>
+</div>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[2]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="nb">print</span><span class="p">(</span><span class="s2">"PyEMMA version"</span><span class="p">,</span> <span class="n">pe</span><span class="o">.</span><span class="n">version</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"numpy version"</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">version</span><span class="o">.</span><span class="n">full_version</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"matplotlib version"</span><span class="p">,</span> <span class="n">mpl</span><span class="o">.</span><span class="n">__version__</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<div class="highlight"><pre>
+PyEMMA version 2.4+529.g43a3c781.dirty
+numpy version 1.13.1
+matplotlib version 2.0.2
+</pre></div></div>
+</div>
+</section>
+<section id="Preparation-of-double-well-data">
+<h2>Preparation of double-well data<a class="headerlink" href="#Preparation-of-double-well-data" title="Link to this heading"></a></h2>
+<p>We extract pre-generated data from a double-well potential and discretize it into 20 evenly sized bins. In a practical setting of a molecular system one would perform dimensionalty reduction of some molecular features, cluster the simulation data in this space, and then use use the discretized trajectories down-stream.</p>
+<div class="nbinput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[3]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">double_well_data</span> <span class="o">=</span> <span class="n">double_well_discrete</span><span class="o">.</span><span class="n">DoubleWell_Discrete_Data</span><span class="p">()</span>
+<span class="n">reaction_coordinate</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">linspace</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span><span class="mi">90</span><span class="p">,</span><span class="mi">25</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="s1">'int'</span><span class="p">)[:</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span>
+<span class="n">discrete_trajectory_20bins</span> <span class="o">=</span> <span class="n">double_well_data</span><span class="o">.</span><span class="n">dtraj_T100K_dt10_n</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">linspace</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span><span class="mi">90</span><span class="p">,</span><span class="mi">25</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="s1">'int'</span><span class="p">)</span><span class="o">.</span><span class="n">tolist</span><span class="p">())</span>
+</pre></div>
+</div>
+</div>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[4]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">plt</span><span class="o">.</span><span class="n">semilogy</span><span class="p">(</span><span class="n">reaction_coordinate</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">bincount</span><span class="p">(</span><span class="n">discrete_trajectory_20bins</span><span class="p">),</span><span class="s1">'o-'</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">xlabel</span><span class="p">(</span><span class="s1">'reaction coordinate'</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">ylabel</span><span class="p">(</span><span class="s1">'frequency'</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">title</span><span class="p">(</span><span class="s1">'Double-well potential in </span><span class="si">%i</span><span class="s1"> bins'</span><span class="o">%</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">bincount</span><span class="p">(</span><span class="n">discrete_trajectory_20bins</span><span class="p">))))</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[4]:
+</pre></div>
+</div>
+<div class="output_area docutils container">
+<div class="highlight"><pre>
+&lt;matplotlib.text.Text at 0x11a339550&gt;
+</pre></div></div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<img alt="../../../_images/legacy-notebooks_methods_amm_augmented_markov_model_walkthrough_5_1.png" src="../../../_images/legacy-notebooks_methods_amm_augmented_markov_model_walkthrough_5_1.png" />
+</div>
+</div>
+</section>
+<section id="Selecting-a-suitable-Markov-state-model">
+<h2>Selecting a suitable Markov state model<a class="headerlink" href="#Selecting-a-suitable-Markov-state-model" title="Link to this heading"></a></h2>
+<p>Plotting implied time-scales and selecting the model with lag-time of 35 time-steps</p>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[5]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">lags</span> <span class="o">=</span> <span class="p">[</span><span class="mi">1</span><span class="p">,</span><span class="mi">5</span><span class="p">,</span><span class="mi">10</span><span class="p">,</span><span class="mi">15</span><span class="p">,</span><span class="mi">20</span><span class="p">,</span><span class="mi">25</span><span class="p">,</span><span class="mi">35</span><span class="p">,</span><span class="mi">50</span><span class="p">,</span><span class="mi">55</span><span class="p">]</span>
+<span class="n">implied_ts</span> <span class="o">=</span> <span class="n">pe</span><span class="o">.</span><span class="n">msm</span><span class="o">.</span><span class="n">its</span><span class="p">(</span><span class="n">dtrajs</span><span class="o">=</span><span class="n">discrete_trajectory_20bins</span><span class="p">,</span><span class="n">lags</span><span class="o">=</span><span class="n">lags</span><span class="p">)</span>
+<span class="n">pe</span><span class="o">.</span><span class="n">plots</span><span class="o">.</span><span class="n">plot_implied_timescales</span><span class="p">(</span><span class="n">implied_ts</span><span class="p">,</span><span class="n">units</span><span class="o">=</span><span class="s1">'time-steps'</span><span class="p">,</span> <span class="n">ylog</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">vlines</span><span class="p">(</span><span class="mi">35</span><span class="p">,</span><span class="n">ymin</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span><span class="n">ymax</span><span class="o">=</span><span class="mi">350</span><span class="p">,</span><span class="n">linestyles</span><span class="o">=</span><span class="s1">'dashed'</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">annotate</span><span class="p">(</span><span class="s2">"selected model"</span><span class="p">,</span> <span class="n">xy</span><span class="o">=</span><span class="p">(</span><span class="n">lags</span><span class="p">[</span><span class="o">-</span><span class="mi">3</span><span class="p">],</span> <span class="n">implied_ts</span><span class="o">.</span><span class="n">timescales</span><span class="p">[</span><span class="o">-</span><span class="mi">3</span><span class="p">][</span><span class="mi">0</span><span class="p">]),</span> <span class="n">xytext</span><span class="o">=</span><span class="p">(</span><span class="mi">15</span><span class="p">,</span><span class="mi">250</span><span class="p">),</span>
+                 <span class="n">arrowprops</span><span class="o">=</span><span class="nb">dict</span><span class="p">(</span><span class="n">facecolor</span><span class="o">=</span><span class="s1">'black'</span><span class="p">,</span> <span class="n">shrink</span><span class="o">=</span><span class="mf">0.001</span><span class="p">,</span> <span class="n">width</span><span class="o">=</span><span class="mf">0.1</span><span class="p">,</span><span class="n">headwidth</span><span class="o">=</span><span class="mi">8</span><span class="p">))</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">ylim</span><span class="p">([</span><span class="mi">0</span><span class="p">,</span><span class="mi">350</span><span class="p">])</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area stderr docutils container">
+<div class="highlight"><pre>
+100%|██████████| 9/9 [00:01&lt;00:00,  5.27it/s]
+</pre></div></div>
+</div>
+<div class="nboutput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[5]:
+</pre></div>
+</div>
+<div class="output_area docutils container">
+<div class="highlight"><pre>
+(0, 350)
+</pre></div></div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<img alt="../../../_images/legacy-notebooks_methods_amm_augmented_markov_model_walkthrough_7_2.png" src="../../../_images/legacy-notebooks_methods_amm_augmented_markov_model_walkthrough_7_2.png" />
+</div>
+</div>
+<div class="nbinput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[6]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">M</span> <span class="o">=</span> <span class="n">pe</span><span class="o">.</span><span class="n">msm</span><span class="o">.</span><span class="n">estimate_markov_model</span><span class="p">(</span><span class="n">dtrajs</span><span class="o">=</span><span class="n">discrete_trajectory_20bins</span><span class="p">,</span> <span class="n">lag</span> <span class="o">=</span> <span class="n">lags</span><span class="p">[</span><span class="o">-</span><span class="mi">3</span><span class="p">])</span>
+</pre></div>
+</div>
+</div>
+</section>
+<section id="Performing-a-Chapman-Kolmogorov-test">
+<h2>Performing a Chapman-Kolmogorov test<a class="headerlink" href="#Performing-a-Chapman-Kolmogorov-test" title="Link to this heading"></a></h2>
+<p>The Chapman-Kolmogorov test checks whether the MSM we have build makes predictions which are consisent with direct estimates from our simulation data. The test is based upon the Chapman-Kolmogorov equation which in the context of Markov models can be written as</p>
+<div class="math notranslate nohighlight">
+\[\underbrace{T(K\tau)}_{\text{black line}} = \underbrace{T(\tau)^K}_{\text{blue dashed line}}\]</div>
+<p>which states that transition matrix estimated at lag-time <span class="math notranslate nohighlight">\(\tau\)</span> to the <span class="math notranslate nohighlight">\(K\)</span>’th power should be equal to a transition matrix estimated at lag-time <span class="math notranslate nohighlight">\(K\tau\)</span>. Therefore, if we have built a good MSM the two lines will be close in the plot below:</p>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[7]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">cktest</span> <span class="o">=</span> <span class="n">M</span><span class="o">.</span><span class="n">cktest</span><span class="p">(</span><span class="n">nsets</span><span class="o">=</span><span class="mi">2</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area stderr docutils container">
+<div class="highlight"><pre>
+100%|██████████| 9/9 [00:01&lt;00:00,  5.12it/s]
+</pre></div></div>
+</div>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[8]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">cktplt</span> <span class="o">=</span> <span class="n">pe</span><span class="o">.</span><span class="n">plots</span><span class="o">.</span><span class="n">plot_cktest</span><span class="p">(</span><span class="n">cktest</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<img alt="../../../_images/legacy-notebooks_methods_amm_augmented_markov_model_walkthrough_11_0.png" src="../../../_images/legacy-notebooks_methods_amm_augmented_markov_model_walkthrough_11_0.png" />
+</div>
+</div>
+<p>Looks good!</p>
+</section>
+<section id="Experimental-observables">
+<h2>Experimental observables<a class="headerlink" href="#Experimental-observables" title="Link to this heading"></a></h2>
+<p>Now, let’s check agreement with some synthetic experimental value which depends on our reaction coordinate from above.</p>
+<p>First we compute the observable for each discrete states in our simulation data. Here, we map each bin on our axis to a point in the range <span class="math notranslate nohighlight">\(\theta \in [0,\pi]\)</span> and compute a faux experimental J-coupling observable using the Karplus equation,</p>
+<div class="math notranslate nohighlight">
+\[^3J(\theta) = 3.2\cos^2(\theta) - 1.3\cos(\theta) + 4.2.\]</div>
+<p>The Karplus equation is an example of a forward model, which maps a molecular feature – in this case a dihedral angle – to an experimental observable, here the <span class="math notranslate nohighlight">\(^3\)</span>J-coupling or scalar coupling.</p>
+<div class="nbinput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[9]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">_theta</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">linspace</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">pi</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">reaction_coordinate</span><span class="p">))</span>
+<span class="n">f_obs</span> <span class="o">=</span> <span class="mf">3.2</span><span class="o">*</span><span class="n">np</span><span class="o">.</span><span class="n">cos</span><span class="p">(</span><span class="n">_theta</span><span class="p">)</span><span class="o">**</span><span class="mi">2</span> <span class="o">-</span> <span class="mf">1.3</span><span class="o">*</span><span class="n">np</span><span class="o">.</span><span class="n">cos</span><span class="p">(</span><span class="n">_theta</span><span class="p">)</span> <span class="o">+</span> <span class="mf">4.2</span>
+</pre></div>
+</div>
+</div>
+<p>In the case of a molecular system, one would compute some observable of interest for all the frames in our molecular simulation, and then average the predicted observable in each cluster/Markov state. But more about that below …</p>
+<p>We can use the <code class="docutils literal notranslate"><span class="pre">expectation</span></code> method of our PyEMMA MSM instance to compute weighted ensemble averages:</p>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[10]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="nb">print</span><span class="p">(</span><span class="s2">"Our simulated J-coupling is: </span><span class="si">%1.1f</span><span class="s2">Hz"</span><span class="o">%</span><span class="k">M</span>.expectation(f_obs[M.active_set]).round(2))
+</pre></div>
+</div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<div class="highlight"><pre>
+Our simulated J-coupling is: 5.5Hz
+</pre></div></div>
+</div>
+<p>Note how we have selected a subset (M.active_set) of the original clusters/discrete states. We do this, as there is no gaurantee that the MSM describes all of the states well. In general, PyEMMA finds the ‘largest connected set’, which is the larget set of clusters which we have both entered and exited.</p>
+<p>Say we have measured an experimental value, which is 4.1Hz with an uncertainty of 0.8Hz. In such a case, we have a clear discrepancy between the predicted and experimental values. In these cases we can use AMMs to hopefully improve the model. With PyEMMA it is easy to try this out once you have established a regular Markov state model.</p>
+<p>First we compute the experimental observable for all our simulation frames and store them in <code class="docutils literal notranslate"><span class="pre">ftrajs</span></code></p>
+<div class="nbinput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[11]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">ftrajs</span> <span class="o">=</span> <span class="n">f_obs</span><span class="p">[</span><span class="n">discrete_trajectory_20bins</span><span class="p">]</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span><span class="mi">1</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<p>Then we have a convienence function <code class="docutils literal notranslate"><span class="pre">estimate_augmented_markov_model</span></code> to estimate AMMs by simply providing the ftraj, experimental averages and uncertainties:</p>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[12]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">AMM</span> <span class="o">=</span> <span class="n">pe</span><span class="o">.</span><span class="n">msm</span><span class="o">.</span><span class="n">estimate_augmented_markov_model</span><span class="p">(</span>
+    <span class="n">dtrajs</span> <span class="o">=</span> <span class="p">[</span><span class="n">discrete_trajectory_20bins</span><span class="p">],</span> <span class="c1">#Discrete trajectories as for the MSM</span>
+    <span class="n">ftrajs</span> <span class="o">=</span> <span class="p">[</span><span class="n">ftrajs</span><span class="p">],</span> <span class="c1">#Trajectories projected onto experimental observable</span>
+    <span class="n">lag</span> <span class="o">=</span> <span class="n">lags</span><span class="p">[</span><span class="o">-</span><span class="mi">3</span><span class="p">],</span>  <span class="c1"># same lag-time as the one validated for the MSM</span>
+    <span class="n">m</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mf">4.1</span><span class="p">]),</span>  <span class="c1"># experimental average</span>
+    <span class="n">sigmas</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mf">0.8</span><span class="p">]),</span> <span class="c1"># experimental uncertainty</span>
+    <span class="n">maxiter</span><span class="o">=</span><span class="mi">50000</span><span class="p">)</span> <span class="c1"># Maximum number of iterations</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<div class="highlight"><pre>
+04-01-18 00:33:43 pyemma.msm.estimators.maximum_likelihood_msm.AugmentedMarkovModel[2] INFO     Total experimental constraints outside support 0 of 1
+04-01-18 00:33:43 pyemma.msm.estimators.maximum_likelihood_msm.AugmentedMarkovModel[2] INFO     Converged Lagrange multipliers after 234 steps...
+04-01-18 00:33:43 pyemma.msm.estimators.maximum_likelihood_msm.AugmentedMarkovModel[2] INFO     Converged pihat after 234 steps...
+</pre></div></div>
+</div>
+<section id="That-is-it!">
+<h3>That is it!<a class="headerlink" href="#That-is-it!" title="Link to this heading"></a></h3>
+<p>We get some useful information as output here: All our experimental data are within the support, ie. the range of our observable sampled during the MD simulations. Lagrange multipliers and biased ensemble estimate both converged after 2 iterations.</p>
+<p>Let’s compare the stationary properties of our AMM with the corresponding MSM.</p>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[13]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">bias_potential</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">exp</span><span class="p">(</span><span class="n">AMM</span><span class="o">.</span><span class="n">lagrange</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">*</span><span class="n">f_obs</span><span class="p">[</span><span class="n">M</span><span class="o">.</span><span class="n">active_set</span><span class="p">])</span>
+<span class="n">bias_potential</span><span class="o">=</span><span class="n">bias_potential</span><span class="o">/</span><span class="n">bias_potential</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span>
+
+<span class="n">fig</span><span class="p">,</span><span class="n">ax</span><span class="o">=</span><span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="n">ncols</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span><span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">8</span><span class="p">,</span><span class="mi">3</span><span class="p">))</span>
+<span class="n">ax</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">semilogy</span><span class="p">(</span><span class="n">_theta</span><span class="p">[</span><span class="n">AMM</span><span class="o">.</span><span class="n">active_set</span><span class="p">],</span> <span class="n">AMM</span><span class="o">.</span><span class="n">stationary_distribution</span><span class="p">,</span><span class="s1">'-o'</span><span class="p">,</span><span class="n">label</span><span class="o">=</span><span class="s1">'AMM'</span><span class="p">)</span>
+<span class="n">ax</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">semilogy</span><span class="p">(</span><span class="n">_theta</span><span class="p">[</span><span class="n">M</span><span class="o">.</span><span class="n">active_set</span><span class="p">],</span> <span class="n">M</span><span class="o">.</span><span class="n">stationary_distribution</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s1">'MSM'</span><span class="p">)</span>
+<span class="n">ax</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">set_xlabel</span><span class="p">(</span><span class="sa">r</span><span class="s1">'$\theta\, /\, \mathrm</span><span class="si">{rad}</span><span class="s1">$'</span><span class="p">)</span>
+<span class="n">ax</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="sa">r</span><span class="s1">'$p(\theta)$'</span><span class="p">)</span>
+<span class="n">ax</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">semilogy</span><span class="p">(</span><span class="n">f_obs</span><span class="p">[</span><span class="n">AMM</span><span class="o">.</span><span class="n">active_set</span><span class="p">],</span> <span class="n">AMM</span><span class="o">.</span><span class="n">stationary_distribution</span><span class="p">,</span><span class="s1">'-o'</span><span class="p">,</span><span class="n">label</span><span class="o">=</span><span class="s1">'AMM'</span><span class="p">)</span>
+<span class="n">ax</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">semilogy</span><span class="p">(</span><span class="n">f_obs</span><span class="p">[</span><span class="n">M</span><span class="o">.</span><span class="n">active_set</span><span class="p">],</span> <span class="n">M</span><span class="o">.</span><span class="n">stationary_distribution</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s1">'MSM'</span><span class="p">)</span>
+<span class="n">ax</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">semilogy</span><span class="p">(</span><span class="n">f_obs</span><span class="p">[</span><span class="n">M</span><span class="o">.</span><span class="n">active_set</span><span class="p">],</span> <span class="n">bias_potential</span><span class="p">,</span><span class="s1">'--'</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s1">'Experimental bias'</span><span class="p">)</span>
+<span class="n">ax</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">set_xlabel</span><span class="p">(</span><span class="sa">r</span><span class="s1">'$^3J\, /\, \mathrm</span><span class="si">{Hz}</span><span class="s1">$'</span><span class="p">)</span>
+<span class="n">ax</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="sa">r</span><span class="s1">'$p(^3J)$'</span><span class="p">)</span>
+<span class="n">ax</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">legend</span><span class="p">()</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">tight_layout</span><span class="p">()</span>
+<br/></pre></div>
+</div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<img alt="../../../_images/legacy-notebooks_methods_amm_augmented_markov_model_walkthrough_21_0.png" src="../../../_images/legacy-notebooks_methods_amm_augmented_markov_model_walkthrough_21_0.png" />
+</div>
+</div>
+<p>The plots above show the AMM stationary distribution versus the <span class="math notranslate nohighlight">\(\theta\)</span> and <span class="math notranslate nohighlight">\(^3J\)</span> variables defined above. The dashed green line in the plot on the right shows the bias introduced by the experimental data. The slope of this curve is given by the Lagrange multiplier estimated. Note how the distribution in our observable space <span class="math notranslate nohighlight">\(p(^3J)\)</span> maps different <span class="math notranslate nohighlight">\(\theta\)</span>-values to similar values, this causes of the knotted appearence of the curve.</p>
+<p>We can also check whether we are closer to the experimental - <em>drumroll</em> …</p>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[14]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="nb">print</span><span class="p">(</span><span class="s2">"Our AMM J-coupling is: </span><span class="si">%1.1f</span><span class="s2">Hz"</span><span class="o">%</span><span class="k">AMM</span>.expectation(f_obs[AMM.active_set]).round(2))
+</pre></div>
+</div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<div class="highlight"><pre>
+Our AMM J-coupling is: 4.2Hz
+</pre></div></div>
+</div>
+<p>Which closer to our ‘experimental’ average of 4.1Hz.</p>
+<p>Try to play around with the experimental average and uncertainty to get some intuition how the AMM estimator changes the stationary properties as a function these parameters.</p>
+</section>
+</section>
+<section id="Bonus-information-for-advanced-users">
+<h2>Bonus information for advanced users<a class="headerlink" href="#Bonus-information-for-advanced-users" title="Link to this heading"></a></h2>
+<p>Instead of using the convienence function above we can also build AMM instances directly. In this manner we have more flexibility in terms of input and manipulation of the object before actually estimating the AMM. We may for instance use an E-matrix as a way to input our predicted observables for each Markov state. This matrix must have the dimensions <code class="docutils literal notranslate"><span class="pre">number_of_discrete_states</span></code> times <code class="docutils literal notranslate"><span class="pre">number_of_experimental_observables</span></code>. An example of how to compute such a matrix can be found
+<a class="reference internal" href="#Compute-E-matrix"><span class="std std-ref">below.</span></a> Note how we here specify a weight <span class="math notranslate nohighlight">\(w\)</span> instead of the uncertainties <span class="math notranslate nohighlight">\(\sigma\)</span> – they are related as <span class="math notranslate nohighlight">\(\sigma = \sqrt{\frac{1}{2w}}\)</span>.</p>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[15]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">AMM_Advanced_inst</span> <span class="o">=</span> <span class="n">pe</span><span class="o">.</span><span class="n">msm</span><span class="o">.</span><span class="n">AugmentedMarkovModel</span><span class="p">(</span><span class="n">lag</span><span class="o">=</span><span class="n">lags</span><span class="p">[</span><span class="o">-</span><span class="mi">3</span><span class="p">],</span>
+                                           <span class="n">E</span> <span class="o">=</span> <span class="n">AMM</span><span class="o">.</span><span class="n">E</span><span class="p">,</span> <span class="c1">#Average experimental observable in each discrete state</span>
+                                           <span class="n">m</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mf">4.1</span><span class="p">]),</span>
+                                           <span class="n">w</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mf">1.</span><span class="o">/</span><span class="mf">2.</span><span class="o">/</span><span class="mf">0.8</span><span class="o">**</span><span class="mi">2</span><span class="p">]),</span>
+                                           <span class="n">maxiter</span> <span class="o">=</span> <span class="mi">50000</span>
+                                          <span class="p">)</span>
+<span class="n">AMM_Advanced_est</span> <span class="o">=</span> <span class="n">AMM_Advanced_inst</span><span class="o">.</span><span class="n">estimate</span><span class="p">(</span><span class="n">discrete_trajectory_20bins</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<div class="highlight"><pre>
+04-01-18 00:33:44 pyemma.msm.estimators.maximum_likelihood_msm.AugmentedMarkovModel[3] INFO     Total experimental constraints outside support 0 of 1
+04-01-18 00:33:44 pyemma.msm.estimators.maximum_likelihood_msm.AugmentedMarkovModel[3] INFO     Converged Lagrange multipliers after 234 steps...
+04-01-18 00:33:44 pyemma.msm.estimators.maximum_likelihood_msm.AugmentedMarkovModel[3] INFO     Converged pihat after 234 steps...
+</pre></div></div>
+</div>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[16]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="nb">print</span><span class="p">(</span><span class="s2">"We check whether the results are consistent:"</span><span class="p">,</span><span class="n">np</span><span class="o">.</span><span class="n">allclose</span><span class="p">(</span><span class="n">AMM_Advanced_est</span><span class="o">.</span><span class="n">stationary_distribution</span><span class="p">,</span> <span class="n">AMM</span><span class="o">.</span><span class="n">stationary_distribution</span><span class="p">))</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<div class="highlight"><pre>
+We check whether the results are consistent: True
+</pre></div></div>
+</div>
+</section>
+</section>
+<section id="AMM-of-GB3">
+<h1>AMM of GB3<a class="headerlink" href="#AMM-of-GB3" title="Link to this heading"></a></h1>
+<p>To illustrate the use of AMMs for a small molecular system, we turn to GB3. We use back-bone torsions from a number of residues previously shown to be flexible. Below we execute the following protocol:</p>
+<ul class="simple">
+<li><p>We featurize 35 short MD trajectories,</p></li>
+<li><p>Perform TICA dimensionality reduction to 2 dimensions</p></li>
+<li><p>Cluster to 112 cluster centers</p></li>
+<li><p>Select a MSM with lag-time 40 nanoseconds (based upon an implied time-scale plot and a CK test above.)</p></li>
+</ul>
+<p>Please note that this data-set is relatively small (~14 microseconds) and uncertainties of the quantities therefore will be large. For illustrative purposes we will not dwell on this point further in this tutorial.</p>
+<div class="nbinput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[17]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">feat</span> <span class="o">=</span> <span class="n">pe</span><span class="o">.</span><span class="n">coordinates</span><span class="o">.</span><span class="n">featurizer</span><span class="p">(</span><span class="s2">"gb3_data/gb3_backbone_top.pdb"</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="nbinput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[18]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">for</span> <span class="n">ri</span> <span class="ow">in</span> <span class="p">[</span><span class="mi">8</span><span class="p">,</span><span class="mi">9</span><span class="p">,</span><span class="mi">10</span><span class="p">,</span><span class="mi">11</span><span class="p">,</span><span class="mi">12</span><span class="p">,</span><span class="mi">13</span><span class="p">,</span><span class="mi">14</span><span class="p">,</span><span class="mi">36</span><span class="p">,</span><span class="mi">37</span><span class="p">,</span><span class="mi">38</span><span class="p">,</span><span class="mi">39</span><span class="p">,</span><span class="mi">40</span><span class="p">,</span><span class="mi">41</span><span class="p">]:</span>
+    <span class="n">feat</span><span class="o">.</span><span class="n">add_backbone_torsions</span><span class="p">(</span><span class="n">selstr</span><span class="o">=</span><span class="s1">'residue </span><span class="si">%i</span><span class="s1">'</span><span class="o">%</span><span class="k">ri</span>, cossin=True)
+<br/></pre></div>
+</div>
+</div>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[19]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">source</span> <span class="o">=</span> <span class="n">pe</span><span class="o">.</span><span class="n">coordinates</span><span class="o">.</span><span class="n">source</span><span class="p">([</span><span class="s1">'gb3_data/gb3_backbone_</span><span class="si">{:03d}</span><span class="s1">.xtc'</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">i</span><span class="p">)</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">35</span><span class="p">)],</span> <span class="n">features</span><span class="o">=</span><span class="n">feat</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area stderr docutils container">
+<div class="highlight"><pre>
+100%|██████████| 35/35 [00:00&lt;00:00, 315.85it/s]
+</pre></div></div>
+</div>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[20]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">lag</span><span class="o">=</span><span class="mi">55</span>
+<span class="n">tica_obj</span> <span class="o">=</span> <span class="n">pe</span><span class="o">.</span><span class="n">coordinates</span><span class="o">.</span><span class="n">tica</span><span class="p">(</span><span class="n">source</span><span class="p">,</span> <span class="n">lag</span><span class="o">=</span><span class="n">lag</span><span class="p">,</span> <span class="n">dim</span><span class="o">=</span><span class="mi">2</span><span class="p">)</span>
+
+<span class="n">Y</span> <span class="o">=</span> <span class="n">tica_obj</span><span class="o">.</span><span class="n">get_output</span><span class="p">()</span> <span class="c1"># get tica coordinates</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area stderr docutils container">
+<div class="highlight"><pre>
+100%|██████████| 35/35 [00:02&lt;00:00, 19.09it/s]
+100%|██████████| 35/35 [00:01&lt;00:00, 22.83it/s]
+</pre></div></div>
+</div>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[21]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">pe</span><span class="o">.</span><span class="n">config</span><span class="o">.</span><span class="n">show_progress_bars</span> <span class="o">=</span> <span class="kc">False</span>
+<span class="n">Y_all</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">vstack</span><span class="p">(</span><span class="n">Y</span><span class="p">)</span>
+<span class="n">n_clusters</span> <span class="o">=</span> <span class="mi">112</span> <span class="c1"># number of k-means clusters</span>
+
+<span class="n">clustering</span> <span class="o">=</span> <span class="n">pe</span><span class="o">.</span><span class="n">coordinates</span><span class="o">.</span><span class="n">cluster_kmeans</span><span class="p">(</span><span class="n">Y</span><span class="p">,</span> <span class="n">k</span> <span class="o">=</span> <span class="n">n_clusters</span><span class="p">,</span> <span class="n">max_iter</span> <span class="o">=</span> <span class="mi">100</span><span class="p">,</span> <span class="n">stride</span> <span class="o">=</span> <span class="mi">10</span><span class="p">)</span>
+
+<span class="n">dtrajs</span> <span class="o">=</span> <span class="n">clustering</span><span class="o">.</span><span class="n">assign</span><span class="p">(</span><span class="n">Y</span><span class="p">)</span>
+
+<span class="n">cx</span> <span class="o">=</span> <span class="n">clustering</span><span class="o">.</span><span class="n">clustercenters</span><span class="p">[:,</span><span class="mi">0</span><span class="p">]</span>
+<span class="n">cy</span> <span class="o">=</span> <span class="n">clustering</span><span class="o">.</span><span class="n">clustercenters</span><span class="p">[:,</span><span class="mi">1</span><span class="p">]</span>
+
+<span class="n">plt</span><span class="o">.</span><span class="n">hist2d</span><span class="p">(</span><span class="n">Y_all</span><span class="p">[:,</span> <span class="mi">0</span><span class="p">],</span> <span class="n">Y_all</span><span class="p">[:,</span> <span class="mi">1</span><span class="p">],</span> <span class="n">bins</span><span class="o">=</span><span class="mi">100</span><span class="p">,</span> <span class="n">norm</span> <span class="o">=</span> <span class="n">mpl</span><span class="o">.</span><span class="n">colors</span><span class="o">.</span><span class="n">LogNorm</span><span class="p">())</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">colorbar</span><span class="p">()</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">scatter</span><span class="p">(</span><span class="n">cx</span><span class="p">,</span> <span class="n">cy</span><span class="p">,</span>  <span class="n">marker</span><span class="o">=</span><span class="s1">'o'</span><span class="p">,</span>  <span class="n">color</span><span class="o">=</span><span class="s1">'red'</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">xlabel</span><span class="p">(</span><span class="s1">'TIC 1'</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">ylabel</span><span class="p">(</span><span class="s1">'TIC 2'</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">title</span><span class="p">(</span><span class="s1">'TICA 2D Histogram, log-scaled'</span><span class="p">)</span>
+<br/></pre></div>
+</div>
+</div>
+<div class="nboutput docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<div class="highlight"><pre>
+04-01-18 00:34:11 pyemma.coordinates.clustering.kmeans.KmeansClustering[6] INFO     Cluster centers converged after 11 steps.
+</pre></div></div>
+</div>
+<div class="nboutput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[21]:
+</pre></div>
+</div>
+<div class="output_area docutils container">
+<div class="highlight"><pre>
+&lt;matplotlib.text.Text at 0x11ec03e10&gt;
+</pre></div></div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<img alt="../../../_images/legacy-notebooks_methods_amm_augmented_markov_model_walkthrough_33_2.png" src="../../../_images/legacy-notebooks_methods_amm_augmented_markov_model_walkthrough_33_2.png" />
+</div>
+</div>
+<section id="Model-selection-and-self-consitency-checks">
+<h2>Model selection and self-consitency checks<a class="headerlink" href="#Model-selection-and-self-consitency-checks" title="Link to this heading"></a></h2>
+<div class="nbinput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[22]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">time_step_ps</span> <span class="o">=</span> <span class="mi">200</span>
+<span class="n">lags</span> <span class="o">=</span> <span class="nb">range</span><span class="p">(</span><span class="mi">5</span><span class="p">,</span><span class="mi">400</span><span class="p">,</span><span class="mi">40</span><span class="p">)</span>
+<span class="n">its</span> <span class="o">=</span> <span class="n">pe</span><span class="o">.</span><span class="n">msm</span><span class="o">.</span><span class="n">its</span><span class="p">(</span><span class="n">dtrajs</span><span class="p">,</span> <span class="n">lags</span><span class="o">=</span><span class="n">lags</span><span class="p">,</span> <span class="n">nits</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">reversible</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<br/></pre></div>
+</div>
+</div>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[23]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">pe</span><span class="o">.</span><span class="n">plots</span><span class="o">.</span><span class="n">plot_implied_timescales</span><span class="p">(</span><span class="n">its</span><span class="p">,</span> <span class="n">ylog</span> <span class="o">=</span> <span class="kc">False</span><span class="p">,</span> <span class="n">dt</span><span class="o">=</span><span class="n">time_step_ps</span><span class="o">*</span><span class="mf">1e-3</span><span class="p">,</span> <span class="n">units</span><span class="o">=</span><span class="s1">'ns'</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">vlines</span><span class="p">(</span><span class="mi">40</span><span class="p">,</span><span class="n">ymin</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span><span class="n">ymax</span><span class="o">=</span><span class="mi">1500</span><span class="p">,</span><span class="n">linestyles</span><span class="o">=</span><span class="s1">'dashed'</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">annotate</span><span class="p">(</span><span class="s2">"selected model"</span><span class="p">,</span> <span class="n">xy</span><span class="o">=</span><span class="p">(</span><span class="mi">40</span><span class="p">,</span> <span class="mi">1350</span><span class="p">),</span> <span class="n">xytext</span><span class="o">=</span><span class="p">(</span><span class="mi">15</span><span class="p">,</span><span class="mi">900</span><span class="p">),</span>
+                 <span class="n">arrowprops</span><span class="o">=</span><span class="nb">dict</span><span class="p">(</span><span class="n">facecolor</span><span class="o">=</span><span class="s1">'black'</span><span class="p">,</span> <span class="n">shrink</span><span class="o">=</span><span class="mf">0.001</span><span class="p">,</span> <span class="n">width</span><span class="o">=</span><span class="mf">0.1</span><span class="p">,</span><span class="n">headwidth</span><span class="o">=</span><span class="mi">8</span><span class="p">))</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">ylim</span><span class="p">([</span><span class="mi">0</span><span class="p">,</span><span class="mi">1500</span><span class="p">])</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[23]:
+</pre></div>
+</div>
+<div class="output_area docutils container">
+<div class="highlight"><pre>
+(0, 1500)
+</pre></div></div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<img alt="../../../_images/legacy-notebooks_methods_amm_augmented_markov_model_walkthrough_36_1.png" src="../../../_images/legacy-notebooks_methods_amm_augmented_markov_model_walkthrough_36_1.png" />
+</div>
+</div>
+<div class="nbinput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[24]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">M_gb3</span> <span class="o">=</span> <span class="n">pe</span><span class="o">.</span><span class="n">msm</span><span class="o">.</span><span class="n">estimate_markov_model</span><span class="p">(</span><span class="n">dtrajs</span><span class="p">,</span> <span class="n">lag</span><span class="o">=</span><span class="mi">200</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="nbinput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[25]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">ckt_gb3</span> <span class="o">=</span> <span class="n">M_gb3</span><span class="o">.</span><span class="n">cktest</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="n">mlags</span><span class="o">=</span><span class="mi">5</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[26]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">pe</span><span class="o">.</span><span class="n">plots</span><span class="o">.</span><span class="n">plot_cktest</span><span class="p">(</span><span class="n">ckt_gb3</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[26]:
+</pre></div>
+</div>
+<div class="output_area docutils container">
+<div class="highlight"><pre>
+(&lt;matplotlib.figure.Figure at 0x124611b38&gt;,
+ array([[&lt;matplotlib.axes._subplots.AxesSubplot object at 0x12481e358&gt;,
+         &lt;matplotlib.axes._subplots.AxesSubplot object at 0x11f29b0f0&gt;],
+        [&lt;matplotlib.axes._subplots.AxesSubplot object at 0x11f242ac8&gt;,
+         &lt;matplotlib.axes._subplots.AxesSubplot object at 0x11f287f60&gt;]], dtype=object))
+</pre></div></div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<img alt="../../../_images/legacy-notebooks_methods_amm_augmented_markov_model_walkthrough_39_1.png" src="../../../_images/legacy-notebooks_methods_amm_augmented_markov_model_walkthrough_39_1.png" />
+</div>
+</div>
+</section>
+<section id="Computation-of-scalar-couplings-from-simulation-data">
+<h2>Computation of scalar couplings from simulation data<a class="headerlink" href="#Computation-of-scalar-couplings-from-simulation-data" title="Link to this heading"></a></h2>
+<p>We use a dataset of HN-HA scalar couplings and Karplus parameters <a class="reference external" href="https://doi.org/10.1016/j.dib.2015.08.020">from this paper</a> to test the quality of our MSM. This observable is sensitive to the ensemble of sampled <span class="math notranslate nohighlight">\(\phi\)</span> angles.</p>
+<div class="nbinput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[27]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1">#Karplus parameters</span>
+<span class="n">A_</span> <span class="o">=</span> <span class="mf">8.754</span>
+<span class="n">B_</span> <span class="o">=</span> <span class="o">-</span><span class="mf">1.222</span>
+<span class="n">C_</span> <span class="o">=</span> <span class="mf">0.111</span>
+</pre></div>
+</div>
+</div>
+<div class="nbinput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[28]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># Load data</span>
+<span class="n">expljc</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">loadtxt</span><span class="p">(</span><span class="s1">'gb3_data/HN_HA_JC.dat'</span><span class="p">)</span>
+
+<span class="c1"># Get all phi-angles</span>
+<span class="n">feat_jcoupl</span> <span class="o">=</span> <span class="n">pe</span><span class="o">.</span><span class="n">coordinates</span><span class="o">.</span><span class="n">featurizer</span><span class="p">(</span><span class="n">topfile</span><span class="o">=</span><span class="s1">'gb3_data/gb3_backbone_top.pdb'</span><span class="p">)</span>
+<span class="n">feat_jcoupl</span><span class="o">.</span><span class="n">add_backbone_torsions</span><span class="p">()</span>
+<span class="n">phi_indices</span> <span class="o">=</span> <span class="p">[</span><span class="n">i</span> <span class="k">for</span> <span class="n">i</span><span class="p">,</span><span class="n">st</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">feat_jcoupl</span><span class="o">.</span><span class="n">describe</span><span class="p">())</span> <span class="k">if</span> <span class="s2">"PHI"</span> <span class="ow">in</span> <span class="n">st</span><span class="p">]</span>
+<span class="n">md_phi_rindex</span><span class="o">=</span><span class="p">[</span><span class="nb">int</span><span class="p">(</span><span class="n">a</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s2">" "</span><span class="p">)[</span><span class="o">-</span><span class="mi">1</span><span class="p">])</span> <span class="k">for</span> <span class="n">a</span> <span class="ow">in</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="n">feat_jcoupl</span><span class="o">.</span><span class="n">describe</span><span class="p">())[</span><span class="n">phi_indices</span><span class="p">]</span><span class="o">.</span><span class="n">tolist</span><span class="p">()]</span>
+<span class="n">sourcejc</span> <span class="o">=</span> <span class="n">pe</span><span class="o">.</span><span class="n">coordinates</span><span class="o">.</span><span class="n">source</span><span class="p">([</span><span class="s1">'gb3_data/gb3_backbone_</span><span class="si">{:03d}</span><span class="s1">.xtc'</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">i</span><span class="p">)</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">35</span><span class="p">)],</span> <span class="n">features</span><span class="o">=</span><span class="n">feat_jcoupl</span><span class="p">)</span>
+<span class="n">phis_</span> <span class="o">=</span> <span class="p">[</span><span class="n">dih</span><span class="p">[:,</span> <span class="n">phi_indices</span><span class="p">]</span> <span class="k">for</span> <span class="n">dih</span> <span class="ow">in</span> <span class="n">sourcejc</span><span class="o">.</span><span class="n">get_output</span><span class="p">()</span> <span class="p">]</span>
+<br/></pre></div>
+</div>
+</div>
+<div class="nbinput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[29]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1">#Compute scalar-couplings</span>
+<span class="n">Phi_all</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">vstack</span><span class="p">(</span><span class="n">phis_</span><span class="p">)</span><span class="o">-</span><span class="n">np</span><span class="o">.</span><span class="n">pi</span><span class="o">/</span><span class="mi">3</span> <span class="c1"># correct the phase</span>
+<span class="n">cosPhi_all</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">cos</span><span class="p">(</span><span class="n">Phi_all</span><span class="p">)</span>
+<span class="n">cossqPhi_all</span> <span class="o">=</span> <span class="n">cosPhi_all</span><span class="o">*</span><span class="n">cosPhi_all</span>
+<span class="n">JC_all</span> <span class="o">=</span> <span class="n">A_</span><span class="o">*</span><span class="n">cossqPhi_all</span><span class="o">+</span><span class="n">B_</span><span class="o">*</span><span class="n">cosPhi_all</span><span class="o">+</span><span class="n">C_</span>
+</pre></div>
+</div>
+</div>
+</section>
+<section id="Compute-E-matrix">
+<h2>Compute E-matrix<a class="headerlink" href="#Compute-E-matrix" title="Link to this heading"></a></h2>
+<div class="nbinput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[30]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># Compute E-matrix</span>
+<span class="n">dta</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">concatenate</span><span class="p">(</span><span class="n">dtrajs</span><span class="p">)</span> <span class="c1"># concatenate our discretized trajectories</span>
+<span class="n">all_markov_states</span> <span class="o">=</span> <span class="nb">set</span><span class="p">(</span><span class="n">dta</span><span class="p">)</span> <span class="c1"># get set set of all possible states</span>
+<span class="n">_E</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">((</span><span class="nb">len</span><span class="p">(</span><span class="n">all_markov_states</span><span class="p">),</span> <span class="n">JC_all</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">1</span><span class="p">]))</span> <span class="c1"># initialize E-matrix</span>
+<span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="n">s</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">all_markov_states</span><span class="p">):</span> <span class="c1"># loop over all Markov states</span>
+    <span class="n">_E</span><span class="p">[</span><span class="n">i</span><span class="p">,</span> <span class="p">:]</span> <span class="o">=</span> <span class="n">JC_all</span><span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">where</span><span class="p">(</span><span class="n">dta</span> <span class="o">==</span> <span class="n">s</span><span class="p">)]</span><span class="o">.</span><span class="n">mean</span><span class="p">(</span><span class="n">axis</span> <span class="o">=</span> <span class="mi">0</span><span class="p">)</span> <span class="c1"># compute average observable over Markov state i</span>
+</pre></div>
+</div>
+</div>
+<div class="nbinput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[31]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1">#Find intersection in set of computable and measured scalar couplings.</span>
+<span class="n">a</span><span class="o">=</span><span class="p">[</span><span class="nb">int</span><span class="p">(</span><span class="n">i</span><span class="p">)</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">set</span><span class="p">(</span><span class="n">md_phi_rindex</span><span class="p">)</span><span class="o">.</span><span class="n">intersection</span><span class="p">(</span><span class="n">expljc</span><span class="p">[:,</span><span class="mi">0</span><span class="p">])]</span>
+<span class="n">idx_expl</span> <span class="o">=</span> <span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">where</span><span class="p">(</span><span class="n">expljc</span><span class="p">[:,</span><span class="mi">0</span><span class="p">]</span><span class="o">==</span><span class="n">i</span><span class="p">)[</span><span class="mi">0</span><span class="p">][</span><span class="mi">0</span><span class="p">]</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="n">a</span><span class="p">]</span>
+<span class="n">idx_md</span> <span class="o">=</span> <span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">where</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="n">md_phi_rindex</span><span class="p">)</span><span class="o">==</span><span class="n">i</span><span class="p">)[</span><span class="mi">0</span><span class="p">][</span><span class="mi">0</span><span class="p">]</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="n">a</span><span class="p">]</span>
+</pre></div>
+</div>
+</div>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[32]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">plt</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="n">md_phi_rindex</span><span class="p">)[</span><span class="n">idx_md</span><span class="p">],</span> <span class="n">M_gb3</span><span class="o">.</span><span class="n">stationary_distribution</span><span class="o">.</span><span class="n">dot</span><span class="p">(</span><span class="n">_E</span><span class="p">[:,</span> <span class="n">idx_md</span><span class="p">]),</span><span class="s1">'o'</span><span class="p">,</span><span class="n">label</span><span class="o">=</span><span class="s1">'MSM'</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">expljc</span><span class="p">[</span><span class="n">idx_expl</span><span class="p">,</span><span class="mi">0</span><span class="p">],</span> <span class="n">expljc</span><span class="p">[</span><span class="n">idx_expl</span><span class="p">,</span><span class="mi">1</span><span class="p">],</span><span class="s1">'x'</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s1">'Experiment'</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">xlabel</span><span class="p">(</span><span class="s1">'residue index'</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">ylabel</span><span class="p">(</span><span class="sa">r</span><span class="s1">'$^3J_{\mathrm</span><span class="si">{H}</span><span class="s1">^{\mathrm</span><span class="si">{N}</span><span class="s1">}-\mathrm</span><span class="si">{H}</span><span class="s1">^{\alpha}}\, / \, \mathrm</span><span class="si">{Hz}</span><span class="s1">$'</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">title</span><span class="p">(</span><span class="sa">r</span><span class="s1">'Comparison of MSM predictions with $^3J_{\mathrm</span><span class="si">{H}</span><span class="s1">^{\mathrm</span><span class="si">{N}</span><span class="s1">}-\mathrm</span><span class="si">{H}</span><span class="s1">^{\alpha}}$ data'</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">legend</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[32]:
+</pre></div>
+</div>
+<div class="output_area docutils container">
+<div class="highlight"><pre>
+&lt;matplotlib.legend.Legend at 0x124334be0&gt;
+</pre></div></div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<img alt="../../../_images/legacy-notebooks_methods_amm_augmented_markov_model_walkthrough_47_1.png" src="../../../_images/legacy-notebooks_methods_amm_augmented_markov_model_walkthrough_47_1.png" />
+</div>
+</div>
+<p>In general, we observe a fair qualitative agreement with the data. However, considering the upper error of 0.3Hz has been reported for these data a quantitative agreement is clearly missing.</p>
+<div class="nbinput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[33]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1">#Setup input for AMM estimation</span>
+<span class="n">ftrajs</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="n">JC_all</span><span class="p">[:,</span> <span class="n">idx_md</span><span class="p">],</span> <span class="n">np</span><span class="o">.</span><span class="n">cumsum</span><span class="p">([</span><span class="nb">len</span><span class="p">(</span><span class="n">p</span><span class="p">)</span> <span class="k">for</span> <span class="n">p</span> <span class="ow">in</span> <span class="n">phis_</span><span class="p">])[:</span><span class="o">-</span><span class="mi">1</span><span class="p">],</span> <span class="n">axis</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
+<span class="n">expl_data</span> <span class="o">=</span> <span class="n">expljc</span><span class="p">[</span><span class="n">idx_expl</span><span class="p">,</span> <span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">)</span>
+<span class="n">expl_sigmas</span> <span class="o">=</span> <span class="mf">0.3</span><span class="o">*</span><span class="n">np</span><span class="o">.</span><span class="n">ones</span><span class="p">(</span><span class="n">expl_data</span><span class="o">.</span><span class="n">shape</span><span class="p">)</span>
+
+<span class="c1"># We increase the uncertainty for a subset of the data to illustrate non-uniform errors</span>
+<span class="n">expl_sigmas</span><span class="p">[</span><span class="mi">18</span><span class="p">:</span><span class="mi">21</span><span class="p">]</span> <span class="o">=</span> <span class="n">expl_sigmas</span><span class="p">[</span><span class="mi">18</span><span class="p">:</span><span class="mi">21</span><span class="p">]</span> <span class="o">+</span> <span class="mf">0.5</span>
+</pre></div>
+</div>
+</div>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[34]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">amm_gb3</span> <span class="o">=</span> <span class="n">pe</span><span class="o">.</span><span class="n">msm</span><span class="o">.</span><span class="n">estimate_augmented_markov_model</span><span class="p">(</span><span class="n">dtrajs</span> <span class="o">=</span> <span class="n">dtrajs</span><span class="p">,</span>
+                                                 <span class="n">ftrajs</span> <span class="o">=</span> <span class="n">ftrajs</span><span class="p">,</span>
+                                                 <span class="n">lag</span> <span class="o">=</span> <span class="mi">200</span><span class="p">,</span>
+                                                 <span class="n">m</span> <span class="o">=</span> <span class="n">expl_data</span><span class="p">,</span>
+                                                 <span class="n">sigmas</span> <span class="o">=</span> <span class="n">expl_sigmas</span>
+                                                <span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<div class="highlight"><pre>
+04-01-18 00:34:27 pyemma.msm.estimators.maximum_likelihood_msm.AugmentedMarkovModel[10] INFO     Experimental value 9.773668 is outside the support (8.864312,9.617295)
+04-01-18 00:34:27 pyemma.msm.estimators.maximum_likelihood_msm.AugmentedMarkovModel[10] INFO     Experimental value 9.678525 is outside the support (8.688147,9.656137)
+04-01-18 00:34:27 pyemma.msm.estimators.maximum_likelihood_msm.AugmentedMarkovModel[10] INFO     Experimental value 9.735873 is outside the support (7.894706,9.565636)
+04-01-18 00:34:27 pyemma.msm.estimators.maximum_likelihood_msm.AugmentedMarkovModel[10] INFO     Experimental value 9.571859 is outside the support (8.513741,9.428110)
+04-01-18 00:34:27 pyemma.msm.estimators.maximum_likelihood_msm.AugmentedMarkovModel[10] INFO     Experimental value 9.898549 is outside the support (8.409517,9.767085)
+04-01-18 00:34:27 pyemma.msm.estimators.maximum_likelihood_msm.AugmentedMarkovModel[10] INFO     Experimental value 5.083449 is outside the support (5.162310,6.510399)
+04-01-18 00:34:27 pyemma.msm.estimators.maximum_likelihood_msm.AugmentedMarkovModel[10] INFO     Experimental value 10.289247 is outside the support (8.668080,9.411788)
+04-01-18 00:34:27 pyemma.msm.estimators.maximum_likelihood_msm.AugmentedMarkovModel[10] INFO     Experimental value 9.841005 is outside the support (8.114074,9.749027)
+04-01-18 00:34:27 pyemma.msm.estimators.maximum_likelihood_msm.AugmentedMarkovModel[10] INFO     Experimental value 8.359442 is outside the support (6.155785,8.071151)
+04-01-18 00:34:27 pyemma.msm.estimators.maximum_likelihood_msm.AugmentedMarkovModel[10] INFO     Experimental value 6.783495 is outside the support (7.617393,8.474687)
+04-01-18 00:34:27 pyemma.msm.estimators.maximum_likelihood_msm.AugmentedMarkovModel[10] INFO     Experimental value 9.351349 is outside the support (7.728871,8.916314)
+04-01-18 00:34:27 pyemma.msm.estimators.maximum_likelihood_msm.AugmentedMarkovModel[10] INFO     Experimental value 7.265520 is outside the support (5.625987,6.574851)
+04-01-18 00:34:27 pyemma.msm.estimators.maximum_likelihood_msm.AugmentedMarkovModel[10] INFO     Experimental value 4.320463 is outside the support (7.365972,8.813777)
+04-01-18 00:34:27 pyemma.msm.estimators.maximum_likelihood_msm.AugmentedMarkovModel[10] INFO     Experimental value 6.322209 is outside the support (6.639600,8.443197)
+04-01-18 00:34:27 pyemma.msm.estimators.maximum_likelihood_msm.AugmentedMarkovModel[10] INFO     Experimental value 2.378610 is outside the support (4.092054,5.080344)
+04-01-18 00:34:27 pyemma.msm.estimators.maximum_likelihood_msm.AugmentedMarkovModel[10] INFO     Experimental value 9.206853 is outside the support (4.378050,9.200555)
+04-01-18 00:34:27 pyemma.msm.estimators.maximum_likelihood_msm.AugmentedMarkovModel[10] INFO     Experimental value 8.725843 is outside the support (6.703235,8.699459)
+04-01-18 00:34:27 pyemma.msm.estimators.maximum_likelihood_msm.AugmentedMarkovModel[10] INFO     Experimental value 9.778475 is outside the support (8.256344,9.650097)
+04-01-18 00:34:27 pyemma.msm.estimators.maximum_likelihood_msm.AugmentedMarkovModel[10] INFO     Experimental value 4.034841 is outside the support (5.142444,6.329253)
+04-01-18 00:34:27 pyemma.msm.estimators.maximum_likelihood_msm.AugmentedMarkovModel[10] INFO     Experimental value 10.008991 is outside the support (8.352021,9.150212)
+04-01-18 00:34:27 pyemma.msm.estimators.maximum_likelihood_msm.AugmentedMarkovModel[10] INFO     Experimental value 10.167532 is outside the support (9.163187,9.708717)
+04-01-18 00:34:27 pyemma.msm.estimators.maximum_likelihood_msm.AugmentedMarkovModel[10] INFO     Experimental value 9.393146 is outside the support (7.423058,8.607732)
+04-01-18 00:34:27 pyemma.msm.estimators.maximum_likelihood_msm.AugmentedMarkovModel[10] INFO     Experimental value 9.957418 is outside the support (8.692350,9.683921)
+04-01-18 00:34:27 pyemma.msm.estimators.maximum_likelihood_msm.AugmentedMarkovModel[10] INFO     Experimental value 9.882909 is outside the support (9.046996,9.819023)
+04-01-18 00:34:27 pyemma.msm.estimators.maximum_likelihood_msm.AugmentedMarkovModel[10] INFO     Total experimental constraints outside support 24 of 35
+04-01-18 00:34:27 pyemma.msm.estimators.maximum_likelihood_msm.AugmentedMarkovModel[10] INFO     Converged Lagrange multipliers after 3 steps...
+04-01-18 00:34:28 pyemma.msm.estimators.maximum_likelihood_msm.AugmentedMarkovModel[10] INFO     Converged pihat after 334 steps...
+</pre></div></div>
+</div>
+</section>
+<section id="And-we-have-our-first-AMM-on-a-molecular-system!">
+<h2>And we have our first AMM on a molecular system!<a class="headerlink" href="#And-we-have-our-first-AMM-on-a-molecular-system!" title="Link to this heading"></a></h2>
+<p>Note how we get more output this time. We get notified that some of our data-points are outside the support sampled during our MD simulation. We cannot hope to fit these data exactly, yet these data are still taken into account during estimation.</p>
+<p>We can now see if we actually fit the experimental data better with the estimated AMM:</p>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[35]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">plt</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="n">md_phi_rindex</span><span class="p">)[</span><span class="n">idx_md</span><span class="p">],</span> <span class="n">M_gb3</span><span class="o">.</span><span class="n">stationary_distribution</span><span class="o">.</span><span class="n">dot</span><span class="p">(</span><span class="n">_E</span><span class="p">[:,</span><span class="n">idx_md</span><span class="p">]),</span><span class="s1">'o'</span><span class="p">,</span><span class="n">label</span><span class="o">=</span><span class="s1">'MSM'</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">expljc</span><span class="p">[</span><span class="n">idx_expl</span><span class="p">,</span><span class="mi">0</span><span class="p">],</span> <span class="n">expljc</span><span class="p">[</span><span class="n">idx_expl</span><span class="p">,</span><span class="mi">1</span><span class="p">],</span><span class="s1">'x'</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s1">'Experiment'</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">expljc</span><span class="p">[</span><span class="n">idx_expl</span><span class="p">,</span><span class="mi">0</span><span class="p">],</span> <span class="n">amm_gb3</span><span class="o">.</span><span class="n">mhat</span><span class="p">,</span><span class="s1">'o'</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s1">'AMM'</span><span class="p">)</span>
+
+<span class="n">plt</span><span class="o">.</span><span class="n">xlabel</span><span class="p">(</span><span class="s1">'residue index'</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">ylabel</span><span class="p">(</span><span class="sa">r</span><span class="s1">'$^3J_{\mathrm</span><span class="si">{H}</span><span class="s1">^{\mathrm</span><span class="si">{N}</span><span class="s1">}-\mathrm</span><span class="si">{H}</span><span class="s1">^{\alpha}}\, / \, \mathrm</span><span class="si">{Hz}</span><span class="s1">$'</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">title</span><span class="p">(</span><span class="sa">r</span><span class="s1">'Comparison of MSM/AMM predictions with $^3J_{\mathrm</span><span class="si">{H}</span><span class="s1">^{\mathrm</span><span class="si">{N}</span><span class="s1">}-\mathrm</span><span class="si">{H}</span><span class="s1">^{\alpha}}$ data'</span><span class="p">)</span>
+
+<span class="n">plt</span><span class="o">.</span><span class="n">legend</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[35]:
+</pre></div>
+</div>
+<div class="output_area docutils container">
+<div class="highlight"><pre>
+&lt;matplotlib.legend.Legend at 0x125883898&gt;
+</pre></div></div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<img alt="../../../_images/legacy-notebooks_methods_amm_augmented_markov_model_walkthrough_52_1.png" src="../../../_images/legacy-notebooks_methods_amm_augmented_markov_model_walkthrough_52_1.png" />
+</div>
+</div>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[36]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="nb">print</span><span class="p">(</span><span class="s2">"RMS error MSM: </span><span class="si">{:.3f}</span><span class="s2">"</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">std</span><span class="p">(</span><span class="n">M_gb3</span><span class="o">.</span><span class="n">stationary_distribution</span><span class="o">.</span><span class="n">dot</span><span class="p">(</span><span class="n">_E</span><span class="p">[:,</span><span class="n">idx_md</span><span class="p">])</span><span class="o">-</span><span class="n">expljc</span><span class="p">[</span><span class="n">idx_expl</span><span class="p">,</span><span class="mi">1</span><span class="p">])))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"RMS error AMM: </span><span class="si">{:.3f}</span><span class="s2">"</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">std</span><span class="p">(</span><span class="n">amm_gb3</span><span class="o">.</span><span class="n">mhat</span><span class="o">-</span><span class="n">expljc</span><span class="p">[</span><span class="n">idx_expl</span><span class="p">,</span><span class="mi">1</span><span class="p">])))</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<div class="highlight"><pre>
+RMS error MSM: 1.103
+RMS error AMM: 1.048
+</pre></div></div>
+</div>
+<p>This improved the overall fit a bit, but some individual data-points improve a lot - Let us now coarse-grain the model into 2 meta-stable states using PCCA, to better understand what changes including the experimental data result in:</p>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[37]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">M_gb3</span><span class="o">.</span><span class="n">pcca</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span>
+<span class="n">amm_gb3</span><span class="o">.</span><span class="n">pcca</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[37]:
+</pre></div>
+</div>
+<div class="output_area docutils container">
+<div class="highlight"><pre>
+&lt;pyemma.msm.models.pcca.PCCA at 0x12412c710&gt;
+</pre></div></div>
+</div>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[38]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">colors</span> <span class="o">=</span> <span class="p">[</span><span class="s1">'orange'</span><span class="p">,</span> <span class="s1">'magenta'</span><span class="p">]</span>
+
+<span class="n">fig</span><span class="p">,</span><span class="n">ax</span><span class="o">=</span><span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="n">ncols</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span><span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">8</span><span class="p">,</span><span class="mi">4</span><span class="p">))</span>
+
+<span class="n">pe</span><span class="o">.</span><span class="n">plots</span><span class="o">.</span><span class="n">scatter_contour</span><span class="p">(</span><span class="n">cx</span><span class="p">,</span> <span class="n">cy</span><span class="p">,</span> <span class="o">-</span><span class="n">np</span><span class="o">.</span><span class="n">log</span><span class="p">(</span><span class="n">M_gb3</span><span class="o">.</span><span class="n">stationary_distribution</span><span class="p">),</span> <span class="n">cmap</span><span class="o">=</span><span class="s1">'viridis'</span><span class="p">,</span><span class="n">ax</span><span class="o">=</span><span class="n">ax</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span>
+<span class="n">pe</span><span class="o">.</span><span class="n">plots</span><span class="o">.</span><span class="n">scatter_contour</span><span class="p">(</span><span class="n">cx</span><span class="p">,</span> <span class="n">cy</span><span class="p">,</span> <span class="o">-</span><span class="n">np</span><span class="o">.</span><span class="n">log</span><span class="p">(</span><span class="n">amm_gb3</span><span class="o">.</span><span class="n">stationary_distribution</span><span class="p">),</span> <span class="n">cmap</span><span class="o">=</span><span class="s1">'viridis'</span><span class="p">,</span><span class="n">ax</span><span class="o">=</span><span class="n">ax</span><span class="p">[</span><span class="mi">1</span><span class="p">])</span>
+
+<span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="n">st</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">M_gb3</span><span class="o">.</span><span class="n">metastable_sets</span><span class="p">):</span>
+    <span class="n">ax</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">scatter</span><span class="p">(</span><span class="n">cx</span><span class="p">[</span><span class="n">st</span><span class="p">],</span> <span class="n">cy</span><span class="p">[</span><span class="n">st</span><span class="p">],</span> <span class="n">c</span> <span class="o">=</span> <span class="n">colors</span><span class="p">[</span><span class="n">i</span><span class="p">],</span> <span class="n">s</span> <span class="o">=</span> <span class="mi">5</span><span class="p">)</span>
+<span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="n">st</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">amm_gb3</span><span class="o">.</span><span class="n">metastable_sets</span><span class="p">):</span>
+    <span class="n">ax</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">scatter</span><span class="p">(</span><span class="n">cx</span><span class="p">[</span><span class="n">st</span><span class="p">],</span> <span class="n">cy</span><span class="p">[</span><span class="n">st</span><span class="p">],</span> <span class="n">c</span> <span class="o">=</span> <span class="n">colors</span><span class="p">[</span><span class="n">i</span><span class="p">],</span> <span class="n">s</span> <span class="o">=</span> <span class="mi">5</span><span class="p">)</span>
+
+<span class="n">ax</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="s1">'GB3 MSM'</span><span class="p">)</span>
+<span class="n">ax</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="s1">'GB3 AMM (scalar couplings)'</span><span class="p">)</span>
+<span class="n">fig</span><span class="o">.</span><span class="n">tight_layout</span><span class="p">(</span><span class="n">pad</span><span class="o">=</span><span class="mf">2.5</span><span class="p">)</span>
+
+<span class="n">fig</span><span class="o">.</span><span class="n">suptitle</span><span class="p">(</span><span class="sa">r</span><span class="s1">'$-\log{\pi_i}$ plots'</span><span class="p">,</span> <span class="n">fontsize</span><span class="o">=</span><span class="mi">16</span><span class="p">)</span>
+<br/></pre></div>
+</div>
+</div>
+<div class="nboutput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[38]:
+</pre></div>
+</div>
+<div class="output_area docutils container">
+<div class="highlight"><pre>
+&lt;matplotlib.text.Text at 0x11e7377f0&gt;
+</pre></div></div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<img alt="../../../_images/legacy-notebooks_methods_amm_augmented_markov_model_walkthrough_56_1.png" src="../../../_images/legacy-notebooks_methods_amm_augmented_markov_model_walkthrough_56_1.png" />
+</div>
+</div>
+<p>We show minus log probabilities of the GB3 MSM and the GB3 AMM, and show the different meta-stable assignments using orange and magenta colors. Note how the meta-stable state assignments are slightly different in the two model in low-probability regions.</p>
+<p>Some regions of conformational space are substantially downweighed in the AMM, in particular in the orange meta-stable configuration. Let’s compare the coarse-grained stationary distributions to better quantify these differences:</p>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[39]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">fig</span><span class="p">,</span> <span class="n">ax</span><span class="o">=</span><span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">4</span><span class="p">,</span><span class="mi">4</span><span class="p">))</span>
+<span class="n">xticks</span> <span class="o">=</span> <span class="p">[]</span>
+<span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="n">st</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">M_gb3</span><span class="o">.</span><span class="n">metastable_sets</span><span class="p">):</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">bar</span><span class="p">(</span><span class="n">i</span><span class="o">/</span><span class="mf">2.</span><span class="o">-</span><span class="mf">0.11</span><span class="p">,</span> <span class="n">M_gb3</span><span class="o">.</span><span class="n">stationary_distribution</span><span class="p">[</span><span class="n">st</span><span class="p">]</span><span class="o">.</span><span class="n">sum</span><span class="p">(),</span> <span class="n">color</span> <span class="o">=</span> <span class="n">colors</span><span class="p">[</span><span class="n">i</span><span class="p">],</span> <span class="n">width</span> <span class="o">=</span> <span class="mf">.2</span><span class="p">)</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">text</span><span class="p">(</span><span class="n">i</span><span class="o">/</span><span class="mf">2.</span><span class="o">-</span><span class="mf">0.11</span><span class="o">-</span><span class="mf">0.055</span><span class="p">,</span> <span class="n">M_gb3</span><span class="o">.</span><span class="n">stationary_distribution</span><span class="p">[</span><span class="n">st</span><span class="p">]</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span><span class="o">+</span><span class="mf">0.01</span><span class="p">,</span> <span class="s2">"</span><span class="si">{:.3f}</span><span class="s2">"</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">M_gb3</span><span class="o">.</span><span class="n">stationary_distribution</span><span class="p">[</span><span class="n">st</span><span class="p">]</span><span class="o">.</span><span class="n">sum</span><span class="p">()))</span>
+    <span class="n">xticks</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">i</span><span class="o">/</span><span class="mf">2.</span><span class="o">-</span><span class="mf">0.11</span><span class="p">)</span>
+
+<span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="n">st</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">amm_gb3</span><span class="o">.</span><span class="n">metastable_sets</span><span class="p">):</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">bar</span><span class="p">(</span><span class="n">i</span><span class="o">/</span><span class="mf">2.</span><span class="o">+</span><span class="mf">0.11</span><span class="p">,</span> <span class="n">amm_gb3</span><span class="o">.</span><span class="n">stationary_distribution</span><span class="p">[</span><span class="n">st</span><span class="p">]</span><span class="o">.</span><span class="n">sum</span><span class="p">(),</span> <span class="n">color</span> <span class="o">=</span> <span class="n">colors</span><span class="p">[</span><span class="n">i</span><span class="p">],</span> <span class="n">width</span> <span class="o">=</span> <span class="mf">.2</span><span class="p">)</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">text</span><span class="p">(</span><span class="n">i</span><span class="o">/</span><span class="mf">2.</span><span class="o">+</span><span class="mf">0.11</span><span class="o">/</span><span class="mf">2.</span><span class="p">,</span> <span class="n">amm_gb3</span><span class="o">.</span><span class="n">stationary_distribution</span><span class="p">[</span><span class="n">st</span><span class="p">]</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span><span class="o">+</span><span class="mf">0.01</span><span class="p">,</span> <span class="s2">"</span><span class="si">{:.3f}</span><span class="s2">"</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">amm_gb3</span><span class="o">.</span><span class="n">stationary_distribution</span><span class="p">[</span><span class="n">st</span><span class="p">]</span><span class="o">.</span><span class="n">sum</span><span class="p">()))</span>
+    <span class="n">xticks</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">i</span><span class="o">/</span><span class="mf">2.</span><span class="o">+</span><span class="mf">0.11</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">set_xticks</span><span class="p">(</span><span class="n">xticks</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">set_ylim</span><span class="p">((</span><span class="mf">0.</span><span class="p">,</span><span class="mf">1.05</span><span class="p">))</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">set_xticklabels</span><span class="p">([</span> <span class="s1">'MSM'</span><span class="p">,</span><span class="s1">'MSM'</span><span class="p">,</span> <span class="s1">'AMM'</span><span class="p">,</span> <span class="s1">'AMM'</span><span class="p">],</span> <span class="n">rotation</span> <span class="o">=</span> <span class="mi">45</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="s1">'probability of meta-stable state'</span><span class="p">)</span>
+<br/></pre></div>
+</div>
+</div>
+<div class="nboutput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[39]:
+</pre></div>
+</div>
+<div class="output_area docutils container">
+<div class="highlight"><pre>
+&lt;matplotlib.text.Text at 0x11f0aa4a8&gt;
+</pre></div></div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<img alt="../../../_images/legacy-notebooks_methods_amm_augmented_markov_model_walkthrough_58_1.png" src="../../../_images/legacy-notebooks_methods_amm_augmented_markov_model_walkthrough_58_1.png" />
+</div>
+</div>
+<p>We see a strong repopulation towards the magenta state in the AMM compared to the MSM.</p>
+<p>Finally, let us inspect the slowest time-scale of the AMM vs the MSM:</p>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[40]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="nb">print</span><span class="p">(</span><span class="s2">"Slowest MSM time-scale is </span><span class="si">{:.3f}</span><span class="s2"> microseconds."</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">M_gb3</span><span class="o">.</span><span class="n">timescales</span><span class="p">(</span><span class="n">k</span> <span class="o">=</span> <span class="mi">1</span><span class="p">)[</span><span class="mi">0</span><span class="p">]</span><span class="o">*</span><span class="n">time_step_ps</span><span class="o">/</span><span class="mf">1e6</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Slowest AMM time-scale is </span><span class="si">{:.3f}</span><span class="s2"> microseconds."</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">amm_gb3</span><span class="o">.</span><span class="n">timescales</span><span class="p">(</span><span class="n">k</span> <span class="o">=</span> <span class="mi">1</span><span class="p">)[</span><span class="mi">0</span><span class="p">]</span><span class="o">*</span><span class="n">time_step_ps</span><span class="o">/</span><span class="mf">1e6</span><span class="p">))</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<div class="highlight"><pre>
+Slowest MSM time-scale is 1.367 microseconds.
+Slowest AMM time-scale is 2.582 microseconds.
+</pre></div></div>
+</div>
+<p>In this case we see a slow-down of the slowest time-scale. But note this value is very sensitive to numerical fluctuations in the estimation algorithm such as number of cluster-centers as we have very little simulation data in this example. Consequently, caution must be taken before making inferences about changes in time-scales with small data-sets like this. Generally we recommend repeating the estimation with multiple independent discretizations to test the robustness of these values. The
+meta-stable state distribution will also fluctuate as we change the number of clusters but this result is generally more robust.</p>
+</section>
+</section>
+<section id="Validations-and-sanity-checks">
+<h1>Validations and sanity checks<a class="headerlink" href="#Validations-and-sanity-checks" title="Link to this heading"></a></h1>
+<p>To finish off, we will inspect our estimated AMM to ensure everything makes sense.</p>
+<p>An interesting thing to inspect first is the Lagrange multipliers <span class="math notranslate nohighlight">\(\lambda_i\)</span>, which compensate for the systematic errors between the simulation and experimental ensembles.</p>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[41]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">fig</span><span class="p">,</span><span class="n">ax</span><span class="o">=</span><span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="n">ncols</span><span class="o">=</span><span class="mi">3</span><span class="p">,</span><span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">12</span><span class="p">,</span><span class="mi">4</span><span class="p">))</span>
+
+<span class="n">ax</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">expljc</span><span class="p">[</span><span class="n">idx_expl</span><span class="p">,</span><span class="mi">0</span><span class="p">],</span> <span class="n">amm_gb3</span><span class="o">.</span><span class="n">lagrange</span><span class="p">,</span> <span class="s1">'o'</span><span class="p">)</span>
+<span class="n">ax</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">set_xlabel</span><span class="p">(</span><span class="s1">'residue index'</span><span class="p">)</span>
+<span class="n">ax</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="sa">r</span><span class="s1">'$\lambda_i$'</span><span class="p">)</span>
+
+<span class="n">ax</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">hist</span><span class="p">(</span><span class="n">amm_gb3</span><span class="o">.</span><span class="n">lagrange</span><span class="p">)</span>
+<span class="n">ax</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">set_xlabel</span><span class="p">(</span><span class="sa">r</span><span class="s1">'$\lambda_i$'</span><span class="p">)</span>
+<span class="n">ax</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="sa">r</span><span class="s1">'count $\lambda_i$'</span><span class="p">)</span>
+
+<span class="n">ax</span><span class="p">[</span><span class="mi">2</span><span class="p">]</span><span class="o">.</span><span class="n">scatter</span><span class="p">(</span><span class="n">amm_gb3</span><span class="o">.</span><span class="n">lagrange</span><span class="p">,</span> <span class="n">amm_gb3</span><span class="o">.</span><span class="n">m</span><span class="o">-</span><span class="n">M_gb3</span><span class="o">.</span><span class="n">stationary_distribution</span><span class="o">.</span><span class="n">dot</span><span class="p">(</span><span class="n">_E</span><span class="p">[:,</span><span class="n">idx_md</span><span class="p">])</span> <span class="p">)</span>
+<span class="n">ax</span><span class="p">[</span><span class="mi">2</span><span class="p">]</span><span class="o">.</span><span class="n">set_xlabel</span><span class="p">(</span><span class="sa">r</span><span class="s1">'$\lambda_i$'</span><span class="p">)</span>
+<span class="n">ax</span><span class="p">[</span><span class="mi">2</span><span class="p">]</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="sa">r</span><span class="s1">'MSM prediction error'</span><span class="p">)</span>
+
+<span class="n">fig</span><span class="o">.</span><span class="n">tight_layout</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<img alt="../../../_images/legacy-notebooks_methods_amm_augmented_markov_model_walkthrough_63_0.png" src="../../../_images/legacy-notebooks_methods_amm_augmented_markov_model_walkthrough_63_0.png" />
+</div>
+</div>
+<p>We see many of the Lagrange multipliers cluster around zero, which is good news for the forcefield as it illustratess that a substantial fraction of the observables are fairly well described by the unbiased simulation. However, a few larger values are also seen – this can mean three different things:</p>
+<ul class="simple">
+<li><p>the forcefield does not describe this observable well,</p></li>
+<li><p>we have under-estimated the uncertainty of these observations</p></li>
+<li><p>the experimental values are not assigned to the right molecular feature.</p></li>
+</ul>
+<p>The latter of these points can be due either to mislabeling in either the computational analysis or on the experimental side.</p>
+<p>Note, the weak correlation between the MSM prediction error of our AMM lagrange multipliers is visible, which is naively expected.</p>
+<p>Next, we look at population weighed variances of our experimental observable in the MSMs and AMMs,</p>
+<div class="math notranslate nohighlight">
+\[\sigma_i^2(\pi) = \sum_j \pi_j(E_{ji}-e_i)^2\]</div>
+<p>where $ e_i = <span class="math">\sum</span>_j <span class="math">\pi</span><em>j E</em>{ji}$ (the expectation of observable <span class="math notranslate nohighlight">\(i\)</span>), <span class="math notranslate nohighlight">\(\pi\)</span> is the stationary vector of the AMM or MSM and the <span class="math notranslate nohighlight">\(E\)</span>-matrix is as defined <a class="reference internal" href="#Compute-E-matrix"><span class="std std-ref">above.</span></a></p>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[42]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">fig</span><span class="p">,</span> <span class="n">ax</span><span class="o">=</span><span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="n">ncols</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span><span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">6</span><span class="p">,</span><span class="mi">4</span><span class="p">))</span>
+
+<span class="n">msm_obs_var</span> <span class="o">=</span> <span class="n">M_gb3</span><span class="o">.</span><span class="n">stationary_distribution</span><span class="o">.</span><span class="n">dot</span><span class="p">((</span><span class="n">amm_gb3</span><span class="o">.</span><span class="n">E_active</span><span class="o">-</span> <span class="n">M_gb3</span><span class="o">.</span><span class="n">stationary_distribution</span><span class="o">.</span><span class="n">dot</span><span class="p">(</span><span class="n">amm_gb3</span><span class="o">.</span><span class="n">E_active</span><span class="p">))</span><span class="o">**</span><span class="mf">2.</span> <span class="p">)</span>
+<span class="n">amm_obs_var</span> <span class="o">=</span> <span class="n">amm_gb3</span><span class="o">.</span><span class="n">stationary_distribution</span><span class="o">.</span><span class="n">dot</span><span class="p">((</span><span class="n">amm_gb3</span><span class="o">.</span><span class="n">E_active</span><span class="o">-</span><span class="n">amm_gb3</span><span class="o">.</span><span class="n">mhat</span><span class="p">)</span><span class="o">**</span><span class="mf">2.</span><span class="p">)</span>
+
+<span class="n">ax</span><span class="o">.</span><span class="n">semilogy</span><span class="p">(</span><span class="n">expljc</span><span class="p">[</span><span class="n">idx_expl</span><span class="p">,</span><span class="mi">0</span><span class="p">],</span> <span class="n">amm_obs_var</span><span class="p">,</span> <span class="s1">'o'</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s2">"AMM"</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">semilogy</span><span class="p">(</span><span class="n">expljc</span><span class="p">[</span><span class="n">idx_expl</span><span class="p">,</span><span class="mi">0</span><span class="p">],</span> <span class="n">msm_obs_var</span><span class="p">,</span> <span class="s1">'x'</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s2">"MSM"</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">set_xlabel</span><span class="p">(</span><span class="s1">'residue index'</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="sa">r</span><span class="s1">'$\mathrm</span><span class="si">{var}</span><span class="s1"> (J)\; \; / \; \; \mathrm</span><span class="si">{Hz}</span><span class="s1">^2$'</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">legend</span><span class="p">()</span>
+<span class="n">fig</span><span class="o">.</span><span class="n">tight_layout</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<img alt="../../../_images/legacy-notebooks_methods_amm_augmented_markov_model_walkthrough_65_0.png" src="../../../_images/legacy-notebooks_methods_amm_augmented_markov_model_walkthrough_65_0.png" />
+</div>
+</div>
+<p>We generally expect these variances to decrease as we are enforcing additional information about these quantities. Indeed, we see most of these decreasing dramatically, and a few remaining more or less unchanged. Note the <code class="docutils literal notranslate"><span class="pre">log</span></code>-scale on the <code class="docutils literal notranslate"><span class="pre">y</span></code>-axis.</p>
+<section id="Cross-validation-with-other-experimental-data">
+<h2>Cross-validation with other experimental data<a class="headerlink" href="#Cross-validation-with-other-experimental-data" title="Link to this heading"></a></h2>
+<p>Finally, we cross-validate the AMM using another set of scalar-couplings which are also sensitive to the backbone <span class="math notranslate nohighlight">\(\phi\)</span> angle but is measured through the dihedral between the planes defined by the vectors (<span class="math notranslate nohighlight">\(H^N-N\)</span>, <span class="math notranslate nohighlight">\(N-C^{\alpha}\)</span>) the (<span class="math notranslate nohighlight">\(C^{\alpha}-C^{\beta}\)</span>,<span class="math notranslate nohighlight">\(C^{\alpha}-N\)</span>).</p>
+<p>For this we can reuse alot of our featurization from above - but need a new set of Karplus parameters:</p>
+<div class="nbinput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[43]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">A2_</span> <span class="o">=</span> <span class="mf">3.693</span>
+<span class="n">B2_</span> <span class="o">=</span> <span class="o">-</span><span class="mf">0.514</span>
+<span class="n">C2_</span> <span class="o">=</span> <span class="mf">0.043</span>
+</pre></div>
+</div>
+</div>
+<div class="nbinput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[44]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># Load data</span>
+<span class="n">expljc2</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">loadtxt</span><span class="p">(</span><span class="s1">'gb3_data/HN_CB_JC.dat'</span><span class="p">)</span>
+
+<span class="c1">#Compute scalar-couplings</span>
+<span class="n">Phi_all</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">vstack</span><span class="p">(</span><span class="n">phis_</span><span class="p">)</span><span class="o">+</span><span class="n">np</span><span class="o">.</span><span class="n">pi</span><span class="o">/</span><span class="mi">3</span> <span class="c1"># correct the phase</span>
+<span class="n">cosPhi_all</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">cos</span><span class="p">(</span><span class="n">Phi_all</span><span class="p">)</span>
+<span class="n">cossqPhi_all</span> <span class="o">=</span> <span class="n">cosPhi_all</span><span class="o">*</span><span class="n">cosPhi_all</span>
+<span class="n">JC_all</span> <span class="o">=</span> <span class="n">A2_</span><span class="o">*</span><span class="n">cossqPhi_all</span><span class="o">+</span><span class="n">B2_</span><span class="o">*</span><span class="n">cosPhi_all</span><span class="o">+</span><span class="n">C2_</span>
+</pre></div>
+</div>
+</div>
+<div class="nbinput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[45]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1">#Find intersection in set of computable and measured scalar couplings.</span>
+<span class="n">a</span><span class="o">=</span><span class="p">[</span><span class="nb">int</span><span class="p">(</span><span class="n">i</span><span class="p">)</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">set</span><span class="p">(</span><span class="n">md_phi_rindex</span><span class="p">)</span><span class="o">.</span><span class="n">intersection</span><span class="p">(</span><span class="n">expljc2</span><span class="p">[:,</span><span class="mi">0</span><span class="p">])]</span>
+<span class="n">idx_expl</span> <span class="o">=</span> <span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">where</span><span class="p">(</span><span class="n">expljc2</span><span class="p">[:,</span><span class="mi">0</span><span class="p">]</span><span class="o">==</span><span class="n">i</span><span class="p">)[</span><span class="mi">0</span><span class="p">][</span><span class="mi">0</span><span class="p">]</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="n">a</span><span class="p">]</span>
+<span class="n">idx_md</span> <span class="o">=</span> <span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">where</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="n">md_phi_rindex</span><span class="p">)</span><span class="o">==</span><span class="n">i</span><span class="p">)[</span><span class="mi">0</span><span class="p">][</span><span class="mi">0</span><span class="p">]</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="n">a</span><span class="p">]</span>
+</pre></div>
+</div>
+</div>
+<div class="nbinput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[46]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># Compute E-matrix</span>
+<span class="n">dta</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">concatenate</span><span class="p">(</span><span class="n">dtrajs</span><span class="p">)</span>
+<span class="n">all_markov_states</span> <span class="o">=</span> <span class="nb">set</span><span class="p">(</span><span class="n">dta</span><span class="p">)</span>
+<span class="n">_E</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">((</span><span class="nb">len</span><span class="p">(</span><span class="n">all_markov_states</span><span class="p">),</span> <span class="n">JC_all</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">1</span><span class="p">]))</span>
+<span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="n">s</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">all_markov_states</span><span class="p">):</span>
+    <span class="n">_E</span><span class="p">[</span><span class="n">i</span><span class="p">,</span> <span class="p">:]</span> <span class="o">=</span> <span class="n">JC_all</span><span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">where</span><span class="p">(</span><span class="n">dta</span> <span class="o">==</span> <span class="n">s</span><span class="p">)]</span><span class="o">.</span><span class="n">mean</span><span class="p">(</span><span class="n">axis</span> <span class="o">=</span> <span class="mi">0</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[47]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">plt</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="n">md_phi_rindex</span><span class="p">)[</span><span class="n">idx_md</span><span class="p">],</span> <span class="n">M_gb3</span><span class="o">.</span><span class="n">stationary_distribution</span><span class="o">.</span><span class="n">dot</span><span class="p">(</span><span class="n">_E</span><span class="p">[:,</span><span class="n">idx_md</span><span class="p">]),</span><span class="s1">'o'</span><span class="p">,</span><span class="n">label</span><span class="o">=</span><span class="s1">'MSM'</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">expljc2</span><span class="p">[</span><span class="n">idx_expl</span><span class="p">,</span><span class="mi">0</span><span class="p">],</span> <span class="n">expljc2</span><span class="p">[</span><span class="n">idx_expl</span><span class="p">,</span><span class="mi">1</span><span class="p">],</span><span class="s1">'x'</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s1">'Experiment'</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="n">md_phi_rindex</span><span class="p">)[</span><span class="n">idx_md</span><span class="p">],</span> <span class="n">amm_gb3</span><span class="o">.</span><span class="n">stationary_distribution</span><span class="o">.</span><span class="n">dot</span><span class="p">(</span><span class="n">_E</span><span class="p">[:,</span><span class="n">idx_md</span><span class="p">]),</span><span class="s1">'o'</span><span class="p">,</span><span class="n">label</span><span class="o">=</span><span class="s1">'AMM'</span><span class="p">)</span>
+
+<span class="n">plt</span><span class="o">.</span><span class="n">xlabel</span><span class="p">(</span><span class="s1">'residue index'</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">ylabel</span><span class="p">(</span><span class="sa">r</span><span class="s1">'$^3J_{\mathrm</span><span class="si">{H}</span><span class="s1">^{\mathrm</span><span class="si">{N}</span><span class="s1">}-\mathrm</span><span class="si">{C}</span><span class="s1">^{\beta}}\, / \, \mathrm</span><span class="si">{Hz}</span><span class="s1">$'</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">title</span><span class="p">(</span><span class="sa">r</span><span class="s1">'Crossvalidation of MSM/AMM predictions with $^3J_{\mathrm</span><span class="si">{H}</span><span class="s1">^{\mathrm</span><span class="si">{N}</span><span class="s1">}-\mathrm</span><span class="si">{C}</span><span class="s1">^{\beta}}$ data'</span><span class="p">)</span>
+
+<span class="n">plt</span><span class="o">.</span><span class="n">legend</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[47]:
+</pre></div>
+</div>
+<div class="output_area docutils container">
+<div class="highlight"><pre>
+&lt;matplotlib.legend.Legend at 0x124cb1f28&gt;
+</pre></div></div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<img alt="../../../_images/legacy-notebooks_methods_amm_augmented_markov_model_walkthrough_71_1.png" src="../../../_images/legacy-notebooks_methods_amm_augmented_markov_model_walkthrough_71_1.png" />
+</div>
+</div>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[48]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="nb">print</span><span class="p">(</span><span class="s2">"RMS MSM: </span><span class="si">{:.3f}</span><span class="s2">"</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">std</span><span class="p">(</span><span class="n">M_gb3</span><span class="o">.</span><span class="n">stationary_distribution</span><span class="o">.</span><span class="n">dot</span><span class="p">(</span><span class="n">_E</span><span class="p">[:,</span><span class="n">idx_md</span><span class="p">])</span><span class="o">-</span><span class="n">expljc2</span><span class="p">[</span><span class="n">idx_expl</span><span class="p">,</span><span class="mi">1</span><span class="p">])))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"RMS AMM: </span><span class="si">{:.3f}</span><span class="s2">"</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">std</span><span class="p">(</span><span class="n">amm_gb3</span><span class="o">.</span><span class="n">stationary_distribution</span><span class="o">.</span><span class="n">dot</span><span class="p">(</span><span class="n">_E</span><span class="p">[:,</span><span class="n">idx_md</span><span class="p">])</span><span class="o">-</span><span class="n">expljc2</span><span class="p">[</span><span class="n">idx_expl</span><span class="p">,</span><span class="mi">1</span><span class="p">])))</span>
+<br/></pre></div>
+</div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<div class="highlight"><pre>
+RMS MSM: 0.502
+RMS AMM: 0.443
+</pre></div></div>
+</div>
+<p>We observe an ever so slight improvement in the agreement with these complementary experimental data which suggests that our AMM is an overall more accurate model compared to the MSM.</p>
+</section>
+<section id="Cross-validating-with-relaxation-dispersion-data-and-other-dynamic-observables">
+<h2>Cross-validating with relaxation-dispersion data and other dynamic observables<a class="headerlink" href="#Cross-validating-with-relaxation-dispersion-data-and-other-dynamic-observables" title="Link to this heading"></a></h2>
+<p>Is covered in <a class="reference external" href="https://github.com/psolsson/NMR_ChemEx_Pred">this notebook</a> and <a class="reference external" href="http://www.emma-project.org/latest/generated/MSM_BPTI.html">here</a>.</p>
+</section>
+<section id="Double-checking-AMM-estimation-convergence">
+<h2>Double-checking AMM estimation convergence<a class="headerlink" href="#Double-checking-AMM-estimation-convergence" title="Link to this heading"></a></h2>
+<p>Sometimes it is instructutive to inspect model log-likelihood as a function of iteration, along with its absolute <span class="math notranslate nohighlight">\(\Delta\)</span>. Current default values for convergence is when <span class="math notranslate nohighlight">\(\Delta\)</span> is less than <span class="math notranslate nohighlight">\(10^{-8}\)</span>.</p>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[49]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">fig</span><span class="p">,</span><span class="n">ax</span><span class="o">=</span><span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="n">ncols</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span><span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">8</span><span class="p">,</span><span class="mi">4</span><span class="p">))</span>
+
+<span class="n">ax</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">semilogx</span><span class="p">(</span><span class="n">amm_gb3</span><span class="o">.</span><span class="n">_lls</span><span class="p">,</span> <span class="s1">'-'</span><span class="p">)</span>
+<span class="n">ax</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">set_xlabel</span><span class="p">(</span><span class="s1">'iteration'</span><span class="p">)</span>
+<span class="n">ax</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="sa">r</span><span class="s1">'Log-Likelihood'</span><span class="p">)</span>
+
+<span class="n">ax</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">loglog</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">abs</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">diff</span><span class="p">(</span><span class="n">amm_gb3</span><span class="o">.</span><span class="n">_lls</span><span class="p">[:])))</span>
+<span class="n">ax</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">set_xlabel</span><span class="p">(</span><span class="sa">r</span><span class="s1">'iteration'</span><span class="p">)</span>
+<span class="n">ax</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="sa">r</span><span class="s1">'$\mid\Delta\mid$Log-Likelihood'</span><span class="p">)</span>
+
+<span class="n">fig</span><span class="o">.</span><span class="n">tight_layout</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<img alt="../../../_images/legacy-notebooks_methods_amm_augmented_markov_model_walkthrough_76_0.png" src="../../../_images/legacy-notebooks_methods_amm_augmented_markov_model_walkthrough_76_0.png" />
+</div>
+</div>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="../tpt/tpt.html" class="btn btn-neutral float-left" title="Transition path theory" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="../storage/storage.html" class="btn btn-neutral float-right" title="Save your models in PyEMMA" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2015-2019 CMB-group.
+      <span class="lastupdated">Last updated on Dec 29, 2026.
+      </span></p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

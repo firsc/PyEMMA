@@ -1,0 +1,59 @@
+﻿pyemma.coordinates.data.DataInMemory
+====================================
+
+.. currentmodule:: pyemma.coordinates.data
+
+.. autoclass:: DataInMemory
+
+   
+   .. automethod:: __init__
+
+   
+   .. rubric:: Methods
+
+   .. autosummary::
+   
+      ~DataInMemory.__init__
+      ~DataInMemory.describe
+      ~DataInMemory.dimension
+      ~DataInMemory.get_output
+      ~DataInMemory.iterator
+      ~DataInMemory.load
+      ~DataInMemory.load_from_files
+      ~DataInMemory.n_chunks
+      ~DataInMemory.n_frames_total
+      ~DataInMemory.number_of_trajectories
+      ~DataInMemory.output_type
+      ~DataInMemory.save
+      ~DataInMemory.trajectory_length
+      ~DataInMemory.trajectory_lengths
+      ~DataInMemory.write_to_csv
+      ~DataInMemory.write_to_hdf5
+   
+   
+
+   
+   
+   .. rubric:: Attributes
+
+   .. autosummary::
+   
+      ~DataInMemory.IN_MEMORY_FILENAME
+      ~DataInMemory.chunksize
+      ~DataInMemory.data
+      ~DataInMemory.data_producer
+      ~DataInMemory.default_chunksize
+      ~DataInMemory.filenames
+      ~DataInMemory.in_memory
+      ~DataInMemory.is_random_accessible
+      ~DataInMemory.is_reader
+      ~DataInMemory.logger
+      ~DataInMemory.name
+      ~DataInMemory.ndim
+      ~DataInMemory.ntraj
+      ~DataInMemory.ra_itraj_cuboid
+      ~DataInMemory.ra_itraj_jagged
+      ~DataInMemory.ra_itraj_linear
+      ~DataInMemory.ra_linear
+   
+   

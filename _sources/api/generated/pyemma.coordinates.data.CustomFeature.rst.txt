@@ -1,0 +1,33 @@
+﻿pyemma.coordinates.data.CustomFeature
+=====================================
+
+.. currentmodule:: pyemma.coordinates.data
+
+.. autoclass:: CustomFeature
+
+   
+   .. automethod:: __init__
+
+   
+   .. rubric:: Methods
+
+   .. autosummary::
+   
+      ~CustomFeature.__init__
+      ~CustomFeature.describe
+      ~CustomFeature.load
+      ~CustomFeature.save
+      ~CustomFeature.transform
+   
+   
+
+   
+   
+   .. rubric:: Attributes
+
+   .. autosummary::
+   
+      ~CustomFeature.dimension
+      ~CustomFeature.top
+   
+   

@@ -1,0 +1,6 @@
+﻿pyemma.msm.timescales\_msm
+==========================
+
+.. currentmodule:: pyemma.msm
+
+.. autofunction:: timescales_msm

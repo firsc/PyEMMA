@@ -1,0 +1,79 @@
+﻿pyemma.coordinates.clustering.RegularSpaceClustering
+====================================================
+
+.. currentmodule:: pyemma.coordinates.clustering
+
+.. autoclass:: RegularSpaceClustering
+
+   
+   .. automethod:: __init__
+
+   
+   .. rubric:: Methods
+
+   .. autosummary::
+   
+      ~RegularSpaceClustering.__init__
+      ~RegularSpaceClustering.assign
+      ~RegularSpaceClustering.describe
+      ~RegularSpaceClustering.dimension
+      ~RegularSpaceClustering.estimate
+      ~RegularSpaceClustering.fit
+      ~RegularSpaceClustering.fit_predict
+      ~RegularSpaceClustering.fit_transform
+      ~RegularSpaceClustering.get_model_params
+      ~RegularSpaceClustering.get_output
+      ~RegularSpaceClustering.get_params
+      ~RegularSpaceClustering.iterator
+      ~RegularSpaceClustering.load
+      ~RegularSpaceClustering.n_chunks
+      ~RegularSpaceClustering.n_frames_total
+      ~RegularSpaceClustering.number_of_trajectories
+      ~RegularSpaceClustering.output_type
+      ~RegularSpaceClustering.sample_indexes_by_cluster
+      ~RegularSpaceClustering.save
+      ~RegularSpaceClustering.save_dtrajs
+      ~RegularSpaceClustering.set_model_params
+      ~RegularSpaceClustering.set_params
+      ~RegularSpaceClustering.trajectory_length
+      ~RegularSpaceClustering.trajectory_lengths
+      ~RegularSpaceClustering.transform
+      ~RegularSpaceClustering.update_model_params
+      ~RegularSpaceClustering.write_to_csv
+      ~RegularSpaceClustering.write_to_hdf5
+   
+   
+
+   
+   
+   .. rubric:: Attributes
+
+   .. autosummary::
+   
+      ~RegularSpaceClustering.chunksize
+      ~RegularSpaceClustering.cluster_centers_
+      ~RegularSpaceClustering.clustercenters
+      ~RegularSpaceClustering.data_producer
+      ~RegularSpaceClustering.default_chunksize
+      ~RegularSpaceClustering.dmin
+      ~RegularSpaceClustering.dtrajs
+      ~RegularSpaceClustering.filenames
+      ~RegularSpaceClustering.in_memory
+      ~RegularSpaceClustering.index_clusters
+      ~RegularSpaceClustering.is_random_accessible
+      ~RegularSpaceClustering.is_reader
+      ~RegularSpaceClustering.logger
+      ~RegularSpaceClustering.max_centers
+      ~RegularSpaceClustering.model
+      ~RegularSpaceClustering.n_clusters
+      ~RegularSpaceClustering.n_jobs
+      ~RegularSpaceClustering.name
+      ~RegularSpaceClustering.ndim
+      ~RegularSpaceClustering.ntraj
+      ~RegularSpaceClustering.overwrite_dtrajs
+      ~RegularSpaceClustering.ra_itraj_cuboid
+      ~RegularSpaceClustering.ra_itraj_jagged
+      ~RegularSpaceClustering.ra_itraj_linear
+      ~RegularSpaceClustering.ra_linear
+   
+   

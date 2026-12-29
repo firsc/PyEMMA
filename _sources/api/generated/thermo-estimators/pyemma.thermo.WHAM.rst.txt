@@ -1,0 +1,59 @@
+﻿pyemma.thermo.WHAM
+==================
+
+.. currentmodule:: pyemma.thermo
+
+.. autoclass:: WHAM
+
+   
+   .. automethod:: __init__
+
+   
+   .. rubric:: Methods
+
+   .. autosummary::
+   
+      ~WHAM.__init__
+      ~WHAM.estimate
+      ~WHAM.expectation
+      ~WHAM.fit
+      ~WHAM.get_model_params
+      ~WHAM.get_params
+      ~WHAM.load
+      ~WHAM.log_likelihood
+      ~WHAM.meval
+      ~WHAM.save
+      ~WHAM.set_model_params
+      ~WHAM.set_params
+      ~WHAM.update_model_params
+   
+   
+
+   
+   
+   .. rubric:: Attributes
+
+   .. autosummary::
+   
+      ~WHAM.active_set
+      ~WHAM.dt_traj
+      ~WHAM.f
+      ~WHAM.f_full_state
+      ~WHAM.force_constants
+      ~WHAM.free_energies
+      ~WHAM.free_energies_full_state
+      ~WHAM.label
+      ~WHAM.logger
+      ~WHAM.model
+      ~WHAM.name
+      ~WHAM.nstates
+      ~WHAM.nstates_full
+      ~WHAM.pi
+      ~WHAM.pi_full_state
+      ~WHAM.stationary_distribution
+      ~WHAM.stationary_distribution_full_state
+      ~WHAM.temperatures
+      ~WHAM.umbrella_centers
+      ~WHAM.unbiased_state
+   
+   

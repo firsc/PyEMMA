@@ -1,0 +1,48 @@
+﻿pyemma.thermo.MEMM
+==================
+
+.. currentmodule:: pyemma.thermo
+
+.. autoclass:: MEMM
+
+   
+   .. automethod:: __init__
+
+   
+   .. rubric:: Methods
+
+   .. autosummary::
+   
+      ~MEMM.__init__
+      ~MEMM.expectation
+      ~MEMM.get_model_params
+      ~MEMM.load
+      ~MEMM.meval
+      ~MEMM.save
+      ~MEMM.set_model_params
+      ~MEMM.update_model_params
+   
+   
+
+   
+   
+   .. rubric:: Attributes
+
+   .. autosummary::
+   
+      ~MEMM.active_set
+      ~MEMM.f
+      ~MEMM.f_full_state
+      ~MEMM.free_energies
+      ~MEMM.free_energies_full_state
+      ~MEMM.label
+      ~MEMM.msm
+      ~MEMM.nstates
+      ~MEMM.nstates_full
+      ~MEMM.pi
+      ~MEMM.pi_full_state
+      ~MEMM.stationary_distribution
+      ~MEMM.stationary_distribution_full_state
+      ~MEMM.unbiased_state
+   
+   

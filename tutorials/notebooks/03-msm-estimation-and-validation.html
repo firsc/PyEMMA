@@ -1,0 +1,677 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>03 - MSM estimation and validation &mdash; PyEMMA 2.5.12.post1 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=03e43079" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../../_static/custom.css?v=a451b40b" />
+      <link rel="stylesheet" type="text/css" href="../../_static/nbsphinx-code-cells.css?v=2aa19091" />
+
+  
+    <link rel="shortcut icon" href="../../_static/favicon.ico"/>
+      <script src="../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../_static/documentation_options.js?v=c11fe85a"></script>
+      <script src="../../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script crossorigin="anonymous" integrity="sha256-Ae2Vz/4ePdIu6ZyI/5ZGsYnb+m0JlOmKPjt6XZ9JJkA=" src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
+      <script>window.MathJax = {"tex": {"inlineMath": [["$", "$"], ["\\(", "\\)"]], "processEscapes": true}, "options": {"ignoreHtmlClass": "tex2jax_ignore|mathjax_ignore|document", "processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+      <script defer="defer" src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.5/MathJax.js?config=TeX-AMS-MML_HTMLorMML"></script>
+    <script src="../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="04 - MSM analysis" href="04-msm-analysis.html" />
+    <link rel="prev" title="02 - Dimension reduction and discretization" href="02-dimension-reduction-and-discretization.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../index.html" class="icon icon-home">
+            PyEMMA
+              <img src="../../_static/emma-logo.png" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+<li class="toctree-l1"><a class="reference internal" href="../../INSTALL.html">Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../Configuration.html">Runtime Configuration</a></li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../api/index.html">Documentation</a></li>
+</ul>
+<ul class="current">
+<li class="toctree-l1 current"><a class="reference internal" href="../../tutorial.html">Learn PyEMMA</a><ul class="current">
+<li class="toctree-l2 current"><a class="reference internal" href="../../tutorial.html#jupyter-notebook-tutorials">Jupyter notebook tutorials</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="00-pentapeptide-showcase.html">00 - Showcase pentapeptide: a PyEMMA walkthrough</a></li>
+<li class="toctree-l3"><a class="reference internal" href="01-data-io-and-featurization.html">01 - Data-I/O and featurization</a></li>
+<li class="toctree-l3"><a class="reference internal" href="02-dimension-reduction-and-discretization.html">02 - Dimension reduction and discretization</a></li>
+<li class="toctree-l3 current"><a class="current reference internal" href="#">03 - MSM estimation and validation</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#Case-1:-preprocessed,-two-dimensional-data-(toy-model)">Case 1: preprocessed, two-dimensional data (toy model)</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#Case-2:-low-dimensional-molecular-dynamics-data-(alanine-dipeptide)">Case 2: low-dimensional molecular dynamics data (alanine dipeptide)</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#Wrapping-up">Wrapping up</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#References">References</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="04-msm-analysis.html">04 - MSM analysis</a></li>
+<li class="toctree-l3"><a class="reference internal" href="05-pcca-tpt.html">05 - PCCA and TPT analysis</a></li>
+<li class="toctree-l3"><a class="reference internal" href="06-expectations-and-observables.html">06 - Expectations and observables</a></li>
+<li class="toctree-l3"><a class="reference internal" href="07-hidden-markov-state-models.html">07 - Hidden Markov state models (HMMs)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="08-common-problems.html">08 - Common problems &amp; bad data situations</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../tutorial.html#workshop-video-tutorials">Workshop video tutorials</a></li>
+</ul>
+</li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../CHANGELOG.html">Changelog</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../DEVELOPMENT.html">Developer’s Guide</a></li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../legal.html">License</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../index.html">PyEMMA</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../../tutorial.html">Learn PyEMMA</a></li>
+      <li class="breadcrumb-item active">03 - MSM estimation and validation</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../../_sources/tutorials/notebooks/03-msm-estimation-and-validation.ipynb.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>Where this page shows computed figures and numbers, they come from <strong>regenerated stand-in
+simulations</strong>, not from the original tutorial data, which could not be retrieved. Numbers,
+plots and conclusions quoted in the text may therefore not match them.</p>
+</div>
+<section id="03---MSM-estimation-and-validation">
+<h1>03 - MSM estimation and validation<a class="headerlink" href="#03---MSM-estimation-and-validation" title="Link to this heading"></a></h1>
+<p><img alt="Creative Commons Licence" src="https://i.creativecommons.org/l/by/4.0/88x31.png" /></p>
+<p>In this notebook, we will cover how to estimate a Markov state model (MSM) and do model validation; we also show how to save and restore model and estimator objects. For this notebook, you need to know how to do data loading/visualization (<a class="reference internal" href="01-data-io-and-featurization.html"><span class="doc">Notebook 01 ➜ 📓</span></a>) as well as dimension reduction (<a class="reference internal" href="02-dimension-reduction-and-discretization.html"><span class="doc">Notebook 02 ➜ 📓</span></a>).</p>
+<p>We further recommend to have a look at the literature, if you are new to the concept of Markov state models:</p>
+<ul class="simple">
+<li><p>prinz-11</p></li>
+<li><p>bowman-14</p></li>
+<li><p>husic-18</p></li>
+</ul>
+<p>Maintainers: <a class="reference external" href="https://github.com/cwehmeyer">&#64;cwehmeyer</a>, <a class="reference external" href="https://github.com/marscher">&#64;marscher</a>, <a class="reference external" href="https://github.com/thempel">&#64;thempel</a>, <a class="reference external" href="https://github.com/psolsson">&#64;psolsson</a></p>
+<p><strong>Remember</strong>:</p>
+<ul class="simple">
+<li><p>to run the currently highlighted cell, hold ⇧ Shift and press ⏎ Enter;</p></li>
+<li><p>to get help for a specific function, place the cursor within the function’s brackets, hold ⇧ Shift, and press ⇥ Tab;</p></li>
+<li><p>you can find the full documentation at <a class="reference external" href="http://www.pyemma.org">PyEMMA.org</a>.</p></li>
+</ul>
+<div class="nbinput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[1]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="o">%</span><span class="k">matplotlib</span> inline
+<span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib.pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">plt</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">mdshare</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">pyemma</span>
+</pre></div>
+</div>
+</div>
+<section id="Case-1:-preprocessed,-two-dimensional-data-(toy-model)">
+<h2>Case 1: preprocessed, two-dimensional data (toy model)<a class="headerlink" href="#Case-1:-preprocessed,-two-dimensional-data-(toy-model)" title="Link to this heading"></a></h2>
+<p>We load the two-dimensional trajectory from an archive using numpy and directly discretize the full space using <span class="math notranslate nohighlight">\(k\)</span>-means clustering:</p>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[2]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">file</span> <span class="o">=</span> <span class="n">mdshare</span><span class="o">.</span><span class="n">fetch</span><span class="p">(</span><span class="s1">'hmm-doublewell-2d-100k.npz'</span><span class="p">,</span> <span class="n">working_directory</span><span class="o">=</span><span class="s1">'data'</span><span class="p">)</span>
+<span class="k">with</span> <span class="n">np</span><span class="o">.</span><span class="n">load</span><span class="p">(</span><span class="n">file</span><span class="p">)</span> <span class="k">as</span> <span class="n">fh</span><span class="p">:</span>
+    <span class="n">data</span> <span class="o">=</span> <span class="n">fh</span><span class="p">[</span><span class="s1">'trajectory'</span><span class="p">]</span>
+
+<span class="n">cluster</span> <span class="o">=</span> <span class="n">pyemma</span><span class="o">.</span><span class="n">coordinates</span><span class="o">.</span><span class="n">cluster_kmeans</span><span class="p">(</span><span class="n">data</span><span class="p">,</span> <span class="n">k</span><span class="o">=</span><span class="mi">50</span><span class="p">,</span> <span class="n">max_iter</span><span class="o">=</span><span class="mi">50</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area stderr docutils container">
+<div class="highlight"><pre>
+&lt;cell&gt;:5: PyEMMA_DeprecationWarning: Call to deprecated function &#34;cluster_kmeans&#34;. Called from &lt;cell&gt; line 5. Use deeptime.clustering.KMeans instead.
+  cluster = pyemma.coordinates.cluster_kmeans(data, k=50, max_iter=50)
+&lt;python-env&gt;/lib/python3.12/site-packages/deeptime/clustering/_kmeans.py:466: UserWarning: Algorithm did not reach convergence criterion of 1e-05 in 50 iterations. Consider increasing max_iter.
+  warnings.warn(f&#34;Algorithm did not reach convergence criterion&#34;
+WARNING:pyemma.coordinates.clustering.kmeans.KmeansClustering[0]:Algorithm did not reach convergence criterion of 1e-05 in 50 iterations. Consider increasing max_iter.
+</pre></div></div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<div class="highlight"><pre>
+29-12-26 12:35:23 pyemma.coordinates.clustering.kmeans.KmeansClustering[0] WARNING  Algorithm did not reach convergence criterion of 1e-05 in 50 iterations. Consider increasing max_iter.
+</pre></div></div>
+</div>
+<p>To start with, we visualize the marginal and joint distributions of both components as well as the cluster centers:</p>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[3]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">fig</span><span class="p">,</span> <span class="n">axes</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="mi">4</span><span class="p">))</span>
+<span class="n">pyemma</span><span class="o">.</span><span class="n">plots</span><span class="o">.</span><span class="n">plot_feature_histograms</span><span class="p">(</span><span class="n">data</span><span class="p">,</span> <span class="n">feature_labels</span><span class="o">=</span><span class="p">[</span><span class="s1">'$x$'</span><span class="p">,</span> <span class="s1">'$y$'</span><span class="p">],</span> <span class="n">ax</span><span class="o">=</span><span class="n">axes</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span>
+<span class="n">pyemma</span><span class="o">.</span><span class="n">plots</span><span class="o">.</span><span class="n">plot_density</span><span class="p">(</span><span class="o">*</span><span class="n">data</span><span class="o">.</span><span class="n">T</span><span class="p">,</span> <span class="n">ax</span><span class="o">=</span><span class="n">axes</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span> <span class="n">cbar</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">alpha</span><span class="o">=</span><span class="mf">0.1</span><span class="p">)</span>
+<span class="n">axes</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">scatter</span><span class="p">(</span><span class="o">*</span><span class="n">cluster</span><span class="o">.</span><span class="n">clustercenters</span><span class="o">.</span><span class="n">T</span><span class="p">,</span> <span class="n">s</span><span class="o">=</span><span class="mi">15</span><span class="p">,</span> <span class="n">c</span><span class="o">=</span><span class="s1">'C1'</span><span class="p">)</span>
+<span class="n">axes</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">set_xlabel</span><span class="p">(</span><span class="s1">'$x$'</span><span class="p">)</span>
+<span class="n">axes</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="s1">'$y$'</span><span class="p">)</span>
+<span class="n">axes</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">set_xlim</span><span class="p">(</span><span class="o">-</span><span class="mi">4</span><span class="p">,</span> <span class="mi">4</span><span class="p">)</span>
+<span class="n">axes</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">set_ylim</span><span class="p">(</span><span class="o">-</span><span class="mi">4</span><span class="p">,</span> <span class="mi">4</span><span class="p">)</span>
+<span class="n">axes</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">set_aspect</span><span class="p">(</span><span class="s1">'equal'</span><span class="p">)</span>
+<span class="n">fig</span><span class="o">.</span><span class="n">tight_layout</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<img alt="../../_images/tutorials_notebooks_03-msm-estimation-and-validation_5_0.png" src="../../_images/tutorials_notebooks_03-msm-estimation-and-validation_5_0.png" />
+</div>
+</div>
+<p>The first step after obtaining the discretized dynamics is finding a suitable lag time. The systematic approach is to estimate MSMs at various lag times and observe how the implied timescales (ITSs) of these models behave. In particular, we are looking for lag time ranges in which the implied timescales are constant (i.e., lag time independent as described in the manuscript in Section 2.1). To this aim, PyEMMA provides the <code class="docutils literal notranslate"><span class="pre">its()</span></code> function which we use to track the first three (<code class="docutils literal notranslate"><span class="pre">nits=3</span></code>)
+implied timescales:</p>
+<div class="nbinput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[4]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">its</span> <span class="o">=</span> <span class="n">pyemma</span><span class="o">.</span><span class="n">msm</span><span class="o">.</span><span class="n">its</span><span class="p">(</span><span class="n">cluster</span><span class="o">.</span><span class="n">dtrajs</span><span class="p">,</span> <span class="n">lags</span><span class="o">=</span><span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">5</span><span class="p">,</span> <span class="mi">7</span><span class="p">,</span> <span class="mi">10</span><span class="p">],</span> <span class="n">nits</span><span class="o">=</span><span class="mi">3</span><span class="p">,</span> <span class="n">errors</span><span class="o">=</span><span class="s1">'bayes'</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<p>We can pass the returned <code class="docutils literal notranslate"><span class="pre">its</span></code> object to the <code class="docutils literal notranslate"><span class="pre">pyemma.plots.plot_implied_timescales()</span></code> function:</p>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[5]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">pyemma</span><span class="o">.</span><span class="n">plots</span><span class="o">.</span><span class="n">plot_implied_timescales</span><span class="p">(</span><span class="n">its</span><span class="p">,</span> <span class="n">ylog</span><span class="o">=</span><span class="kc">False</span><span class="p">);</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<img alt="../../_images/tutorials_notebooks_03-msm-estimation-and-validation_9_0.png" src="../../_images/tutorials_notebooks_03-msm-estimation-and-validation_9_0.png" />
+</div>
+</div>
+<p>The above plot tells us that there is one resolved process with an ITS of approximately <span class="math notranslate nohighlight">\(8.5\)</span> steps (blue) which is largely invariant to the MSM lag time. The other two ITSs (green, red) are smaller than the lag time (black line, grey-shaded area); they correspond to processes which are faster than the lag time and, thus, are not resolved. Since the implied timescales are, like the corresponding eigenvalues, sorted in decreasing order, we know that all other remaining processes must be
+even faster.</p>
+<p>As MSMs tend to underestimate the true ITSs, we are looking for a converged maximum in the ITS plot. In our case, any lag time before the slow process (blue line) crosses the lag time threshold (black line) would work. To maximize the kinetic resolution, we choose the lag time <span class="math notranslate nohighlight">\(1\)</span> step.</p>
+<p>To see whether our model satisfies Markovianity, we perform (and visualize) a Chapman-Kolmogorow (CK) test. Since we aim at modeling the dynamics between metastable states rather than between microstates, this will be conducted in the space of metastable states. The latter are identified automatically using PCCA++ (which is explained in <a class="reference internal" href="05-pcca-tpt.html"><span class="doc">Notebook 05 📓</span></a>). We usually choose the number of metastable states according to the implied timescales plot by identifying a gap between
+the ITS. For a single process, we can assume that there are two metastable states between which the process occurs.</p>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[6]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">msm</span> <span class="o">=</span> <span class="n">pyemma</span><span class="o">.</span><span class="n">msm</span><span class="o">.</span><span class="n">estimate_markov_model</span><span class="p">(</span><span class="n">cluster</span><span class="o">.</span><span class="n">dtrajs</span><span class="p">,</span> <span class="n">lag</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+<span class="n">pyemma</span><span class="o">.</span><span class="n">plots</span><span class="o">.</span><span class="n">plot_cktest</span><span class="p">(</span><span class="n">msm</span><span class="o">.</span><span class="n">cktest</span><span class="p">(</span><span class="mi">2</span><span class="p">));</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<img alt="../../_images/tutorials_notebooks_03-msm-estimation-and-validation_11_0.png" src="../../_images/tutorials_notebooks_03-msm-estimation-and-validation_11_0.png" />
+</div>
+</div>
+<p>We can see a perfect agreement between models estimated at higher lag times and predictions of the model at lag time <span class="math notranslate nohighlight">\(1\)</span> step. Thus, we have estimated a valid MSM according to basic model validation.</p>
+<p>Should a CK test fail, it means that the dynamics in the space of metastable states is not Markovian. This can have multiple causes since it is the result of the combination of all steps in the pipeline. In practice, one would attempt to find a better model by tuning hyper-parameters such as the number of metastable states, the MSM lag time or the number of cluster centers. Back-tracking the error by following the pipeline in an upstream direction, i.e., by starting with the number of metastable
+states, is usually advised.</p>
+<p>A failing CK test might further hint at poor sampling. This case is explained in more detail in Notebook 08 📓.</p>
+</section>
+<section id="Case-2:-low-dimensional-molecular-dynamics-data-(alanine-dipeptide)">
+<h2>Case 2: low-dimensional molecular dynamics data (alanine dipeptide)<a class="headerlink" href="#Case-2:-low-dimensional-molecular-dynamics-data-(alanine-dipeptide)" title="Link to this heading"></a></h2>
+<p>We fetch the alanine dipeptide data set, load the backbone torsions into memory and directly discretize the full space using <span class="math notranslate nohighlight">\(k\)</span>-means clustering. In order to demonstrate how to adjust the MSM lag time, we will first set the number of cluster centers to <span class="math notranslate nohighlight">\(200\)</span> and justify this choice later.</p>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[7]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">pdb</span> <span class="o">=</span> <span class="n">mdshare</span><span class="o">.</span><span class="n">fetch</span><span class="p">(</span><span class="s1">'alanine-dipeptide-nowater.pdb'</span><span class="p">,</span> <span class="n">working_directory</span><span class="o">=</span><span class="s1">'data'</span><span class="p">)</span>
+<span class="n">files</span> <span class="o">=</span> <span class="n">mdshare</span><span class="o">.</span><span class="n">fetch</span><span class="p">(</span><span class="s1">'alanine-dipeptide-*-250ns-nowater.xtc'</span><span class="p">,</span> <span class="n">working_directory</span><span class="o">=</span><span class="s1">'data'</span><span class="p">)</span>
+
+<span class="n">feat</span> <span class="o">=</span> <span class="n">pyemma</span><span class="o">.</span><span class="n">coordinates</span><span class="o">.</span><span class="n">featurizer</span><span class="p">(</span><span class="n">pdb</span><span class="p">)</span>
+<span class="n">feat</span><span class="o">.</span><span class="n">add_backbone_torsions</span><span class="p">(</span><span class="n">periodic</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+<span class="n">data</span> <span class="o">=</span> <span class="n">pyemma</span><span class="o">.</span><span class="n">coordinates</span><span class="o">.</span><span class="n">load</span><span class="p">(</span><span class="n">files</span><span class="p">,</span> <span class="n">features</span><span class="o">=</span><span class="n">feat</span><span class="p">)</span>
+<span class="n">data_concatenated</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">concatenate</span><span class="p">(</span><span class="n">data</span><span class="p">)</span>
+
+<span class="n">cluster</span> <span class="o">=</span> <span class="n">pyemma</span><span class="o">.</span><span class="n">coordinates</span><span class="o">.</span><span class="n">cluster_kmeans</span><span class="p">(</span><span class="n">data</span><span class="p">,</span> <span class="n">k</span><span class="o">=</span><span class="mi">200</span><span class="p">,</span> <span class="n">max_iter</span><span class="o">=</span><span class="mi">50</span><span class="p">,</span> <span class="n">stride</span><span class="o">=</span><span class="mi">10</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area stderr docutils container">
+<div class="highlight"><pre>
+&lt;cell&gt;:9: PyEMMA_DeprecationWarning: Call to deprecated function &#34;cluster_kmeans&#34;. Called from &lt;cell&gt; line 9. Use deeptime.clustering.KMeans instead.
+  cluster = pyemma.coordinates.cluster_kmeans(data, k=200, max_iter=50, stride=10)
+&lt;python-env&gt;/lib/python3.12/site-packages/deeptime/clustering/_kmeans.py:466: UserWarning: Algorithm did not reach convergence criterion of 1e-05 in 50 iterations. Consider increasing max_iter.
+  warnings.warn(f&#34;Algorithm did not reach convergence criterion&#34;
+WARNING:pyemma.coordinates.clustering.kmeans.KmeansClustering[8]:Algorithm did not reach convergence criterion of 1e-05 in 50 iterations. Consider increasing max_iter.
+</pre></div></div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<div class="highlight"><pre>
+29-12-26 12:35:28 pyemma.coordinates.clustering.kmeans.KmeansClustering[8] WARNING  Algorithm did not reach convergence criterion of 1e-05 in 50 iterations. Consider increasing max_iter.
+</pre></div></div>
+</div>
+<p>From the discrete trajectories, implied timescales can be estimated:</p>
+<div class="nbinput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[8]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">its</span> <span class="o">=</span> <span class="n">pyemma</span><span class="o">.</span><span class="n">msm</span><span class="o">.</span><span class="n">its</span><span class="p">(</span><span class="n">cluster</span><span class="o">.</span><span class="n">dtrajs</span><span class="p">,</span> <span class="n">lags</span><span class="o">=</span><span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">5</span><span class="p">,</span> <span class="mi">10</span><span class="p">,</span> <span class="mi">20</span><span class="p">,</span> <span class="mi">50</span><span class="p">],</span> <span class="n">nits</span><span class="o">=</span><span class="mi">4</span><span class="p">,</span> <span class="n">errors</span><span class="o">=</span><span class="s1">'bayes'</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<p>We visualize the marginal and joint distributions of both components as well as the cluster centers, and show the ITS convergence to help selecting a suitable lag time:</p>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[9]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">fig</span><span class="p">,</span> <span class="n">axes</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">12</span><span class="p">,</span> <span class="mi">3</span><span class="p">))</span>
+<span class="n">pyemma</span><span class="o">.</span><span class="n">plots</span><span class="o">.</span><span class="n">plot_feature_histograms</span><span class="p">(</span><span class="n">data_concatenated</span><span class="p">,</span> <span class="n">feature_labels</span><span class="o">=</span><span class="p">[</span><span class="sa">r</span><span class="s1">'$\Phi$'</span><span class="p">,</span> <span class="sa">r</span><span class="s1">'$\Psi$'</span><span class="p">],</span> <span class="n">ax</span><span class="o">=</span><span class="n">axes</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span>
+<span class="n">pyemma</span><span class="o">.</span><span class="n">plots</span><span class="o">.</span><span class="n">plot_density</span><span class="p">(</span><span class="o">*</span><span class="n">data_concatenated</span><span class="o">.</span><span class="n">T</span><span class="p">,</span> <span class="n">ax</span><span class="o">=</span><span class="n">axes</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span> <span class="n">cbar</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">alpha</span><span class="o">=</span><span class="mf">0.1</span><span class="p">)</span>
+<span class="n">axes</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">scatter</span><span class="p">(</span><span class="o">*</span><span class="n">cluster</span><span class="o">.</span><span class="n">clustercenters</span><span class="o">.</span><span class="n">T</span><span class="p">,</span> <span class="n">s</span><span class="o">=</span><span class="mi">15</span><span class="p">,</span> <span class="n">c</span><span class="o">=</span><span class="s1">'C1'</span><span class="p">)</span>
+<span class="n">axes</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">set_xlabel</span><span class="p">(</span><span class="sa">r</span><span class="s1">'$\Phi$'</span><span class="p">)</span>
+<span class="n">axes</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="sa">r</span><span class="s1">'$\Psi$'</span><span class="p">)</span>
+<span class="n">pyemma</span><span class="o">.</span><span class="n">plots</span><span class="o">.</span><span class="n">plot_implied_timescales</span><span class="p">(</span><span class="n">its</span><span class="p">,</span> <span class="n">ax</span><span class="o">=</span><span class="n">axes</span><span class="p">[</span><span class="mi">2</span><span class="p">],</span> <span class="n">units</span><span class="o">=</span><span class="s1">'ps'</span><span class="p">)</span>
+<span class="n">fig</span><span class="o">.</span><span class="n">tight_layout</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<img alt="../../_images/tutorials_notebooks_03-msm-estimation-and-validation_17_0.png" src="../../_images/tutorials_notebooks_03-msm-estimation-and-validation_17_0.png" />
+</div>
+</div>
+<p>We observe three resolved processes with flat ITS for a lag time of approximately <span class="math notranslate nohighlight">\(10\)</span> ps.</p>
+<p>Please note though that this ITS convergence analysis is based on the assumption that <span class="math notranslate nohighlight">\(200\)</span> <span class="math notranslate nohighlight">\(k\)</span>-means centers are sufficient to discretize the dynamics. In order to study the influence of the clustering on the ITS convergence, we repeat the clustering and ITS convergence analysis for various number of cluster centers. For the sake of simplicity, we will restrict ourselves to the <span class="math notranslate nohighlight">\(k\)</span>-means algorithm; alternative clustering methods are presented in <a class="reference internal" href="02-dimension-reduction-and-discretization.html"><span class="doc">Notebook 02 ➜
+📓</span></a>.</p>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[10]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">fig</span><span class="p">,</span> <span class="n">axes</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">12</span><span class="p">,</span> <span class="mi">6</span><span class="p">))</span>
+<span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="n">k</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">([</span><span class="mi">20</span><span class="p">,</span> <span class="mi">50</span><span class="p">,</span> <span class="mi">100</span><span class="p">]):</span>
+    <span class="n">cluster</span> <span class="o">=</span> <span class="n">pyemma</span><span class="o">.</span><span class="n">coordinates</span><span class="o">.</span><span class="n">cluster_kmeans</span><span class="p">(</span><span class="n">data</span><span class="p">,</span> <span class="n">k</span><span class="o">=</span><span class="n">k</span><span class="p">,</span> <span class="n">max_iter</span><span class="o">=</span><span class="mi">50</span><span class="p">,</span> <span class="n">stride</span><span class="o">=</span><span class="mi">10</span><span class="p">)</span>
+    <span class="n">pyemma</span><span class="o">.</span><span class="n">plots</span><span class="o">.</span><span class="n">plot_density</span><span class="p">(</span><span class="o">*</span><span class="n">data_concatenated</span><span class="o">.</span><span class="n">T</span><span class="p">,</span> <span class="n">ax</span><span class="o">=</span><span class="n">axes</span><span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="n">i</span><span class="p">],</span> <span class="n">cbar</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">alpha</span><span class="o">=</span><span class="mf">0.1</span><span class="p">)</span>
+    <span class="n">axes</span><span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="n">i</span><span class="p">]</span><span class="o">.</span><span class="n">scatter</span><span class="p">(</span><span class="o">*</span><span class="n">cluster</span><span class="o">.</span><span class="n">clustercenters</span><span class="o">.</span><span class="n">T</span><span class="p">,</span> <span class="n">s</span><span class="o">=</span><span class="mi">15</span><span class="p">,</span> <span class="n">c</span><span class="o">=</span><span class="s1">'C1'</span><span class="p">)</span>
+    <span class="n">axes</span><span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="n">i</span><span class="p">]</span><span class="o">.</span><span class="n">set_xlabel</span><span class="p">(</span><span class="sa">r</span><span class="s1">'$\Phi$'</span><span class="p">)</span>
+    <span class="n">axes</span><span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="n">i</span><span class="p">]</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="sa">r</span><span class="s1">'$\Psi$'</span><span class="p">)</span>
+    <span class="n">axes</span><span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="n">i</span><span class="p">]</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="s1">'k = </span><span class="si">{}</span><span class="s1"> centers'</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">k</span><span class="p">))</span>
+    <span class="n">pyemma</span><span class="o">.</span><span class="n">plots</span><span class="o">.</span><span class="n">plot_implied_timescales</span><span class="p">(</span>
+        <span class="n">pyemma</span><span class="o">.</span><span class="n">msm</span><span class="o">.</span><span class="n">its</span><span class="p">(</span><span class="n">cluster</span><span class="o">.</span><span class="n">dtrajs</span><span class="p">,</span> <span class="n">lags</span><span class="o">=</span><span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">5</span><span class="p">,</span> <span class="mi">10</span><span class="p">,</span> <span class="mi">20</span><span class="p">,</span> <span class="mi">50</span><span class="p">],</span> <span class="n">nits</span><span class="o">=</span><span class="mi">4</span><span class="p">,</span> <span class="n">errors</span><span class="o">=</span><span class="s1">'bayes'</span><span class="p">),</span>
+        <span class="n">ax</span><span class="o">=</span><span class="n">axes</span><span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="n">i</span><span class="p">],</span> <span class="n">units</span><span class="o">=</span><span class="s1">'ps'</span><span class="p">)</span>
+    <span class="n">axes</span><span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="n">i</span><span class="p">]</span><span class="o">.</span><span class="n">set_ylim</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2000</span><span class="p">)</span>
+<span class="n">fig</span><span class="o">.</span><span class="n">tight_layout</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area stderr docutils container">
+<div class="highlight"><pre>
+&lt;cell&gt;:3: PyEMMA_DeprecationWarning: Call to deprecated function &#34;cluster_kmeans&#34;. Called from &lt;cell&gt; line 3. Use deeptime.clustering.KMeans instead.
+  cluster = pyemma.coordinates.cluster_kmeans(data, k=k, max_iter=50, stride=10)
+&lt;python-env&gt;/lib/python3.12/site-packages/deeptime/clustering/_kmeans.py:466: UserWarning: Algorithm did not reach convergence criterion of 1e-05 in 50 iterations. Consider increasing max_iter.
+  warnings.warn(f&#34;Algorithm did not reach convergence criterion&#34;
+WARNING:pyemma.coordinates.clustering.kmeans.KmeansClustering[12]:Algorithm did not reach convergence criterion of 1e-05 in 50 iterations. Consider increasing max_iter.
+WARNING:pyemma.coordinates.clustering.kmeans.KmeansClustering[16]:Algorithm did not reach convergence criterion of 1e-05 in 50 iterations. Consider increasing max_iter.
+WARNING:pyemma.coordinates.clustering.kmeans.KmeansClustering[20]:Algorithm did not reach convergence criterion of 1e-05 in 50 iterations. Consider increasing max_iter.
+</pre></div></div>
+</div>
+<div class="nboutput docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<div class="highlight"><pre>
+29-12-26 12:35:34 pyemma.coordinates.clustering.kmeans.KmeansClustering[12] WARNING  Algorithm did not reach convergence criterion of 1e-05 in 50 iterations. Consider increasing max_iter.
+29-12-26 12:35:37 pyemma.coordinates.clustering.kmeans.KmeansClustering[16] WARNING  Algorithm did not reach convergence criterion of 1e-05 in 50 iterations. Consider increasing max_iter.
+29-12-26 12:35:40 pyemma.coordinates.clustering.kmeans.KmeansClustering[20] WARNING  Algorithm did not reach convergence criterion of 1e-05 in 50 iterations. Consider increasing max_iter.
+</pre></div></div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<img alt="../../_images/tutorials_notebooks_03-msm-estimation-and-validation_19_2.png" src="../../_images/tutorials_notebooks_03-msm-estimation-and-validation_19_2.png" />
+</div>
+</div>
+<p>We can see from this analysis that the ITS curves indeed converge towards the <span class="math notranslate nohighlight">\(200\)</span> centers case and we can continue with estimating/validating an MSM.</p>
+<p>Before we continue with MSM estimation, let us discuss implied timescales convergence for large systems. Given sufficient sampling, the task is often to find a discretization that captures the process of interest well enough to obtain implied timescales that converge within the trajectory length.</p>
+<p>As we see in the above example with <span class="math notranslate nohighlight">\(k=20\)</span> cluster centers, increasing the MSM lag time compensates for poor discretization to a certain extent. In a more realistic system, however, trajectories have a finite length that limits the choice of our MSM lag time. Furthermore, our clustering might be worse than the one presented above, so convergence might not be reached at all. Thus, we aim to converge the implied timescales at a low lag time by fine-tuning not only the number of cluster
+centers, but also feature selection and dimension reduction measures. This additionally ensures that our model has the maximum achievable temporal resolution.</p>
+<p>Please note that choosing an appropriate MSM lag time variationally (e.g., using VAMP scoring) is as far as we know not possible.</p>
+<p>Further details on how to account for poor discretization can be found in our notebook about hidden Markov models <a class="reference internal" href="07-hidden-markov-state-models.html"><span class="doc">Notebook 07 📓</span></a>. An example on how implied timescales behave in the limit of poor sampling is shown in <a class="reference internal" href="08-common-problems.html"><span class="doc">Notebook 08 📓</span></a>.</p>
+<p>Now, let’s continue with the alanine dipeptide system. We estimate an MSM at lag time <span class="math notranslate nohighlight">\(10\)</span> ps and, given that we have three slow processes, perform a CK test for four metastable states.</p>
+<p>⚠️ In general, the number of metastable states is a modeler’s choice and will be explained in more detail in <a class="reference internal" href="04-msm-analysis.html"><span class="doc">Notebook 04 ➜ 📓</span></a> and <a class="reference internal" href="07-hidden-markov-state-models.html"><span class="doc">Notebook 07 ➜ 📓</span></a>.</p>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[11]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">msm</span> <span class="o">=</span> <span class="n">pyemma</span><span class="o">.</span><span class="n">msm</span><span class="o">.</span><span class="n">estimate_markov_model</span><span class="p">(</span><span class="n">cluster</span><span class="o">.</span><span class="n">dtrajs</span><span class="p">,</span> <span class="n">lag</span><span class="o">=</span><span class="mi">10</span><span class="p">,</span> <span class="n">dt_traj</span><span class="o">=</span><span class="s1">'1 ps'</span><span class="p">)</span>
+<span class="n">pyemma</span><span class="o">.</span><span class="n">plots</span><span class="o">.</span><span class="n">plot_cktest</span><span class="p">(</span><span class="n">msm</span><span class="o">.</span><span class="n">cktest</span><span class="p">(</span><span class="mi">4</span><span class="p">),</span> <span class="n">units</span><span class="o">=</span><span class="s1">'ps'</span><span class="p">);</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<img alt="../../_images/tutorials_notebooks_03-msm-estimation-and-validation_21_0.png" src="../../_images/tutorials_notebooks_03-msm-estimation-and-validation_21_0.png" />
+</div>
+</div>
+<p>The model prediction and re-estimation are in quite good agreement but we do see some small deviations in the first row.</p>
+<p>To obtain error bars for the model prediction, we estimate a Bayesian MSM under the same conditions as the regular MSM and repeat the CK test for the Bayesian model:</p>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[12]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">bayesian_msm</span> <span class="o">=</span> <span class="n">pyemma</span><span class="o">.</span><span class="n">msm</span><span class="o">.</span><span class="n">bayesian_markov_model</span><span class="p">(</span><span class="n">cluster</span><span class="o">.</span><span class="n">dtrajs</span><span class="p">,</span> <span class="n">lag</span><span class="o">=</span><span class="mi">10</span><span class="p">,</span> <span class="n">dt_traj</span><span class="o">=</span><span class="s1">'1 ps'</span><span class="p">,</span> <span class="n">conf</span><span class="o">=</span><span class="mf">0.95</span><span class="p">)</span>
+<span class="n">pyemma</span><span class="o">.</span><span class="n">plots</span><span class="o">.</span><span class="n">plot_cktest</span><span class="p">(</span><span class="n">bayesian_msm</span><span class="o">.</span><span class="n">cktest</span><span class="p">(</span><span class="mi">4</span><span class="p">),</span> <span class="n">units</span><span class="o">=</span><span class="s1">'ps'</span><span class="p">);</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<img alt="../../_images/tutorials_notebooks_03-msm-estimation-and-validation_23_0.png" src="../../_images/tutorials_notebooks_03-msm-estimation-and-validation_23_0.png" />
+</div>
+</div>
+<p>Bayesian MSMs are an extension of regular maximum likelihood (ML) MSMs that represent a sample of (reversible) transition matrices. As presented here, they are usually used to compute confidence intervals.</p>
+<p>A regular MSM estimates a single transition matrix which maximizes the likelihood of the data given the model. Thus, all derived quantities are based on this ML estimation. A Bayesian MSM, in comparison, starts with a ML-MSM and samples transition matrices using a Monte Carlo scheme. Hence, target property posterior distributions can be estimated by computing these properties from each individual transition matrix in the sample.</p>
+<p>The initial ML-MSM used for the transition matrix sampling is contained in the <code class="docutils literal notranslate"><span class="pre">BayesianMSM</span></code> object with its properties accessible to the user. Please note that different default estimation parameters might yield results that numerically differ from a directly estimated ML-MSM.</p>
+<p>In the case of the low dimensional molecular dynamics data, we thus observe that the deviations are within a <span class="math notranslate nohighlight">\(95\%\)</span> confidence interval.</p>
+<section id="Persisting-and-restoring-estimators">
+<h3>Persisting and restoring estimators<a class="headerlink" href="#Persisting-and-restoring-estimators" title="Link to this heading"></a></h3>
+<p>Because some estimations we have performed so far require more computational effort (e.g., TICA or kmeans with lots of centers), it could be desirable to persist the resulting models in a file. Luckily, PyEMMA provides a convenience method for this. Just try it out:</p>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[13]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">cluster</span><span class="o">.</span><span class="n">save</span><span class="p">(</span><span class="s1">'nb3.pyemma'</span><span class="p">,</span> <span class="n">model_name</span><span class="o">=</span><span class="s1">'kmeans_k200'</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area stderr docutils container">
+<div class="highlight"><pre>
+&lt;pyemma&gt;/pyemma/_base/serialization/pickle_extensions.py:58: UserWarning: BLOSC compression filter unavailable. Your resulting file may be large and not optimal to process.
+  warnings.warn(&#39;BLOSC compression filter unavailable. &#39;
+</pre></div></div>
+</div>
+<p>Now we have stored the current state of the clustering estimator to disk. A file can contain multiple models, this is why we have used the <code class="docutils literal notranslate"><span class="pre">model_name</span></code> argument to specify the name. If omitted, the estimator will be saved under the name <code class="docutils literal notranslate"><span class="pre">default_model</span></code>.</p>
+<p>Assume that we have restarted our Python session and do not want to re-compute everything. We can now restore the previously saved estimator via</p>
+<div class="nbinput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[14]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">cluster_restored</span> <span class="o">=</span> <span class="n">pyemma</span><span class="o">.</span><span class="n">load</span><span class="p">(</span><span class="s1">'nb3.pyemma'</span><span class="p">,</span> <span class="n">model_name</span><span class="o">=</span><span class="s1">'kmeans_k200'</span><span class="p">)</span>
+
+<span class="c1"># check that nothing has changed</span>
+<span class="n">np</span><span class="o">.</span><span class="n">testing</span><span class="o">.</span><span class="n">assert_allclose</span><span class="p">(</span><span class="n">cluster_restored</span><span class="o">.</span><span class="n">clustercenters</span><span class="p">,</span> <span class="n">cluster</span><span class="o">.</span><span class="n">clustercenters</span><span class="p">,</span> <span class="n">atol</span><span class="o">=</span><span class="mf">1e-15</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<p>To check the contents of a file, you can utilize the list_models function of PyEMMA:</p>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[15]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">pyemma</span><span class="o">.</span><span class="n">list_models</span><span class="p">(</span><span class="s1">'nb3.pyemma'</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[15]:
+</pre></div>
+</div>
+<div class="output_area docutils container">
+<div class="highlight"><pre>
+{&#39;kmeans_k200&#39;: {&#39;created&#39;: np.float64(1798544147.3325398),
+  &#39;created_readable&#39;: &#39;Tue Dec 29 12:35:47 2026&#39;,
+  &#39;class_str&#39;: &#34;KmeansClustering(clustercenters=array([[-0.98374,  2.4983 ],\n       [-2.16183,  0.01264],\n       ...,\n       [-0.81634,  2.24527],\n       [ 0.8229 ,  1.28472]], shape=(100, 2), dtype=float32),\n         fixed_seed=2342345096, init_strategy=&#39;kmeans++&#39;, keep_data=False,\n         max_iter=50, metric=&#39;euclidean&#39;, n_clusters=100, n_jobs=32,\n         oom_strategy=&#39;memmap&#39;, skip=0, stride=10, tolerance=1e-05)&#34;,
+  &#39;class_repr&#39;: &#34;KmeansClustering(clustercenters=array([[-0.98374,  2.4983 ],\n       [-2.16183,  0.01264],\n       ...,\n       [-0.81634,  2.24527],\n       [ 0.8229 ,  1.28472]], shape=(100, 2), dtype=float32),\n         fixed_seed=2342345096, init_strategy=&#39;kmeans++&#39;, keep_data=False,\n         max_iter=50, metric=&#39;euclidean&#39;, n_clusters=100, n_jobs=32,\n         oom_strategy=&#39;memmap&#39;, skip=0, stride=10, tolerance=1e-05)&#34;,
+  &#39;saved_streaming_chain&#39;: np.False_,
+  &#39;pyemma_version&#39;: &#39;2.5.12.post1&#39;,
+  &#39;digest&#39;: &#39;bbbd133e3352ffa82a6c0d2775a571599d217c155a0aae8782f7df1804731423&#39;}}
+</pre></div></div>
+</div>
+<div class="nbinput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[16]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># we now remove this files again</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">os</span>
+<span class="n">os</span><span class="o">.</span><span class="n">unlink</span><span class="p">(</span><span class="s1">'nb3.pyemma'</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<p>As you see, all important attributes of an estimator will be stored. PyEMMA provides future compatibility of stored estimators, which means that you can always load your files in a new version, but are then restricted to not using older ones.</p>
+<section id="Exercise-1">
+<h4>Exercise 1<a class="headerlink" href="#Exercise-1" title="Link to this heading"></a></h4>
+<p>Load the heavy atom distances into memory, perform PCA and TICA (<code class="docutils literal notranslate"><span class="pre">lag=3</span></code>) with <code class="docutils literal notranslate"><span class="pre">dim=2</span></code>, then discretize with <span class="math notranslate nohighlight">\(100\)</span> <span class="math notranslate nohighlight">\(k\)</span>-means centers and a stride of <span class="math notranslate nohighlight">\(10\)</span>.</p>
+<p>Solution</p>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[17]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">feat</span> <span class="o">=</span> <span class="n">pyemma</span><span class="o">.</span><span class="n">coordinates</span><span class="o">.</span><span class="n">featurizer</span><span class="p">(</span><span class="n">pdb</span><span class="p">)</span>
+<span class="n">pairs</span> <span class="o">=</span> <span class="n">feat</span><span class="o">.</span><span class="n">pairs</span><span class="p">(</span><span class="n">feat</span><span class="o">.</span><span class="n">select_Heavy</span><span class="p">())</span>
+<span class="n">feat</span><span class="o">.</span><span class="n">add_distances</span><span class="p">(</span><span class="n">pairs</span><span class="p">,</span> <span class="n">periodic</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+<span class="n">data</span> <span class="o">=</span> <span class="n">pyemma</span><span class="o">.</span><span class="n">coordinates</span><span class="o">.</span><span class="n">load</span><span class="p">(</span><span class="n">files</span><span class="p">,</span> <span class="n">features</span><span class="o">=</span><span class="n">feat</span><span class="p">)</span>
+
+<span class="n">pca</span> <span class="o">=</span> <span class="n">pyemma</span><span class="o">.</span><span class="n">coordinates</span><span class="o">.</span><span class="n">pca</span><span class="p">(</span><span class="n">data</span><span class="p">,</span> <span class="n">dim</span><span class="o">=</span><span class="mi">2</span><span class="p">)</span>
+<span class="n">tica</span> <span class="o">=</span> <span class="n">pyemma</span><span class="o">.</span><span class="n">coordinates</span><span class="o">.</span><span class="n">tica</span><span class="p">(</span><span class="n">data</span><span class="p">,</span> <span class="n">lag</span><span class="o">=</span><span class="mi">3</span><span class="p">,</span> <span class="n">dim</span><span class="o">=</span><span class="mi">2</span><span class="p">)</span>
+
+<span class="n">pca_concatenated</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">concatenate</span><span class="p">(</span><span class="n">pca</span><span class="o">.</span><span class="n">get_output</span><span class="p">())</span>
+<span class="n">tica_concatenated</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">concatenate</span><span class="p">(</span><span class="n">tica</span><span class="o">.</span><span class="n">get_output</span><span class="p">())</span>
+
+<span class="n">cls_pca</span> <span class="o">=</span> <span class="n">pyemma</span><span class="o">.</span><span class="n">coordinates</span><span class="o">.</span><span class="n">cluster_kmeans</span><span class="p">(</span><span class="n">pca</span><span class="p">,</span> <span class="n">k</span><span class="o">=</span><span class="mi">100</span><span class="p">,</span> <span class="n">max_iter</span><span class="o">=</span><span class="mi">50</span><span class="p">,</span> <span class="n">stride</span><span class="o">=</span><span class="mi">10</span><span class="p">)</span>
+<span class="n">cls_tica</span> <span class="o">=</span> <span class="n">pyemma</span><span class="o">.</span><span class="n">coordinates</span><span class="o">.</span><span class="n">cluster_kmeans</span><span class="p">(</span><span class="n">tica</span><span class="p">,</span> <span class="n">k</span><span class="o">=</span><span class="mi">100</span><span class="p">,</span> <span class="n">max_iter</span><span class="o">=</span><span class="mi">50</span><span class="p">,</span> <span class="n">stride</span><span class="o">=</span><span class="mi">10</span><span class="p">)</span>
+
+<span class="n">its_pca</span> <span class="o">=</span> <span class="n">pyemma</span><span class="o">.</span><span class="n">msm</span><span class="o">.</span><span class="n">its</span><span class="p">(</span>
+    <span class="n">cls_pca</span><span class="o">.</span><span class="n">dtrajs</span><span class="p">,</span> <span class="n">lags</span><span class="o">=</span><span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">5</span><span class="p">,</span> <span class="mi">10</span><span class="p">,</span> <span class="mi">20</span><span class="p">,</span> <span class="mi">50</span><span class="p">],</span> <span class="n">nits</span><span class="o">=</span><span class="mi">4</span><span class="p">,</span> <span class="n">errors</span><span class="o">=</span><span class="s1">'bayes'</span><span class="p">)</span>
+<span class="n">its_tica</span> <span class="o">=</span> <span class="n">pyemma</span><span class="o">.</span><span class="n">msm</span><span class="o">.</span><span class="n">its</span><span class="p">(</span>
+    <span class="n">cls_tica</span><span class="o">.</span><span class="n">dtrajs</span><span class="p">,</span> <span class="n">lags</span><span class="o">=</span><span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">5</span><span class="p">,</span> <span class="mi">10</span><span class="p">,</span> <span class="mi">20</span><span class="p">,</span> <span class="mi">50</span><span class="p">],</span> <span class="n">nits</span><span class="o">=</span><span class="mi">4</span><span class="p">,</span> <span class="n">errors</span><span class="o">=</span><span class="s1">'bayes'</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area stderr docutils container">
+<div class="highlight"><pre>
+&lt;cell&gt;:6: PyEMMA_DeprecationWarning: Call to deprecated function &#34;pca&#34;. Called from &lt;cell&gt; line 6. Use sklearn.decomposition.PCA instead.
+  pca = pyemma.coordinates.pca(data, dim=2)
+&lt;cell&gt;:7: PyEMMA_DeprecationWarning: Call to deprecated function &#34;tica&#34;. Called from &lt;cell&gt; line 7. Use deeptime.decomposition.TICA instead.
+  tica = pyemma.coordinates.tica(data, lag=3, dim=2)
+&lt;cell&gt;:12: PyEMMA_DeprecationWarning: Call to deprecated function &#34;cluster_kmeans&#34;. Called from &lt;cell&gt; line 12. Use deeptime.clustering.KMeans instead.
+  cls_pca = pyemma.coordinates.cluster_kmeans(pca, k=100, max_iter=50, stride=10)
+&lt;python-env&gt;/lib/python3.12/site-packages/deeptime/clustering/_kmeans.py:466: UserWarning: Algorithm did not reach convergence criterion of 1e-05 in 50 iterations. Consider increasing max_iter.
+  warnings.warn(f&#34;Algorithm did not reach convergence criterion&#34;
+WARNING:pyemma.coordinates.clustering.kmeans.KmeansClustering[38]:Algorithm did not reach convergence criterion of 1e-05 in 50 iterations. Consider increasing max_iter.
+&lt;cell&gt;:13: PyEMMA_DeprecationWarning: Call to deprecated function &#34;cluster_kmeans&#34;. Called from &lt;cell&gt; line 13. Use deeptime.clustering.KMeans instead.
+  cls_tica = pyemma.coordinates.cluster_kmeans(tica, k=100, max_iter=50, stride=10)
+WARNING:pyemma.coordinates.clustering.kmeans.KmeansClustering[39]:Algorithm did not reach convergence criterion of 1e-05 in 50 iterations. Consider increasing max_iter.
+</pre></div></div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<div class="highlight"><pre>
+29-12-26 12:35:50 pyemma.coordinates.clustering.kmeans.KmeansClustering[38] WARNING  Algorithm did not reach convergence criterion of 1e-05 in 50 iterations. Consider increasing max_iter.
+29-12-26 12:35:52 pyemma.coordinates.clustering.kmeans.KmeansClustering[39] WARNING  Algorithm did not reach convergence criterion of 1e-05 in 50 iterations. Consider increasing max_iter.
+</pre></div></div>
+</div>
+<p>Let’s visualize the ITS convergence for both projections:</p>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[18]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">fig</span><span class="p">,</span> <span class="n">axes</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">12</span><span class="p">,</span> <span class="mi">6</span><span class="p">))</span>
+<span class="n">pyemma</span><span class="o">.</span><span class="n">plots</span><span class="o">.</span><span class="n">plot_feature_histograms</span><span class="p">(</span><span class="n">pca_concatenated</span><span class="p">,</span> <span class="n">ax</span><span class="o">=</span><span class="n">axes</span><span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">])</span>
+<span class="n">pyemma</span><span class="o">.</span><span class="n">plots</span><span class="o">.</span><span class="n">plot_feature_histograms</span><span class="p">(</span><span class="n">tica_concatenated</span><span class="p">,</span> <span class="n">ax</span><span class="o">=</span><span class="n">axes</span><span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">])</span>
+<span class="n">axes</span><span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="s1">'PCA'</span><span class="p">)</span>
+<span class="n">axes</span><span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="s1">'TICA'</span><span class="p">)</span>
+<span class="n">pyemma</span><span class="o">.</span><span class="n">plots</span><span class="o">.</span><span class="n">plot_density</span><span class="p">(</span><span class="o">*</span><span class="n">pca_concatenated</span><span class="o">.</span><span class="n">T</span><span class="p">,</span> <span class="n">ax</span><span class="o">=</span><span class="n">axes</span><span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">],</span> <span class="n">cbar</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">alpha</span><span class="o">=</span><span class="mf">0.1</span><span class="p">)</span>
+<span class="n">axes</span><span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">scatter</span><span class="p">(</span><span class="o">*</span><span class="n">cls_pca</span><span class="o">.</span><span class="n">clustercenters</span><span class="o">.</span><span class="n">T</span><span class="p">,</span> <span class="n">s</span><span class="o">=</span><span class="mi">15</span><span class="p">,</span> <span class="n">c</span><span class="o">=</span><span class="s1">'C1'</span><span class="p">)</span>
+<span class="n">axes</span><span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">set_xlabel</span><span class="p">(</span><span class="s1">'PC 1'</span><span class="p">)</span>
+<span class="n">axes</span><span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="s1">'PC 2'</span><span class="p">)</span>
+<span class="n">pyemma</span><span class="o">.</span><span class="n">plots</span><span class="o">.</span><span class="n">plot_density</span><span class="p">(</span><span class="o">*</span><span class="n">tica_concatenated</span><span class="o">.</span><span class="n">T</span><span class="p">,</span> <span class="n">ax</span><span class="o">=</span><span class="n">axes</span><span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">],</span> <span class="n">cbar</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">alpha</span><span class="o">=</span><span class="mf">0.1</span><span class="p">)</span>
+<span class="n">axes</span><span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">scatter</span><span class="p">(</span><span class="o">*</span><span class="n">cls_tica</span><span class="o">.</span><span class="n">clustercenters</span><span class="o">.</span><span class="n">T</span><span class="p">,</span> <span class="n">s</span><span class="o">=</span><span class="mi">15</span><span class="p">,</span> <span class="n">c</span><span class="o">=</span><span class="s1">'C1'</span><span class="p">)</span>
+<span class="n">axes</span><span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">set_xlabel</span><span class="p">(</span><span class="s1">'IC 1'</span><span class="p">)</span>
+<span class="n">axes</span><span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="s1">'IC 2'</span><span class="p">)</span>
+<span class="n">pyemma</span><span class="o">.</span><span class="n">plots</span><span class="o">.</span><span class="n">plot_implied_timescales</span><span class="p">(</span><span class="n">its_pca</span><span class="p">,</span> <span class="n">ax</span><span class="o">=</span><span class="n">axes</span><span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">2</span><span class="p">],</span> <span class="n">units</span><span class="o">=</span><span class="s1">'ps'</span><span class="p">)</span>
+<span class="n">pyemma</span><span class="o">.</span><span class="n">plots</span><span class="o">.</span><span class="n">plot_implied_timescales</span><span class="p">(</span><span class="n">its_tica</span><span class="p">,</span> <span class="n">ax</span><span class="o">=</span><span class="n">axes</span><span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">],</span> <span class="n">units</span><span class="o">=</span><span class="s1">'ps'</span><span class="p">)</span>
+<span class="n">axes</span><span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">2</span><span class="p">]</span><span class="o">.</span><span class="n">set_ylim</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2000</span><span class="p">)</span>
+<span class="n">axes</span><span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">]</span><span class="o">.</span><span class="n">set_ylim</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2000</span><span class="p">)</span>
+<span class="n">fig</span><span class="o">.</span><span class="n">tight_layout</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<img alt="../../_images/tutorials_notebooks_03-msm-estimation-and-validation_35_0.png" src="../../_images/tutorials_notebooks_03-msm-estimation-and-validation_35_0.png" />
+</div>
+</div>
+<p>Despite the fact that PCA yields a projection with some defined basins, the ITS plot shows that only one “slow” process is resolved which is more than one order of magnitude too fast.</p>
+<p>TICA does find three slow processes which agree (in terms of the implied timescales) with the backbone torsions example above.</p>
+<p>We conclude that this PCA projection is not suitable to resolve the slow dynamics of alanine dipeptide and we will continue to estimate/validate the TICA-based projection.</p>
+</section>
+<section id="Exercise-2">
+<h4>Exercise 2<a class="headerlink" href="#Exercise-2" title="Link to this heading"></a></h4>
+<p>Estimate a Bayesian MSM at lag time <span class="math notranslate nohighlight">\(10\)</span> ps and perform/show a CK test for four metastable states.</p>
+<p>Solution</p>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[19]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">bayesian_msm</span> <span class="o">=</span> <span class="n">pyemma</span><span class="o">.</span><span class="n">msm</span><span class="o">.</span><span class="n">bayesian_markov_model</span><span class="p">(</span><span class="n">cls_tica</span><span class="o">.</span><span class="n">dtrajs</span><span class="p">,</span> <span class="n">lag</span><span class="o">=</span><span class="mi">10</span><span class="p">,</span> <span class="n">dt_traj</span><span class="o">=</span><span class="s1">'1 ps'</span><span class="p">)</span>
+<span class="n">pyemma</span><span class="o">.</span><span class="n">plots</span><span class="o">.</span><span class="n">plot_cktest</span><span class="p">(</span><span class="n">bayesian_msm</span><span class="o">.</span><span class="n">cktest</span><span class="p">(</span><span class="mi">4</span><span class="p">),</span> <span class="n">units</span><span class="o">=</span><span class="s1">'ps'</span><span class="p">);</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<img alt="../../_images/tutorials_notebooks_03-msm-estimation-and-validation_38_0.png" src="../../_images/tutorials_notebooks_03-msm-estimation-and-validation_38_0.png" />
+</div>
+</div>
+<p>We again see a good agreement between model prediction and re-estimation.</p>
+</section>
+</section>
+</section>
+<section id="Wrapping-up">
+<h2>Wrapping up<a class="headerlink" href="#Wrapping-up" title="Link to this heading"></a></h2>
+<p>In this notebook, we have learned how to estimate a regular or Bayesian MSM from discretized molecular simulation data with <code class="docutils literal notranslate"><span class="pre">pyemma</span></code> and how to perform basic model validation. In detail, we have selected a suitable lag time by using</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">pyemma.msm.its()</span></code> to obtain an implied timescale object and</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">pyemma.plots.plot_implied_timescales()</span></code> to visualize the convergence of the implied timescales.</p></li>
+</ul>
+<p>We then have used</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">pyemma.msm.estimate_markov_model()</span></code> to estimate a regular MSM,</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">pyemma.msm.bayesian_markov_model()</span></code> to estimate a Bayesian MSM,</p></li>
+<li><p>the <code class="docutils literal notranslate"><span class="pre">timescales()</span></code> method of an estimated MSM object to access its implied timescales,</p></li>
+<li><p>the <code class="docutils literal notranslate"><span class="pre">cktest()</span></code> method of an estimated MSM object to perform a Chapman-Kolmogorow test, and</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">pyemma.plots.plot_cktest()</span></code> to visualize the latter.</p></li>
+</ul>
+</section>
+<section id="References">
+<h2>References<a class="headerlink" href="#References" title="Link to this heading"></a></h2>
+<p>[^]Prinz, Jan-Hendrik and Wu, Hao and Sarich, Marco and Keller, Bettina and Senne, Martin and Held, Martin and Chodera, John D. and Schütte, Christof and Noé, Frank. 2011. <em>Markov models of molecular kinetics: Generation and validation</em>. <a class="reference external" href="http://scitation.aip.org/content/aip/journal/jcp/134/17/10.1063/1.3565032">URL</a></p>
+<p>[^]Gregory R. Bowman and Vijay S. Pande and Frank Noé. 2014. <em>An Introduction to Markov State Models and Their Application to Long Timescale Molecular Simulation</em>. <a class="reference external" href="https://doi.org/10.1007%2F978-94-007-7606-7">URL</a></p>
+<p>[^]Brooke E. Husic and Vijay S. Pande. 2018. <em>Markov State Models: From an Art to a Science</em>.</p>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="02-dimension-reduction-and-discretization.html" class="btn btn-neutral float-left" title="02 - Dimension reduction and discretization" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="04-msm-analysis.html" class="btn btn-neutral float-right" title="04 - MSM analysis" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2015-2019 CMB-group.
+      <span class="lastupdated">Last updated on Dec 29, 2026.
+      </span></p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

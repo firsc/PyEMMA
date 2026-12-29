@@ -1,0 +1,214 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>pyemma.coordinates.save_trajs &mdash; PyEMMA 2.5.12.post1 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=03e43079" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../../_static/custom.css?v=a451b40b" />
+
+  
+    <link rel="shortcut icon" href="../../_static/favicon.ico"/>
+      <script src="../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../_static/documentation_options.js?v=c11fe85a"></script>
+      <script src="../../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script crossorigin="anonymous" integrity="sha256-Ae2Vz/4ePdIu6ZyI/5ZGsYnb+m0JlOmKPjt6XZ9JJkA=" src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
+    <script src="../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="pyemma.coordinates.covariance_lagged" href="pyemma.coordinates.covariance_lagged.html" />
+    <link rel="prev" title="pyemma.coordinates.save_traj" href="pyemma.coordinates.save_traj.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../index.html" class="icon icon-home">
+            PyEMMA
+              <img src="../../_static/emma-logo.png" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+<li class="toctree-l1"><a class="reference internal" href="../../INSTALL.html">Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../Configuration.html">Runtime Configuration</a></li>
+</ul>
+<ul class="current">
+<li class="toctree-l1 current"><a class="reference internal" href="../index.html">Documentation</a><ul class="current">
+<li class="toctree-l2 current"><a class="reference internal" href="../index_coor.html">Coordinates package (pyemma.coordinates)</a><ul class="current">
+<li class="toctree-l3 current"><a class="reference internal" href="../index_coor.html#user-api">User API</a><ul class="current">
+<li class="toctree-l4"><a class="reference internal" href="pyemma.coordinates.featurizer.html">pyemma.coordinates.featurizer</a></li>
+<li class="toctree-l4"><a class="reference internal" href="pyemma.coordinates.load.html">pyemma.coordinates.load</a></li>
+<li class="toctree-l4"><a class="reference internal" href="pyemma.coordinates.source.html">pyemma.coordinates.source</a></li>
+<li class="toctree-l4"><a class="reference internal" href="pyemma.coordinates.combine_sources.html">pyemma.coordinates.combine_sources</a></li>
+<li class="toctree-l4"><a class="reference internal" href="pyemma.coordinates.pipeline.html">pyemma.coordinates.pipeline</a></li>
+<li class="toctree-l4"><a class="reference internal" href="pyemma.coordinates.discretizer.html">pyemma.coordinates.discretizer</a></li>
+<li class="toctree-l4"><a class="reference internal" href="pyemma.coordinates.save_traj.html">pyemma.coordinates.save_traj</a></li>
+<li class="toctree-l4 current"><a class="current reference internal" href="#">pyemma.coordinates.save_trajs</a></li>
+<li class="toctree-l4"><a class="reference internal" href="pyemma.coordinates.covariance_lagged.html">pyemma.coordinates.covariance_lagged</a></li>
+<li class="toctree-l4"><a class="reference internal" href="pyemma.coordinates.pca.html">pyemma.coordinates.pca</a></li>
+<li class="toctree-l4"><a class="reference internal" href="pyemma.coordinates.tica.html">pyemma.coordinates.tica</a></li>
+<li class="toctree-l4"><a class="reference internal" href="pyemma.coordinates.vamp.html">pyemma.coordinates.vamp</a></li>
+<li class="toctree-l4"><a class="reference internal" href="pyemma.coordinates.cluster_kmeans.html">pyemma.coordinates.cluster_kmeans</a></li>
+<li class="toctree-l4"><a class="reference internal" href="pyemma.coordinates.cluster_mini_batch_kmeans.html">pyemma.coordinates.cluster_mini_batch_kmeans</a></li>
+<li class="toctree-l4"><a class="reference internal" href="pyemma.coordinates.cluster_regspace.html">pyemma.coordinates.cluster_regspace</a></li>
+<li class="toctree-l4"><a class="reference internal" href="pyemma.coordinates.cluster_uniform_time.html">pyemma.coordinates.cluster_uniform_time</a></li>
+<li class="toctree-l4"><a class="reference internal" href="pyemma.coordinates.assign_to_centers.html">pyemma.coordinates.assign_to_centers</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../index_coor.html#classes">Classes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../index_coor.html#implementation">Implementation</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../index_msm.html">Markov State Models package (pyemma.msm)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../index_thermo.html">Thermo package (pyemma.thermo)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../index_plots.html">Plotting package</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../index_serialization.html">Model serialization</a></li>
+</ul>
+</li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../tutorial.html">Learn PyEMMA</a></li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../CHANGELOG.html">Changelog</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../DEVELOPMENT.html">Developer’s Guide</a></li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../legal.html">License</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../index.html">PyEMMA</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../index.html">Documentation</a></li>
+          <li class="breadcrumb-item"><a href="../index_coor.html">Coordinates package (pyemma.coordinates)</a></li>
+      <li class="breadcrumb-item active">pyemma.coordinates.save_trajs</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../../_sources/api/generated/pyemma.coordinates.save_trajs.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="pyemma-coordinates-save-trajs">
+<h1>pyemma.coordinates.save_trajs<a class="headerlink" href="#pyemma-coordinates-save-trajs" title="Link to this heading"></a></h1>
+<dl class="py function">
+<dt class="sig sig-object py" id="pyemma.coordinates.save_trajs">
+<span class="sig-prename descclassname"><span class="pre">pyemma.coordinates.</span></span><span class="sig-name descname"><span class="pre">save_trajs</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">traj_inp</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">indexes</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">prefix</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'set_'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">fmt</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">outfiles</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">inmemory</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">stride</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">verbose</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#pyemma.coordinates.save_trajs" title="Link to this definition"></a></dt>
+<dd><p>Saves sequences of frames as multiple trajectories.</p>
+<p>Extracts a number of specified sequences of time/trajectory indexes from the
+input loader and saves them in a set of molecular dynamics trajectories.
+The output filenames are obtained by prefix + str(n) + .fmt, where n counts
+the output trajectory and extension is either set by the user, or else
+determined from the input. Example: When the input is in dcd format, and
+indexes is a list of length 3, the output will by default go to files
+“set_1.dcd”, “set_2.dcd”, “set_3.dcd”. If you want files to be stored
+in a specific subfolder, simply specify the relative path in the prefix,
+e.g. prefix=’~/macrostates/pcca_’</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>traj_inp</strong> (<a class="reference internal" href="pyemma.coordinates.data.FeatureReader.html#pyemma.coordinates.data.FeatureReader" title="pyemma.coordinates.data.feature_reader.FeatureReader"><code class="xref py py-class docutils literal notranslate"><span class="pre">pyemma.coordinates.data.feature_reader.FeatureReader</span></code></a>) – A data source as provided by Please use <a class="reference internal" href="pyemma.coordinates.source.html#pyemma.coordinates.source" title="pyemma.coordinates.source"><code class="xref py py-func docutils literal notranslate"><span class="pre">pyemma.coordinates.source()</span></code></a> to construct it.</p></li>
+<li><p><strong>indexes</strong> (<em>list</em><em> of </em><em>ndarray</em><em>(</em><em>T_i</em><em>, </em><em>2</em><em>)</em>) – A list of N arrays, each of size (T_n x 2) for writing N trajectories
+of T_i time steps. Each row contains two indexes (i, t), where i is the
+index of the trajectory from the input and t is the index of the time
+step within the trajectory.</p></li>
+<li><p><strong>prefix</strong> (str, optional, default = <em class="xref py py-obj">set_</em>) – output filename prefix. Can include an absolute or relative path name.</p></li>
+<li><p><strong>fmt</strong> (<em>str</em><em>, </em><em>optional</em><em>, </em><em>default = None</em>) – Outpuf file format. By default, the file extension and format. It will
+be determined from the input. If a different format is desired, specify
+the corresponding file extension here without a dot, e.g. “dcd” or “xtc”.</p></li>
+<li><p><strong>outfiles</strong> (<em>list</em><em> of </em><em>str</em><em>, </em><em>optional</em><em>, </em><em>default = None</em>) – A list of output filenames. When given, this will override the settings
+of prefix and fmt, and output will be written to these files.</p></li>
+<li><p><strong>inmemory</strong> (<em>Boolean</em><em>, </em><em>default = False</em><em> (</em><em>untested for large files</em><em>)</em>) – Instead of internally calling traj_save for every (T_i,2) array in
+“indexes”, only one call is made. Internally, this generates a
+potentially large molecular trajectory object in memory that is
+subsequently sliced into the files of “outfiles”. Should be faster for
+large “indexes” arrays and  large files, though it is quite memory
+intensive. The optimal situation is to avoid streaming two times
+through a huge file for “indexes” of type: indexes = [[1 4000000],[1 4000001]]</p></li>
+<li><p><strong>stride</strong> (<em>integer</em><em>, </em><em>default is 1</em>) – This parameter informs <a class="reference internal" href="#pyemma.coordinates.save_trajs" title="pyemma.coordinates.save_trajs"><code class="xref py py-func docutils literal notranslate"><span class="pre">save_trajs()</span></code></a> about the stride used in
+the indexes variable. Typically, the variable indexes contains frame
+indexes that match exactly the frames of the files contained in
+traj_inp.trajfiles. However, in certain situations, that might not be
+the case. Examples of these situations are cases in which stride
+value != 1 was used when reading/featurizing/transforming/discretizing
+the files contained in traj_inp.trajfiles.</p></li>
+<li><p><strong>verbose</strong> (<em>boolean</em><em>, </em><em>default is False</em>) – Verbose output while looking for “indexes” in the “traj_inp.trajfiles”</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>outfiles</strong> – The list of absolute paths that the output files have been written to.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>list of str</p>
+</dd>
+</dl>
+</dd></dl>
+
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="pyemma.coordinates.save_traj.html" class="btn btn-neutral float-left" title="pyemma.coordinates.save_traj" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="pyemma.coordinates.covariance_lagged.html" class="btn btn-neutral float-right" title="pyemma.coordinates.covariance_lagged" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2015-2019 CMB-group.
+      <span class="lastupdated">Last updated on Dec 29, 2026.
+      </span></p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

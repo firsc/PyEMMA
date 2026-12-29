@@ -1,0 +1,47 @@
+﻿pyemma.thermo.MultiThermModel
+=============================
+
+.. currentmodule:: pyemma.thermo
+
+.. autoclass:: MultiThermModel
+
+   
+   .. automethod:: __init__
+
+   
+   .. rubric:: Methods
+
+   .. autosummary::
+   
+      ~MultiThermModel.__init__
+      ~MultiThermModel.expectation
+      ~MultiThermModel.get_model_params
+      ~MultiThermModel.load
+      ~MultiThermModel.meval
+      ~MultiThermModel.save
+      ~MultiThermModel.set_model_params
+      ~MultiThermModel.update_model_params
+   
+   
+
+   
+   
+   .. rubric:: Attributes
+
+   .. autosummary::
+   
+      ~MultiThermModel.active_set
+      ~MultiThermModel.f
+      ~MultiThermModel.f_full_state
+      ~MultiThermModel.free_energies
+      ~MultiThermModel.free_energies_full_state
+      ~MultiThermModel.label
+      ~MultiThermModel.nstates
+      ~MultiThermModel.nstates_full
+      ~MultiThermModel.pi
+      ~MultiThermModel.pi_full_state
+      ~MultiThermModel.stationary_distribution
+      ~MultiThermModel.stationary_distribution_full_state
+      ~MultiThermModel.unbiased_state
+   
+   

@@ -1,0 +1,103 @@
+﻿pyemma.msm.MaximumLikelihoodMSM
+===============================
+
+.. currentmodule:: pyemma.msm
+
+.. autoclass:: MaximumLikelihoodMSM
+
+   
+   .. automethod:: __init__
+
+   
+   .. rubric:: Methods
+
+   .. autosummary::
+   
+      ~MaximumLikelihoodMSM.__init__
+      ~MaximumLikelihoodMSM.cktest
+      ~MaximumLikelihoodMSM.coarse_grain
+      ~MaximumLikelihoodMSM.committor_backward
+      ~MaximumLikelihoodMSM.committor_forward
+      ~MaximumLikelihoodMSM.correlation
+      ~MaximumLikelihoodMSM.eigenvalues
+      ~MaximumLikelihoodMSM.eigenvectors_left
+      ~MaximumLikelihoodMSM.eigenvectors_right
+      ~MaximumLikelihoodMSM.estimate
+      ~MaximumLikelihoodMSM.expectation
+      ~MaximumLikelihoodMSM.fingerprint_correlation
+      ~MaximumLikelihoodMSM.fingerprint_relaxation
+      ~MaximumLikelihoodMSM.fit
+      ~MaximumLikelihoodMSM.generate_traj
+      ~MaximumLikelihoodMSM.get_model_params
+      ~MaximumLikelihoodMSM.get_params
+      ~MaximumLikelihoodMSM.hmm
+      ~MaximumLikelihoodMSM.load
+      ~MaximumLikelihoodMSM.mfpt
+      ~MaximumLikelihoodMSM.pcca
+      ~MaximumLikelihoodMSM.propagate
+      ~MaximumLikelihoodMSM.relaxation
+      ~MaximumLikelihoodMSM.sample_by_distributions
+      ~MaximumLikelihoodMSM.sample_by_state
+      ~MaximumLikelihoodMSM.save
+      ~MaximumLikelihoodMSM.score
+      ~MaximumLikelihoodMSM.score_cv
+      ~MaximumLikelihoodMSM.set_model_params
+      ~MaximumLikelihoodMSM.set_params
+      ~MaximumLikelihoodMSM.simulate
+      ~MaximumLikelihoodMSM.timescales
+      ~MaximumLikelihoodMSM.trajectory_weights
+      ~MaximumLikelihoodMSM.update_model_params
+   
+   
+
+   
+   
+   .. rubric:: Attributes
+
+   .. autosummary::
+   
+      ~MaximumLikelihoodMSM.P
+      ~MaximumLikelihoodMSM.active_count_fraction
+      ~MaximumLikelihoodMSM.active_set
+      ~MaximumLikelihoodMSM.active_state_fraction
+      ~MaximumLikelihoodMSM.active_state_indexes
+      ~MaximumLikelihoodMSM.connected_sets
+      ~MaximumLikelihoodMSM.connectivity
+      ~MaximumLikelihoodMSM.core_set
+      ~MaximumLikelihoodMSM.count_matrix_active
+      ~MaximumLikelihoodMSM.count_matrix_full
+      ~MaximumLikelihoodMSM.discrete_trajectories_active
+      ~MaximumLikelihoodMSM.discrete_trajectories_full
+      ~MaximumLikelihoodMSM.discrete_trajectories_unmodified
+      ~MaximumLikelihoodMSM.dt_model
+      ~MaximumLikelihoodMSM.dt_traj
+      ~MaximumLikelihoodMSM.dtrajs_active
+      ~MaximumLikelihoodMSM.dtrajs_full
+      ~MaximumLikelihoodMSM.dtrajs_milestone_counting_offsets
+      ~MaximumLikelihoodMSM.dtrajs_unmodified
+      ~MaximumLikelihoodMSM.effective_count_matrix
+      ~MaximumLikelihoodMSM.is_reversible
+      ~MaximumLikelihoodMSM.is_sparse
+      ~MaximumLikelihoodMSM.lag
+      ~MaximumLikelihoodMSM.lagtime
+      ~MaximumLikelihoodMSM.largest_connected_set
+      ~MaximumLikelihoodMSM.logger
+      ~MaximumLikelihoodMSM.metastable_assignments
+      ~MaximumLikelihoodMSM.metastable_distributions
+      ~MaximumLikelihoodMSM.metastable_memberships
+      ~MaximumLikelihoodMSM.metastable_sets
+      ~MaximumLikelihoodMSM.model
+      ~MaximumLikelihoodMSM.n_metastable
+      ~MaximumLikelihoodMSM.name
+      ~MaximumLikelihoodMSM.neig
+      ~MaximumLikelihoodMSM.nstates
+      ~MaximumLikelihoodMSM.nstates_full
+      ~MaximumLikelihoodMSM.pi
+      ~MaximumLikelihoodMSM.reversible
+      ~MaximumLikelihoodMSM.sparse
+      ~MaximumLikelihoodMSM.stationary_distribution
+      ~MaximumLikelihoodMSM.timestep_model
+      ~MaximumLikelihoodMSM.tol
+      ~MaximumLikelihoodMSM.transition_matrix
+   
+   

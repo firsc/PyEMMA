@@ -1,0 +1,6 @@
+﻿pyemma.msm.markov\_model
+========================
+
+.. currentmodule:: pyemma.msm
+
+.. autofunction:: markov_model

@@ -1,0 +1,6 @@
+﻿pyemma.coordinates.cluster\_kmeans
+==================================
+
+.. currentmodule:: pyemma.coordinates
+
+.. autofunction:: cluster_kmeans

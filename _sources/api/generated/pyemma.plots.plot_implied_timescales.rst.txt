@@ -1,0 +1,6 @@
+﻿pyemma.plots.plot\_implied\_timescales
+======================================
+
+.. currentmodule:: pyemma.plots
+
+.. autofunction:: plot_implied_timescales

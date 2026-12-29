@@ -1,0 +1,262 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Markov State Models package (pyemma.msm) &mdash; PyEMMA 2.5.12.post1 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=03e43079" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=a451b40b" />
+
+  
+    <link rel="shortcut icon" href="../_static/favicon.ico"/>
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=c11fe85a"></script>
+      <script src="../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script crossorigin="anonymous" integrity="sha256-Ae2Vz/4ePdIu6ZyI/5ZGsYnb+m0JlOmKPjt6XZ9JJkA=" src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="pyemma.msm.markov_model" href="generated/pyemma.msm.markov_model.html" />
+    <link rel="prev" title="&lt;no title&gt;" href="coordinates.pipelines.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            PyEMMA
+              <img src="../_static/emma-logo.png" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+<li class="toctree-l1"><a class="reference internal" href="../INSTALL.html">Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Configuration.html">Runtime Configuration</a></li>
+</ul>
+<ul class="current">
+<li class="toctree-l1 current"><a class="reference internal" href="index.html">Documentation</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="index_coor.html">Coordinates package (pyemma.coordinates)</a></li>
+<li class="toctree-l2 current"><a class="current reference internal" href="#">Markov State Models package (pyemma.msm)</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#user-functions">User Functions</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="generated/pyemma.msm.markov_model.html">pyemma.msm.markov_model</a></li>
+<li class="toctree-l4"><a class="reference internal" href="generated/pyemma.msm.timescales_msm.html">pyemma.msm.timescales_msm</a></li>
+<li class="toctree-l4"><a class="reference internal" href="generated/pyemma.msm.its.html">pyemma.msm.its</a></li>
+<li class="toctree-l4"><a class="reference internal" href="generated/pyemma.msm.estimate_markov_model.html">pyemma.msm.estimate_markov_model</a></li>
+<li class="toctree-l4"><a class="reference internal" href="generated/pyemma.msm.bayesian_markov_model.html">pyemma.msm.bayesian_markov_model</a></li>
+<li class="toctree-l4"><a class="reference internal" href="generated/pyemma.msm.tpt.html">pyemma.msm.tpt</a></li>
+<li class="toctree-l4"><a class="reference internal" href="generated/pyemma.msm.timescales_hmsm.html">pyemma.msm.timescales_hmsm</a></li>
+<li class="toctree-l4"><a class="reference internal" href="generated/pyemma.msm.estimate_hidden_markov_model.html">pyemma.msm.estimate_hidden_markov_model</a></li>
+<li class="toctree-l4"><a class="reference internal" href="generated/pyemma.msm.bayesian_hidden_markov_model.html">pyemma.msm.bayesian_hidden_markov_model</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#msm-classes">MSM classes</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="generated/pyemma.msm.ImpliedTimescales.html">pyemma.msm.ImpliedTimescales</a></li>
+<li class="toctree-l4"><a class="reference internal" href="generated/pyemma.msm.ChapmanKolmogorovValidator.html">pyemma.msm.ChapmanKolmogorovValidator</a></li>
+<li class="toctree-l4"><a class="reference internal" href="generated/pyemma.msm.MaximumLikelihoodMSM.html">pyemma.msm.MaximumLikelihoodMSM</a></li>
+<li class="toctree-l4"><a class="reference internal" href="generated/pyemma.msm.BayesianMSM.html">pyemma.msm.BayesianMSM</a></li>
+<li class="toctree-l4"><a class="reference internal" href="generated/pyemma.msm.OOMReweightedMSM.html">pyemma.msm.OOMReweightedMSM</a></li>
+<li class="toctree-l4"><a class="reference internal" href="generated/pyemma.msm.MaximumLikelihoodHMSM.html">pyemma.msm.MaximumLikelihoodHMSM</a></li>
+<li class="toctree-l4"><a class="reference internal" href="generated/pyemma.msm.BayesianHMSM.html">pyemma.msm.BayesianHMSM</a></li>
+<li class="toctree-l4"><a class="reference internal" href="generated/pyemma.msm.MSM.html">pyemma.msm.MSM</a></li>
+<li class="toctree-l4"><a class="reference internal" href="generated/pyemma.msm.SampledMSM.html">pyemma.msm.SampledMSM</a></li>
+<li class="toctree-l4"><a class="reference internal" href="generated/pyemma.msm.HMSM.html">pyemma.msm.HMSM</a></li>
+<li class="toctree-l4"><a class="reference internal" href="generated/pyemma.msm.SampledHMSM.html">pyemma.msm.SampledHMSM</a></li>
+<li class="toctree-l4"><a class="reference internal" href="generated/pyemma.msm.ReactiveFlux.html">pyemma.msm.ReactiveFlux</a></li>
+<li class="toctree-l4"><a class="reference internal" href="generated/pyemma.msm.PCCA.html">pyemma.msm.PCCA</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="index_thermo.html">Thermo package (pyemma.thermo)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="index_plots.html">Plotting package</a></li>
+<li class="toctree-l2"><a class="reference internal" href="index_serialization.html">Model serialization</a></li>
+</ul>
+</li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../tutorial.html">Learn PyEMMA</a></li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../CHANGELOG.html">Changelog</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../DEVELOPMENT.html">Developer’s Guide</a></li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../legal.html">License</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">PyEMMA</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="index.html">Documentation</a></li>
+      <li class="breadcrumb-item active">Markov State Models package (pyemma.msm)</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../_sources/api/index_msm.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="markov-state-models-package-pyemma-msm">
+<span id="msm-api"></span><h1>Markov State Models package (pyemma.msm)<a class="headerlink" href="#markov-state-models-package-pyemma-msm" title="Link to this heading"></a></h1>
+<p>The <em>msm</em> package provides functions to estimate, analyze and generate
+discrete-state Markov models.
+All public functions accept dense NumPy and sparse SciPy
+matrices and automatically choose the corresponding implementation.</p>
+<section id="user-functions">
+<span id="module-pyemma.msm"></span><h2>User Functions<a class="headerlink" href="#user-functions" title="Link to this heading"></a></h2>
+<p>For most users, the following high-level functions are sufficient to estimate msm models from data.
+Expert users may want to construct Estimators or Models (see below) directly.</p>
+<table class="autosummary longtable docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="generated/pyemma.msm.markov_model.html#pyemma.msm.markov_model" title="pyemma.msm.markov_model"><code class="xref py py-obj docutils literal notranslate"><span class="pre">markov_model</span></code></a>(P[, dt_model, tol])</p></td>
+<td><p>Markov model with a given transition matrix</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="generated/pyemma.msm.timescales_msm.html#pyemma.msm.timescales_msm" title="pyemma.msm.timescales_msm"><code class="xref py py-obj docutils literal notranslate"><span class="pre">timescales_msm</span></code></a>(dtrajs[, lags, nits, ...])</p></td>
+<td><p>Implied timescales from Markov state models estimated at a series of lag times.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="generated/pyemma.msm.its.html#pyemma.msm.its" title="pyemma.msm.its"><code class="xref py py-obj docutils literal notranslate"><span class="pre">its</span></code></a>(dtrajs[, lags, nits, reversible, ...])</p></td>
+<td><p>Implied timescales from Markov state models estimated at a series of lag times.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="generated/pyemma.msm.estimate_markov_model.html#pyemma.msm.estimate_markov_model" title="pyemma.msm.estimate_markov_model"><code class="xref py py-obj docutils literal notranslate"><span class="pre">estimate_markov_model</span></code></a>(dtrajs, lag[, ...])</p></td>
+<td><p>Estimates a Markov model from discrete trajectories</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="generated/pyemma.msm.bayesian_markov_model.html#pyemma.msm.bayesian_markov_model" title="pyemma.msm.bayesian_markov_model"><code class="xref py py-obj docutils literal notranslate"><span class="pre">bayesian_markov_model</span></code></a>(dtrajs, lag[, ...])</p></td>
+<td><p>Bayesian Markov model estimate using Gibbs sampling of the posterior</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="generated/pyemma.msm.tpt.html#pyemma.msm.tpt" title="pyemma.msm.tpt"><code class="xref py py-obj docutils literal notranslate"><span class="pre">tpt</span></code></a>(msmobj, A, B)</p></td>
+<td><p>A-&gt;B reactive flux from transition path theory (TPT)</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="generated/pyemma.msm.timescales_hmsm.html#pyemma.msm.timescales_hmsm" title="pyemma.msm.timescales_hmsm"><code class="xref py py-obj docutils literal notranslate"><span class="pre">timescales_hmsm</span></code></a>(dtrajs, nstates[, lags, ...])</p></td>
+<td><p>Calculate implied timescales from Hidden Markov state models estimated at a series of lag times.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="generated/pyemma.msm.estimate_hidden_markov_model.html#pyemma.msm.estimate_hidden_markov_model" title="pyemma.msm.estimate_hidden_markov_model"><code class="xref py py-obj docutils literal notranslate"><span class="pre">estimate_hidden_markov_model</span></code></a>(dtrajs, ...[, ...])</p></td>
+<td><p>Estimates a Hidden Markov state model from discrete trajectories</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="generated/pyemma.msm.bayesian_hidden_markov_model.html#pyemma.msm.bayesian_hidden_markov_model" title="pyemma.msm.bayesian_hidden_markov_model"><code class="xref py py-obj docutils literal notranslate"><span class="pre">bayesian_hidden_markov_model</span></code></a>(dtrajs, ...[, ...])</p></td>
+<td><p>Bayesian Hidden Markov model estimate using Gibbs sampling of the posterior</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="msm-classes">
+<h2>MSM classes<a class="headerlink" href="#msm-classes" title="Link to this heading"></a></h2>
+<p><strong>Estimators</strong> to generate models from data. If you are not an expert user,
+use the API functions above.</p>
+<table class="autosummary longtable docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="generated/pyemma.msm.ImpliedTimescales.html#pyemma.msm.ImpliedTimescales" title="pyemma.msm.ImpliedTimescales"><code class="xref py py-obj docutils literal notranslate"><span class="pre">ImpliedTimescales</span></code></a>(*args, **kwargs)</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="generated/pyemma.msm.ChapmanKolmogorovValidator.html#pyemma.msm.ChapmanKolmogorovValidator" title="pyemma.msm.ChapmanKolmogorovValidator"><code class="xref py py-obj docutils literal notranslate"><span class="pre">ChapmanKolmogorovValidator</span></code></a>(*args, **kwargs)</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="generated/pyemma.msm.MaximumLikelihoodMSM.html#pyemma.msm.MaximumLikelihoodMSM" title="pyemma.msm.MaximumLikelihoodMSM"><code class="xref py py-obj docutils literal notranslate"><span class="pre">MaximumLikelihoodMSM</span></code></a>(*args, **kwargs)</p></td>
+<td><p>Maximum likelihood estimator for MSMs given discrete trajectory statistics</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="generated/pyemma.msm.BayesianMSM.html#pyemma.msm.BayesianMSM" title="pyemma.msm.BayesianMSM"><code class="xref py py-obj docutils literal notranslate"><span class="pre">BayesianMSM</span></code></a>(*args, **kwargs)</p></td>
+<td><p>Bayesian Markov state model estimator</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="generated/pyemma.msm.OOMReweightedMSM.html#pyemma.msm.OOMReweightedMSM" title="pyemma.msm.OOMReweightedMSM"><code class="xref py py-obj docutils literal notranslate"><span class="pre">OOMReweightedMSM</span></code></a>(*args, **kwargs)</p></td>
+<td><p>OOM based estimator for MSMs given discrete trajectory statistics</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="generated/pyemma.msm.MaximumLikelihoodHMSM.html#pyemma.msm.MaximumLikelihoodHMSM" title="pyemma.msm.MaximumLikelihoodHMSM"><code class="xref py py-obj docutils literal notranslate"><span class="pre">MaximumLikelihoodHMSM</span></code></a>(*args, **kwargs)</p></td>
+<td><p>Maximum likelihood estimator for a Hidden MSM given a MSM</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="generated/pyemma.msm.BayesianHMSM.html#pyemma.msm.BayesianHMSM" title="pyemma.msm.BayesianHMSM"><code class="xref py py-obj docutils literal notranslate"><span class="pre">BayesianHMSM</span></code></a>(*args, **kwargs)</p></td>
+<td><p>Estimator for a Bayesian Hidden Markov state model</p></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Models</strong> of the kinetics or stationary properties of the data.
+If you are not an expert user, use the API functions above.</p>
+<table class="autosummary longtable docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="generated/pyemma.msm.MSM.html#pyemma.msm.MSM" title="pyemma.msm.MSM"><code class="xref py py-obj docutils literal notranslate"><span class="pre">MSM</span></code></a>(*args, **kwargs)</p></td>
+<td><p>Markov model with a given transition matrix</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="generated/pyemma.msm.SampledMSM.html#pyemma.msm.SampledMSM" title="pyemma.msm.SampledMSM"><code class="xref py py-obj docutils literal notranslate"><span class="pre">SampledMSM</span></code></a>(*args, **kwargs)</p></td>
+<td><p>Sampled Markov state model</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="generated/pyemma.msm.HMSM.html#pyemma.msm.HMSM" title="pyemma.msm.HMSM"><code class="xref py py-obj docutils literal notranslate"><span class="pre">HMSM</span></code></a>(*args, **kwargs)</p></td>
+<td><p>Hidden Markov model on discrete states.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="generated/pyemma.msm.SampledHMSM.html#pyemma.msm.SampledHMSM" title="pyemma.msm.SampledHMSM"><code class="xref py py-obj docutils literal notranslate"><span class="pre">SampledHMSM</span></code></a>(*args, **kwargs)</p></td>
+<td><p>Sampled Hidden Markov state model</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="generated/pyemma.msm.ReactiveFlux.html#pyemma.msm.ReactiveFlux" title="pyemma.msm.ReactiveFlux"><code class="xref py py-obj docutils literal notranslate"><span class="pre">ReactiveFlux</span></code></a>(*args, **kwargs)</p></td>
+<td><p>A-&gt;B reactive flux from transition path theory (TPT)</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="generated/pyemma.msm.PCCA.html#pyemma.msm.PCCA" title="pyemma.msm.PCCA"><code class="xref py py-obj docutils literal notranslate"><span class="pre">PCCA</span></code></a>(*args, **kwargs)</p></td>
+<td><p></p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<div class="toctree-wrapper compound">
+</div>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="coordinates.pipelines.html" class="btn btn-neutral float-left" title="&lt;no title&gt;" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="generated/pyemma.msm.markov_model.html" class="btn btn-neutral float-right" title="pyemma.msm.markov_model" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2015-2019 CMB-group.
+      <span class="lastupdated">Last updated on Dec 29, 2026.
+      </span></p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

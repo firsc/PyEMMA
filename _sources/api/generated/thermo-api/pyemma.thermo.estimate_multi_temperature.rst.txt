@@ -1,0 +1,6 @@
+﻿pyemma.thermo.estimate\_multi\_temperature
+==========================================
+
+.. currentmodule:: pyemma.thermo
+
+.. autofunction:: estimate_multi_temperature

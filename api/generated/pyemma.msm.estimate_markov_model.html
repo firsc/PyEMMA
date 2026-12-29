@@ -1,0 +1,586 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>pyemma.msm.estimate_markov_model &mdash; PyEMMA 2.5.12.post1 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=03e43079" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../../_static/custom.css?v=a451b40b" />
+
+  
+    <link rel="shortcut icon" href="../../_static/favicon.ico"/>
+      <script src="../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../_static/documentation_options.js?v=c11fe85a"></script>
+      <script src="../../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script crossorigin="anonymous" integrity="sha256-Ae2Vz/4ePdIu6ZyI/5ZGsYnb+m0JlOmKPjt6XZ9JJkA=" src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
+      <script>window.MathJax = {"tex": {"inlineMath": [["$", "$"], ["\\(", "\\)"]], "processEscapes": true}, "options": {"ignoreHtmlClass": "tex2jax_ignore|mathjax_ignore|document", "processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+      <script defer="defer" src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.5/MathJax.js?config=TeX-AMS-MML_HTMLorMML"></script>
+    <script src="../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="pyemma.msm.bayesian_markov_model" href="pyemma.msm.bayesian_markov_model.html" />
+    <link rel="prev" title="pyemma.msm.its" href="pyemma.msm.its.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../index.html" class="icon icon-home">
+            PyEMMA
+              <img src="../../_static/emma-logo.png" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+<li class="toctree-l1"><a class="reference internal" href="../../INSTALL.html">Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../Configuration.html">Runtime Configuration</a></li>
+</ul>
+<ul class="current">
+<li class="toctree-l1 current"><a class="reference internal" href="../index.html">Documentation</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="../index_coor.html">Coordinates package (pyemma.coordinates)</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="../index_msm.html">Markov State Models package (pyemma.msm)</a><ul class="current">
+<li class="toctree-l3 current"><a class="reference internal" href="../index_msm.html#user-functions">User Functions</a><ul class="current">
+<li class="toctree-l4"><a class="reference internal" href="pyemma.msm.markov_model.html">pyemma.msm.markov_model</a></li>
+<li class="toctree-l4"><a class="reference internal" href="pyemma.msm.timescales_msm.html">pyemma.msm.timescales_msm</a></li>
+<li class="toctree-l4"><a class="reference internal" href="pyemma.msm.its.html">pyemma.msm.its</a></li>
+<li class="toctree-l4 current"><a class="current reference internal" href="#">pyemma.msm.estimate_markov_model</a></li>
+<li class="toctree-l4"><a class="reference internal" href="pyemma.msm.bayesian_markov_model.html">pyemma.msm.bayesian_markov_model</a></li>
+<li class="toctree-l4"><a class="reference internal" href="pyemma.msm.tpt.html">pyemma.msm.tpt</a></li>
+<li class="toctree-l4"><a class="reference internal" href="pyemma.msm.timescales_hmsm.html">pyemma.msm.timescales_hmsm</a></li>
+<li class="toctree-l4"><a class="reference internal" href="pyemma.msm.estimate_hidden_markov_model.html">pyemma.msm.estimate_hidden_markov_model</a></li>
+<li class="toctree-l4"><a class="reference internal" href="pyemma.msm.bayesian_hidden_markov_model.html">pyemma.msm.bayesian_hidden_markov_model</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../index_msm.html#msm-classes">MSM classes</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../index_thermo.html">Thermo package (pyemma.thermo)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../index_plots.html">Plotting package</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../index_serialization.html">Model serialization</a></li>
+</ul>
+</li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../tutorial.html">Learn PyEMMA</a></li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../CHANGELOG.html">Changelog</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../DEVELOPMENT.html">Developer’s Guide</a></li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../legal.html">License</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../index.html">PyEMMA</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../index.html">Documentation</a></li>
+          <li class="breadcrumb-item"><a href="../index_msm.html">Markov State Models package (pyemma.msm)</a></li>
+      <li class="breadcrumb-item active">pyemma.msm.estimate_markov_model</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../../_sources/api/generated/pyemma.msm.estimate_markov_model.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="pyemma-msm-estimate-markov-model">
+<h1>pyemma.msm.estimate_markov_model<a class="headerlink" href="#pyemma-msm-estimate-markov-model" title="Link to this heading"></a></h1>
+<dl class="py function">
+<dt class="sig sig-object py" id="pyemma.msm.estimate_markov_model">
+<span class="sig-prename descclassname"><span class="pre">pyemma.msm.</span></span><span class="sig-name descname"><span class="pre">estimate_markov_model</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">dtrajs</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">lag</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">reversible</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">statdist</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">count_mode</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'sliding'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">weights</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'empirical'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">sparse</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">connectivity</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'largest'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">dt_traj</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'1</span> <span class="pre">step'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">maxiter</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1000000</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">maxerr</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1e-08</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">score_method</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'VAMP2'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">score_k</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">10</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">mincount_connectivity</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'1/n'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">core_set</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">milestoning_method</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'last_core'</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#pyemma.msm.estimate_markov_model" title="Link to this definition"></a></dt>
+<dd><p>Estimates a Markov model from discrete trajectories</p>
+<p>Returns a <a class="reference internal" href="pyemma.msm.MaximumLikelihoodMSM.html#pyemma.msm.MaximumLikelihoodMSM" title="pyemma.msm.MaximumLikelihoodMSM"><code class="xref py py-class docutils literal notranslate"><span class="pre">MaximumLikelihoodMSM</span></code></a> that
+contains the estimated transition matrix and allows to compute a
+large number of quantities related to Markov models.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>dtrajs</strong> (<em>list containing ndarrays</em><em>(</em><em>dtype=int</em><em>) or </em><em>ndarray</em><em>(</em><em>n</em><em>, </em><em>dtype=int</em><em>)</em>) – discrete trajectories, stored as integer ndarrays (arbitrary size)
+or a single ndarray for only one trajectory.</p></li>
+<li><p><strong>lag</strong> (<em>int</em>) – lag time at which transitions are counted and the transition matrix is
+estimated.</p></li>
+<li><p><strong>reversible</strong> (<em>bool</em><em>, </em><em>optional</em>) – If true compute reversible MSM, else non-reversible MSM</p></li>
+<li><p><strong>statdist</strong> (<em>(</em><em>M</em><em>,</em><em>) </em><em>ndarray</em><em>, </em><em>optional</em>) – Stationary vector on the full state-space. Transition matrix
+will be estimated such that statdist is its equilibrium
+distribution.</p></li>
+<li><p><strong>count_mode</strong> (<em>str</em><em>, </em><em>optional</em><em>, </em><em>default='sliding'</em>) – <p>mode to obtain count matrices from discrete trajectories. Should be
+one of:</p>
+<ul>
+<li><p>’sliding’ : A trajectory of length T will have <span class="math notranslate nohighlight">\(T-\tau\)</span> counts
+at time indexes</p>
+<blockquote>
+<div><div class="math notranslate nohighlight">
+\[(0 \rightarrow \tau), (1 \rightarrow \tau+1), ..., (T-\tau-1 \rightarrow T-1)\]</div>
+</div></blockquote>
+</li>
+<li><p>’effective’ : Uses an estimate of the transition counts that are
+statistically uncorrelated. Recommended when used with a
+Bayesian MSM.</p></li>
+<li><p>’sample’ : A trajectory of length T will have <span class="math notranslate nohighlight">\(T/\tau\)</span> counts
+at time indexes</p>
+<blockquote>
+<div><div class="math notranslate nohighlight">
+\[(0 \rightarrow \tau), (\tau \rightarrow 2 \tau), ..., (((T/\tau)-1) \tau \rightarrow T)\]</div>
+</div></blockquote>
+</li>
+</ul>
+</p></li>
+<li><p><strong>weights</strong> (<em>str</em><em>, </em><em>optional</em>) – <p>can be used to re-weight non-equilibrium data to equilibrium.
+Must be one of the following:</p>
+<ul>
+<li><p>’empirical’: Each trajectory frame counts as one. (default)</p></li>
+<li><p>’oom’: Each transition is re-weighted using OOM theory, see <a class="footnote-reference brackets" href="#id37" id="id1" role="doc-noteref"><span class="fn-bracket">[</span>11<span class="fn-bracket">]</span></a>.</p></li>
+</ul>
+</p></li>
+<li><p><strong>sparse</strong> (<em>bool</em><em>, </em><em>optional</em>) – If true compute count matrix, transition matrix and all
+derived quantities using sparse matrix algebra.  In this case
+python sparse matrices will be returned by the corresponding
+functions instead of numpy arrays. This behavior is suggested
+for very large numbers of states (e.g. &gt; 4000) because it is
+likely to be much more efficient.</p></li>
+<li><p><strong>connectivity</strong> (<em>str</em><em>, </em><em>optional</em>) – <p>Connectivity mode. Three methods are intended (currently only
+‘largest’ is implemented)</p>
+<ul>
+<li><p>’largest’ : The active set is the largest reversibly
+connected set. All estimation will be done on this subset
+and all quantities (transition matrix, stationary
+distribution, etc) are only defined on this subset and are
+correspondingly smaller than the full set of states</p></li>
+<li><p>’all’ : The active set is the full set of states. Estimation
+will be conducted on each reversibly connected set
+separately. That means the transition matrix will decompose
+into disconnected submatrices, the stationary vector is only
+defined within subsets, etc. Currently not implemented.</p></li>
+<li><p>’none’ : The active set is the full set of
+states. Estimation will be conducted on the full set of
+states without ensuring connectivity. This only permits
+nonreversible estimation. Currently not implemented.</p></li>
+</ul>
+</p></li>
+<li><p><strong>dt_traj</strong> (<em>str</em><em>, </em><em>optional</em>) – <p>Description of the physical time corresponding to the lag. May
+be used by analysis algorithms such as plotting tools to
+pretty-print the axes. By default ‘1 step’, i.e. there is no
+physical time unit.  Specify by a number, whitespace and
+unit. Permitted units are (* is an arbitrary string):</p>
+<ul>
+<li><p>’fs’,  ‘femtosecond*’</p></li>
+<li><p>’ps’,  ‘picosecond*’</p></li>
+<li><p>’ns’,  ‘nanosecond*’</p></li>
+<li><p>’us’,  ‘microsecond*’</p></li>
+<li><p>’ms’,  ‘millisecond*’</p></li>
+<li><p>’s’,   ‘second*’</p></li>
+</ul>
+</p></li>
+<li><p><strong>maxiter</strong> (<em>int</em><em>, </em><em>optional</em>) – Optional parameter with reversible = True.  maximum number of
+iterations before the transition matrix estimation method
+exits</p></li>
+<li><p><strong>maxerr</strong> (<em>float</em><em>, </em><em>optional</em>) – Optional parameter with reversible = True.  convergence
+tolerance for transition matrix estimation.  This specifies
+the maximum change of the Euclidean norm of relative
+stationary probabilities (<span class="math notranslate nohighlight">\(x_i = \sum_k x_{ik}\)</span>). The
+relative stationary probability changes <span class="math notranslate nohighlight">\(e_i =
+(x_i^{(1)} - x_i^{(2)})/(x_i^{(1)} + x_i^{(2)})\)</span> are used in
+order to track changes in small probabilities. The Euclidean
+norm of the change vector, <span class="math notranslate nohighlight">\(|e_i|_2\)</span>, is compared to
+maxerr.</p></li>
+<li><p><strong>score_method</strong> (<em>str</em><em>, </em><em>optional</em><em>, </em><em>default='VAMP2'</em>) – <p>Score to be used with MSM score function. Available scores are
+based on the variational approach for Markov processes <a class="footnote-reference brackets" href="#id39" id="id2" role="doc-noteref"><span class="fn-bracket">[</span>13<span class="fn-bracket">]</span></a> <a class="footnote-reference brackets" href="#id40" id="id3" role="doc-noteref"><span class="fn-bracket">[</span>14<span class="fn-bracket">]</span></a>:</p>
+<ul>
+<li><dl class="simple">
+<dt>’VAMP1’  Sum of singular values of the symmetrized transition matrix <a class="footnote-reference brackets" href="#id40" id="id4" role="doc-noteref"><span class="fn-bracket">[</span>14<span class="fn-bracket">]</span></a> .</dt><dd><p>If the MSM is reversible, this is equal to the sum of transition
+matrix eigenvalues, also called Rayleigh quotient <a class="footnote-reference brackets" href="#id39" id="id5" role="doc-noteref"><span class="fn-bracket">[</span>13<span class="fn-bracket">]</span></a> <a class="footnote-reference brackets" href="#id41" id="id6" role="doc-noteref"><span class="fn-bracket">[</span>15<span class="fn-bracket">]</span></a> .</p>
+</dd>
+</dl>
+</li>
+<li><dl class="simple">
+<dt>’VAMP2’  Sum of squared singular values of the symmetrized transition matrix <a class="footnote-reference brackets" href="#id40" id="id7" role="doc-noteref"><span class="fn-bracket">[</span>14<span class="fn-bracket">]</span></a> .</dt><dd><p>If the MSM is reversible, this is equal to the kinetic variance <a class="footnote-reference brackets" href="#id42" id="id8" role="doc-noteref"><span class="fn-bracket">[</span>16<span class="fn-bracket">]</span></a> .</p>
+</dd>
+</dl>
+</li>
+</ul>
+</p></li>
+<li><p><strong>score_k</strong> (<em>int</em><em> or </em><em>None</em>) – The maximum number of eigenvalues or singular values used in the
+score. If set to None, all available eigenvalues will be used.</p></li>
+<li><p><strong>mincount_connectivity</strong> (<em>float</em><em> or </em><em>'1/n'</em>) – minimum number of counts to consider a connection between two states.
+Counts lower than that will count zero in the connectivity check and
+may thus separate the resulting transition matrix. The default
+evaluates to 1/nstates.</p></li>
+<li><p><strong>core_set</strong> (<em>None</em><em> (</em><em>default</em><em>) or </em><em>array like</em><em>, </em><em>dtype=int</em>) – Definition of core set for milestoning MSMs.
+If set to None, replaces state -1 (if found in discrete trajectories) and
+performs milestone counting. No effect for Voronoi-discretized trajectories (default).
+If a list or np.ndarray is supplied, discrete trajectories will be assigned
+accordingly.</p></li>
+<li><p><strong>milestoning_method</strong> (<em>str</em>) – Method to use for counting transitions in trajectories with unassigned frames.
+Currently available:
+|  ‘last_core’,   assigns unassigned frames to last visited core</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>msm</strong> – Estimator object containing the MSM and estimation information.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="pyemma.msm.MaximumLikelihoodMSM.html#pyemma.msm.MaximumLikelihoodMSM" title="pyemma.msm.MaximumLikelihoodMSM"><code class="xref py py-class docutils literal notranslate"><span class="pre">MaximumLikelihoodMSM</span></code></a></p>
+</dd>
+</dl>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<dl class="simple">
+<dt><a class="reference internal" href="pyemma.msm.MaximumLikelihoodMSM.html#pyemma.msm.MaximumLikelihoodMSM" title="pyemma.msm.MaximumLikelihoodMSM"><code class="xref py py-obj docutils literal notranslate"><span class="pre">MaximumLikelihoodMSM</span></code></a></dt><dd><p>An MSM object that has been estimated from data</p>
+</dd>
+</dl>
+</div>
+<dl class="py class">
+<dt class="sig sig-object py" id="pyemma.msm.estimators.maximum_likelihood_msm.MaximumLikelihoodMSM">
+<em class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">pyemma.msm.estimators.maximum_likelihood_msm.</span></span><span class="sig-name descname"><span class="pre">MaximumLikelihoodMSM</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">args</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#pyemma.msm.estimators.maximum_likelihood_msm.MaximumLikelihoodMSM" title="Link to this definition"></a></dt>
+<dd><p>Maximum likelihood estimator for MSMs given discrete trajectory statistics</p>
+<p class="rubric">Methods</p>
+<table class="autosummary longtable docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">cktest</span></code>(nsets[, memberships, mlags, conf, ...])</p></td>
+<td><p>Conducts a Chapman-Kolmogorow test.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">coarse_grain</span></code>(ncoarse)</p></td>
+<td><p>Returns a coarse-grained Markov model.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">committor_backward</span></code>(A, B)</p></td>
+<td><p>Backward committor from set A to set B</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">committor_forward</span></code>(A, B)</p></td>
+<td><p>Forward committor (also known as p_fold or splitting probability) from set A to set B</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">correlation</span></code>(a[, b, maxtime, k, ncv])</p></td>
+<td><p>Time-correlation for equilibrium experiment.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">eigenvalues</span></code>([k])</p></td>
+<td><p>Compute the transition matrix eigenvalues</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">eigenvectors_left</span></code>([k])</p></td>
+<td><p>Compute the left transition matrix eigenvectors</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">eigenvectors_right</span></code>([k])</p></td>
+<td><p>Compute the right transition matrix eigenvectors</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">estimate</span></code>(dtrajs, **kwargs)</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">expectation</span></code>(a)</p></td>
+<td><p>Equilibrium expectation value of a given observable.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">fingerprint_correlation</span></code>(a[, b, k, ncv])</p></td>
+<td><p>Dynamical fingerprint for equilibrium time-correlation experiment.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">fingerprint_relaxation</span></code>(p0, a[, k, ncv])</p></td>
+<td><p>Dynamical fingerprint for perturbation/relaxation experiment.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">fit</span></code>(X[, y])</p></td>
+<td><p>Estimates parameters - for compatibility with sklearn.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">generate_traj</span></code>(N[, start, stop, stride])</p></td>
+<td><p>Generates a synthetic discrete trajectory of length N and simulation time stride * lag time * N</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">get_model_params</span></code>([deep])</p></td>
+<td><p>Get parameters for this model.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">get_params</span></code>([deep])</p></td>
+<td><p>Get parameters for this estimator.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">hmm</span></code>(nhidden)</p></td>
+<td><p>Estimates a hidden Markov state model as described in <a class="footnote-reference brackets" href="#id27" id="id9" role="doc-noteref"><span class="fn-bracket">[</span>1<span class="fn-bracket">]</span></a></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">load</span></code>(file_name[, model_name])</p></td>
+<td><p>Loads a previously saved PyEMMA object from disk.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">mfpt</span></code>(A, B)</p></td>
+<td><p>Mean first passage times from set A to set B, in units of the input trajectory time step</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">pcca</span></code>(m)</p></td>
+<td><p>Runs PCCA++ <a class="footnote-reference brackets" href="#id27" id="id10" role="doc-noteref"><span class="fn-bracket">[</span>1<span class="fn-bracket">]</span></a> to compute a metastable decomposition of MSM states</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">propagate</span></code>(p0, k)</p></td>
+<td><p>Propagates the initial distribution p0 k times</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">relaxation</span></code>(p0, a[, maxtime, k, ncv])</p></td>
+<td><p>Simulates a perturbation-relaxation experiment.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">sample_by_distributions</span></code>(distributions, nsample)</p></td>
+<td><p>Generates samples according to given probability distributions</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">sample_by_state</span></code>(nsample[, subset, replace])</p></td>
+<td><p>Generates samples of the connected states.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">save</span></code>(file_name[, model_name, overwrite, ...])</p></td>
+<td><p>saves the current state of this object to given file and name.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">score</span></code>(dtrajs[, score_method, score_k])</p></td>
+<td><p>Scores the MSM using the dtrajs using the variational approach for Markov processes <a class="footnote-reference brackets" href="#id27" id="id11" role="doc-noteref"><span class="fn-bracket">[</span>1<span class="fn-bracket">]</span></a> <a class="footnote-reference brackets" href="#id28" id="id12" role="doc-noteref"><span class="fn-bracket">[</span>2<span class="fn-bracket">]</span></a></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">score_cv</span></code>(dtrajs[, n, score_method, score_k])</p></td>
+<td><p>Scores the MSM using the variational approach for Markov processes <a class="footnote-reference brackets" href="#id27" id="id13" role="doc-noteref"><span class="fn-bracket">[</span>1<span class="fn-bracket">]</span></a> <a class="footnote-reference brackets" href="#id28" id="id14" role="doc-noteref"><span class="fn-bracket">[</span>2<span class="fn-bracket">]</span></a> and crossvalidation <a class="footnote-reference brackets" href="#id29" id="id15" role="doc-noteref"><span class="fn-bracket">[</span>3<span class="fn-bracket">]</span></a> .</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">set_model_params</span></code>(P[, pi, reversible, ...])</p></td>
+<td><p>Call to set all basic model parameters.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">set_params</span></code>(**params)</p></td>
+<td><p>Set the parameters of this estimator.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">simulate</span></code>(N[, start, stop, dt])</p></td>
+<td><p>Generates a realization of the Markov Model</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">timescales</span></code>([k])</p></td>
+<td><p>The relaxation timescales corresponding to the eigenvalues</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">trajectory_weights</span></code>()</p></td>
+<td><p>Uses the MSM to assign a probability weight to each trajectory frame.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">update_model_params</span></code>(**params)</p></td>
+<td><p>Update given model parameter if they are set to specific values</p></td>
+</tr>
+</tbody>
+</table>
+<p class="rubric">Attributes</p>
+<table class="autosummary longtable docutils align-default">
+<tbody>
+</tbody>
+</table>
+<dl class="py property">
+<dt class="sig sig-object py" id="pyemma.msm.estimators.maximum_likelihood_msm.MaximumLikelihoodMSM.effective_count_matrix">
+<em class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">effective_count_matrix</span></span><a class="headerlink" href="#pyemma.msm.estimators.maximum_likelihood_msm.MaximumLikelihoodMSM.effective_count_matrix" title="Link to this definition"></a></dt>
+<dd><p>Statistically uncorrelated transition counts within the active set of states</p>
+<p>You can use this count matrix for Bayesian estimation or error perturbation.</p>
+<p class="rubric">References</p>
+<dl class="simple">
+<dt>[1] Noe, F. (2015) Statistical inefficiency of Markov model count matrices</dt><dd><p><a class="reference external" href="http://publications.mi.fu-berlin.de/1699/1/autocorrelation_counts.pdf">http://publications.mi.fu-berlin.de/1699/1/autocorrelation_counts.pdf</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+<p class="rubric">References</p>
+<p>The mathematical theory of Markov (state) model estimation was introduced
+in <a class="footnote-reference brackets" href="#id27" id="id16" role="doc-noteref"><span class="fn-bracket">[</span>1<span class="fn-bracket">]</span></a> . Further theoretical developments were made in <a class="footnote-reference brackets" href="#id28" id="id17" role="doc-noteref"><span class="fn-bracket">[</span>2<span class="fn-bracket">]</span></a> . The term
+Markov state model was coined in <a class="footnote-reference brackets" href="#id29" id="id18" role="doc-noteref"><span class="fn-bracket">[</span>3<span class="fn-bracket">]</span></a> . Continuous-time Markov models
+(Master equation models) were suggested in <a class="footnote-reference brackets" href="#id30" id="id19" role="doc-noteref"><span class="fn-bracket">[</span>4<span class="fn-bracket">]</span></a>. Reversible Markov model
+estimation was introduced in <a class="footnote-reference brackets" href="#id31" id="id20" role="doc-noteref"><span class="fn-bracket">[</span>5<span class="fn-bracket">]</span></a> , and further developed in <a class="footnote-reference brackets" href="#id32" id="id21" role="doc-noteref"><span class="fn-bracket">[</span>6<span class="fn-bracket">]</span></a> <a class="footnote-reference brackets" href="#id33" id="id22" role="doc-noteref"><span class="fn-bracket">[</span>7<span class="fn-bracket">]</span></a> <a class="footnote-reference brackets" href="#id35" id="id23" role="doc-noteref"><span class="fn-bracket">[</span>9<span class="fn-bracket">]</span></a> .
+It was shown in <a class="footnote-reference brackets" href="#id34" id="id24" role="doc-noteref"><span class="fn-bracket">[</span>8<span class="fn-bracket">]</span></a> that the quality of Markov state models does in fact
+not depend on memory loss, but rather on where the discretization is
+suitable to approximate the eigenfunctions of the Markov operator (the
+‘reaction coordinates’). With a suitable choice of discretization and lag
+time, MSMs can thus become very accurate. <a class="footnote-reference brackets" href="#id35" id="id25" role="doc-noteref"><span class="fn-bracket">[</span>9<span class="fn-bracket">]</span></a> introduced a number of
+methodological improvements and gives a good overview of the methodological
+basics of Markov state modeling today. <a class="footnote-reference brackets" href="#id36" id="id26" role="doc-noteref"><span class="fn-bracket">[</span>10<span class="fn-bracket">]</span></a> is a more extensive review
+book of theory, methods and applications.</p>
+<aside class="footnote-list brackets">
+<aside class="footnote brackets" id="id27" role="doc-footnote">
+<span class="label"><span class="fn-bracket">[</span>1<span class="fn-bracket">]</span></span>
+<span class="backrefs">(<a role="doc-backlink" href="#id9">1</a>,<a role="doc-backlink" href="#id10">2</a>,<a role="doc-backlink" href="#id11">3</a>,<a role="doc-backlink" href="#id13">4</a>,<a role="doc-backlink" href="#id16">5</a>)</span>
+<p>Schuette, C. , A. Fischer, W. Huisinga and P. Deuflhard:
+A Direct Approach to Conformational Dynamics based on Hybrid Monte
+Carlo. J. Comput. Phys., 151, 146-168 (1999)</p>
+</aside>
+<aside class="footnote brackets" id="id28" role="doc-footnote">
+<span class="label"><span class="fn-bracket">[</span>2<span class="fn-bracket">]</span></span>
+<span class="backrefs">(<a role="doc-backlink" href="#id12">1</a>,<a role="doc-backlink" href="#id14">2</a>,<a role="doc-backlink" href="#id17">3</a>)</span>
+<p>Swope, W. C., J. W. Pitera and F. Suits: Describing protein
+folding kinetics by molecular dynamics simulations: 1. Theory
+J. Phys. Chem. B 108, 6571-6581 (2004)</p>
+</aside>
+<aside class="footnote brackets" id="id29" role="doc-footnote">
+<span class="label"><span class="fn-bracket">[</span>3<span class="fn-bracket">]</span></span>
+<span class="backrefs">(<a role="doc-backlink" href="#id15">1</a>,<a role="doc-backlink" href="#id18">2</a>)</span>
+<p>Singhal, N., C. D. Snow, V. S. Pande: Using path sampling to build
+better Markovian state models: Predicting the folding rate and mechanism
+of a tryptophan zipper beta hairpin. J. Chem. Phys. 121, 415 (2004).</p>
+</aside>
+<aside class="footnote brackets" id="id30" role="doc-footnote">
+<span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id19">4</a><span class="fn-bracket">]</span></span>
+<p>Sriraman, S., I. G. Kevrekidis and G. Hummer, G.
+J. Phys. Chem. B 109, 6479-6484 (2005)</p>
+</aside>
+<aside class="footnote brackets" id="id31" role="doc-footnote">
+<span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id20">5</a><span class="fn-bracket">]</span></span>
+<p>Noe, F.: Probability Distributions of Molecular Observables computed
+from Markov Models. J. Chem. Phys. 128, 244103 (2008)</p>
+</aside>
+<aside class="footnote brackets" id="id32" role="doc-footnote">
+<span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id21">6</a><span class="fn-bracket">]</span></span>
+<p>Buchete, N.-V. and Hummer, G.: Coarse master equations for peptide
+folding dynamics. J. Phys. Chem. B 112, 6057–6069 (2008)</p>
+</aside>
+<aside class="footnote brackets" id="id33" role="doc-footnote">
+<span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id22">7</a><span class="fn-bracket">]</span></span>
+<p>Bowman, G. R., K. A. Beauchamp, G. Boxer and V. S. Pande:
+Progress and challenges in the automated construction of Markov state
+models for full protein systems. J. Chem. Phys. 131, 124101 (2009)</p>
+</aside>
+<aside class="footnote brackets" id="id34" role="doc-footnote">
+<span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id24">8</a><span class="fn-bracket">]</span></span>
+<p>Sarich, M., F. Noe and C. Schuette: On the approximation quality
+of Markov state models. SIAM Multiscale Model. Simul. 8, 1154-1177 (2010)</p>
+</aside>
+<aside class="footnote brackets" id="id35" role="doc-footnote">
+<span class="label"><span class="fn-bracket">[</span>9<span class="fn-bracket">]</span></span>
+<span class="backrefs">(<a role="doc-backlink" href="#id23">1</a>,<a role="doc-backlink" href="#id25">2</a>)</span>
+<p>Prinz, J.-H., H. Wu, M. Sarich, B. Keller, M. Senne, M. Held,
+J. D. Chodera, C. Schuette and F. Noe: Markov models of molecular
+kinetics: Generation and Validation J. Chem. Phys. 134, 174105 (2011)</p>
+</aside>
+<aside class="footnote brackets" id="id36" role="doc-footnote">
+<span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id26">10</a><span class="fn-bracket">]</span></span>
+<p>Bowman, G. R., V. S. Pande and F. Noe:
+An Introduction to Markov State Models and Their Application to Long
+Timescale Molecular Simulation. Advances in Experimental Medicine and
+Biology 797, Springer, Heidelberg (2014)</p>
+</aside>
+<aside class="footnote brackets" id="id37" role="doc-footnote">
+<span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id1">11</a><span class="fn-bracket">]</span></span>
+<p>Nueske, F., Wu, H., Prinz, J.-H., Wehmeyer, C., Clementi, C. and Noe, F.:
+Markov State Models from short non-Equilibrium Simulations - Analysis and</p>
+<blockquote>
+<div><p>Correction of Estimation Bias J. Chem. Phys. (submitted) (2017)</p>
+</div></blockquote>
+</aside>
+<aside class="footnote brackets" id="id38" role="doc-footnote">
+<span class="label"><span class="fn-bracket">[</span>12<span class="fn-bracket">]</span></span>
+<p>H. Wu and F. Noe: Variational approach for learning Markov processes
+from time series data (in preparation)</p>
+</aside>
+<aside class="footnote brackets" id="id39" role="doc-footnote">
+<span class="label"><span class="fn-bracket">[</span>13<span class="fn-bracket">]</span></span>
+<span class="backrefs">(<a role="doc-backlink" href="#id2">1</a>,<a role="doc-backlink" href="#id5">2</a>)</span>
+<p>Noe, F. and F. Nueske: A variational approach to modeling slow processes
+in stochastic dynamical systems. SIAM Multiscale Model. Simul. 11, 635-655 (2013).</p>
+</aside>
+<aside class="footnote brackets" id="id40" role="doc-footnote">
+<span class="label"><span class="fn-bracket">[</span>14<span class="fn-bracket">]</span></span>
+<span class="backrefs">(<a role="doc-backlink" href="#id3">1</a>,<a role="doc-backlink" href="#id4">2</a>,<a role="doc-backlink" href="#id7">3</a>)</span>
+<p>Wu, H and F. Noe: Variational approach for learning Markov processes
+from time series data (in preparation)</p>
+</aside>
+<aside class="footnote brackets" id="id41" role="doc-footnote">
+<span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id6">15</a><span class="fn-bracket">]</span></span>
+<p>McGibbon, R and V. S. Pande: Variational cross-validation of slow
+dynamical modes in molecular kinetics, J. Chem. Phys. 142, 124105 (2015)</p>
+</aside>
+<aside class="footnote brackets" id="id42" role="doc-footnote">
+<span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id8">16</a><span class="fn-bracket">]</span></span>
+<p>Noe, F. and C. Clementi: Kinetic distance and kinetic maps from molecular
+dynamics simulation. J. Chem. Theory Comput. 11, 5002-5011 (2015)</p>
+</aside>
+</aside>
+<p class="rubric">Example</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">pyemma</span><span class="w"> </span><span class="kn">import</span> <span class="n">msm</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">np</span><span class="o">.</span><span class="n">set_printoptions</span><span class="p">(</span><span class="n">precision</span><span class="o">=</span><span class="mi">3</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">dtrajs</span> <span class="o">=</span> <span class="p">[[</span><span class="mi">0</span><span class="p">,</span><span class="mi">1</span><span class="p">,</span><span class="mi">2</span><span class="p">,</span><span class="mi">2</span><span class="p">,</span><span class="mi">2</span><span class="p">,</span><span class="mi">2</span><span class="p">,</span><span class="mi">1</span><span class="p">,</span><span class="mi">2</span><span class="p">,</span><span class="mi">2</span><span class="p">,</span><span class="mi">2</span><span class="p">,</span><span class="mi">1</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">],</span> <span class="p">[</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">1</span><span class="p">,</span><span class="mi">1</span><span class="p">,</span><span class="mi">2</span><span class="p">,</span><span class="mi">2</span><span class="p">,</span><span class="mi">2</span><span class="p">,</span><span class="mi">2</span><span class="p">,</span><span class="mi">2</span><span class="p">,</span><span class="mi">2</span><span class="p">,</span><span class="mi">2</span><span class="p">,</span><span class="mi">1</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">]]</span>  <span class="c1"># two trajectories</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">mm</span> <span class="o">=</span> <span class="n">msm</span><span class="o">.</span><span class="n">estimate_markov_model</span><span class="p">(</span><span class="n">dtrajs</span><span class="p">,</span> <span class="mi">2</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>Which is the active set of states we are working on?</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">mm</span><span class="o">.</span><span class="n">active_set</span><span class="p">)</span>
+<span class="go">[0 1 2]</span>
+</pre></div>
+</div>
+<p>Show the count matrix</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">mm</span><span class="o">.</span><span class="n">count_matrix_active</span><span class="p">)</span>
+<span class="go">[[ 7.  2.  1.]</span>
+<span class="go"> [ 2.  0.  4.]</span>
+<span class="go"> [ 2.  3.  9.]]</span>
+</pre></div>
+</div>
+<p>Show the estimated transition matrix</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">mm</span><span class="o">.</span><span class="n">transition_matrix</span><span class="p">)</span>
+<span class="go">[[ 0.7    0.167  0.133]</span>
+<span class="go"> [ 0.388  0.     0.612]</span>
+<span class="go"> [ 0.119  0.238  0.643]]</span>
+</pre></div>
+</div>
+<p>Is this model reversible (i.e. does it fulfill detailed balance)?</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">mm</span><span class="o">.</span><span class="n">is_reversible</span><span class="p">)</span>
+<span class="go">True</span>
+</pre></div>
+</div>
+<p>What is the equilibrium distribution of states?</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">mm</span><span class="o">.</span><span class="n">stationary_distribution</span><span class="p">)</span>
+<span class="go">[ 0.393  0.17   0.437]</span>
+</pre></div>
+</div>
+<p>Relaxation timescales?</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">mm</span><span class="o">.</span><span class="n">timescales</span><span class="p">())</span>
+<span class="go">[ 3.415  1.297]</span>
+</pre></div>
+</div>
+<p>Mean first passage time from state 0 to 2:</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">mm</span><span class="o">.</span><span class="n">mfpt</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">2</span><span class="p">))</span>
+<span class="go">9.929...</span>
+</pre></div>
+</div>
+</dd></dl>
+
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="pyemma.msm.its.html" class="btn btn-neutral float-left" title="pyemma.msm.its" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="pyemma.msm.bayesian_markov_model.html" class="btn btn-neutral float-right" title="pyemma.msm.bayesian_markov_model" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2015-2019 CMB-group.
+      <span class="lastupdated">Last updated on Dec 29, 2026.
+      </span></p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

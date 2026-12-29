@@ -1,0 +1,1383 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>02 - Dimension reduction and discretization &mdash; PyEMMA 2.5.12.post1 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=03e43079" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../../_static/custom.css?v=a451b40b" />
+      <link rel="stylesheet" type="text/css" href="../../_static/nbsphinx-code-cells.css?v=2aa19091" />
+
+  
+    <link rel="shortcut icon" href="../../_static/favicon.ico"/>
+      <script src="../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../_static/documentation_options.js?v=c11fe85a"></script>
+      <script src="../../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script crossorigin="anonymous" integrity="sha256-Ae2Vz/4ePdIu6ZyI/5ZGsYnb+m0JlOmKPjt6XZ9JJkA=" src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
+      <script>window.MathJax = {"tex": {"inlineMath": [["$", "$"], ["\\(", "\\)"]], "processEscapes": true}, "options": {"ignoreHtmlClass": "tex2jax_ignore|mathjax_ignore|document", "processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+      <script defer="defer" src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.5/MathJax.js?config=TeX-AMS-MML_HTMLorMML"></script>
+    <script src="../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="03 - MSM estimation and validation" href="03-msm-estimation-and-validation.html" />
+    <link rel="prev" title="01 - Data-I/O and featurization" href="01-data-io-and-featurization.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../index.html" class="icon icon-home">
+            PyEMMA
+              <img src="../../_static/emma-logo.png" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+<li class="toctree-l1"><a class="reference internal" href="../../INSTALL.html">Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../Configuration.html">Runtime Configuration</a></li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../api/index.html">Documentation</a></li>
+</ul>
+<ul class="current">
+<li class="toctree-l1 current"><a class="reference internal" href="../../tutorial.html">Learn PyEMMA</a><ul class="current">
+<li class="toctree-l2 current"><a class="reference internal" href="../../tutorial.html#jupyter-notebook-tutorials">Jupyter notebook tutorials</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="00-pentapeptide-showcase.html">00 - Showcase pentapeptide: a PyEMMA walkthrough</a></li>
+<li class="toctree-l3"><a class="reference internal" href="01-data-io-and-featurization.html">01 - Data-I/O and featurization</a></li>
+<li class="toctree-l3 current"><a class="current reference internal" href="#">02 - Dimension reduction and discretization</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#Case-1:-preprocessed,-two-dimensional-data-(toy-model)">Case 1: preprocessed, two-dimensional data (toy model)</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#Case-2:-low-dimensional-molecular-dynamics-data-(alanine-dipeptide)">Case 2: low-dimensional molecular dynamics data (alanine dipeptide)</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#Case-3:-another-molecular-dynamics-data-set-(pentapeptide)">Case 3: another molecular dynamics data set (pentapeptide)</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#Wrapping-up">Wrapping up</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#References">References</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="03-msm-estimation-and-validation.html">03 - MSM estimation and validation</a></li>
+<li class="toctree-l3"><a class="reference internal" href="04-msm-analysis.html">04 - MSM analysis</a></li>
+<li class="toctree-l3"><a class="reference internal" href="05-pcca-tpt.html">05 - PCCA and TPT analysis</a></li>
+<li class="toctree-l3"><a class="reference internal" href="06-expectations-and-observables.html">06 - Expectations and observables</a></li>
+<li class="toctree-l3"><a class="reference internal" href="07-hidden-markov-state-models.html">07 - Hidden Markov state models (HMMs)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="08-common-problems.html">08 - Common problems &amp; bad data situations</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../tutorial.html#workshop-video-tutorials">Workshop video tutorials</a></li>
+</ul>
+</li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../CHANGELOG.html">Changelog</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../DEVELOPMENT.html">Developer’s Guide</a></li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../legal.html">License</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../index.html">PyEMMA</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../../tutorial.html">Learn PyEMMA</a></li>
+      <li class="breadcrumb-item active">02 - Dimension reduction and discretization</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../../_sources/tutorials/notebooks/02-dimension-reduction-and-discretization.ipynb.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>Where this page shows computed figures and numbers, they come from <strong>regenerated stand-in
+simulations</strong>, not from the original tutorial data, which could not be retrieved. Numbers,
+plots and conclusions quoted in the text may therefore not match them.</p>
+</div>
+<section id="02---Dimension-reduction-and-discretization">
+<h1>02 - Dimension reduction and discretization<a class="headerlink" href="#02---Dimension-reduction-and-discretization" title="Link to this heading"></a></h1>
+<p><img alt="Creative Commons Licence" src="https://i.creativecommons.org/l/by/4.0/88x31.png" /></p>
+<p>In this notebook, we will cover how to perform dimension reduction and discretization of molecular dynamics data. We also repeat data loading and visualization tasks from <a class="reference internal" href="01-data-io-and-featurization.html"><span class="doc">Notebook 01 ➜ 📓</span></a>.</p>
+<p>Maintainers: <a class="reference external" href="https://github.com/cwehmeyer">&#64;cwehmeyer</a>, <a class="reference external" href="https://github.com/marscher">&#64;marscher</a>, <a class="reference external" href="https://github.com/thempel">&#64;thempel</a>, <a class="reference external" href="https://github.com/psolsson">&#64;psolsson</a></p>
+<p><strong>Remember</strong>:</p>
+<ul class="simple">
+<li><p>to run the currently highlighted cell, hold ⇧ Shift and press ⏎ Enter;</p></li>
+<li><p>to get help for a specific function, place the cursor within the function’s brackets, hold ⇧ Shift, and press ⇥ Tab;</p></li>
+<li><p>you can find the full documentation at <a class="reference external" href="http://www.pyemma.org">PyEMMA.org</a>.</p></li>
+</ul>
+<div class="nbinput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[1]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="o">%</span><span class="k">matplotlib</span> inline
+<span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib.pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">plt</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">mdshare</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">pyemma</span>
+</pre></div>
+</div>
+</div>
+<section id="Case-1:-preprocessed,-two-dimensional-data-(toy-model)">
+<h2>Case 1: preprocessed, two-dimensional data (toy model)<a class="headerlink" href="#Case-1:-preprocessed,-two-dimensional-data-(toy-model)" title="Link to this heading"></a></h2>
+<p>We load the two-dimensional trajectory from an archive using numpy (see <a class="reference internal" href="01-data-io-and-featurization.html"><span class="doc">Notebook 01 ➜ 📓</span></a>) and visualize the marginal and joint distributions of both components. In order to make the important concept of metastability easier to understand, an excerpt from the original trajectory is added.</p>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[2]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">file</span> <span class="o">=</span> <span class="n">mdshare</span><span class="o">.</span><span class="n">fetch</span><span class="p">(</span><span class="s1">'hmm-doublewell-2d-100k.npz'</span><span class="p">,</span> <span class="n">working_directory</span><span class="o">=</span><span class="s1">'data'</span><span class="p">)</span>
+<span class="k">with</span> <span class="n">np</span><span class="o">.</span><span class="n">load</span><span class="p">(</span><span class="n">file</span><span class="p">)</span> <span class="k">as</span> <span class="n">fh</span><span class="p">:</span>
+    <span class="n">data</span> <span class="o">=</span> <span class="n">fh</span><span class="p">[</span><span class="s1">'trajectory'</span><span class="p">]</span>
+
+<span class="n">fig</span><span class="p">,</span> <span class="n">axes</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="mi">4</span><span class="p">))</span>
+<span class="n">pyemma</span><span class="o">.</span><span class="n">plots</span><span class="o">.</span><span class="n">plot_feature_histograms</span><span class="p">(</span><span class="n">data</span><span class="p">,</span> <span class="n">feature_labels</span><span class="o">=</span><span class="p">[</span><span class="s1">'$x$'</span><span class="p">,</span> <span class="s1">'$y$'</span><span class="p">],</span> <span class="n">ax</span><span class="o">=</span><span class="n">axes</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span>
+<span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="n">dim</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">([</span><span class="s1">'y'</span><span class="p">,</span> <span class="s1">'x'</span><span class="p">]):</span>
+    <span class="n">axes</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">data</span><span class="p">[:</span><span class="mi">300</span><span class="p">,</span> <span class="mi">1</span> <span class="o">-</span> <span class="n">i</span><span class="p">],</span> <span class="n">np</span><span class="o">.</span><span class="n">linspace</span><span class="p">(</span><span class="o">-</span><span class="mf">0.2</span> <span class="o">+</span> <span class="n">i</span><span class="p">,</span> <span class="mf">0.8</span> <span class="o">+</span> <span class="n">i</span><span class="p">,</span> <span class="mi">300</span><span class="p">),</span> <span class="n">color</span><span class="o">=</span><span class="s1">'C2'</span><span class="p">,</span> <span class="n">alpha</span><span class="o">=</span><span class="mf">0.6</span><span class="p">)</span>
+    <span class="n">axes</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">annotate</span><span class="p">(</span>
+        <span class="s1">'$</span><span class="si">{}</span><span class="s1">$(time)'</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">dim</span><span class="p">),</span>
+        <span class="n">xy</span><span class="o">=</span><span class="p">(</span><span class="mi">3</span><span class="p">,</span> <span class="mf">0.6</span> <span class="o">+</span> <span class="n">i</span><span class="p">),</span>
+        <span class="n">xytext</span><span class="o">=</span><span class="p">(</span><span class="mi">3</span><span class="p">,</span> <span class="n">i</span><span class="p">),</span>
+        <span class="n">arrowprops</span><span class="o">=</span><span class="nb">dict</span><span class="p">(</span><span class="n">fc</span><span class="o">=</span><span class="s1">'C2'</span><span class="p">,</span> <span class="n">ec</span><span class="o">=</span><span class="s1">'None'</span><span class="p">,</span> <span class="n">alpha</span><span class="o">=</span><span class="mf">0.6</span><span class="p">,</span> <span class="n">width</span><span class="o">=</span><span class="mi">2</span><span class="p">))</span>
+<span class="n">pyemma</span><span class="o">.</span><span class="n">plots</span><span class="o">.</span><span class="n">plot_density</span><span class="p">(</span><span class="o">*</span><span class="n">data</span><span class="o">.</span><span class="n">T</span><span class="p">,</span> <span class="n">ax</span><span class="o">=</span><span class="n">axes</span><span class="p">[</span><span class="mi">1</span><span class="p">])</span>
+<span class="n">axes</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">set_xlabel</span><span class="p">(</span><span class="s1">'$x$'</span><span class="p">)</span>
+<span class="n">axes</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="s1">'$y$'</span><span class="p">)</span>
+<span class="n">axes</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">set_xlim</span><span class="p">(</span><span class="o">-</span><span class="mi">4</span><span class="p">,</span> <span class="mi">4</span><span class="p">)</span>
+<span class="n">axes</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">set_ylim</span><span class="p">(</span><span class="o">-</span><span class="mi">4</span><span class="p">,</span> <span class="mi">4</span><span class="p">)</span>
+<span class="n">axes</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">set_aspect</span><span class="p">(</span><span class="s1">'equal'</span><span class="p">)</span>
+<span class="n">fig</span><span class="o">.</span><span class="n">tight_layout</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<img alt="../../_images/tutorials_notebooks_02-dimension-reduction-and-discretization_3_0.png" src="../../_images/tutorials_notebooks_02-dimension-reduction-and-discretization_3_0.png" />
+</div>
+</div>
+<p>Given the low dimensionality of this data set, we can directly attempt to discretize, e.g., with <span class="math notranslate nohighlight">\(k\)</span>-means with <span class="math notranslate nohighlight">\(100\)</span> centers and a stride of <span class="math notranslate nohighlight">\(5\)</span> to reduce the computational effort. In real world examples we also might encounter low dimensional feature spaces which do not require further dimension reduction techniques to be clustered efficiently.</p>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[3]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">cluster_kmeans</span> <span class="o">=</span> <span class="n">pyemma</span><span class="o">.</span><span class="n">coordinates</span><span class="o">.</span><span class="n">cluster_kmeans</span><span class="p">(</span><span class="n">data</span><span class="p">,</span> <span class="n">k</span><span class="o">=</span><span class="mi">100</span><span class="p">,</span> <span class="n">stride</span><span class="o">=</span><span class="mi">5</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area stderr docutils container">
+<div class="highlight"><pre>
+&lt;cell&gt;:1: PyEMMA_DeprecationWarning: Call to deprecated function &#34;cluster_kmeans&#34;. Called from &lt;cell&gt; line 1. Use deeptime.clustering.KMeans instead.
+  cluster_kmeans = pyemma.coordinates.cluster_kmeans(data, k=100, stride=5)
+&lt;python-env&gt;/lib/python3.12/site-packages/deeptime/clustering/_kmeans.py:466: UserWarning: Algorithm did not reach convergence criterion of 1e-05 in 10 iterations. Consider increasing max_iter.
+  warnings.warn(f&#34;Algorithm did not reach convergence criterion&#34;
+WARNING:pyemma.coordinates.clustering.kmeans.KmeansClustering[0]:Algorithm did not reach convergence criterion of 1e-05 in 10 iterations. Consider increasing max_iter.
+</pre></div></div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<div class="highlight"><pre>
+29-12-26 12:34:03 pyemma.coordinates.clustering.kmeans.KmeansClustering[0] WARNING  Algorithm did not reach convergence criterion of 1e-05 in 10 iterations. Consider increasing max_iter.
+</pre></div></div>
+</div>
+<p>… or with a regspace technique where all centers should have a minimal pairwise distance of <span class="math notranslate nohighlight">\(0.5\)</span> units of length.</p>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[4]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">cluster_regspace</span> <span class="o">=</span> <span class="n">pyemma</span><span class="o">.</span><span class="n">coordinates</span><span class="o">.</span><span class="n">cluster_regspace</span><span class="p">(</span><span class="n">data</span><span class="p">,</span> <span class="n">dmin</span><span class="o">=</span><span class="mf">0.5</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area stderr docutils container">
+<div class="highlight"><pre>
+&lt;cell&gt;:1: PyEMMA_DeprecationWarning: Call to deprecated function &#34;cluster_regspace&#34;. Called from &lt;cell&gt; line 1. Use deeptime.clustering.RegularSpace instead.
+  cluster_regspace = pyemma.coordinates.cluster_regspace(data, dmin=0.5)
+</pre></div></div>
+</div>
+<p>We visualize both sets of centers on top of the joint distribution:</p>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[5]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">fig</span><span class="p">,</span> <span class="n">axes</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="mi">4</span><span class="p">))</span>
+<span class="k">for</span> <span class="n">ax</span><span class="p">,</span> <span class="bp">cls</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">axes</span><span class="o">.</span><span class="n">flat</span><span class="p">,</span> <span class="p">[</span><span class="n">cluster_kmeans</span><span class="p">,</span> <span class="n">cluster_regspace</span><span class="p">]):</span>
+    <span class="n">pyemma</span><span class="o">.</span><span class="n">plots</span><span class="o">.</span><span class="n">plot_density</span><span class="p">(</span><span class="o">*</span><span class="n">data</span><span class="o">.</span><span class="n">T</span><span class="p">,</span> <span class="n">ax</span><span class="o">=</span><span class="n">ax</span><span class="p">,</span> <span class="n">cbar</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">alpha</span><span class="o">=</span><span class="mf">0.1</span><span class="p">)</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">scatter</span><span class="p">(</span><span class="o">*</span><span class="bp">cls</span><span class="o">.</span><span class="n">clustercenters</span><span class="o">.</span><span class="n">T</span><span class="p">,</span> <span class="n">s</span><span class="o">=</span><span class="mi">15</span><span class="p">,</span> <span class="n">c</span><span class="o">=</span><span class="s1">'C1'</span><span class="p">)</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">set_xlabel</span><span class="p">(</span><span class="s1">'$x$'</span><span class="p">)</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">set_xlim</span><span class="p">(</span><span class="o">-</span><span class="mi">4</span><span class="p">,</span> <span class="mi">4</span><span class="p">)</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">set_ylim</span><span class="p">(</span><span class="o">-</span><span class="mi">4</span><span class="p">,</span> <span class="mi">4</span><span class="p">)</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">set_aspect</span><span class="p">(</span><span class="s1">'equal'</span><span class="p">)</span>
+<span class="n">axes</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="s1">'$y$'</span><span class="p">)</span>
+<span class="n">fig</span><span class="o">.</span><span class="n">tight_layout</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<img alt="../../_images/tutorials_notebooks_02-dimension-reduction-and-discretization_9_0.png" src="../../_images/tutorials_notebooks_02-dimension-reduction-and-discretization_9_0.png" />
+</div>
+</div>
+<p>Have you noticed how the <span class="math notranslate nohighlight">\(k\)</span>-means centers follow the density of the data points while the regspace centers are spread uniformly over the whole area?</p>
+<p>If your are only interested in well sampled states, you should use a density based method to discretize. If exploring new states is one of your objectives, it might be of advantage to place states also in rarely observed regions. The latter is especially useful in adaptive sampling approaches, because in the initial phase you want to explore the phase space as much as possible. The downside of placing states in areas of low density is that we will have poor statistics on these states.</p>
+<p>Another advantage of regular space clustering is that it is fast in comparison to <span class="math notranslate nohighlight">\(k\)</span>-means: regspace clustering runs in linear time while <span class="math notranslate nohighlight">\(k\)</span>-means is superpolynomial in time.</p>
+<p>⚠️ For large datasets we also offer a mini batch version of <span class="math notranslate nohighlight">\(k\)</span>-means which has the same semantics as the original method but trains the centers on subsets of your data. This tutorial does not cover this case, but you should keep in mind that <span class="math notranslate nohighlight">\(k\)</span>-means requires your low dimensional space to fit into your main memory.</p>
+<p>As the number of cluster centers has to be chosen by the modeler, we will analyze its implications on the MSM analysis in <a class="reference internal" href="03-msm-estimation-and-validation.html"><span class="doc">Notebook 03 ➜ 📓</span></a>. A systematic approach to choose this number is proposed in <a class="reference internal" href="00-pentapeptide-showcase.html"><span class="doc">Notebook 00 ➜ 📓</span></a>.</p>
+<p>The main result of a discretization for Markov modeling, however, is not the set of centers but the time series of discrete states. These are accessible via the <code class="docutils literal notranslate"><span class="pre">dtrajs</span></code> attribute of any clustering object:</p>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[6]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="nb">print</span><span class="p">(</span><span class="n">cluster_kmeans</span><span class="o">.</span><span class="n">dtrajs</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">cluster_regspace</span><span class="o">.</span><span class="n">dtrajs</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<div class="highlight"><pre>
+[array([44, 42, 73, ..., 81, 81,  1], shape=(100000,), dtype=int32)]
+[array([ 0,  1,  1, ..., 70, 94,  1], shape=(100000,), dtype=int32)]
+</pre></div></div>
+</div>
+<p>For each trajectory passed to the clustering object, we get a corresponding discrete trajectory.</p>
+<p>Please note that as an alternative to clustering algorithms such as <span class="math notranslate nohighlight">\(k\)</span>-means and regspace, it is possible to manually assign the data to cluster centers using the <code class="docutils literal notranslate"><span class="pre">pyemma.coordinates.assign_to_centers()</span></code> function.</p>
+<p>Instead of discretizing the full (two-dimensional) space, we can attempt to find a one-dimensional subspace which</p>
+<ol class="arabic simple">
+<li><p>describes the slow dynamics of the data set equally well but</p></li>
+<li><p>is easier to discretize.</p></li>
+</ol>
+<p>One widespread method for dimension reduction is the principal component analysis (PCA) which finds a subspace with maximized variance:</p>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[7]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">pca</span> <span class="o">=</span> <span class="n">pyemma</span><span class="o">.</span><span class="n">coordinates</span><span class="o">.</span><span class="n">pca</span><span class="p">(</span><span class="n">data</span><span class="p">,</span> <span class="n">dim</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+<span class="n">pca_output</span> <span class="o">=</span> <span class="n">pca</span><span class="o">.</span><span class="n">get_output</span><span class="p">()</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">pca_output</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<div class="highlight"><pre>
+[array([[ 1.7126884 ],
+       [-0.8680292 ],
+       [-1.0026025 ],
+       ...,
+       [ 4.4639473 ],
+       [ 3.885506  ],
+       [-0.67196417]], shape=(100000, 1), dtype=float32)]
+</pre></div></div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area stderr docutils container">
+<div class="highlight"><pre>
+&lt;cell&gt;:1: PyEMMA_DeprecationWarning: Call to deprecated function &#34;pca&#34;. Called from &lt;cell&gt; line 1. Use sklearn.decomposition.PCA instead.
+  pca = pyemma.coordinates.pca(data, dim=1)
+</pre></div></div>
+</div>
+<p>Another technique is the time-lagged independent component analysis (TICA) which finds a subspace with maximized autocorrelation molgedey-94, perez-hernandez-13. To compute the autocorrelation, we need a time shifted version of the data. This time shift is specified by the <code class="docutils literal notranslate"><span class="pre">lag</span></code> argument. For the current example, we choose a lag time of <span class="math notranslate nohighlight">\(1\)</span> step.</p>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[8]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">tica</span> <span class="o">=</span> <span class="n">pyemma</span><span class="o">.</span><span class="n">coordinates</span><span class="o">.</span><span class="n">tica</span><span class="p">(</span><span class="n">data</span><span class="p">,</span> <span class="n">dim</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">lag</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+<span class="n">tica_output</span> <span class="o">=</span> <span class="n">tica</span><span class="o">.</span><span class="n">get_output</span><span class="p">()</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">tica_output</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<div class="highlight"><pre>
+[array([[0.7448922],
+       [0.8615506],
+       [1.0896493],
+       ...,
+       [1.0327395],
+       [1.0184977],
+       [1.0583667]], shape=(100000, 1), dtype=float32)]
+</pre></div></div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area stderr docutils container">
+<div class="highlight"><pre>
+&lt;cell&gt;:1: PyEMMA_DeprecationWarning: Call to deprecated function &#34;tica&#34;. Called from &lt;cell&gt; line 1. Use deeptime.decomposition.TICA instead.
+  tica = pyemma.coordinates.tica(data, dim=1, lag=1)
+</pre></div></div>
+</div>
+<p>Instead of TICA, we can also employ the variational approach for Markov processes (VAMP) to obtain a coordinate transform wu-17. In contrast to TICA, VAMP can be applied to non-equilibrium / non-reversible data.</p>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[9]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">vamp</span> <span class="o">=</span> <span class="n">pyemma</span><span class="o">.</span><span class="n">coordinates</span><span class="o">.</span><span class="n">vamp</span><span class="p">(</span><span class="n">data</span><span class="p">,</span> <span class="n">dim</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">lag</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+<span class="n">vamp_output</span> <span class="o">=</span> <span class="n">vamp</span><span class="o">.</span><span class="n">get_output</span><span class="p">()</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">vamp_output</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<div class="highlight"><pre>
+[array([[-0.9199345],
+       [-1.0626502],
+       [-1.3440356],
+       ...,
+       [-1.2764169],
+       [-1.2585686],
+       [-1.3055936]], shape=(100000, 1), dtype=float32)]
+</pre></div></div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area stderr docutils container">
+<div class="highlight"><pre>
+&lt;cell&gt;:1: PyEMMA_DeprecationWarning: Call to deprecated function &#34;vamp&#34;. Called from &lt;cell&gt; line 1. Use deeptime.decomposition.VAMP instead.
+  vamp = pyemma.coordinates.vamp(data, dim=1, lag=1)
+</pre></div></div>
+</div>
+<p>⚠️ While there are many cases where PCA can find a suitable subspace, there are also many cases where the PCA-based subspace neglects the slow dynamics.</p>
+<p>In our example, the slow process is the jump between both wells along the <span class="math notranslate nohighlight">\(y\)</span>-axis while the <span class="math notranslate nohighlight">\(x\)</span>-axis contains only random noise. For all three methods, we show the distribution after projecting the full dynamics onto a one-dimensional subspace (left) and the direction of projection (right).</p>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[10]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">pca_concatenated</span> <span class="o">=</span> <span class="n">pca_output</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
+<span class="n">tica_concatenated</span> <span class="o">=</span> <span class="n">tica_output</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
+<span class="n">vamp_concatenated</span> <span class="o">=</span> <span class="n">vamp_output</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
+
+<span class="n">fig</span><span class="p">,</span> <span class="n">axes</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="mi">4</span><span class="p">))</span>
+<span class="n">pyemma</span><span class="o">.</span><span class="n">plots</span><span class="o">.</span><span class="n">plot_feature_histograms</span><span class="p">(</span>
+    <span class="n">np</span><span class="o">.</span><span class="n">concatenate</span><span class="p">([</span><span class="n">pca_concatenated</span><span class="p">,</span> <span class="n">tica_concatenated</span><span class="p">,</span> <span class="n">vamp_concatenated</span><span class="p">],</span> <span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">),</span>
+    <span class="n">feature_labels</span><span class="o">=</span><span class="p">[</span><span class="s1">'PCA'</span><span class="p">,</span> <span class="s1">'TICA'</span><span class="p">,</span> <span class="s1">'VAMP'</span><span class="p">],</span>
+    <span class="n">ax</span><span class="o">=</span><span class="n">axes</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span>
+<span class="n">pyemma</span><span class="o">.</span><span class="n">plots</span><span class="o">.</span><span class="n">plot_density</span><span class="p">(</span><span class="o">*</span><span class="n">data</span><span class="o">.</span><span class="n">T</span><span class="p">,</span> <span class="n">ax</span><span class="o">=</span><span class="n">axes</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span> <span class="n">cbar</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">alpha</span><span class="o">=</span><span class="mf">0.1</span><span class="p">)</span>
+<span class="n">axes</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span>
+    <span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">3</span> <span class="o">*</span> <span class="n">pca</span><span class="o">.</span><span class="n">eigenvectors</span><span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">]],</span>
+    <span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">3</span> <span class="o">*</span> <span class="n">pca</span><span class="o">.</span><span class="n">eigenvectors</span><span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">]],</span>
+    <span class="n">linewidth</span><span class="o">=</span><span class="mi">3</span><span class="p">,</span>
+    <span class="n">label</span><span class="o">=</span><span class="s1">'PCA'</span><span class="p">)</span>
+<span class="n">axes</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span>
+    <span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">3</span> <span class="o">*</span> <span class="n">tica</span><span class="o">.</span><span class="n">eigenvectors</span><span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">]],</span>
+    <span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">3</span> <span class="o">*</span> <span class="n">tica</span><span class="o">.</span><span class="n">eigenvectors</span><span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">]],</span>
+    <span class="n">linewidth</span><span class="o">=</span><span class="mi">3</span><span class="p">,</span>
+    <span class="n">label</span><span class="o">=</span><span class="s1">'TICA'</span><span class="p">)</span>
+<span class="n">axes</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span>
+    <span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">3</span> <span class="o">*</span> <span class="n">vamp</span><span class="o">.</span><span class="n">singular_vectors_right</span><span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">]],</span>
+    <span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">3</span> <span class="o">*</span> <span class="n">vamp</span><span class="o">.</span><span class="n">singular_vectors_right</span><span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">]],</span>
+    <span class="n">linewidth</span><span class="o">=</span><span class="mi">3</span><span class="p">,</span>
+    <span class="n">label</span><span class="o">=</span><span class="s1">'VAMP'</span><span class="p">)</span>
+<span class="n">axes</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">set_xlabel</span><span class="p">(</span><span class="s1">'$x$'</span><span class="p">)</span>
+<span class="n">axes</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="s1">'$y$'</span><span class="p">)</span>
+<span class="n">axes</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">set_xlim</span><span class="p">(</span><span class="o">-</span><span class="mi">4</span><span class="p">,</span> <span class="mi">4</span><span class="p">)</span>
+<span class="n">axes</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">set_ylim</span><span class="p">(</span><span class="o">-</span><span class="mi">4</span><span class="p">,</span> <span class="mi">4</span><span class="p">)</span>
+<span class="n">axes</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">set_aspect</span><span class="p">(</span><span class="s1">'equal'</span><span class="p">)</span>
+<span class="n">axes</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">legend</span><span class="p">()</span>
+<span class="n">fig</span><span class="o">.</span><span class="n">tight_layout</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<img alt="../../_images/tutorials_notebooks_02-dimension-reduction-and-discretization_19_0.png" src="../../_images/tutorials_notebooks_02-dimension-reduction-and-discretization_19_0.png" />
+</div>
+</div>
+<p>We see that TICA and VAMP project along the <span class="math notranslate nohighlight">\(y\)</span>-axis and, thus, yield a subspace which clearly resolves both metastable states. PCA on the other hand projects closely along the <span class="math notranslate nohighlight">\(x\)</span>-axis and does not resolve both metastable states. This is a case in point where variance maximization does not find a subspace which resolves the relevant dynamics of the system.</p>
+<p>This effect can also be seen when we plot the subspace time series:</p>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[11]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">fig</span><span class="p">,</span> <span class="n">ax</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="mi">3</span><span class="p">))</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">pca_concatenated</span><span class="p">[:</span><span class="mi">300</span><span class="p">],</span> <span class="n">label</span><span class="o">=</span><span class="s1">'PCA'</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">tica_concatenated</span><span class="p">[:</span><span class="mi">300</span><span class="p">],</span> <span class="n">label</span><span class="o">=</span><span class="s1">'TICA'</span><span class="p">)</span>
+<span class="c1"># note that for better comparability, we enforce the same direction as TICA</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">vamp_concatenated</span><span class="p">[:</span><span class="mi">300</span><span class="p">]</span> <span class="o">*</span> <span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s1">'VAMP'</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">set_xlabel</span><span class="p">(</span><span class="s1">'time / steps'</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="s1">'feature values'</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">legend</span><span class="p">()</span>
+<span class="n">fig</span><span class="o">.</span><span class="n">tight_layout</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<img alt="../../_images/tutorials_notebooks_02-dimension-reduction-and-discretization_21_0.png" src="../../_images/tutorials_notebooks_02-dimension-reduction-and-discretization_21_0.png" />
+</div>
+</div>
+<p>In case of TICA/VAMP, we observe that the projected coordinate jumps between two clearly separated plateaus. For PCA, we observe only random fluctuations without any hint of metastablility.</p>
+<p>In many applications, however, we also need to understand what our coordinate transform means in physical terms. This, in general, might be less obvious. Hence, it might be instructive to inspect the correlations of features to the independent components:</p>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[12]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">fig</span><span class="p">,</span> <span class="n">ax</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">()</span>
+<span class="n">i</span> <span class="o">=</span> <span class="n">ax</span><span class="o">.</span><span class="n">imshow</span><span class="p">(</span><span class="n">tica</span><span class="o">.</span><span class="n">feature_TIC_correlation</span><span class="p">,</span> <span class="n">cmap</span><span class="o">=</span><span class="s1">'bwr'</span><span class="p">,</span> <span class="n">vmin</span><span class="o">=-</span><span class="mi">1</span><span class="p">,</span> <span class="n">vmax</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+
+<span class="n">ax</span><span class="o">.</span><span class="n">set_xticks</span><span class="p">([</span><span class="mi">0</span><span class="p">])</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">set_xlabel</span><span class="p">(</span><span class="s1">'IC'</span><span class="p">)</span>
+
+<span class="n">ax</span><span class="o">.</span><span class="n">set_yticks</span><span class="p">([</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">])</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="s1">'input feature'</span><span class="p">)</span>
+
+<span class="n">fig</span><span class="o">.</span><span class="n">colorbar</span><span class="p">(</span><span class="n">i</span><span class="p">);</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<img alt="../../_images/tutorials_notebooks_02-dimension-reduction-and-discretization_23_0.png" src="../../_images/tutorials_notebooks_02-dimension-reduction-and-discretization_23_0.png" />
+</div>
+</div>
+<p>In this simple example, we clearly see a significant correlation between the <span class="math notranslate nohighlight">\(y\)</span> component of the input data and the first independent component.</p>
+</section>
+<section id="Case-2:-low-dimensional-molecular-dynamics-data-(alanine-dipeptide)">
+<h2>Case 2: low-dimensional molecular dynamics data (alanine dipeptide)<a class="headerlink" href="#Case-2:-low-dimensional-molecular-dynamics-data-(alanine-dipeptide)" title="Link to this heading"></a></h2>
+<p>We fetch the alanine dipeptide data set, load the backbone torsions into memory, and visualize the margial and joint distributions:</p>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[13]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">pdb</span> <span class="o">=</span> <span class="n">mdshare</span><span class="o">.</span><span class="n">fetch</span><span class="p">(</span><span class="s1">'alanine-dipeptide-nowater.pdb'</span><span class="p">,</span> <span class="n">working_directory</span><span class="o">=</span><span class="s1">'data'</span><span class="p">)</span>
+<span class="n">files</span> <span class="o">=</span> <span class="n">mdshare</span><span class="o">.</span><span class="n">fetch</span><span class="p">(</span><span class="s1">'alanine-dipeptide-*-250ns-nowater.xtc'</span><span class="p">,</span> <span class="n">working_directory</span><span class="o">=</span><span class="s1">'data'</span><span class="p">)</span>
+
+<span class="n">feat</span> <span class="o">=</span> <span class="n">pyemma</span><span class="o">.</span><span class="n">coordinates</span><span class="o">.</span><span class="n">featurizer</span><span class="p">(</span><span class="n">pdb</span><span class="p">)</span>
+<span class="n">feat</span><span class="o">.</span><span class="n">add_backbone_torsions</span><span class="p">(</span><span class="n">periodic</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+<span class="n">data</span> <span class="o">=</span> <span class="n">pyemma</span><span class="o">.</span><span class="n">coordinates</span><span class="o">.</span><span class="n">load</span><span class="p">(</span><span class="n">files</span><span class="p">,</span> <span class="n">features</span><span class="o">=</span><span class="n">feat</span><span class="p">)</span>
+<span class="n">data_concatenated</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">concatenate</span><span class="p">(</span><span class="n">data</span><span class="p">)</span>
+
+<span class="n">fig</span><span class="p">,</span> <span class="n">axes</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="mi">4</span><span class="p">))</span>
+<span class="n">pyemma</span><span class="o">.</span><span class="n">plots</span><span class="o">.</span><span class="n">plot_feature_histograms</span><span class="p">(</span>
+    <span class="n">np</span><span class="o">.</span><span class="n">concatenate</span><span class="p">(</span><span class="n">data</span><span class="p">),</span> <span class="n">feature_labels</span><span class="o">=</span><span class="p">[</span><span class="sa">r</span><span class="s1">'$\Phi$'</span><span class="p">,</span> <span class="sa">r</span><span class="s1">'$\Psi$'</span><span class="p">],</span> <span class="n">ax</span><span class="o">=</span><span class="n">axes</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span>
+<span class="n">pyemma</span><span class="o">.</span><span class="n">plots</span><span class="o">.</span><span class="n">plot_density</span><span class="p">(</span><span class="o">*</span><span class="n">data_concatenated</span><span class="o">.</span><span class="n">T</span><span class="p">,</span> <span class="n">ax</span><span class="o">=</span><span class="n">axes</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span> <span class="n">logscale</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="n">axes</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">set_xlabel</span><span class="p">(</span><span class="sa">r</span><span class="s1">'$\Phi$'</span><span class="p">)</span>
+<span class="n">axes</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="sa">r</span><span class="s1">'$\Psi$'</span><span class="p">)</span>
+<span class="n">fig</span><span class="o">.</span><span class="n">tight_layout</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<img alt="../../_images/tutorials_notebooks_02-dimension-reduction-and-discretization_26_0.png" src="../../_images/tutorials_notebooks_02-dimension-reduction-and-discretization_26_0.png" />
+</div>
+</div>
+<p>Following the previous example, we perform a <span class="math notranslate nohighlight">\(k\)</span>-means (<span class="math notranslate nohighlight">\(100\)</span> centers, stride of <span class="math notranslate nohighlight">\(5\)</span>) and a regspace clustering (<span class="math notranslate nohighlight">\(0.3\)</span> radians center distance) on the full two-dimensional data set and visualize the obtained centers. In <a class="reference internal" href="03-msm-estimation-and-validation.html"><span class="doc">Notebook 03 ➜ 📓</span></a>, we show the effect of different numbers of cluster centers on MSM estimation.</p>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[14]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">cluster_kmeans</span> <span class="o">=</span> <span class="n">pyemma</span><span class="o">.</span><span class="n">coordinates</span><span class="o">.</span><span class="n">cluster_kmeans</span><span class="p">(</span><span class="n">data</span><span class="p">,</span> <span class="n">k</span><span class="o">=</span><span class="mi">100</span><span class="p">,</span> <span class="n">max_iter</span><span class="o">=</span><span class="mi">50</span><span class="p">,</span> <span class="n">stride</span><span class="o">=</span><span class="mi">5</span><span class="p">)</span>
+<span class="n">cluster_regspace</span> <span class="o">=</span> <span class="n">pyemma</span><span class="o">.</span><span class="n">coordinates</span><span class="o">.</span><span class="n">cluster_regspace</span><span class="p">(</span><span class="n">data</span><span class="p">,</span> <span class="n">dmin</span><span class="o">=</span><span class="mf">0.3</span><span class="p">)</span>
+
+<span class="n">fig</span><span class="p">,</span> <span class="n">axes</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="mi">4</span><span class="p">),</span> <span class="n">sharex</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">sharey</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="k">for</span> <span class="n">ax</span><span class="p">,</span> <span class="bp">cls</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">axes</span><span class="o">.</span><span class="n">flat</span><span class="p">,</span> <span class="p">[</span><span class="n">cluster_kmeans</span><span class="p">,</span> <span class="n">cluster_regspace</span><span class="p">]):</span>
+    <span class="n">pyemma</span><span class="o">.</span><span class="n">plots</span><span class="o">.</span><span class="n">plot_density</span><span class="p">(</span><span class="o">*</span><span class="n">data_concatenated</span><span class="o">.</span><span class="n">T</span><span class="p">,</span> <span class="n">ax</span><span class="o">=</span><span class="n">ax</span><span class="p">,</span> <span class="n">cbar</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">alpha</span><span class="o">=</span><span class="mf">0.1</span><span class="p">,</span> <span class="n">logscale</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">scatter</span><span class="p">(</span><span class="o">*</span><span class="bp">cls</span><span class="o">.</span><span class="n">clustercenters</span><span class="o">.</span><span class="n">T</span><span class="p">,</span> <span class="n">s</span><span class="o">=</span><span class="mi">15</span><span class="p">,</span> <span class="n">c</span><span class="o">=</span><span class="s1">'C1'</span><span class="p">)</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">set_xlabel</span><span class="p">(</span><span class="sa">r</span><span class="s1">'$\Phi$'</span><span class="p">)</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="sa">r</span><span class="s1">'$\Psi$'</span><span class="p">)</span>
+<span class="n">fig</span><span class="o">.</span><span class="n">tight_layout</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area stderr docutils container">
+<div class="highlight"><pre>
+&lt;cell&gt;:1: PyEMMA_DeprecationWarning: Call to deprecated function &#34;cluster_kmeans&#34;. Called from &lt;cell&gt; line 1. Use deeptime.clustering.KMeans instead.
+  cluster_kmeans = pyemma.coordinates.cluster_kmeans(data, k=100, max_iter=50, stride=5)
+&lt;python-env&gt;/lib/python3.12/site-packages/deeptime/clustering/_kmeans.py:466: UserWarning: Algorithm did not reach convergence criterion of 1e-05 in 50 iterations. Consider increasing max_iter.
+  warnings.warn(f&#34;Algorithm did not reach convergence criterion&#34;
+WARNING:pyemma.coordinates.clustering.kmeans.KmeansClustering[13]:Algorithm did not reach convergence criterion of 1e-05 in 50 iterations. Consider increasing max_iter.
+&lt;cell&gt;:2: PyEMMA_DeprecationWarning: Call to deprecated function &#34;cluster_regspace&#34;. Called from &lt;cell&gt; line 2. Use deeptime.clustering.RegularSpace instead.
+  cluster_regspace = pyemma.coordinates.cluster_regspace(data, dmin=0.3)
+</pre></div></div>
+</div>
+<div class="nboutput docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<div class="highlight"><pre>
+29-12-26 12:34:15 pyemma.coordinates.clustering.kmeans.KmeansClustering[13] WARNING  Algorithm did not reach convergence criterion of 1e-05 in 50 iterations. Consider increasing max_iter.
+</pre></div></div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<img alt="../../_images/tutorials_notebooks_02-dimension-reduction-and-discretization_28_2.png" src="../../_images/tutorials_notebooks_02-dimension-reduction-and-discretization_28_2.png" />
+</div>
+</div>
+<p>Again, notice the difference between <span class="math notranslate nohighlight">\(k\)</span>-means and regspace clustering.</p>
+<p>Now, we use a different featurization for the same data set and revisit how to use PCA, TICA, and VAMP.</p>
+<p>⚠️ In practice you almost never would like to use PCA as dimension reduction method in MSM building, as it does not preserve kinetic variance. We are showing it here in these exercises to make this point clear.</p>
+<section id="Streaming-memory-discretization">
+<h3>Streaming memory discretization<a class="headerlink" href="#Streaming-memory-discretization" title="Link to this heading"></a></h3>
+<p>For real world case examples it is often not possible to load entire datasets into main memory. We can perform the whole discretization step without the need of having the dataset fit into memory. Keep in mind that this is not as efficient as loading into memory, because certain calculations (e.g. featurization), will have to be recomputed during iterations.</p>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[15]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">reader</span> <span class="o">=</span> <span class="n">pyemma</span><span class="o">.</span><span class="n">coordinates</span><span class="o">.</span><span class="n">source</span><span class="p">(</span><span class="n">files</span><span class="p">,</span> <span class="n">top</span><span class="o">=</span><span class="n">pdb</span><span class="p">)</span> <span class="c1"># create reader</span>
+<span class="n">reader</span><span class="o">.</span><span class="n">featurizer</span><span class="o">.</span><span class="n">add_backbone_torsions</span><span class="p">(</span><span class="n">periodic</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span> <span class="c1"># add feature</span>
+<span class="n">tica</span> <span class="o">=</span> <span class="n">pyemma</span><span class="o">.</span><span class="n">coordinates</span><span class="o">.</span><span class="n">tica</span><span class="p">(</span><span class="n">reader</span><span class="p">)</span> <span class="c1"># perform tica on feature space</span>
+<span class="n">cluster</span> <span class="o">=</span> <span class="n">pyemma</span><span class="o">.</span><span class="n">coordinates</span><span class="o">.</span><span class="n">cluster_mini_batch_kmeans</span><span class="p">(</span><span class="n">tica</span><span class="p">,</span> <span class="n">k</span><span class="o">=</span><span class="mi">10</span><span class="p">,</span> <span class="n">batch_size</span><span class="o">=</span><span class="mf">0.1</span><span class="p">,</span> <span class="n">max_iter</span><span class="o">=</span><span class="mi">3</span><span class="p">)</span> <span class="c1"># cluster in tica space</span>
+<span class="c1"># get result</span>
+<span class="n">dtrajs</span> <span class="o">=</span> <span class="n">cluster</span><span class="o">.</span><span class="n">dtrajs</span>
+<span class="nb">print</span><span class="p">(</span><span class="s1">'discrete trajectories:'</span><span class="p">,</span> <span class="n">dtrajs</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area stderr docutils container">
+<div class="highlight"><pre>
+&lt;cell&gt;:3: PyEMMA_DeprecationWarning: Call to deprecated function &#34;tica&#34;. Called from &lt;cell&gt; line 3. Use deeptime.decomposition.TICA instead.
+  tica = pyemma.coordinates.tica(reader) # perform tica on feature space
+&lt;cell&gt;:4: PyEMMA_DeprecationWarning: Call to deprecated function &#34;cluster_mini_batch_kmeans&#34;. Called from &lt;cell&gt; line 4. Use deeptime.clustering.MiniBatchKMeans instead.
+  cluster = pyemma.coordinates.cluster_mini_batch_kmeans(tica, k=10, batch_size=0.1, max_iter=3) # cluster in tica space
+INFO:pyemma.coordinates.clustering.kmeans.MiniBatchKmeansClustering[20]:Algorithm did not reach convergence criterion of 1e-05 in 3 iterations. Consider increasing max_iter.
+</pre></div></div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<div class="highlight"><pre>
+29-12-26 12:34:53 pyemma.coordinates.clustering.kmeans.MiniBatchKmeansClustering[20] INFO     Algorithm did not reach convergence criterion of 1e-05 in 3 iterations. Consider increasing max_iter.
+discrete trajectories: [array([1, 1, 9, ..., 9, 6, 6], shape=(250000,), dtype=int32), array([9, 9, 6, ..., 6, 9, 6], shape=(250000,), dtype=int32), array([9, 6, 9, ..., 0, 0, 0], shape=(250000,), dtype=int32)]
+</pre></div></div>
+</div>
+<p>We should mention that regular space clustering does not require to load the TICA output into memory, while <span class="math notranslate nohighlight">\(k\)</span>-means does. Use the minibatch version if your TICA output does not fit memory. Since the minibatch version takes more time to converge, it is therefore desirable to to shrink the TICA output to fit into memory. We split the pipeline for cluster estimation, and re-use the reader to for the assignment of the full dataset.</p>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[16]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">cluster</span> <span class="o">=</span> <span class="n">pyemma</span><span class="o">.</span><span class="n">coordinates</span><span class="o">.</span><span class="n">cluster_kmeans</span><span class="p">(</span><span class="n">tica</span><span class="p">,</span> <span class="n">k</span><span class="o">=</span><span class="mi">10</span><span class="p">,</span> <span class="n">stride</span><span class="o">=</span><span class="mi">3</span><span class="p">)</span> <span class="c1"># use only 1/3 of the input data to find centers</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area stderr docutils container">
+<div class="highlight"><pre>
+&lt;cell&gt;:1: PyEMMA_DeprecationWarning: Call to deprecated function &#34;cluster_kmeans&#34;. Called from &lt;cell&gt; line 1. Use deeptime.clustering.KMeans instead.
+  cluster = pyemma.coordinates.cluster_kmeans(tica, k=10, stride=3) # use only 1/3 of the input data to find centers
+&lt;python-env&gt;/lib/python3.12/site-packages/deeptime/clustering/_kmeans.py:466: UserWarning: Algorithm did not reach convergence criterion of 1e-05 in 10 iterations. Consider increasing max_iter.
+  warnings.warn(f&#34;Algorithm did not reach convergence criterion&#34;
+WARNING:pyemma.coordinates.clustering.kmeans.KmeansClustering[21]:Algorithm did not reach convergence criterion of 1e-05 in 10 iterations. Consider increasing max_iter.
+</pre></div></div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<div class="highlight"><pre>
+29-12-26 12:34:56 pyemma.coordinates.clustering.kmeans.KmeansClustering[21] WARNING  Algorithm did not reach convergence criterion of 1e-05 in 10 iterations. Consider increasing max_iter.
+</pre></div></div>
+</div>
+<p>Have you noticed how fast this converged compared to the minibatch version? We can now just obtain the discrete trajectories by accessing the property on the cluster instance. This will get all the TICA projected trajectories and assign them to the centers computed on the reduced data set.</p>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[17]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">dtrajs</span> <span class="o">=</span> <span class="n">cluster</span><span class="o">.</span><span class="n">dtrajs</span>
+<span class="nb">print</span><span class="p">(</span><span class="s1">'Assignment:'</span><span class="p">,</span> <span class="n">dtrajs</span><span class="p">)</span>
+<span class="n">dtrajs_len</span> <span class="o">=</span> <span class="p">[</span><span class="nb">len</span><span class="p">(</span><span class="n">d</span><span class="p">)</span> <span class="k">for</span> <span class="n">d</span> <span class="ow">in</span> <span class="n">dtrajs</span><span class="p">]</span>
+<span class="k">for</span> <span class="n">dtraj_len</span><span class="p">,</span> <span class="n">input_len</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">dtrajs_len</span><span class="p">,</span> <span class="n">reader</span><span class="o">.</span><span class="n">trajectory_lengths</span><span class="p">()):</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s1">'Input length:'</span><span class="p">,</span> <span class="n">input_len</span><span class="p">,</span> <span class="s1">'</span><span class="se">\t</span><span class="s1">dtraj length:'</span><span class="p">,</span> <span class="n">dtraj_len</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<div class="highlight"><pre>
+Assignment: [array([9, 0, 0, ..., 6, 6, 6], shape=(250000,), dtype=int32), array([6, 6, 4, ..., 4, 6, 4], shape=(250000,), dtype=int32), array([6, 6, 6, ..., 8, 1, 1], shape=(250000,), dtype=int32)]
+Input length: 250000    dtraj length: 250000
+Input length: 250000    dtraj length: 250000
+Input length: 250000    dtraj length: 250000
+</pre></div></div>
+</div>
+<section id="Exercise-1:-data-loading">
+<h4>Exercise 1: data loading<a class="headerlink" href="#Exercise-1:-data-loading" title="Link to this heading"></a></h4>
+<p>Load the heavy atoms’ positions into memory.</p>
+<p>Solution</p>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[18]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">feat</span> <span class="o">=</span> <span class="n">pyemma</span><span class="o">.</span><span class="n">coordinates</span><span class="o">.</span><span class="n">featurizer</span><span class="p">(</span><span class="n">pdb</span><span class="p">)</span>
+<span class="n">feat</span><span class="o">.</span><span class="n">add_selection</span><span class="p">(</span><span class="n">feat</span><span class="o">.</span><span class="n">select_Heavy</span><span class="p">())</span>
+<span class="n">data</span> <span class="o">=</span> <span class="n">pyemma</span><span class="o">.</span><span class="n">coordinates</span><span class="o">.</span><span class="n">load</span><span class="p">(</span><span class="n">files</span><span class="p">,</span> <span class="n">features</span><span class="o">=</span><span class="n">feat</span><span class="p">)</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="s1">'We have </span><span class="si">{}</span><span class="s1"> features.'</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">feat</span><span class="o">.</span><span class="n">dimension</span><span class="p">()))</span>
+
+<span class="n">fig</span><span class="p">,</span> <span class="n">ax</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="mi">7</span><span class="p">))</span>
+<span class="n">pyemma</span><span class="o">.</span><span class="n">plots</span><span class="o">.</span><span class="n">plot_feature_histograms</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">concatenate</span><span class="p">(</span><span class="n">data</span><span class="p">),</span> <span class="n">feature_labels</span><span class="o">=</span><span class="n">feat</span><span class="p">,</span> <span class="n">ax</span><span class="o">=</span><span class="n">ax</span><span class="p">)</span>
+<span class="n">fig</span><span class="o">.</span><span class="n">tight_layout</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<div class="highlight"><pre>
+We have 30 features.
+</pre></div></div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<img alt="../../_images/tutorials_notebooks_02-dimension-reduction-and-discretization_38_1.png" src="../../_images/tutorials_notebooks_02-dimension-reduction-and-discretization_38_1.png" />
+</div>
+</div>
+<p>Discretizing a <span class="math notranslate nohighlight">\(30\)</span>-dimensional feature space is impractical. Let’s use PCA to find a low-dimensional projection and visualize the marginal distributions of all principal components (PCs) as well as the joint distributions for the first two PCs:</p>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[19]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">pca</span> <span class="o">=</span> <span class="n">pyemma</span><span class="o">.</span><span class="n">coordinates</span><span class="o">.</span><span class="n">pca</span><span class="p">(</span><span class="n">data</span><span class="p">)</span>
+<span class="n">pca_concatenated</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">concatenate</span><span class="p">(</span><span class="n">pca</span><span class="o">.</span><span class="n">get_output</span><span class="p">())</span>
+
+<span class="n">fig</span><span class="p">,</span> <span class="n">axes</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">12</span><span class="p">,</span> <span class="mi">3</span><span class="p">),</span> <span class="n">sharex</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="n">pyemma</span><span class="o">.</span><span class="n">plots</span><span class="o">.</span><span class="n">plot_feature_histograms</span><span class="p">(</span>
+    <span class="n">pca_concatenated</span><span class="p">,</span> <span class="p">[</span><span class="s1">'PC </span><span class="si">{}</span><span class="s1">'</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">i</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">pca</span><span class="o">.</span><span class="n">dimension</span><span class="p">())],</span> <span class="n">ax</span><span class="o">=</span><span class="n">axes</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span>
+<span class="n">pyemma</span><span class="o">.</span><span class="n">plots</span><span class="o">.</span><span class="n">plot_density</span><span class="p">(</span><span class="o">*</span><span class="n">pca_concatenated</span><span class="p">[:,</span> <span class="p">:</span><span class="mi">2</span><span class="p">]</span><span class="o">.</span><span class="n">T</span><span class="p">,</span> <span class="n">ax</span><span class="o">=</span><span class="n">axes</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span> <span class="n">cbar</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">logscale</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="n">pyemma</span><span class="o">.</span><span class="n">plots</span><span class="o">.</span><span class="n">plot_free_energy</span><span class="p">(</span><span class="o">*</span><span class="n">pca_concatenated</span><span class="p">[:,</span> <span class="p">:</span><span class="mi">2</span><span class="p">]</span><span class="o">.</span><span class="n">T</span><span class="p">,</span> <span class="n">ax</span><span class="o">=</span><span class="n">axes</span><span class="p">[</span><span class="mi">2</span><span class="p">],</span> <span class="n">legacy</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+<span class="k">for</span> <span class="n">ax</span> <span class="ow">in</span> <span class="n">axes</span><span class="o">.</span><span class="n">flat</span><span class="p">[</span><span class="mi">1</span><span class="p">:]:</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">set_xlabel</span><span class="p">(</span><span class="s1">'PC 1'</span><span class="p">)</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="s1">'PC 2'</span><span class="p">)</span>
+<span class="n">fig</span><span class="o">.</span><span class="n">tight_layout</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area stderr docutils container">
+<div class="highlight"><pre>
+&lt;cell&gt;:1: PyEMMA_DeprecationWarning: Call to deprecated function &#34;pca&#34;. Called from &lt;cell&gt; line 1. Use sklearn.decomposition.PCA instead.
+  pca = pyemma.coordinates.pca(data)
+</pre></div></div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<img alt="../../_images/tutorials_notebooks_02-dimension-reduction-and-discretization_40_1.png" src="../../_images/tutorials_notebooks_02-dimension-reduction-and-discretization_40_1.png" />
+</div>
+</div>
+<p>With the default parameters, PCA will return as many dimensions as necessary to explain <span class="math notranslate nohighlight">\(95\%\)</span> of the variance; in this case, we have found a five-dimensional subspace which does seem to resolve some metastability in the first three principal components.</p>
+</section>
+<section id="Exercise-2:-TICA-visualization">
+<h4>Exercise 2: TICA visualization<a class="headerlink" href="#Exercise-2:-TICA-visualization" title="Link to this heading"></a></h4>
+<p>Apply TICA and visualize the marginal distributions of all independent components (ICs) as well as the joint distributions of the first two ICs.</p>
+<p>Solution</p>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[20]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">tica</span> <span class="o">=</span> <span class="n">pyemma</span><span class="o">.</span><span class="n">coordinates</span><span class="o">.</span><span class="n">tica</span><span class="p">(</span><span class="n">data</span><span class="p">)</span>
+<span class="n">tica_concatenated</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">concatenate</span><span class="p">(</span><span class="n">tica</span><span class="o">.</span><span class="n">get_output</span><span class="p">())</span>
+
+<span class="n">fig</span><span class="p">,</span> <span class="n">axes</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">12</span><span class="p">,</span> <span class="mi">3</span><span class="p">))</span>
+<span class="n">pyemma</span><span class="o">.</span><span class="n">plots</span><span class="o">.</span><span class="n">plot_feature_histograms</span><span class="p">(</span>
+    <span class="n">tica_concatenated</span><span class="p">,</span> <span class="p">[</span><span class="s1">'IC </span><span class="si">{}</span><span class="s1">'</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">i</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">tica</span><span class="o">.</span><span class="n">dimension</span><span class="p">())],</span> <span class="n">ax</span><span class="o">=</span><span class="n">axes</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span>
+<span class="n">pyemma</span><span class="o">.</span><span class="n">plots</span><span class="o">.</span><span class="n">plot_density</span><span class="p">(</span><span class="o">*</span><span class="n">tica_concatenated</span><span class="p">[:,</span> <span class="p">:</span><span class="mi">2</span><span class="p">]</span><span class="o">.</span><span class="n">T</span><span class="p">,</span> <span class="n">ax</span><span class="o">=</span><span class="n">axes</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span> <span class="n">cbar</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">logscale</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="n">pyemma</span><span class="o">.</span><span class="n">plots</span><span class="o">.</span><span class="n">plot_free_energy</span><span class="p">(</span><span class="o">*</span><span class="n">tica_concatenated</span><span class="p">[:,</span> <span class="p">:</span><span class="mi">2</span><span class="p">]</span><span class="o">.</span><span class="n">T</span><span class="p">,</span> <span class="n">ax</span><span class="o">=</span><span class="n">axes</span><span class="p">[</span><span class="mi">2</span><span class="p">],</span> <span class="n">legacy</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+<span class="k">for</span> <span class="n">ax</span> <span class="ow">in</span> <span class="n">axes</span><span class="o">.</span><span class="n">flat</span><span class="p">[</span><span class="mi">1</span><span class="p">:]:</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">set_xlabel</span><span class="p">(</span><span class="s1">'IC 1'</span><span class="p">)</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="s1">'IC 2'</span><span class="p">)</span>
+<span class="n">fig</span><span class="o">.</span><span class="n">tight_layout</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area stderr docutils container">
+<div class="highlight"><pre>
+&lt;cell&gt;:1: PyEMMA_DeprecationWarning: Call to deprecated function &#34;tica&#34;. Called from &lt;cell&gt; line 1. Use deeptime.decomposition.TICA instead.
+  tica = pyemma.coordinates.tica(data)
+</pre></div></div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<img alt="../../_images/tutorials_notebooks_02-dimension-reduction-and-discretization_43_1.png" src="../../_images/tutorials_notebooks_02-dimension-reduction-and-discretization_43_1.png" />
+</div>
+</div>
+<p>TICA, by default, uses a lag time of <span class="math notranslate nohighlight">\(10\)</span> steps, kinetic mapping and a kinetic variance cutoff of <span class="math notranslate nohighlight">\(95\%\)</span> to determine the number of ICs. We observe that this projection does resolve some metastability in both ICs. Whether these projections are suitable for building Markov state models, though, remains to be seen in later tests (<a class="reference internal" href="03-msm-estimation-and-validation.html"><span class="doc">Notebook 03 ➜ 📓</span></a>).</p>
+<p>As we discussed in the first example, the physical meaning of the TICA projection is not directly clear. We can analyze the feature TIC correlation as we did above:</p>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[21]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">fig</span><span class="p">,</span> <span class="n">ax</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">3</span><span class="p">,</span> <span class="mi">8</span><span class="p">))</span>
+<span class="n">i</span> <span class="o">=</span> <span class="n">ax</span><span class="o">.</span><span class="n">imshow</span><span class="p">(</span><span class="n">tica</span><span class="o">.</span><span class="n">feature_TIC_correlation</span><span class="p">,</span> <span class="n">cmap</span><span class="o">=</span><span class="s1">'bwr'</span><span class="p">)</span>
+
+<span class="n">ax</span><span class="o">.</span><span class="n">set_xticks</span><span class="p">(</span><span class="nb">range</span><span class="p">(</span><span class="n">tica</span><span class="o">.</span><span class="n">dimension</span><span class="p">()))</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">set_xlabel</span><span class="p">(</span><span class="s1">'IC'</span><span class="p">)</span>
+
+<span class="n">ax</span><span class="o">.</span><span class="n">set_yticks</span><span class="p">(</span><span class="nb">range</span><span class="p">(</span><span class="n">feat</span><span class="o">.</span><span class="n">dimension</span><span class="p">()))</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">set_yticklabels</span><span class="p">(</span><span class="n">feat</span><span class="o">.</span><span class="n">describe</span><span class="p">())</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="s1">'input feature'</span><span class="p">)</span>
+
+<span class="n">fig</span><span class="o">.</span><span class="n">colorbar</span><span class="p">(</span><span class="n">i</span><span class="p">);</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<img alt="../../_images/tutorials_notebooks_02-dimension-reduction-and-discretization_45_0.png" src="../../_images/tutorials_notebooks_02-dimension-reduction-and-discretization_45_0.png" />
+</div>
+</div>
+<p>This is not helpful as it only shows that some of our <span class="math notranslate nohighlight">\(x, y, z\)</span>-coordinates correlate with the TICA components. Since we rather expect the slow processes to happen in backbone torsion space, this comes to no surprise.</p>
+<p>To understand what the TICs really mean, let us do a more systematic approach and scan through some angular features. We add some randomly chosen angles between heavy atoms and the backbone angles that we already know to be a good feature:</p>
+<div class="nbinput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[22]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">feat_test</span> <span class="o">=</span> <span class="n">pyemma</span><span class="o">.</span><span class="n">coordinates</span><span class="o">.</span><span class="n">featurizer</span><span class="p">(</span><span class="n">pdb</span><span class="p">)</span>
+<span class="n">feat_test</span><span class="o">.</span><span class="n">add_backbone_torsions</span><span class="p">(</span><span class="n">periodic</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+<span class="n">feat_test</span><span class="o">.</span><span class="n">add_angles</span><span class="p">(</span><span class="n">feat_test</span><span class="o">.</span><span class="n">select_Heavy</span><span class="p">()[:</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="mi">3</span><span class="p">,</span> <span class="mi">3</span><span class="p">),</span> <span class="n">periodic</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+<span class="n">data_test</span> <span class="o">=</span> <span class="n">pyemma</span><span class="o">.</span><span class="n">coordinates</span><span class="o">.</span><span class="n">load</span><span class="p">(</span><span class="n">files</span><span class="p">,</span> <span class="n">features</span><span class="o">=</span><span class="n">feat_test</span><span class="p">)</span>
+<span class="n">data_test_concatenated</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">concatenate</span><span class="p">(</span><span class="n">data_test</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<p>For the sake of simplicity, we use scipy’s implementation of Pearson’s correlation coefficient which we compute between our test features and TICA projected <span class="math notranslate nohighlight">\(x, y, z\)</span>-coordinates:</p>
+<div class="nbinput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[23]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">scipy.stats</span><span class="w"> </span><span class="kn">import</span> <span class="n">pearsonr</span>
+<span class="n">test_feature_TIC_correlation</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">((</span><span class="n">feat_test</span><span class="o">.</span><span class="n">dimension</span><span class="p">(),</span> <span class="n">tica</span><span class="o">.</span><span class="n">dimension</span><span class="p">()))</span>
+
+<span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">feat_test</span><span class="o">.</span><span class="n">dimension</span><span class="p">()):</span>
+    <span class="k">for</span> <span class="n">j</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">tica</span><span class="o">.</span><span class="n">dimension</span><span class="p">()):</span>
+        <span class="n">test_feature_TIC_correlation</span><span class="p">[</span><span class="n">i</span><span class="p">,</span> <span class="n">j</span><span class="p">]</span> <span class="o">=</span> <span class="n">pearsonr</span><span class="p">(</span>
+            <span class="n">data_test_concatenated</span><span class="p">[:,</span> <span class="n">i</span><span class="p">],</span>
+            <span class="n">tica_concatenated</span><span class="p">[:,</span> <span class="n">j</span><span class="p">])[</span><span class="mi">0</span><span class="p">]</span>
+</pre></div>
+</div>
+</div>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[24]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">vm</span> <span class="o">=</span> <span class="nb">abs</span><span class="p">(</span><span class="n">test_feature_TIC_correlation</span><span class="p">)</span><span class="o">.</span><span class="n">max</span><span class="p">()</span>
+
+<span class="n">fig</span><span class="p">,</span> <span class="n">ax</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">()</span>
+<span class="n">i</span> <span class="o">=</span> <span class="n">ax</span><span class="o">.</span><span class="n">imshow</span><span class="p">(</span><span class="n">test_feature_TIC_correlation</span><span class="p">,</span> <span class="n">vmin</span><span class="o">=-</span><span class="n">vm</span><span class="p">,</span> <span class="n">vmax</span><span class="o">=</span><span class="n">vm</span><span class="p">,</span> <span class="n">cmap</span><span class="o">=</span><span class="s1">'bwr'</span><span class="p">)</span>
+
+<span class="n">ax</span><span class="o">.</span><span class="n">set_xticks</span><span class="p">(</span><span class="nb">range</span><span class="p">(</span><span class="n">tica</span><span class="o">.</span><span class="n">dimension</span><span class="p">()))</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">set_xlabel</span><span class="p">(</span><span class="s1">'IC'</span><span class="p">)</span>
+
+<span class="n">ax</span><span class="o">.</span><span class="n">set_yticks</span><span class="p">(</span><span class="nb">range</span><span class="p">(</span><span class="n">feat_test</span><span class="o">.</span><span class="n">dimension</span><span class="p">()))</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">set_yticklabels</span><span class="p">(</span><span class="n">feat_test</span><span class="o">.</span><span class="n">describe</span><span class="p">())</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="s1">'input feature'</span><span class="p">)</span>
+
+<span class="n">fig</span><span class="o">.</span><span class="n">colorbar</span><span class="p">(</span><span class="n">i</span><span class="p">);</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<img alt="../../_images/tutorials_notebooks_02-dimension-reduction-and-discretization_50_0.png" src="../../_images/tutorials_notebooks_02-dimension-reduction-and-discretization_50_0.png" />
+</div>
+</div>
+<p>From this simple analysis, we find that features that correlated most with our TICA projection are indeed the backbone torsion angles used previously. We might thus expect the dynamics in TICA space to be similar to the one in backbone torsion space.</p>
+<p>⚠️ Please note that in general, we do not know which feature would be a good observable. Thus, a realistic scenario might require a much broader scan of a large set of different features.</p>
+<p>However, it should be mentioned that TICA projections do not necessarily have a simple physical interpretation. The above analysis might very well end with feature TIC correlations that show no significant contributor and rather hint towards a complicated linear combination of input features.</p>
+<p>As an alternative to understanding the projection in detail at this stage, one might go one step further and extract representative structures, e.g., from an MSM, as shown in <a class="reference internal" href="05-pcca-tpt.html"><span class="doc">Notebook 05 📓</span></a>.</p>
+</section>
+<section id="Exercise-3:-PCA-parameters">
+<h4>Exercise 3: PCA parameters<a class="headerlink" href="#Exercise-3:-PCA-parameters" title="Link to this heading"></a></h4>
+<p>Perform PCA on the heavy atoms’ positions data set with a target dimension of two; then discretize the two-dimensional subspace using <span class="math notranslate nohighlight">\(k\)</span>-means with <span class="math notranslate nohighlight">\(100\)</span> centers and a stride of <span class="math notranslate nohighlight">\(5\)</span> to reduce the computational effort.</p>
+<p><strong>Hint:</strong> Look up the parameters of <code class="docutils literal notranslate"><span class="pre">pyemma.coordinates.pca()</span></code>, especially the <code class="docutils literal notranslate"><span class="pre">dim</span></code> parameter.</p>
+<p>Solution</p>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[25]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">pca</span> <span class="o">=</span> <span class="n">pyemma</span><span class="o">.</span><span class="n">coordinates</span><span class="o">.</span><span class="n">pca</span><span class="p">(</span><span class="n">data</span><span class="p">,</span> <span class="n">dim</span><span class="o">=</span><span class="mi">2</span><span class="p">)</span>
+<span class="n">pca_concatenated</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">concatenate</span><span class="p">(</span><span class="n">pca</span><span class="o">.</span><span class="n">get_output</span><span class="p">())</span>
+
+<span class="n">cluster</span> <span class="o">=</span> <span class="n">pyemma</span><span class="o">.</span><span class="n">coordinates</span><span class="o">.</span><span class="n">cluster_kmeans</span><span class="p">(</span><span class="n">pca</span><span class="p">,</span> <span class="n">k</span><span class="o">=</span><span class="mi">100</span><span class="p">,</span> <span class="n">max_iter</span><span class="o">=</span><span class="mi">50</span><span class="p">,</span> <span class="n">stride</span><span class="o">=</span><span class="mi">5</span><span class="p">)</span>
+
+<span class="n">fig</span><span class="p">,</span> <span class="n">axes</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="mi">4</span><span class="p">))</span>
+<span class="n">pyemma</span><span class="o">.</span><span class="n">plots</span><span class="o">.</span><span class="n">plot_feature_histograms</span><span class="p">(</span>
+    <span class="n">pca_concatenated</span><span class="p">,</span> <span class="p">[</span><span class="s1">'PC </span><span class="si">{}</span><span class="s1">'</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">i</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">pca</span><span class="o">.</span><span class="n">dimension</span><span class="p">())],</span> <span class="n">ax</span><span class="o">=</span><span class="n">axes</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span>
+<span class="n">pyemma</span><span class="o">.</span><span class="n">plots</span><span class="o">.</span><span class="n">plot_density</span><span class="p">(</span><span class="o">*</span><span class="n">pca_concatenated</span><span class="o">.</span><span class="n">T</span><span class="p">,</span> <span class="n">ax</span><span class="o">=</span><span class="n">axes</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span> <span class="n">cbar</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">alpha</span><span class="o">=</span><span class="mf">0.1</span><span class="p">,</span> <span class="n">logscale</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="n">axes</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">scatter</span><span class="p">(</span><span class="o">*</span><span class="n">cluster</span><span class="o">.</span><span class="n">clustercenters</span><span class="o">.</span><span class="n">T</span><span class="p">,</span> <span class="n">s</span><span class="o">=</span><span class="mi">15</span><span class="p">,</span> <span class="n">c</span><span class="o">=</span><span class="s1">'C1'</span><span class="p">)</span>
+<span class="n">axes</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">set_xlabel</span><span class="p">(</span><span class="s1">'PC 1'</span><span class="p">)</span>
+<span class="n">axes</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="s1">'PC 2'</span><span class="p">)</span>
+<span class="n">fig</span><span class="o">.</span><span class="n">tight_layout</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area stderr docutils container">
+<div class="highlight"><pre>
+&lt;cell&gt;:1: PyEMMA_DeprecationWarning: Call to deprecated function &#34;pca&#34;. Called from &lt;cell&gt; line 1. Use sklearn.decomposition.PCA instead.
+  pca = pyemma.coordinates.pca(data, dim=2)
+&lt;cell&gt;:4: PyEMMA_DeprecationWarning: Call to deprecated function &#34;cluster_kmeans&#34;. Called from &lt;cell&gt; line 4. Use deeptime.clustering.KMeans instead.
+  cluster = pyemma.coordinates.cluster_kmeans(pca, k=100, max_iter=50, stride=5)
+&lt;python-env&gt;/lib/python3.12/site-packages/deeptime/clustering/_kmeans.py:466: UserWarning: Algorithm did not reach convergence criterion of 1e-05 in 50 iterations. Consider increasing max_iter.
+  warnings.warn(f&#34;Algorithm did not reach convergence criterion&#34;
+WARNING:pyemma.coordinates.clustering.kmeans.KmeansClustering[31]:Algorithm did not reach convergence criterion of 1e-05 in 50 iterations. Consider increasing max_iter.
+</pre></div></div>
+</div>
+<div class="nboutput docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<div class="highlight"><pre>
+29-12-26 12:35:03 pyemma.coordinates.clustering.kmeans.KmeansClustering[31] WARNING  Algorithm did not reach convergence criterion of 1e-05 in 50 iterations. Consider increasing max_iter.
+</pre></div></div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<img alt="../../_images/tutorials_notebooks_02-dimension-reduction-and-discretization_53_2.png" src="../../_images/tutorials_notebooks_02-dimension-reduction-and-discretization_53_2.png" />
+</div>
+</div>
+</section>
+<section id="Exercise-4:-TICA-parameters">
+<h4>Exercise 4: TICA parameters<a class="headerlink" href="#Exercise-4:-TICA-parameters" title="Link to this heading"></a></h4>
+<p>Perform TICA at lag time <span class="math notranslate nohighlight">\(1\)</span> step on the heavy atoms’ positions data set with a target dimension of two; then discretize the two-dimensional subspace using <span class="math notranslate nohighlight">\(k\)</span>-means with <span class="math notranslate nohighlight">\(100\)</span> centers and a stride of <span class="math notranslate nohighlight">\(5\)</span> to reduce the computational effort.</p>
+<p><strong>Hint:</strong> Look up the parameters of <code class="docutils literal notranslate"><span class="pre">pyemma.coordinates.tica()</span></code>, especially the <code class="docutils literal notranslate"><span class="pre">dim</span></code> and <code class="docutils literal notranslate"><span class="pre">lag</span></code> parameters.</p>
+<p>Solution</p>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[26]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">tica</span> <span class="o">=</span> <span class="n">pyemma</span><span class="o">.</span><span class="n">coordinates</span><span class="o">.</span><span class="n">tica</span><span class="p">(</span><span class="n">data</span><span class="p">,</span> <span class="n">lag</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">dim</span><span class="o">=</span><span class="mi">2</span><span class="p">)</span>
+<span class="n">tica_concatenated</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">concatenate</span><span class="p">(</span><span class="n">tica</span><span class="o">.</span><span class="n">get_output</span><span class="p">())</span>
+
+<span class="n">cluster</span> <span class="o">=</span> <span class="n">pyemma</span><span class="o">.</span><span class="n">coordinates</span><span class="o">.</span><span class="n">cluster_kmeans</span><span class="p">(</span><span class="n">tica</span><span class="p">,</span> <span class="n">k</span><span class="o">=</span><span class="mi">100</span><span class="p">,</span> <span class="n">max_iter</span><span class="o">=</span><span class="mi">50</span><span class="p">,</span> <span class="n">stride</span><span class="o">=</span><span class="mi">5</span><span class="p">)</span>
+
+<span class="n">fig</span><span class="p">,</span> <span class="n">axes</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="mi">4</span><span class="p">))</span>
+<span class="n">pyemma</span><span class="o">.</span><span class="n">plots</span><span class="o">.</span><span class="n">plot_feature_histograms</span><span class="p">(</span>
+    <span class="n">tica_concatenated</span><span class="p">,</span> <span class="p">[</span><span class="s1">'IC </span><span class="si">{}</span><span class="s1">'</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">i</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">tica</span><span class="o">.</span><span class="n">dimension</span><span class="p">())],</span> <span class="n">ax</span><span class="o">=</span><span class="n">axes</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span>
+<span class="n">pyemma</span><span class="o">.</span><span class="n">plots</span><span class="o">.</span><span class="n">plot_density</span><span class="p">(</span><span class="o">*</span><span class="n">tica_concatenated</span><span class="o">.</span><span class="n">T</span><span class="p">,</span> <span class="n">ax</span><span class="o">=</span><span class="n">axes</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span> <span class="n">cbar</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">alpha</span><span class="o">=</span><span class="mf">0.1</span><span class="p">,</span> <span class="n">logscale</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="n">axes</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">scatter</span><span class="p">(</span><span class="o">*</span><span class="n">cluster</span><span class="o">.</span><span class="n">clustercenters</span><span class="o">.</span><span class="n">T</span><span class="p">,</span> <span class="n">s</span><span class="o">=</span><span class="mi">15</span><span class="p">,</span> <span class="n">c</span><span class="o">=</span><span class="s1">'C1'</span><span class="p">)</span>
+<span class="n">axes</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">set_xlabel</span><span class="p">(</span><span class="s1">'IC 1'</span><span class="p">)</span>
+<span class="n">axes</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="s1">'IC 2'</span><span class="p">)</span>
+<span class="n">fig</span><span class="o">.</span><span class="n">tight_layout</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area stderr docutils container">
+<div class="highlight"><pre>
+&lt;cell&gt;:1: PyEMMA_DeprecationWarning: Call to deprecated function &#34;tica&#34;. Called from &lt;cell&gt; line 1. Use deeptime.decomposition.TICA instead.
+  tica = pyemma.coordinates.tica(data, lag=1, dim=2)
+&lt;cell&gt;:4: PyEMMA_DeprecationWarning: Call to deprecated function &#34;cluster_kmeans&#34;. Called from &lt;cell&gt; line 4. Use deeptime.clustering.KMeans instead.
+  cluster = pyemma.coordinates.cluster_kmeans(tica, k=100, max_iter=50, stride=5)
+&lt;python-env&gt;/lib/python3.12/site-packages/deeptime/clustering/_kmeans.py:466: UserWarning: Algorithm did not reach convergence criterion of 1e-05 in 50 iterations. Consider increasing max_iter.
+  warnings.warn(f&#34;Algorithm did not reach convergence criterion&#34;
+WARNING:pyemma.coordinates.clustering.kmeans.KmeansClustering[35]:Algorithm did not reach convergence criterion of 1e-05 in 50 iterations. Consider increasing max_iter.
+</pre></div></div>
+</div>
+<div class="nboutput docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<div class="highlight"><pre>
+29-12-26 12:35:06 pyemma.coordinates.clustering.kmeans.KmeansClustering[35] WARNING  Algorithm did not reach convergence criterion of 1e-05 in 50 iterations. Consider increasing max_iter.
+</pre></div></div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<img alt="../../_images/tutorials_notebooks_02-dimension-reduction-and-discretization_56_2.png" src="../../_images/tutorials_notebooks_02-dimension-reduction-and-discretization_56_2.png" />
+</div>
+</div>
+<p>Have you noticed the difference in the first two ICs for lag times <span class="math notranslate nohighlight">\(10\)</span> steps vs. <span class="math notranslate nohighlight">\(1\)</span> step (e.g., result of exercises <span class="math notranslate nohighlight">\(2\)</span> and <span class="math notranslate nohighlight">\(3\)</span>)?</p>
+</section>
+</section>
+</section>
+<section id="Case-3:-another-molecular-dynamics-data-set-(pentapeptide)">
+<h2>Case 3: another molecular dynamics data set (pentapeptide)<a class="headerlink" href="#Case-3:-another-molecular-dynamics-data-set-(pentapeptide)" title="Link to this heading"></a></h2>
+<p>Before we start to load and discretize the pentapeptide data set, let us discuss what the difficulties with larger protein systems are. The goal of this notebook is to find a state space discretization for MSM estimation. This means that an algorithm such as <span class="math notranslate nohighlight">\(k\)</span>-means has to be able to find a meaningful state space partitioning. In general, this works better in lower dimensional spaces because Euclidean distances become less meaningful with increasing dimensionality aggarwal-01. The
+modeler should be aware that a discretization of hundreds of dimensions will be computationally expensive and most likely yield unsatisfactory results.</p>
+<p>The first goal is thus to map the data to a reasonable number of dimensions, e.g., with a smart choice of features and/or by using TICA. Large systems often require significant parts of the kinetic variance to be discarded in order to obtain a balance between capturing as much of the kinetic variance as possible and achieving a reasonable discretization.</p>
+<p>Another point about discretization algorithms is that one should bear in mind the distribution of density. The <span class="math notranslate nohighlight">\(k\)</span>-means algorithm tends to conserve density, i.e., data sets that incorporate regions of extremely high density as well as poorly sampled regions might be problematic, especially in high dimensions. For those cases, a regular spatial clustering might be worth a try.</p>
+<p>More details on problematic data situations and how to cope with them are explained in <a class="reference internal" href="08-common-problems.html"><span class="doc">Notebook 08 📓</span></a>.</p>
+<p>Now, we fetch the pentapeptide data set, load several different input features into memory and perform a VAMP estimation/scoring of each. Since we want to evaluate the VAMP score on a disjoint test set, we split the available files into a train and test set.</p>
+<div class="nbinput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[27]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">pdb</span> <span class="o">=</span> <span class="n">mdshare</span><span class="o">.</span><span class="n">fetch</span><span class="p">(</span><span class="s1">'pentapeptide-impl-solv.pdb'</span><span class="p">,</span> <span class="n">working_directory</span><span class="o">=</span><span class="s1">'data'</span><span class="p">)</span>
+<span class="n">files</span> <span class="o">=</span> <span class="n">mdshare</span><span class="o">.</span><span class="n">fetch</span><span class="p">(</span><span class="s1">'pentapeptide-*-500ns-impl-solv.xtc'</span><span class="p">,</span> <span class="n">working_directory</span><span class="o">=</span><span class="s1">'data'</span><span class="p">)</span>
+
+<span class="n">feat</span> <span class="o">=</span> <span class="n">pyemma</span><span class="o">.</span><span class="n">coordinates</span><span class="o">.</span><span class="n">featurizer</span><span class="p">(</span><span class="n">pdb</span><span class="p">)</span>
+<span class="n">feat</span><span class="o">.</span><span class="n">add_backbone_torsions</span><span class="p">(</span><span class="n">cossin</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">periodic</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+<span class="n">feat</span><span class="o">.</span><span class="n">add_sidechain_torsions</span><span class="p">(</span><span class="n">which</span><span class="o">=</span><span class="s1">'all'</span><span class="p">,</span> <span class="n">cossin</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">periodic</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+
+<span class="n">train_files</span> <span class="o">=</span> <span class="n">files</span><span class="p">[:</span><span class="o">-</span><span class="mi">2</span><span class="p">]</span>
+<span class="n">test_file</span> <span class="o">=</span> <span class="n">files</span><span class="p">[</span><span class="o">-</span><span class="mi">2</span><span class="p">]</span>  <span class="c1"># last trajectory is our test data set</span>
+<span class="k">assert</span> <span class="nb">set</span><span class="p">(</span><span class="n">train_files</span><span class="p">)</span> <span class="o">&amp;</span> <span class="nb">set</span><span class="p">(</span><span class="n">test_file</span><span class="p">)</span> <span class="o">==</span> <span class="nb">set</span><span class="p">()</span>  <span class="c1"># ensure test and train sets do not overlap</span>
+
+<span class="n">data_torsions</span> <span class="o">=</span> <span class="n">pyemma</span><span class="o">.</span><span class="n">coordinates</span><span class="o">.</span><span class="n">load</span><span class="p">(</span><span class="n">train_files</span><span class="p">,</span> <span class="n">features</span><span class="o">=</span><span class="n">feat</span><span class="p">)</span>
+<span class="n">data_torsions_test</span> <span class="o">=</span> <span class="n">pyemma</span><span class="o">.</span><span class="n">coordinates</span><span class="o">.</span><span class="n">load</span><span class="p">(</span><span class="n">test_file</span><span class="p">,</span> <span class="n">features</span><span class="o">=</span><span class="n">feat</span><span class="p">)</span>
+
+<span class="n">feat</span><span class="o">.</span><span class="n">active_features</span> <span class="o">=</span> <span class="p">[]</span>
+<span class="n">feat</span><span class="o">.</span><span class="n">add_distances_ca</span><span class="p">(</span><span class="n">periodic</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+
+<span class="n">data_dists_ca</span> <span class="o">=</span> <span class="n">pyemma</span><span class="o">.</span><span class="n">coordinates</span><span class="o">.</span><span class="n">load</span><span class="p">(</span><span class="n">train_files</span><span class="p">,</span> <span class="n">features</span><span class="o">=</span><span class="n">feat</span><span class="p">)</span>
+<span class="n">data_dists_ca_test</span> <span class="o">=</span> <span class="n">pyemma</span><span class="o">.</span><span class="n">coordinates</span><span class="o">.</span><span class="n">load</span><span class="p">(</span><span class="n">test_file</span><span class="p">,</span> <span class="n">features</span><span class="o">=</span><span class="n">feat</span><span class="p">)</span>
+
+<span class="n">feat</span><span class="o">.</span><span class="n">active_features</span> <span class="o">=</span> <span class="p">[]</span>
+<span class="n">pairs</span> <span class="o">=</span> <span class="n">feat</span><span class="o">.</span><span class="n">pairs</span><span class="p">(</span><span class="n">feat</span><span class="o">.</span><span class="n">select_Heavy</span><span class="p">())</span>
+<span class="n">feat</span><span class="o">.</span><span class="n">add_contacts</span><span class="p">(</span><span class="n">pairs</span><span class="p">,</span> <span class="n">periodic</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+
+<span class="n">data_contacts</span> <span class="o">=</span> <span class="n">pyemma</span><span class="o">.</span><span class="n">coordinates</span><span class="o">.</span><span class="n">load</span><span class="p">(</span><span class="n">train_files</span><span class="p">,</span> <span class="n">features</span><span class="o">=</span><span class="n">feat</span><span class="p">)</span>
+<span class="n">data_contacts_test</span> <span class="o">=</span> <span class="n">pyemma</span><span class="o">.</span><span class="n">coordinates</span><span class="o">.</span><span class="n">load</span><span class="p">(</span><span class="n">test_file</span><span class="p">,</span> <span class="n">features</span><span class="o">=</span><span class="n">feat</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="nbinput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[28]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">plot_for_lag</span><span class="p">(</span><span class="n">ax</span><span class="p">,</span> <span class="n">lag</span><span class="p">,</span> <span class="n">dim</span><span class="o">=</span><span class="mi">3</span><span class="p">):</span>
+    <span class="n">vamp_torsions</span> <span class="o">=</span> <span class="n">pyemma</span><span class="o">.</span><span class="n">coordinates</span><span class="o">.</span><span class="n">vamp</span><span class="p">(</span><span class="n">data_torsions</span><span class="p">,</span> <span class="n">lag</span><span class="o">=</span><span class="n">lag</span><span class="p">,</span> <span class="n">dim</span><span class="o">=</span><span class="n">dim</span><span class="p">)</span>
+    <span class="n">vamp_dist_ca</span> <span class="o">=</span> <span class="n">pyemma</span><span class="o">.</span><span class="n">coordinates</span><span class="o">.</span><span class="n">vamp</span><span class="p">(</span><span class="n">data_dists_ca</span><span class="p">,</span> <span class="n">lag</span><span class="o">=</span><span class="n">lag</span><span class="p">,</span> <span class="n">dim</span><span class="o">=</span><span class="n">dim</span><span class="p">)</span>
+    <span class="n">vamp_contacts</span> <span class="o">=</span> <span class="n">pyemma</span><span class="o">.</span><span class="n">coordinates</span><span class="o">.</span><span class="n">vamp</span><span class="p">(</span><span class="n">data_contacts</span><span class="p">,</span> <span class="n">lag</span><span class="o">=</span><span class="n">lag</span><span class="p">,</span> <span class="n">dim</span><span class="o">=</span><span class="n">dim</span><span class="p">)</span>
+
+    <span class="n">vamps</span> <span class="o">=</span> <span class="p">(</span><span class="n">vamp_torsions</span><span class="p">,</span> <span class="n">vamp_dist_ca</span><span class="p">,</span> <span class="n">vamp_contacts</span><span class="p">)</span>
+    <span class="n">test_data</span> <span class="o">=</span> <span class="p">(</span><span class="n">data_torsions_test</span><span class="p">,</span> <span class="n">data_dists_ca_test</span><span class="p">,</span> <span class="n">data_contacts_test</span><span class="p">)</span>
+    <span class="n">labels</span> <span class="o">=</span> <span class="p">(</span><span class="s1">'torsions'</span><span class="p">,</span> <span class="s1">'CA distances'</span><span class="p">,</span> <span class="s1">'contacts'</span><span class="p">)</span>
+    <span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="p">(</span><span class="n">v</span><span class="p">,</span> <span class="n">test_data</span><span class="p">)</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="nb">zip</span><span class="p">(</span><span class="n">vamps</span><span class="p">,</span> <span class="n">test_data</span><span class="p">)):</span>
+        <span class="n">s</span> <span class="o">=</span> <span class="n">v</span><span class="o">.</span><span class="n">score</span><span class="p">(</span><span class="n">test_data</span><span class="o">=</span><span class="n">test_data</span><span class="p">)</span>
+        <span class="n">ax</span><span class="o">.</span><span class="n">bar</span><span class="p">(</span><span class="n">i</span><span class="p">,</span> <span class="n">s</span><span class="p">)</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="s1">'VAMP2 @ lag = </span><span class="si">{}</span><span class="s1"> ps'</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">lag</span><span class="p">))</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">set_xticks</span><span class="p">(</span><span class="nb">range</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">vamps</span><span class="p">)))</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">set_xticklabels</span><span class="p">(</span><span class="n">labels</span><span class="p">)</span>
+    <span class="n">fig</span><span class="o">.</span><span class="n">tight_layout</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[29]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">fig</span><span class="p">,</span> <span class="n">axes</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">4</span><span class="p">,</span> <span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">15</span><span class="p">,</span> <span class="mi">3</span><span class="p">),</span> <span class="n">sharey</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="n">plot_for_lag</span><span class="p">(</span><span class="n">axes</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="mi">5</span><span class="p">)</span>
+<span class="n">plot_for_lag</span><span class="p">(</span><span class="n">axes</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span> <span class="mi">10</span><span class="p">)</span>
+<span class="n">plot_for_lag</span><span class="p">(</span><span class="n">axes</span><span class="p">[</span><span class="mi">2</span><span class="p">],</span> <span class="mi">20</span><span class="p">)</span>
+<span class="n">plot_for_lag</span><span class="p">(</span><span class="n">axes</span><span class="p">[</span><span class="mi">3</span><span class="p">],</span> <span class="mi">50</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area stderr docutils container">
+<div class="highlight"><pre>
+&lt;cell&gt;:2: PyEMMA_DeprecationWarning: Call to deprecated function &#34;vamp&#34;. Called from &lt;cell&gt; line 2. Use deeptime.decomposition.VAMP instead.
+  vamp_torsions = pyemma.coordinates.vamp(data_torsions, lag=lag, dim=dim)
+&lt;cell&gt;:3: PyEMMA_DeprecationWarning: Call to deprecated function &#34;vamp&#34;. Called from &lt;cell&gt; line 3. Use deeptime.decomposition.VAMP instead.
+  vamp_dist_ca = pyemma.coordinates.vamp(data_dists_ca, lag=lag, dim=dim)
+&lt;cell&gt;:4: PyEMMA_DeprecationWarning: Call to deprecated function &#34;vamp&#34;. Called from &lt;cell&gt; line 4. Use deeptime.decomposition.VAMP instead.
+  vamp_contacts = pyemma.coordinates.vamp(data_contacts, lag=lag, dim=dim)
+</pre></div></div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<img alt="../../_images/tutorials_notebooks_02-dimension-reduction-and-discretization_60_1.png" src="../../_images/tutorials_notebooks_02-dimension-reduction-and-discretization_60_1.png" />
+</div>
+</div>
+<p>For the small lag time we see that there is a large gap between torsion angles on the one hand and CA distances and contacts on the other hand. For increasing lag times this gap vanishes, but also the overall score is decreasing. Because we have capped the maximum dimension or equivalently the score to contain only the three largest components of the underlying dynamical model, we can expect only a maximum score of three. As we increase the lag time, more of the fast kinetic processes have
+already decayed. So these are not contributing to the score anymore.</p>
+<p>We have learned that backbone and sidechain torsions are better suited than the other features for modeling the kinetics, so we will continue with this feature.</p>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[30]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">data_concatenated</span> <span class="o">=</span> <span class="n">data_torsions</span> <span class="o">+</span> <span class="p">[</span><span class="n">data_torsions_test</span><span class="p">]</span> <span class="c1"># concatenate two lists</span>
+<span class="nb">type</span><span class="p">(</span><span class="n">data_concatenated</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[30]:
+</pre></div>
+</div>
+<div class="output_area docutils container">
+<div class="highlight"><pre>
+list
+</pre></div></div>
+</div>
+<p>We now perform a principal component analysis (PCA) with default parameters and visualize the marginal distributions of all PCs and the joint distributions of the first two PCs.</p>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[31]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">pca</span> <span class="o">=</span> <span class="n">pyemma</span><span class="o">.</span><span class="n">coordinates</span><span class="o">.</span><span class="n">pca</span><span class="p">(</span><span class="n">data_concatenated</span><span class="p">,</span> <span class="n">dim</span><span class="o">=</span><span class="mi">2</span><span class="p">)</span>
+<span class="n">pca_concatenated</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">concatenate</span><span class="p">(</span><span class="n">pca</span><span class="o">.</span><span class="n">get_output</span><span class="p">())</span>
+
+<span class="n">fig</span><span class="p">,</span> <span class="n">axes</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">12</span><span class="p">,</span> <span class="mi">3</span><span class="p">))</span>
+<span class="n">pyemma</span><span class="o">.</span><span class="n">plots</span><span class="o">.</span><span class="n">plot_feature_histograms</span><span class="p">(</span>
+    <span class="n">pca_concatenated</span><span class="p">,</span>
+    <span class="p">[</span><span class="s1">'PC </span><span class="si">{}</span><span class="s1">'</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">i</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">pca</span><span class="o">.</span><span class="n">dimension</span><span class="p">())],</span>
+    <span class="n">ax</span><span class="o">=</span><span class="n">axes</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span>
+<span class="n">pyemma</span><span class="o">.</span><span class="n">plots</span><span class="o">.</span><span class="n">plot_density</span><span class="p">(</span><span class="o">*</span><span class="n">pca_concatenated</span><span class="p">[:,</span> <span class="p">:</span><span class="mi">2</span><span class="p">]</span><span class="o">.</span><span class="n">T</span><span class="p">,</span> <span class="n">ax</span><span class="o">=</span><span class="n">axes</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span> <span class="n">cbar</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+<span class="n">pyemma</span><span class="o">.</span><span class="n">plots</span><span class="o">.</span><span class="n">plot_free_energy</span><span class="p">(</span><span class="o">*</span><span class="n">pca_concatenated</span><span class="p">[:,</span> <span class="p">:</span><span class="mi">2</span><span class="p">]</span><span class="o">.</span><span class="n">T</span><span class="p">,</span> <span class="n">ax</span><span class="o">=</span><span class="n">axes</span><span class="p">[</span><span class="mi">2</span><span class="p">],</span> <span class="n">legacy</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+<span class="k">for</span> <span class="n">ax</span> <span class="ow">in</span> <span class="n">axes</span><span class="o">.</span><span class="n">flat</span><span class="p">[</span><span class="mi">1</span><span class="p">:]:</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">set_xlabel</span><span class="p">(</span><span class="s1">'PC 1'</span><span class="p">)</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="s1">'PC 2'</span><span class="p">)</span>
+<span class="n">fig</span><span class="o">.</span><span class="n">tight_layout</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area stderr docutils container">
+<div class="highlight"><pre>
+&lt;cell&gt;:1: PyEMMA_DeprecationWarning: Call to deprecated function &#34;pca&#34;. Called from &lt;cell&gt; line 1. Use sklearn.decomposition.PCA instead.
+  pca = pyemma.coordinates.pca(data_concatenated, dim=2)
+</pre></div></div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<img alt="../../_images/tutorials_notebooks_02-dimension-reduction-and-discretization_64_1.png" src="../../_images/tutorials_notebooks_02-dimension-reduction-and-discretization_64_1.png" />
+</div>
+</div>
+<p>We have a look at some TICA projections estimated with the lag times given below and, for each lag time, we visualize the marginal distributions of all ICs and the joint distributions of the first two ICs. The actual dimension is determined by the default variance cutoff of <span class="math notranslate nohighlight">\(95\%\)</span>. This could be customized either by adjusting the <code class="docutils literal notranslate"><span class="pre">var_cutoff</span></code> or by requesting a certain number of dimensions with the <code class="docutils literal notranslate"><span class="pre">dim</span></code> keyword argument of <code class="docutils literal notranslate"><span class="pre">tica()</span></code>.</p>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[32]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">lags</span> <span class="o">=</span> <span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">5</span><span class="p">,</span> <span class="mi">10</span><span class="p">,</span> <span class="mi">20</span><span class="p">,</span> <span class="mi">50</span><span class="p">]</span>
+
+<span class="n">fig</span><span class="p">,</span> <span class="n">axes</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="mi">6</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="mi">18</span><span class="p">))</span>
+<span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="n">lag</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">lags</span><span class="p">):</span>
+    <span class="n">tica</span> <span class="o">=</span> <span class="n">pyemma</span><span class="o">.</span><span class="n">coordinates</span><span class="o">.</span><span class="n">tica</span><span class="p">(</span><span class="n">data_concatenated</span><span class="p">,</span> <span class="n">lag</span><span class="o">=</span><span class="n">lag</span><span class="p">)</span>
+    <span class="n">tica_concatenated</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">concatenate</span><span class="p">(</span><span class="n">tica</span><span class="o">.</span><span class="n">get_output</span><span class="p">())</span>
+    <span class="n">pyemma</span><span class="o">.</span><span class="n">plots</span><span class="o">.</span><span class="n">plot_feature_histograms</span><span class="p">(</span>
+        <span class="n">tica_concatenated</span><span class="p">,</span>
+        <span class="p">[</span><span class="s1">'IC </span><span class="si">{}</span><span class="s1">'</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">i</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">tica</span><span class="o">.</span><span class="n">dimension</span><span class="p">())],</span>
+        <span class="n">ax</span><span class="o">=</span><span class="n">axes</span><span class="p">[</span><span class="n">i</span><span class="p">,</span> <span class="mi">0</span><span class="p">])</span>
+    <span class="n">axes</span><span class="p">[</span><span class="n">i</span><span class="p">,</span> <span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="s1">'lag time = </span><span class="si">{}</span><span class="s1"> steps'</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">lag</span><span class="p">))</span>
+    <span class="n">axes</span><span class="p">[</span><span class="n">i</span><span class="p">,</span> <span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span>
+        <span class="s1">'Density, actual dimension = </span><span class="si">{}</span><span class="s1">'</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">tica</span><span class="o">.</span><span class="n">dimension</span><span class="p">()))</span>
+    <span class="n">pyemma</span><span class="o">.</span><span class="n">plots</span><span class="o">.</span><span class="n">plot_density</span><span class="p">(</span>
+        <span class="o">*</span><span class="n">tica_concatenated</span><span class="p">[:,</span> <span class="p">:</span><span class="mi">2</span><span class="p">]</span><span class="o">.</span><span class="n">T</span><span class="p">,</span> <span class="n">ax</span><span class="o">=</span><span class="n">axes</span><span class="p">[</span><span class="n">i</span><span class="p">,</span> <span class="mi">1</span><span class="p">],</span> <span class="n">cbar</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+    <span class="n">pyemma</span><span class="o">.</span><span class="n">plots</span><span class="o">.</span><span class="n">plot_free_energy</span><span class="p">(</span>
+        <span class="o">*</span><span class="n">tica_concatenated</span><span class="p">[:,</span> <span class="p">:</span><span class="mi">2</span><span class="p">]</span><span class="o">.</span><span class="n">T</span><span class="p">,</span> <span class="n">ax</span><span class="o">=</span><span class="n">axes</span><span class="p">[</span><span class="n">i</span><span class="p">,</span> <span class="mi">2</span><span class="p">],</span> <span class="n">legacy</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+<span class="k">for</span> <span class="n">ax</span> <span class="ow">in</span> <span class="n">axes</span><span class="p">[:,</span> <span class="mi">1</span><span class="p">:]</span><span class="o">.</span><span class="n">flat</span><span class="p">:</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">set_xlabel</span><span class="p">(</span><span class="s1">'IC 1'</span><span class="p">)</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="s1">'IC 2'</span><span class="p">)</span>
+<span class="n">axes</span><span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">2</span><span class="p">]</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="s1">'Pseudo free energy'</span><span class="p">)</span>
+<span class="n">fig</span><span class="o">.</span><span class="n">tight_layout</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area stderr docutils container">
+<div class="highlight"><pre>
+&lt;cell&gt;:5: PyEMMA_DeprecationWarning: Call to deprecated function &#34;tica&#34;. Called from &lt;cell&gt; line 5. Use deeptime.decomposition.TICA instead.
+  tica = pyemma.coordinates.tica(data_concatenated, lag=lag)
+</pre></div></div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<img alt="../../_images/tutorials_notebooks_02-dimension-reduction-and-discretization_66_1.png" src="../../_images/tutorials_notebooks_02-dimension-reduction-and-discretization_66_1.png" />
+</div>
+</div>
+<p>Have you noticed that increasing the lag time</p>
+<ol class="arabic simple">
+<li><p>leads to a rotation of the projection and</p></li>
+<li><p>reduces the number of TICs to explain <span class="math notranslate nohighlight">\(95\%\)</span> (default) of the kinetic variance?</p></li>
+</ol>
+<p>Note that, while we can get lower and lower dimensional subspaces with increased lag times, we also loose information from the faster processes.</p>
+<p>How to choose the optimal lag time for a TICA projection often is a hard problem and there are only heuristic approaches to it. For example, you can search for the amount of dimensions where the variance cutoff does not change anymore.</p>
+<p>Perform PCA with target dimension <span class="math notranslate nohighlight">\(3\)</span> on the current feature set and discretize the projected space using <span class="math notranslate nohighlight">\(k\)</span>-means with <span class="math notranslate nohighlight">\(100\)</span> centers and a stride of <span class="math notranslate nohighlight">\(5\)</span> to reduce the computational effort.</p>
+<p>Solution</p>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[33]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">pca</span> <span class="o">=</span> <span class="n">pyemma</span><span class="o">.</span><span class="n">coordinates</span><span class="o">.</span><span class="n">pca</span><span class="p">(</span><span class="n">data_concatenated</span><span class="p">,</span> <span class="n">dim</span><span class="o">=</span><span class="mi">3</span><span class="p">)</span>
+<span class="n">pca_concatenated</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">concatenate</span><span class="p">(</span><span class="n">pca</span><span class="o">.</span><span class="n">get_output</span><span class="p">(</span><span class="n">stride</span><span class="o">=</span><span class="mi">5</span><span class="p">))</span>
+
+<span class="n">cluster</span> <span class="o">=</span> <span class="n">pyemma</span><span class="o">.</span><span class="n">coordinates</span><span class="o">.</span><span class="n">cluster_kmeans</span><span class="p">(</span><span class="n">pca</span><span class="p">,</span> <span class="n">k</span><span class="o">=</span><span class="mi">100</span><span class="p">,</span> <span class="n">max_iter</span><span class="o">=</span><span class="mi">50</span><span class="p">,</span> <span class="n">stride</span><span class="o">=</span><span class="mi">5</span><span class="p">)</span>
+
+<span class="n">fig</span><span class="p">,</span> <span class="n">axes</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="mi">8</span><span class="p">))</span>
+<span class="n">pyemma</span><span class="o">.</span><span class="n">plots</span><span class="o">.</span><span class="n">plot_feature_histograms</span><span class="p">(</span>
+    <span class="n">pca_concatenated</span><span class="p">,</span> <span class="p">[</span><span class="s1">'PC </span><span class="si">{}</span><span class="s1">'</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">i</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">pca</span><span class="o">.</span><span class="n">dimension</span><span class="p">())],</span> <span class="n">ax</span><span class="o">=</span><span class="n">axes</span><span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">])</span>
+<span class="k">for</span> <span class="n">ax</span><span class="p">,</span> <span class="p">(</span><span class="n">i</span><span class="p">,</span> <span class="n">j</span><span class="p">)</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">axes</span><span class="o">.</span><span class="n">flat</span><span class="p">[</span><span class="mi">1</span><span class="p">:],</span> <span class="p">[[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">],</span> <span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">],</span> <span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">2</span><span class="p">]]):</span>
+    <span class="n">pyemma</span><span class="o">.</span><span class="n">plots</span><span class="o">.</span><span class="n">plot_density</span><span class="p">(</span><span class="o">*</span><span class="n">pca_concatenated</span><span class="p">[:,</span> <span class="p">[</span><span class="n">i</span><span class="p">,</span> <span class="n">j</span><span class="p">]]</span><span class="o">.</span><span class="n">T</span><span class="p">,</span> <span class="n">ax</span><span class="o">=</span><span class="n">ax</span><span class="p">,</span> <span class="n">cbar</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">alpha</span><span class="o">=</span><span class="mf">0.1</span><span class="p">)</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">scatter</span><span class="p">(</span><span class="o">*</span><span class="n">cluster</span><span class="o">.</span><span class="n">clustercenters</span><span class="p">[:,</span> <span class="p">[</span><span class="n">i</span><span class="p">,</span> <span class="n">j</span><span class="p">]]</span><span class="o">.</span><span class="n">T</span><span class="p">,</span> <span class="n">s</span><span class="o">=</span><span class="mi">15</span><span class="p">,</span> <span class="n">c</span><span class="o">=</span><span class="s1">'C1'</span><span class="p">)</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">set_xlabel</span><span class="p">(</span><span class="s1">'PC </span><span class="si">{}</span><span class="s1">'</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">i</span> <span class="o">+</span> <span class="mi">1</span><span class="p">))</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="s1">'PC </span><span class="si">{}</span><span class="s1">'</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">j</span> <span class="o">+</span> <span class="mi">1</span><span class="p">))</span>
+<span class="n">fig</span><span class="o">.</span><span class="n">tight_layout</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area stderr docutils container">
+<div class="highlight"><pre>
+&lt;cell&gt;:1: PyEMMA_DeprecationWarning: Call to deprecated function &#34;pca&#34;. Called from &lt;cell&gt; line 1. Use sklearn.decomposition.PCA instead.
+  pca = pyemma.coordinates.pca(data_concatenated, dim=3)
+&lt;cell&gt;:4: PyEMMA_DeprecationWarning: Call to deprecated function &#34;cluster_kmeans&#34;. Called from &lt;cell&gt; line 4. Use deeptime.clustering.KMeans instead.
+  cluster = pyemma.coordinates.cluster_kmeans(pca, k=100, max_iter=50, stride=5)
+</pre></div></div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<img alt="../../_images/tutorials_notebooks_02-dimension-reduction-and-discretization_69_1.png" src="../../_images/tutorials_notebooks_02-dimension-reduction-and-discretization_69_1.png" />
+</div>
+</div>
+<p>Perform TICA with target dimension <span class="math notranslate nohighlight">\(3\)</span> and lag time <span class="math notranslate nohighlight">\(20\)</span> steps on the current feature set and discretize the projected space using <span class="math notranslate nohighlight">\(k\)</span>-means with <span class="math notranslate nohighlight">\(100\)</span> centers and a stride of <span class="math notranslate nohighlight">\(5\)</span> to reduce the computational effort.</p>
+<p>Solution</p>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[34]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">tica</span> <span class="o">=</span> <span class="n">pyemma</span><span class="o">.</span><span class="n">coordinates</span><span class="o">.</span><span class="n">tica</span><span class="p">(</span><span class="n">data_concatenated</span><span class="p">,</span> <span class="n">dim</span><span class="o">=</span><span class="mi">3</span><span class="p">)</span>
+<span class="n">tica_concatenated</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">concatenate</span><span class="p">(</span><span class="n">tica</span><span class="o">.</span><span class="n">get_output</span><span class="p">(</span><span class="n">stride</span><span class="o">=</span><span class="mi">5</span><span class="p">))</span>
+
+<span class="n">cluster</span> <span class="o">=</span> <span class="n">pyemma</span><span class="o">.</span><span class="n">coordinates</span><span class="o">.</span><span class="n">cluster_kmeans</span><span class="p">(</span><span class="n">tica</span><span class="p">,</span> <span class="n">k</span><span class="o">=</span><span class="mi">100</span><span class="p">,</span> <span class="n">max_iter</span><span class="o">=</span><span class="mi">50</span><span class="p">,</span> <span class="n">stride</span><span class="o">=</span><span class="mi">5</span><span class="p">)</span>
+
+<span class="n">fig</span><span class="p">,</span> <span class="n">axes</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="mi">8</span><span class="p">))</span>
+<span class="n">pyemma</span><span class="o">.</span><span class="n">plots</span><span class="o">.</span><span class="n">plot_feature_histograms</span><span class="p">(</span>
+    <span class="n">tica_concatenated</span><span class="p">,</span> <span class="p">[</span><span class="s1">'IC </span><span class="si">{}</span><span class="s1">'</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">i</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">tica</span><span class="o">.</span><span class="n">dimension</span><span class="p">())],</span> <span class="n">ax</span><span class="o">=</span><span class="n">axes</span><span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">])</span>
+<span class="k">for</span> <span class="n">ax</span><span class="p">,</span> <span class="p">(</span><span class="n">i</span><span class="p">,</span> <span class="n">j</span><span class="p">)</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">axes</span><span class="o">.</span><span class="n">flat</span><span class="p">[</span><span class="mi">1</span><span class="p">:],</span> <span class="p">[[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">],</span> <span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">],</span> <span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">2</span><span class="p">]]):</span>
+    <span class="n">pyemma</span><span class="o">.</span><span class="n">plots</span><span class="o">.</span><span class="n">plot_density</span><span class="p">(</span>
+        <span class="o">*</span><span class="n">tica_concatenated</span><span class="p">[:,</span> <span class="p">[</span><span class="n">i</span><span class="p">,</span> <span class="n">j</span><span class="p">]]</span><span class="o">.</span><span class="n">T</span><span class="p">,</span> <span class="n">ax</span><span class="o">=</span><span class="n">ax</span><span class="p">,</span> <span class="n">cbar</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">alpha</span><span class="o">=</span><span class="mf">0.1</span><span class="p">)</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">scatter</span><span class="p">(</span><span class="o">*</span><span class="n">cluster</span><span class="o">.</span><span class="n">clustercenters</span><span class="p">[:,</span> <span class="p">[</span><span class="n">i</span><span class="p">,</span> <span class="n">j</span><span class="p">]]</span><span class="o">.</span><span class="n">T</span><span class="p">,</span> <span class="n">s</span><span class="o">=</span><span class="mi">15</span><span class="p">,</span> <span class="n">c</span><span class="o">=</span><span class="s1">'C1'</span><span class="p">)</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">set_xlabel</span><span class="p">(</span><span class="s1">'IC </span><span class="si">{}</span><span class="s1">'</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">i</span> <span class="o">+</span> <span class="mi">1</span><span class="p">))</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="s1">'IC </span><span class="si">{}</span><span class="s1">'</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">j</span> <span class="o">+</span> <span class="mi">1</span><span class="p">))</span>
+<span class="n">fig</span><span class="o">.</span><span class="n">tight_layout</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area stderr docutils container">
+<div class="highlight"><pre>
+&lt;cell&gt;:1: PyEMMA_DeprecationWarning: Call to deprecated function &#34;tica&#34;. Called from &lt;cell&gt; line 1. Use deeptime.decomposition.TICA instead.
+  tica = pyemma.coordinates.tica(data_concatenated, dim=3)
+&lt;cell&gt;:4: PyEMMA_DeprecationWarning: Call to deprecated function &#34;cluster_kmeans&#34;. Called from &lt;cell&gt; line 4. Use deeptime.clustering.KMeans instead.
+  cluster = pyemma.coordinates.cluster_kmeans(tica, k=100, max_iter=50, stride=5)
+&lt;python-env&gt;/lib/python3.12/site-packages/deeptime/clustering/_kmeans.py:466: UserWarning: Algorithm did not reach convergence criterion of 1e-05 in 50 iterations. Consider increasing max_iter.
+  warnings.warn(f&#34;Algorithm did not reach convergence criterion&#34;
+WARNING:pyemma.coordinates.clustering.kmeans.KmeansClustering[141]:Algorithm did not reach convergence criterion of 1e-05 in 50 iterations. Consider increasing max_iter.
+</pre></div></div>
+</div>
+<div class="nboutput docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<div class="highlight"><pre>
+29-12-26 12:35:18 pyemma.coordinates.clustering.kmeans.KmeansClustering[141] WARNING  Algorithm did not reach convergence criterion of 1e-05 in 50 iterations. Consider increasing max_iter.
+</pre></div></div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<img alt="../../_images/tutorials_notebooks_02-dimension-reduction-and-discretization_72_2.png" src="../../_images/tutorials_notebooks_02-dimension-reduction-and-discretization_72_2.png" />
+</div>
+</div>
+<p>Perform VAMP with target dimension <span class="math notranslate nohighlight">\(3\)</span> and lag time <span class="math notranslate nohighlight">\(20\)</span> steps on the current feature set and discretize the projected space using <span class="math notranslate nohighlight">\(k\)</span>-means with <span class="math notranslate nohighlight">\(100\)</span> centers and a stride of <span class="math notranslate nohighlight">\(5\)</span> to reduce the computational effort.</p>
+<p>Solution</p>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[35]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">vamp</span> <span class="o">=</span> <span class="n">pyemma</span><span class="o">.</span><span class="n">coordinates</span><span class="o">.</span><span class="n">vamp</span><span class="p">(</span><span class="n">data_concatenated</span><span class="p">,</span> <span class="n">lag</span><span class="o">=</span><span class="mi">20</span><span class="p">,</span> <span class="n">dim</span><span class="o">=</span><span class="mi">3</span><span class="p">)</span>
+<span class="n">vamp_concatenated</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">concatenate</span><span class="p">(</span><span class="n">vamp</span><span class="o">.</span><span class="n">get_output</span><span class="p">(</span><span class="n">stride</span><span class="o">=</span><span class="mi">5</span><span class="p">))</span>
+
+<span class="n">cluster</span> <span class="o">=</span> <span class="n">pyemma</span><span class="o">.</span><span class="n">coordinates</span><span class="o">.</span><span class="n">cluster_kmeans</span><span class="p">(</span><span class="n">vamp</span><span class="p">,</span> <span class="n">k</span><span class="o">=</span><span class="mi">100</span><span class="p">,</span> <span class="n">max_iter</span><span class="o">=</span><span class="mi">50</span><span class="p">,</span> <span class="n">stride</span><span class="o">=</span><span class="mi">5</span><span class="p">)</span>
+
+<span class="n">fig</span><span class="p">,</span> <span class="n">axes</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="mi">8</span><span class="p">))</span>
+<span class="n">pyemma</span><span class="o">.</span><span class="n">plots</span><span class="o">.</span><span class="n">plot_feature_histograms</span><span class="p">(</span>
+    <span class="n">tica_concatenated</span><span class="p">,</span> <span class="p">[</span><span class="s1">'IC </span><span class="si">{}</span><span class="s1">'</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">i</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">tica</span><span class="o">.</span><span class="n">dimension</span><span class="p">())],</span> <span class="n">ax</span><span class="o">=</span><span class="n">axes</span><span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">])</span>
+<span class="k">for</span> <span class="n">ax</span><span class="p">,</span> <span class="p">(</span><span class="n">i</span><span class="p">,</span> <span class="n">j</span><span class="p">)</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">axes</span><span class="o">.</span><span class="n">flat</span><span class="p">[</span><span class="mi">1</span><span class="p">:],</span> <span class="p">[[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">],</span> <span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">],</span> <span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">2</span><span class="p">]]):</span>
+    <span class="n">pyemma</span><span class="o">.</span><span class="n">plots</span><span class="o">.</span><span class="n">plot_density</span><span class="p">(</span><span class="o">*</span><span class="n">vamp_concatenated</span><span class="p">[:,</span> <span class="p">[</span><span class="n">i</span><span class="p">,</span> <span class="n">j</span><span class="p">]]</span><span class="o">.</span><span class="n">T</span><span class="p">,</span> <span class="n">ax</span><span class="o">=</span><span class="n">ax</span><span class="p">,</span> <span class="n">cbar</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">alpha</span><span class="o">=</span><span class="mf">0.1</span><span class="p">)</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">scatter</span><span class="p">(</span><span class="o">*</span><span class="n">cluster</span><span class="o">.</span><span class="n">clustercenters</span><span class="p">[:,</span> <span class="p">[</span><span class="n">i</span><span class="p">,</span> <span class="n">j</span><span class="p">]]</span><span class="o">.</span><span class="n">T</span><span class="p">,</span> <span class="n">s</span><span class="o">=</span><span class="mi">15</span><span class="p">,</span> <span class="n">c</span><span class="o">=</span><span class="s1">'C1'</span><span class="p">)</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">set_xlabel</span><span class="p">(</span><span class="s1">'IC </span><span class="si">{}</span><span class="s1">'</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">i</span> <span class="o">+</span> <span class="mi">1</span><span class="p">))</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="s1">'IC </span><span class="si">{}</span><span class="s1">'</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">j</span> <span class="o">+</span> <span class="mi">1</span><span class="p">))</span>
+<span class="n">fig</span><span class="o">.</span><span class="n">tight_layout</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area stderr docutils container">
+<div class="highlight"><pre>
+&lt;cell&gt;:1: PyEMMA_DeprecationWarning: Call to deprecated function &#34;vamp&#34;. Called from &lt;cell&gt; line 1. Use deeptime.decomposition.VAMP instead.
+  vamp = pyemma.coordinates.vamp(data_concatenated, lag=20, dim=3)
+&lt;cell&gt;:4: PyEMMA_DeprecationWarning: Call to deprecated function &#34;cluster_kmeans&#34;. Called from &lt;cell&gt; line 4. Use deeptime.clustering.KMeans instead.
+  cluster = pyemma.coordinates.cluster_kmeans(vamp, k=100, max_iter=50, stride=5)
+&lt;python-env&gt;/lib/python3.12/site-packages/deeptime/clustering/_kmeans.py:466: UserWarning: Algorithm did not reach convergence criterion of 1e-05 in 50 iterations. Consider increasing max_iter.
+  warnings.warn(f&#34;Algorithm did not reach convergence criterion&#34;
+WARNING:pyemma.coordinates.clustering.kmeans.KmeansClustering[145]:Algorithm did not reach convergence criterion of 1e-05 in 50 iterations. Consider increasing max_iter.
+</pre></div></div>
+</div>
+<div class="nboutput docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<div class="highlight"><pre>
+29-12-26 12:35:19 pyemma.coordinates.clustering.kmeans.KmeansClustering[145] WARNING  Algorithm did not reach convergence criterion of 1e-05 in 50 iterations. Consider increasing max_iter.
+</pre></div></div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<img alt="../../_images/tutorials_notebooks_02-dimension-reduction-and-discretization_75_2.png" src="../../_images/tutorials_notebooks_02-dimension-reduction-and-discretization_75_2.png" />
+</div>
+</div>
+</section>
+<section id="Wrapping-up">
+<h2>Wrapping up<a class="headerlink" href="#Wrapping-up" title="Link to this heading"></a></h2>
+<p>In this notebook, we have learned how to reduce the dimension of molecular simulation data and discretize the projected dynamics with PyEMMA. In detail, we have used</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">pyemma.coordinates.pca()</span></code> to perform a principal components analysis,</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">pyemma.coordinates.tica()</span></code> to perform a time-lagged independent component analysis, and</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">pyemma.coordinates.vamp()</span></code> to analyze the quality of some feature spaces, perform dimension reduction, and</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">pyemma.coordinates.cluster_kmeans()</span></code> to perform a <span class="math notranslate nohighlight">\(k\)</span>-means clustering, and</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">pyemma.coordinates.cluster_regspace()</span></code> to perform a regspace clustering.</p></li>
+</ul>
+</section>
+<section id="References">
+<h2>References<a class="headerlink" href="#References" title="Link to this heading"></a></h2>
+<p>[^]Molgedey, L. and Schuster, H. G.. 1994. <em>Separation of a mixture of independent signals using time delayed correlations</em>. <a class="reference external" href="http://dx.doi.org/10.1103/PhysRevLett.72.3634">URL</a></p>
+<p>[^]Guillermo Pérez-Hernández and Fabian Paul and Toni Giorgino and Gianni De Fabritiis and Frank Noé. 2013. <em>Identification of slow molecular order parameters for Markov model construction</em>. <a class="reference external" href="https://doi.org/10.1063/1.4811489">URL</a></p>
+<p>[^]Wu, H. and Noé, F.. 2017. <em>Variational approach for learning Markov processes from time series data</em>. <a class="reference external" href="https://arxiv.org/pdf/1707.04659.pdf">URL</a></p>
+<p>[^]Aggarwal, Charu C. and Hinneburg, Alexander and Keim, Daniel A.. 2001. <em>On the Surprising Behavior of Distance Metrics in High Dimensional Space</em>.</p>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="01-data-io-and-featurization.html" class="btn btn-neutral float-left" title="01 - Data-I/O and featurization" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="03-msm-estimation-and-validation.html" class="btn btn-neutral float-right" title="03 - MSM estimation and validation" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2015-2019 CMB-group.
+      <span class="lastupdated">Last updated on Dec 29, 2026.
+      </span></p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

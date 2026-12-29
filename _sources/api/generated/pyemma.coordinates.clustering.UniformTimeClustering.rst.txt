@@ -1,0 +1,76 @@
+﻿pyemma.coordinates.clustering.UniformTimeClustering
+===================================================
+
+.. currentmodule:: pyemma.coordinates.clustering
+
+.. autoclass:: UniformTimeClustering
+
+   
+   .. automethod:: __init__
+
+   
+   .. rubric:: Methods
+
+   .. autosummary::
+   
+      ~UniformTimeClustering.__init__
+      ~UniformTimeClustering.assign
+      ~UniformTimeClustering.describe
+      ~UniformTimeClustering.dimension
+      ~UniformTimeClustering.estimate
+      ~UniformTimeClustering.fit
+      ~UniformTimeClustering.fit_predict
+      ~UniformTimeClustering.fit_transform
+      ~UniformTimeClustering.get_model_params
+      ~UniformTimeClustering.get_output
+      ~UniformTimeClustering.get_params
+      ~UniformTimeClustering.iterator
+      ~UniformTimeClustering.load
+      ~UniformTimeClustering.n_chunks
+      ~UniformTimeClustering.n_frames_total
+      ~UniformTimeClustering.number_of_trajectories
+      ~UniformTimeClustering.output_type
+      ~UniformTimeClustering.sample_indexes_by_cluster
+      ~UniformTimeClustering.save
+      ~UniformTimeClustering.save_dtrajs
+      ~UniformTimeClustering.set_model_params
+      ~UniformTimeClustering.set_params
+      ~UniformTimeClustering.trajectory_length
+      ~UniformTimeClustering.trajectory_lengths
+      ~UniformTimeClustering.transform
+      ~UniformTimeClustering.update_model_params
+      ~UniformTimeClustering.write_to_csv
+      ~UniformTimeClustering.write_to_hdf5
+   
+   
+
+   
+   
+   .. rubric:: Attributes
+
+   .. autosummary::
+   
+      ~UniformTimeClustering.chunksize
+      ~UniformTimeClustering.cluster_centers_
+      ~UniformTimeClustering.clustercenters
+      ~UniformTimeClustering.data_producer
+      ~UniformTimeClustering.default_chunksize
+      ~UniformTimeClustering.dtrajs
+      ~UniformTimeClustering.filenames
+      ~UniformTimeClustering.in_memory
+      ~UniformTimeClustering.index_clusters
+      ~UniformTimeClustering.is_random_accessible
+      ~UniformTimeClustering.is_reader
+      ~UniformTimeClustering.logger
+      ~UniformTimeClustering.model
+      ~UniformTimeClustering.n_jobs
+      ~UniformTimeClustering.name
+      ~UniformTimeClustering.ndim
+      ~UniformTimeClustering.ntraj
+      ~UniformTimeClustering.overwrite_dtrajs
+      ~UniformTimeClustering.ra_itraj_cuboid
+      ~UniformTimeClustering.ra_itraj_jagged
+      ~UniformTimeClustering.ra_itraj_linear
+      ~UniformTimeClustering.ra_linear
+   
+   

@@ -1,0 +1,6 @@
+﻿pyemma.coordinates.save\_trajs
+==============================
+
+.. currentmodule:: pyemma.coordinates
+
+.. autofunction:: save_trajs

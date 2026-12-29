@@ -1,0 +1,480 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>pyemma.msm.MaximumLikelihoodHMSM &mdash; PyEMMA 2.5.12.post1 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=03e43079" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../../_static/custom.css?v=a451b40b" />
+
+  
+    <link rel="shortcut icon" href="../../_static/favicon.ico"/>
+      <script src="../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../_static/documentation_options.js?v=c11fe85a"></script>
+      <script src="../../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script crossorigin="anonymous" integrity="sha256-Ae2Vz/4ePdIu6ZyI/5ZGsYnb+m0JlOmKPjt6XZ9JJkA=" src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
+    <script src="../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="pyemma.msm.BayesianHMSM" href="pyemma.msm.BayesianHMSM.html" />
+    <link rel="prev" title="pyemma.msm.OOMReweightedMSM" href="pyemma.msm.OOMReweightedMSM.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../index.html" class="icon icon-home">
+            PyEMMA
+              <img src="../../_static/emma-logo.png" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+<li class="toctree-l1"><a class="reference internal" href="../../INSTALL.html">Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../Configuration.html">Runtime Configuration</a></li>
+</ul>
+<ul class="current">
+<li class="toctree-l1 current"><a class="reference internal" href="../index.html">Documentation</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="../index_coor.html">Coordinates package (pyemma.coordinates)</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="../index_msm.html">Markov State Models package (pyemma.msm)</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="../index_msm.html#user-functions">User Functions</a></li>
+<li class="toctree-l3 current"><a class="reference internal" href="../index_msm.html#msm-classes">MSM classes</a><ul class="current">
+<li class="toctree-l4"><a class="reference internal" href="pyemma.msm.ImpliedTimescales.html">pyemma.msm.ImpliedTimescales</a></li>
+<li class="toctree-l4"><a class="reference internal" href="pyemma.msm.ChapmanKolmogorovValidator.html">pyemma.msm.ChapmanKolmogorovValidator</a></li>
+<li class="toctree-l4"><a class="reference internal" href="pyemma.msm.MaximumLikelihoodMSM.html">pyemma.msm.MaximumLikelihoodMSM</a></li>
+<li class="toctree-l4"><a class="reference internal" href="pyemma.msm.BayesianMSM.html">pyemma.msm.BayesianMSM</a></li>
+<li class="toctree-l4"><a class="reference internal" href="pyemma.msm.OOMReweightedMSM.html">pyemma.msm.OOMReweightedMSM</a></li>
+<li class="toctree-l4 current"><a class="current reference internal" href="#">pyemma.msm.MaximumLikelihoodHMSM</a></li>
+<li class="toctree-l4"><a class="reference internal" href="pyemma.msm.BayesianHMSM.html">pyemma.msm.BayesianHMSM</a></li>
+<li class="toctree-l4"><a class="reference internal" href="pyemma.msm.MSM.html">pyemma.msm.MSM</a></li>
+<li class="toctree-l4"><a class="reference internal" href="pyemma.msm.SampledMSM.html">pyemma.msm.SampledMSM</a></li>
+<li class="toctree-l4"><a class="reference internal" href="pyemma.msm.HMSM.html">pyemma.msm.HMSM</a></li>
+<li class="toctree-l4"><a class="reference internal" href="pyemma.msm.SampledHMSM.html">pyemma.msm.SampledHMSM</a></li>
+<li class="toctree-l4"><a class="reference internal" href="pyemma.msm.ReactiveFlux.html">pyemma.msm.ReactiveFlux</a></li>
+<li class="toctree-l4"><a class="reference internal" href="pyemma.msm.PCCA.html">pyemma.msm.PCCA</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../index_thermo.html">Thermo package (pyemma.thermo)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../index_plots.html">Plotting package</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../index_serialization.html">Model serialization</a></li>
+</ul>
+</li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../tutorial.html">Learn PyEMMA</a></li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../CHANGELOG.html">Changelog</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../DEVELOPMENT.html">Developer’s Guide</a></li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../legal.html">License</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../index.html">PyEMMA</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../index.html">Documentation</a></li>
+          <li class="breadcrumb-item"><a href="../index_msm.html">Markov State Models package (pyemma.msm)</a></li>
+      <li class="breadcrumb-item active">pyemma.msm.MaximumLikelihoodHMSM</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../../_sources/api/generated/pyemma.msm.MaximumLikelihoodHMSM.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="pyemma-msm-maximumlikelihoodhmsm">
+<h1>pyemma.msm.MaximumLikelihoodHMSM<a class="headerlink" href="#pyemma-msm-maximumlikelihoodhmsm" title="Link to this heading"></a></h1>
+<dl class="py class">
+<dt class="sig sig-object py" id="pyemma.msm.MaximumLikelihoodHMSM">
+<em class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">pyemma.msm.</span></span><span class="sig-name descname"><span class="pre">MaximumLikelihoodHMSM</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">args</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#pyemma.msm.MaximumLikelihoodHMSM" title="Link to this definition"></a></dt>
+<dd><p>Maximum likelihood estimator for a Hidden MSM given a MSM</p>
+<dl class="py method">
+<dt class="sig sig-object py" id="pyemma.msm.MaximumLikelihoodHMSM.__init__">
+<span class="sig-name descname"><span class="pre">__init__</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">nstates</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">2</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">lag</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">stride</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">msm_init</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'largest-strong'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">reversible</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">stationary</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">connectivity</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">mincount_connectivity</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'1/n'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">observe_nonempty</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">separate</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">dt_traj</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'1</span> <span class="pre">step'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">accuracy</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.001</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">maxit</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1000</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#pyemma.msm.MaximumLikelihoodHMSM.__init__" title="Link to this definition"></a></dt>
+<dd><p>Maximum likelihood estimator for a Hidden MSM given a MSM</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>nstates</strong> (<em>int</em><em>, </em><em>optional</em><em>, </em><em>default=2</em>) – number of hidden states</p></li>
+<li><p><strong>lag</strong> (<em>int</em><em>, </em><em>optional</em><em>, </em><em>default=1</em>) – lagtime to estimate the HMSM at</p></li>
+<li><p><strong>stride</strong> (<em>str</em><em> or </em><em>int</em><em>, </em><em>default=1</em>) – <p>stride between two lagged trajectories extracted from the input
+trajectories. Given trajectory s[t], stride and lag will result
+in trajectories</p>
+<blockquote>
+<div><p>s[0], s[lag], s[2 lag], …
+s[stride], s[stride + lag], s[stride + 2 lag], …</p>
+</div></blockquote>
+<p>Setting stride = 1 will result in using all data (useful for maximum
+likelihood estimator), while a Bayesian estimator requires a longer
+stride in order to have statistically uncorrelated trajectories.
+Setting stride = ‘effective’ uses the largest neglected timescale as
+an estimate for the correlation time and sets the stride accordingly</p>
+</p></li>
+<li><p><strong>msm_init</strong> (str or <a class="reference internal" href="pyemma.msm.MSM.html#pyemma.msm.MSM" title="pyemma.msm.MSM"><code class="xref py py-class docutils literal notranslate"><span class="pre">MSM</span></code></a>) – <p>MSM object to initialize the estimation, or one of following keywords:</p>
+<ul>
+<li><dl class="simple">
+<dt>’largest-strong’ or None (default)<span class="classifier">Estimate MSM on the largest</span></dt><dd><p>strongly connected set and use spectral clustering to generate an
+initial HMM</p>
+</dd>
+</dl>
+</li>
+<li><dl class="simple">
+<dt>’all’<span class="classifier">Estimate MSM(s) on the full state space to initialize the</span></dt><dd><p>HMM. This estimate maybe weakly connected or disconnected.</p>
+</dd>
+</dl>
+</li>
+</ul>
+</p></li>
+<li><p><strong>reversible</strong> (<em>bool</em><em>, </em><em>optional</em><em>, </em><em>default = True</em>) – If true compute reversible MSM, else non-reversible MSM</p></li>
+<li><p><strong>stationary</strong> (<em>bool</em><em>, </em><em>optional</em><em>, </em><em>default=False</em>) – If True, the initial distribution of hidden states is self-consistently computed as the stationary
+distribution of the transition matrix. If False, it will be estimated from the starting states.
+Only set this to true if you’re sure that the observation trajectories are initiated from a global
+equilibrium distribution.</p></li>
+<li><p><strong>connectivity</strong> (<em>str</em><em>, </em><em>optional</em><em>, </em><em>default = None</em>) – <p>Defines if the resulting HMM will be defined on all hidden states or on
+a connected subset. Connectivity is defined by counting only
+transitions with at least mincount_connectivity counts.
+If a subset of states is used, all estimated quantities (transition
+matrix, stationary distribution, etc) are only defined on this subset
+and are correspondingly smaller than nstates.
+Following modes are available:</p>
+<ul>
+<li><p>None or ‘all’ : The active set is the full set of states.
+Estimation is done on all weakly connected subsets separately. The
+resulting transition matrix may be disconnected.</p></li>
+<li><p>’largest’ : The active set is the largest reversibly connected set.</p></li>
+<li><p>’populous’ : The active set is the reversibly connected set with most counts.</p></li>
+</ul>
+</p></li>
+<li><p><strong>mincount_connectivity</strong> (<em>float</em><em> or </em><em>'1/n'</em>) – minimum number of counts to consider a connection between two states.
+Counts lower than that will count zero in the connectivity check and
+may thus separate the resulting transition matrix. The default
+evaluates to 1/nstates.</p></li>
+<li><p><strong>separate</strong> (<em>None</em><em> or </em><em>iterable</em><em> of </em><em>int</em>) – Force the given set of observed states to stay in a separate hidden state.
+The remaining nstates-1 states will be assigned by a metastable decomposition.</p></li>
+<li><p><strong>observe_nonempty</strong> (<em>bool</em>) – If True, will restricted the observed states to the states that have
+at least one observation in the lagged input trajectories.
+If an initial MSM is given, this option is ignored and the observed
+subset is always identical to the active set of that MSM.</p></li>
+<li><p><strong>dt_traj</strong> (<em>str</em><em>, </em><em>optional</em><em>, </em><em>default='1 step'</em>) – <p>Description of the physical time corresponding to the trajectory time
+step.  May be used by analysis algorithms such as plotting tools to
+pretty-print the axes. By default ‘1 step’, i.e. there is no physical
+time unit. Specify by a number, whitespace and unit. Permitted units
+are (* is an arbitrary string):</p>
+<div class="line-block">
+<div class="line">’fs’,  ‘femtosecond*’</div>
+<div class="line">’ps’,  ‘picosecond*’</div>
+<div class="line">’ns’,  ‘nanosecond*’</div>
+<div class="line">’us’,  ‘microsecond*’</div>
+<div class="line">’ms’,  ‘millisecond*’</div>
+<div class="line">’s’,   ‘second*’</div>
+</div>
+</p></li>
+<li><p><strong>accuracy</strong> (<em>float</em><em>, </em><em>optional</em><em>, </em><em>default = 1e-3</em>) – convergence threshold for EM iteration. When two the likelihood does
+not increase by more than accuracy, the iteration is stopped
+successfully.</p></li>
+<li><p><strong>maxit</strong> (<em>int</em><em>, </em><em>optional</em><em>, </em><em>default = 1000</em>) – stopping criterion for EM iteration. When so many iterations are
+performed without reaching the requested accuracy, the iteration is
+stopped without convergence (a warning is given)</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<p class="rubric">Methods</p>
+<table class="autosummary longtable docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="#pyemma.msm.MaximumLikelihoodHMSM.__init__" title="pyemma.msm.MaximumLikelihoodHMSM.__init__"><code class="xref py py-obj docutils literal notranslate"><span class="pre">__init__</span></code></a>([nstates, lag, stride, msm_init, ...])</p></td>
+<td><p>Maximum likelihood estimator for a Hidden MSM given a MSM</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">cktest</span></code>([mlags, conf, err_est, n_jobs, ...])</p></td>
+<td><p>Conducts a Chapman-Kolmogorow test.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">committor_backward</span></code>(A, B)</p></td>
+<td><p>Backward committor from set A to set B</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">committor_forward</span></code>(A, B)</p></td>
+<td><p>Forward committor (also known as p_fold or splitting probability) from set A to set B</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">correlation</span></code>(a[, b, maxtime, k, ncv])</p></td>
+<td><p>Time-correlation for equilibrium experiment.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">eigenvalues</span></code>([k])</p></td>
+<td><p>Compute the transition matrix eigenvalues</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">eigenvectors_left</span></code>([k])</p></td>
+<td><p>Compute the left transition matrix eigenvectors</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">eigenvectors_right</span></code>([k])</p></td>
+<td><p>Compute the right transition matrix eigenvectors</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">estimate</span></code>(X, **params)</p></td>
+<td><p>Estimates the model given the data X</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">expectation</span></code>(a)</p></td>
+<td><p>Equilibrium expectation value of a given observable.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">fingerprint_correlation</span></code>(a[, b, k, ncv])</p></td>
+<td><p>Dynamical fingerprint for equilibrium time-correlation experiment.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">fingerprint_relaxation</span></code>(p0, a[, k, ncv])</p></td>
+<td><p>Dynamical fingerprint for perturbation/relaxation experiment.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">fit</span></code>(X[, y])</p></td>
+<td><p>Estimates parameters - for compatibility with sklearn.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">get_model_params</span></code>([deep])</p></td>
+<td><p>Get parameters for this model.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">get_params</span></code>([deep])</p></td>
+<td><p>Get parameters for this estimator.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">load</span></code>(file_name[, model_name])</p></td>
+<td><p>Loads a previously saved PyEMMA object from disk.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">mfpt</span></code>(A, B)</p></td>
+<td><p>Mean first passage times from set A to set B, in units of the input trajectory time step</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">pcca</span></code>(m)</p></td>
+<td><p>Runs PCCA++ <a href="#id2"><span class="problematic" id="id1">[1]_</span></a> to compute a metastable decomposition of MSM states</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">propagate</span></code>(p0, k)</p></td>
+<td><p>Propagates the initial distribution p0 k times</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">relaxation</span></code>(p0, a[, maxtime, k, ncv])</p></td>
+<td><p>Simulates a perturbation-relaxation experiment.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">sample_by_observation_probabilities</span></code>(nsample)</p></td>
+<td><p>Generates samples according to the current observation probability distribution</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">save</span></code>(file_name[, model_name, overwrite, ...])</p></td>
+<td><p>saves the current state of this object to given file and name.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">set_model_params</span></code>([P, pobs, pi, reversible, ...])</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">set_params</span></code>(**params)</p></td>
+<td><p>Set the parameters of this estimator.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">simulate</span></code>(N[, start, stop, dt])</p></td>
+<td><p>Generates a realization of the Hidden Markov Model</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">submodel</span></code>([states, obs, ...])</p></td>
+<td><p>Returns a HMM with restricted state space</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">submodel_disconnect</span></code>([mincount_connectivity])</p></td>
+<td><p>Disconnects sets of hidden states that are barely connected</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">submodel_largest</span></code>([strong, mincount_connectivity])</p></td>
+<td><p>Returns the largest connected sub-HMM (convenience function)</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">submodel_populous</span></code>([strong, ...])</p></td>
+<td><p>Returns the most populous connected sub-HMM (convenience function)</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">timescales</span></code>([k])</p></td>
+<td><p>The relaxation timescales corresponding to the eigenvalues</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">trajectory_weights</span></code>()</p></td>
+<td><p>Uses the HMSM to assign a probability weight to each trajectory frame.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">transition_matrix_obs</span></code>([k])</p></td>
+<td><p>Computes the transition matrix between observed states</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">update_model_params</span></code>(**params)</p></td>
+<td><p>Update given model parameter if they are set to specific values</p></td>
+</tr>
+</tbody>
+</table>
+<p class="rubric">Attributes</p>
+<table class="autosummary longtable docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">P</span></code></p></td>
+<td><p>The transition matrix on the active set.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">active_set</span></code></p></td>
+<td><p>The active set of hidden states on which all hidden state computations are done</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">discrete_trajectories_full</span></code></p></td>
+<td><p>A list of integer arrays with the original trajectories.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">discrete_trajectories_lagged</span></code></p></td>
+<td><p>Transformed original trajectories that are used as an input into the HMM estimation</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">discrete_trajectories_obs</span></code></p></td>
+<td><p>A list of integer arrays with the discrete trajectories mapped to the observation mode used.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">dt_model</span></code></p></td>
+<td><p>Description of the physical time corresponding to the lag.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">dt_traj</span></code></p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">dtrajs_full</span></code></p></td>
+<td><p>A list of integer arrays with the original trajectories.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">dtrajs_lagged</span></code></p></td>
+<td><p>Transformed original trajectories that are used as an input into the HMM estimation</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">dtrajs_obs</span></code></p></td>
+<td><p>A list of integer arrays with the discrete trajectories mapped to the observation mode used.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">eigenvectors_left_obs</span></code></p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">eigenvectors_right_obs</span></code></p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">is_reversible</span></code></p></td>
+<td><p>Returns whether the MSM is reversible</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">is_sparse</span></code></p></td>
+<td><p>Returns whether the MSM is sparse</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">lagtime</span></code></p></td>
+<td><p>The lag time in steps</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">lifetimes</span></code></p></td>
+<td><p>Lifetimes of states of the hidden transition matrix</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">logger</span></code></p></td>
+<td><p>The logger for this class instance</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">metastable_assignments</span></code></p></td>
+<td><p>Computes the assignment to metastable sets for observable states</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">metastable_distributions</span></code></p></td>
+<td><p>Returns the output probability distributions. Identical to</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">metastable_memberships</span></code></p></td>
+<td><p>Computes the memberships of observable states to metastable sets by</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">metastable_sets</span></code></p></td>
+<td><p>Computes the metastable sets of observable states within each</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">model</span></code></p></td>
+<td><p>The model estimated by this Estimator</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">msm_init</span></code></p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">n_metastable</span></code></p></td>
+<td><p>Number of states chosen for PCCA++ computation.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">name</span></code></p></td>
+<td><p>The name of this instance</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">neig</span></code></p></td>
+<td><p>number of eigenvalues to compute.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">nstates</span></code></p></td>
+<td><p>Number of active states on which all computations and estimations are done</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">nstates_obs</span></code></p></td>
+<td><p>Number of states in discrete trajectories</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">observable_set</span></code></p></td>
+<td><p>The active set of states on which all computations and estimations will be done</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">observable_state_indexes</span></code></p></td>
+<td><p>Ensures that the observable states are indexed and returns the indices</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">observation_probabilities</span></code></p></td>
+<td><p>returns the output probability matrix</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">pi</span></code></p></td>
+<td><p>The stationary distribution on the MSM states</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">reversible</span></code></p></td>
+<td><p>Returns whether the MSM is reversible</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">sparse</span></code></p></td>
+<td><p>Returns whether the MSM is sparse</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">stationary_distribution</span></code></p></td>
+<td><p>The stationary distribution on the MSM states</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">stationary_distribution_obs</span></code></p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">timestep_model</span></code></p></td>
+<td><p>Physical time corresponding to one transition matrix step, e.g. '10 ps'.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">tol</span></code></p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">transition_matrix</span></code></p></td>
+<td><p>The transition matrix on the active set.</p></td>
+</tr>
+</tbody>
+</table>
+</dd></dl>
+
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="pyemma.msm.OOMReweightedMSM.html" class="btn btn-neutral float-left" title="pyemma.msm.OOMReweightedMSM" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="pyemma.msm.BayesianHMSM.html" class="btn btn-neutral float-right" title="pyemma.msm.BayesianHMSM" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2015-2019 CMB-group.
+      <span class="lastupdated">Last updated on Dec 29, 2026.
+      </span></p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

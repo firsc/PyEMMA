@@ -1,0 +1,918 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>05 - PCCA and TPT analysis &mdash; PyEMMA 2.5.12.post1 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=03e43079" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../../_static/custom.css?v=a451b40b" />
+      <link rel="stylesheet" type="text/css" href="../../_static/nbsphinx-code-cells.css?v=2aa19091" />
+
+  
+    <link rel="shortcut icon" href="../../_static/favicon.ico"/>
+      <script src="../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../_static/documentation_options.js?v=c11fe85a"></script>
+      <script src="../../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script crossorigin="anonymous" integrity="sha256-Ae2Vz/4ePdIu6ZyI/5ZGsYnb+m0JlOmKPjt6XZ9JJkA=" src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
+      <script>window.MathJax = {"tex": {"inlineMath": [["$", "$"], ["\\(", "\\)"]], "processEscapes": true}, "options": {"ignoreHtmlClass": "tex2jax_ignore|mathjax_ignore|document", "processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+      <script defer="defer" src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.5/MathJax.js?config=TeX-AMS-MML_HTMLorMML"></script>
+    <script src="../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="06 - Expectations and observables" href="06-expectations-and-observables.html" />
+    <link rel="prev" title="04 - MSM analysis" href="04-msm-analysis.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../index.html" class="icon icon-home">
+            PyEMMA
+              <img src="../../_static/emma-logo.png" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+<li class="toctree-l1"><a class="reference internal" href="../../INSTALL.html">Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../Configuration.html">Runtime Configuration</a></li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../api/index.html">Documentation</a></li>
+</ul>
+<ul class="current">
+<li class="toctree-l1 current"><a class="reference internal" href="../../tutorial.html">Learn PyEMMA</a><ul class="current">
+<li class="toctree-l2 current"><a class="reference internal" href="../../tutorial.html#jupyter-notebook-tutorials">Jupyter notebook tutorials</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="00-pentapeptide-showcase.html">00 - Showcase pentapeptide: a PyEMMA walkthrough</a></li>
+<li class="toctree-l3"><a class="reference internal" href="01-data-io-and-featurization.html">01 - Data-I/O and featurization</a></li>
+<li class="toctree-l3"><a class="reference internal" href="02-dimension-reduction-and-discretization.html">02 - Dimension reduction and discretization</a></li>
+<li class="toctree-l3"><a class="reference internal" href="03-msm-estimation-and-validation.html">03 - MSM estimation and validation</a></li>
+<li class="toctree-l3"><a class="reference internal" href="04-msm-analysis.html">04 - MSM analysis</a></li>
+<li class="toctree-l3 current"><a class="current reference internal" href="#">05 - PCCA and TPT analysis</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#Case-1:-preprocessed,-two-dimensional-data-(toy-model)">Case 1: preprocessed, two-dimensional data (toy model)</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#Case-2:-low-dimensional-molecular-dynamics-data-(alanine-dipeptide)">Case 2: low-dimensional molecular dynamics data (alanine dipeptide)</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#Wrapping-up">Wrapping up</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#References">References</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="06-expectations-and-observables.html">06 - Expectations and observables</a></li>
+<li class="toctree-l3"><a class="reference internal" href="07-hidden-markov-state-models.html">07 - Hidden Markov state models (HMMs)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="08-common-problems.html">08 - Common problems &amp; bad data situations</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../tutorial.html#workshop-video-tutorials">Workshop video tutorials</a></li>
+</ul>
+</li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../CHANGELOG.html">Changelog</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../DEVELOPMENT.html">Developer’s Guide</a></li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../legal.html">License</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../index.html">PyEMMA</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../../tutorial.html">Learn PyEMMA</a></li>
+      <li class="breadcrumb-item active">05 - PCCA and TPT analysis</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../../_sources/tutorials/notebooks/05-pcca-tpt.ipynb.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>Where this page shows computed figures and numbers, they come from <strong>regenerated stand-in
+simulations</strong>, not from the original tutorial data, which could not be retrieved. Numbers,
+plots and conclusions quoted in the text may therefore not match them.</p>
+</div>
+<section id="05---PCCA-and-TPT-analysis">
+<h1>05 - PCCA and TPT analysis<a class="headerlink" href="#05---PCCA-and-TPT-analysis" title="Link to this heading"></a></h1>
+<p><img alt="Creative Commons Licence" src="https://i.creativecommons.org/l/by/4.0/88x31.png" /></p>
+<p>In this notebook, we will cover how to use PCCA++ to extract a coarse representation of the MSM. We will further investigate how to use transition path theory (TPT) to follow the pathways of the processes. When we want to analyze pathways, models with fewer states are more often desirable, since these are easier to understand. PCCA++ allows us to assign the microstates directly to metastable macrostates and TPT uses this group assignment to compute fluxes and pathways.</p>
+<p>Another method to get a model with fewer states are hidden Markov state models (HMM), introduced in <a class="reference internal" href="07-hidden-markov-state-models.html"><span class="doc">Notebook 07 ➜ 📓</span></a>. In contrast to computing memberships of microstates to meta stable sets as in PCCA++, in HMMs we directly obtain a model with fewer states.</p>
+<p>While we will mostly rely on previously estimated/validated models, it will be helpful to understand the topics</p>
+<ul class="simple">
+<li><p>data loading/visualization (<a class="reference internal" href="01-data-io-and-featurization.html"><span class="doc">Notebook 01 ➜ 📓</span></a>)</p></li>
+<li><p>dimension reduction (<a class="reference internal" href="02-dimension-reduction-and-discretization.html"><span class="doc">Notebook 02 ➜ 📓</span></a>)</p></li>
+<li><p>the estimation and validation process (<a class="reference internal" href="03-msm-estimation-and-validation.html"><span class="doc">Notebook 03 ➜ 📓</span></a>)</p></li>
+</ul>
+<p>Here you can find literature on the used methods:</p>
+<ul class="simple">
+<li><p>roeblitz-weber-14</p></li>
+<li><p>weinan-06</p></li>
+<li><p>metzner-09</p></li>
+</ul>
+<p>Maintainers: <a class="reference external" href="https://github.com/cwehmeyer">&#64;cwehmeyer</a>, <a class="reference external" href="https://github.com/marscher">&#64;marscher</a>, <a class="reference external" href="https://github.com/thempel">&#64;thempel</a>, <a class="reference external" href="https://github.com/psolsson">&#64;psolsson</a></p>
+<p><strong>Remember</strong>:</p>
+<ul class="simple">
+<li><p>to run the currently highlighted cell, hold ⇧ Shift and press ⏎ Enter;</p></li>
+<li><p>to get help for a specific function, place the cursor within the function’s brackets, hold ⇧ Shift, and press ⇥ Tab;</p></li>
+<li><p>you can find the full documentation at <a class="reference external" href="http://www.pyemma.org">PyEMMA.org</a>.</p></li>
+</ul>
+<hr class="docutils" />
+<p>⚠️ We have assigned the integer numbers $1 <span class="math">\dots `$ ``nstates`</span> to PCCA++ metastable states. As PyEMMA is written in Python, it internally indexes states starting from <span class="math notranslate nohighlight">\(0\)</span>. In consequence, numbers in the code cells differ by <span class="math notranslate nohighlight">\(-1\)</span> from the plot labels and markdown text.</p>
+<div class="nbinput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[1]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="o">%</span><span class="k">matplotlib</span> inline
+<span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib.pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">plt</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">mpl</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">mdshare</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">pyemma</span>
+</pre></div>
+</div>
+</div>
+<section id="Case-1:-preprocessed,-two-dimensional-data-(toy-model)">
+<h2>Case 1: preprocessed, two-dimensional data (toy model)<a class="headerlink" href="#Case-1:-preprocessed,-two-dimensional-data-(toy-model)" title="Link to this heading"></a></h2>
+<p>We start by loading the data and the previously analyzed MSM (estimated in <a class="reference internal" href="04-msm-analysis.html"><span class="doc">Notebook 04 ➜ 📓</span></a>) from disk:</p>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[2]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">file</span> <span class="o">=</span> <span class="n">mdshare</span><span class="o">.</span><span class="n">fetch</span><span class="p">(</span><span class="s1">'hmm-doublewell-2d-100k.npz'</span><span class="p">,</span> <span class="n">working_directory</span><span class="o">=</span><span class="s1">'data'</span><span class="p">)</span>
+<span class="k">with</span> <span class="n">np</span><span class="o">.</span><span class="n">load</span><span class="p">(</span><span class="n">file</span><span class="p">)</span> <span class="k">as</span> <span class="n">fh</span><span class="p">:</span>
+    <span class="n">data</span> <span class="o">=</span> <span class="n">fh</span><span class="p">[</span><span class="s1">'trajectory'</span><span class="p">]</span>
+
+<span class="n">msm</span> <span class="o">=</span> <span class="n">pyemma</span><span class="o">.</span><span class="n">load</span><span class="p">(</span><span class="s1">'nb4.pyemma'</span><span class="p">,</span> <span class="n">model_name</span><span class="o">=</span><span class="s1">'doublewell_msm'</span><span class="p">)</span>
+<span class="n">bayesian_msm</span> <span class="o">=</span> <span class="n">pyemma</span><span class="o">.</span><span class="n">load</span><span class="p">(</span><span class="s1">'nb4.pyemma'</span><span class="p">,</span> <span class="n">model_name</span><span class="o">=</span><span class="s1">'doublewell_bayesian_msm'</span><span class="p">)</span>
+<span class="n">cluster</span> <span class="o">=</span> <span class="n">pyemma</span><span class="o">.</span><span class="n">load</span><span class="p">(</span><span class="s1">'nb4.pyemma'</span><span class="p">,</span> <span class="n">model_name</span><span class="o">=</span><span class="s1">'doublewell_cluster'</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area stderr docutils container">
+<div class="highlight"><pre>
+&lt;pyemma&gt;/pyemma/_base/serialization/pickle_extensions.py:58: UserWarning: BLOSC compression filter unavailable. Your resulting file may be large and not optimal to process.
+  warnings.warn(&#39;BLOSC compression filter unavailable. &#39;
+</pre></div></div>
+</div>
+<p>We currently have an MSM with <span class="math notranslate nohighlight">\(50\)</span> discrete states which was validated for two metastable states in the previous notebook. Internally, the metastable states have been computed using the Perron Cluster Cluster Analysis (PCCA++) method roeblitz-14. Let’s analyze this in more detail here. We can explicitly compute it by calling <code class="docutils literal notranslate"><span class="pre">msm.pcca()</span></code>.</p>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[3]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">nstates</span> <span class="o">=</span> <span class="mi">2</span>
+<span class="n">msm</span><span class="o">.</span><span class="n">pcca</span><span class="p">(</span><span class="n">nstates</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[3]:
+</pre></div>
+</div>
+<div class="output_area docutils container">
+<div class="highlight"><pre>
+PCCA-136930928870992:[{&#39;P&#39;: array([[0.04059652, 0.00227837, 0.03728252, ..., 0.04204639, 0.00248551,
+                             0.05550953],
+                            [0.00269081, 0.05039139, 0.00318005, ..., 0.00244619, 0.04549925,
+                             0.00269081],
+                            [0.04132231, 0.00298438, 0.03764922, ..., 0.04568411, 0.00344353,
+                             0.06083563],
+                            ...,
+                            [0.03869615, 0.00190621, 0.03793367, ..., 0.04651163, 0.00324057,
+                             0.0470835 ],
+                            [0.00290275, 0.04499252, 0.00362844, ..., 0.00411223, 0.05031447,
+                             0.00483792],
+                            [0.0384505 , 0.00157819, 0.03802008, ..., 0.03543758, 0.00286945,
+                             0.05164993]], shape=(50, 50)),
+                      &#39;m&#39;: None}]
+</pre></div></div>
+</div>
+<p>PCCA++ computes membership distributions, i.e., probabilities of micro-states to belong to the same metastable state. It does so by using the properties of slow processes in eigenvector space. Let us visualize the membership distributions in the same fashion as before:</p>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[4]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">fig</span><span class="p">,</span> <span class="n">axes</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="mi">4</span><span class="p">))</span>
+<span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="n">ax</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">axes</span><span class="o">.</span><span class="n">flat</span><span class="p">):</span>
+    <span class="n">pyemma</span><span class="o">.</span><span class="n">plots</span><span class="o">.</span><span class="n">plot_contour</span><span class="p">(</span>
+        <span class="o">*</span><span class="n">data</span><span class="o">.</span><span class="n">T</span><span class="p">,</span> <span class="n">msm</span><span class="o">.</span><span class="n">metastable_distributions</span><span class="p">[</span><span class="n">i</span><span class="p">][</span><span class="n">cluster</span><span class="o">.</span><span class="n">dtrajs</span><span class="p">[</span><span class="mi">0</span><span class="p">]],</span> <span class="n">ax</span><span class="o">=</span><span class="n">ax</span><span class="p">,</span> <span class="n">cmap</span><span class="o">=</span><span class="s1">'afmhot_r'</span><span class="p">,</span>
+        <span class="n">mask</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">method</span><span class="o">=</span><span class="s1">'nearest'</span><span class="p">,</span> <span class="n">cbar_label</span><span class="o">=</span><span class="s1">'metastable distribution </span><span class="si">{}</span><span class="s1">'</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">i</span> <span class="o">+</span> <span class="mi">1</span><span class="p">))</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">scatter</span><span class="p">(</span><span class="o">*</span><span class="n">cluster</span><span class="o">.</span><span class="n">clustercenters</span><span class="o">.</span><span class="n">T</span><span class="p">,</span> <span class="n">s</span><span class="o">=</span><span class="mi">15</span><span class="p">,</span> <span class="n">c</span><span class="o">=</span><span class="s1">'k'</span><span class="p">)</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">set_xlabel</span><span class="p">(</span><span class="s1">'$x$'</span><span class="p">)</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">set_xlim</span><span class="p">(</span><span class="o">-</span><span class="mi">4</span><span class="p">,</span> <span class="mi">4</span><span class="p">)</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">set_ylim</span><span class="p">(</span><span class="o">-</span><span class="mi">4</span><span class="p">,</span> <span class="mi">4</span><span class="p">)</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">set_aspect</span><span class="p">(</span><span class="s1">'equal'</span><span class="p">)</span>
+<span class="n">axes</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="s1">'$y$'</span><span class="p">)</span>
+<span class="n">fig</span><span class="o">.</span><span class="n">tight_layout</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<img alt="../../_images/tutorials_notebooks_05-pcca-tpt_7_0.png" src="../../_images/tutorials_notebooks_05-pcca-tpt_7_0.png" />
+</div>
+</div>
+<p>As expected, PCCA++ has assigned metastable states to the basins of the double well. Since PCCA++, in simplified words, does a clustering in eigenvector space and the first eigenvector separated these states already, the nice separation comes to no surprise.</p>
+<p>It is important to note, though, that PCCA++ in general does not yield a coarse transition matrix. How to obtain this will be covered in <a class="reference internal" href="07-hidden-markov-state-models.html"><span class="doc">Notebook 07 ➜ 📓</span></a>. However, we can compute mean first passage times (MFPTs) and equilibrium probabilities on the metastable sets and extract representative structures.</p>
+<p>The stationary probability of metastable states can simply be computed by summing over all of its micro-states (please note that the PCCA++ object returned by <code class="docutils literal notranslate"><span class="pre">msm.pcca()</span></code> also has a convenience function to do that.)</p>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[5]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="n">s</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">msm</span><span class="o">.</span><span class="n">metastable_sets</span><span class="p">):</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s1">'π_</span><span class="si">{}</span><span class="s1"> = </span><span class="si">{:f}</span><span class="s1">'</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">i</span> <span class="o">+</span> <span class="mi">1</span><span class="p">,</span> <span class="n">msm</span><span class="o">.</span><span class="n">pi</span><span class="p">[</span><span class="n">s</span><span class="p">]</span><span class="o">.</span><span class="n">sum</span><span class="p">()))</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<div class="highlight"><pre>
+π_1 = 0.396754
+π_2 = 0.603246
+</pre></div></div>
+</div>
+<p>We use the <code class="docutils literal notranslate"><span class="pre">mfpt()</span></code> method of the original MSM object to compute MFPTs between pairs of metastable sets (accessible via the <code class="docutils literal notranslate"><span class="pre">metastable_sets</span></code> attribute of the MSM object).</p>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[6]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">mfpt</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">((</span><span class="n">nstates</span><span class="p">,</span> <span class="n">nstates</span><span class="p">))</span>
+<span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">nstates</span><span class="p">):</span>
+    <span class="k">for</span> <span class="n">j</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">nstates</span><span class="p">):</span>
+        <span class="n">mfpt</span><span class="p">[</span><span class="n">i</span><span class="p">,</span> <span class="n">j</span><span class="p">]</span> <span class="o">=</span> <span class="n">msm</span><span class="o">.</span><span class="n">mfpt</span><span class="p">(</span>
+            <span class="n">msm</span><span class="o">.</span><span class="n">metastable_sets</span><span class="p">[</span><span class="n">i</span><span class="p">],</span>
+            <span class="n">msm</span><span class="o">.</span><span class="n">metastable_sets</span><span class="p">[</span><span class="n">j</span><span class="p">])</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="kn">import</span> <span class="n">DataFrame</span>
+<span class="nb">print</span><span class="p">(</span><span class="s1">'MFPT / steps:'</span><span class="p">)</span>
+<span class="n">DataFrame</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="n">mfpt</span><span class="p">,</span> <span class="n">decimals</span><span class="o">=</span><span class="mi">2</span><span class="p">),</span> <span class="n">index</span><span class="o">=</span><span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="n">nstates</span> <span class="o">+</span> <span class="mi">1</span><span class="p">),</span> <span class="n">columns</span><span class="o">=</span><span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="n">nstates</span> <span class="o">+</span> <span class="mi">1</span><span class="p">))</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<div class="highlight"><pre>
+MFPT / steps:
+</pre></div></div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[6]:
+</pre></div>
+</div>
+<div class="output_area rendered_html docutils container">
+<div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>1</th>
+      <th>2</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>1</th>
+      <td>0.00</td>
+      <td>14.26</td>
+    </tr>
+    <tr>
+      <th>2</th>
+      <td>21.68</td>
+      <td>0.00</td>
+    </tr>
+  </tbody>
+</table>
+</div></div>
+</div>
+<p>As described above, the errors can be estimated from the Bayesian MSM. Instead of just printing means and confidence intervals, let’s compute the samples explicitly and histogram them.</p>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[7]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">mfpt_sample</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">((</span><span class="n">nstates</span><span class="p">,</span> <span class="n">nstates</span><span class="p">,</span> <span class="n">bayesian_msm</span><span class="o">.</span><span class="n">nsamples</span><span class="p">))</span>
+<span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">nstates</span><span class="p">):</span>
+    <span class="k">for</span> <span class="n">j</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">nstates</span><span class="p">):</span>
+        <span class="n">mfpt_sample</span><span class="p">[</span><span class="n">i</span><span class="p">,</span> <span class="n">j</span><span class="p">]</span> <span class="o">=</span> <span class="n">bayesian_msm</span><span class="o">.</span><span class="n">sample_f</span><span class="p">(</span>
+            <span class="s1">'mfpt'</span><span class="p">,</span>
+            <span class="n">msm</span><span class="o">.</span><span class="n">metastable_sets</span><span class="p">[</span><span class="n">i</span><span class="p">],</span>
+            <span class="n">msm</span><span class="o">.</span><span class="n">metastable_sets</span><span class="p">[</span><span class="n">j</span><span class="p">])</span>
+
+<span class="n">fig</span><span class="p">,</span> <span class="n">ax</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">()</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">hist</span><span class="p">(</span><span class="n">mfpt_sample</span><span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">],</span> <span class="n">histtype</span><span class="o">=</span><span class="s1">'step'</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s1">'MS 1 -&gt; MS 2'</span><span class="p">,</span> <span class="n">density</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">hist</span><span class="p">(</span><span class="n">mfpt_sample</span><span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">],</span> <span class="n">histtype</span><span class="o">=</span><span class="s1">'step'</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s1">'MS 2 -&gt; MS 1'</span><span class="p">,</span> <span class="n">density</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">set_xlabel</span><span class="p">(</span><span class="s1">'MFPT (steps)'</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="s1">'Bayesian MFPT sample histograms'</span><span class="p">)</span>
+<span class="n">fig</span><span class="o">.</span><span class="n">legend</span><span class="p">(</span><span class="n">loc</span><span class="o">=</span><span class="mi">10</span><span class="p">);</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<img alt="../../_images/tutorials_notebooks_05-pcca-tpt_13_0.png" src="../../_images/tutorials_notebooks_05-pcca-tpt_13_0.png" />
+</div>
+</div>
+<p>We clearly see that there is no overlap of the distributions approximated by the Bayesian MSM.</p>
+<p>To do a more detailed analysis of the transition paths, we make use of transition path theory (TPT) in its MSM formulation. We first analyze the flux between the two metastable sets:</p>
+<div class="nbinput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[8]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">A</span> <span class="o">=</span> <span class="n">msm</span><span class="o">.</span><span class="n">metastable_sets</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
+<span class="n">B</span> <span class="o">=</span> <span class="n">msm</span><span class="o">.</span><span class="n">metastable_sets</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span>
+<span class="n">flux</span> <span class="o">=</span> <span class="n">pyemma</span><span class="o">.</span><span class="n">msm</span><span class="o">.</span><span class="n">tpt</span><span class="p">(</span><span class="n">msm</span><span class="p">,</span> <span class="n">A</span><span class="p">,</span> <span class="n">B</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<p>In TPT, many properties are derived from the committor functions. They describe the probability of reaching a set <span class="math notranslate nohighlight">\(A\)</span> before set <span class="math notranslate nohighlight">\(B\)</span> as a function of some state <span class="math notranslate nohighlight">\(x\)</span>. In order to understand this, we plot the committor of the previously defined sets as a function of the cluster centers:</p>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[9]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">fig</span><span class="p">,</span> <span class="n">ax</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">5</span><span class="p">,</span> <span class="mi">4</span><span class="p">))</span>
+<span class="n">pyemma</span><span class="o">.</span><span class="n">plots</span><span class="o">.</span><span class="n">plot_contour</span><span class="p">(</span>
+    <span class="o">*</span><span class="n">data</span><span class="o">.</span><span class="n">T</span><span class="p">,</span>
+    <span class="n">flux</span><span class="o">.</span><span class="n">committor</span><span class="p">[</span><span class="n">cluster</span><span class="o">.</span><span class="n">dtrajs</span><span class="p">[</span><span class="mi">0</span><span class="p">]],</span>
+    <span class="n">ax</span><span class="o">=</span><span class="n">ax</span><span class="p">,</span>
+    <span class="n">cmap</span><span class="o">=</span><span class="s1">'brg'</span><span class="p">,</span>
+    <span class="n">mask</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+    <span class="n">cbar_label</span><span class="o">=</span><span class="sa">r</span><span class="s1">'committor A $\to$ B'</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">set_xlabel</span><span class="p">(</span><span class="s1">'$x$'</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">set_xlim</span><span class="p">(</span><span class="o">-</span><span class="mi">4</span><span class="p">,</span> <span class="mi">4</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">set_ylim</span><span class="p">(</span><span class="o">-</span><span class="mi">4</span><span class="p">,</span> <span class="mi">4</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">set_aspect</span><span class="p">(</span><span class="s1">'equal'</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="s1">'$y$'</span><span class="p">)</span>
+<span class="n">fig</span><span class="o">.</span><span class="n">tight_layout</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<img alt="../../_images/tutorials_notebooks_05-pcca-tpt_17_0.png" src="../../_images/tutorials_notebooks_05-pcca-tpt_17_0.png" />
+</div>
+</div>
+<p>We see that the committor for the double well data approximates a step function between the two basins. In other words, the probability of transitioning from metastable state <span class="math notranslate nohighlight">\(A\)</span> to <span class="math notranslate nohighlight">\(B\)</span> is only <span class="math notranslate nohighlight">\(1\)</span> if we already are in state <span class="math notranslate nohighlight">\(B\)</span>. If we are in <span class="math notranslate nohighlight">\(A\)</span>, it is <span class="math notranslate nohighlight">\(0\)</span> by definition. The clustering did not resolve the transition region, so this particular example does not provide more information. In the next example we will see more.</p>
+</section>
+<section id="Case-2:-low-dimensional-molecular-dynamics-data-(alanine-dipeptide)">
+<h2>Case 2: low-dimensional molecular dynamics data (alanine dipeptide)<a class="headerlink" href="#Case-2:-low-dimensional-molecular-dynamics-data-(alanine-dipeptide)" title="Link to this heading"></a></h2>
+<p>Again, we load the model that we have estimated previously.</p>
+<div class="nbinput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[10]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">pdb</span> <span class="o">=</span> <span class="n">mdshare</span><span class="o">.</span><span class="n">fetch</span><span class="p">(</span><span class="s1">'alanine-dipeptide-nowater.pdb'</span><span class="p">,</span> <span class="n">working_directory</span><span class="o">=</span><span class="s1">'data'</span><span class="p">)</span>
+<span class="n">files</span> <span class="o">=</span> <span class="n">mdshare</span><span class="o">.</span><span class="n">fetch</span><span class="p">(</span><span class="s1">'alanine-dipeptide-*-250ns-nowater.xtc'</span><span class="p">,</span> <span class="n">working_directory</span><span class="o">=</span><span class="s1">'data'</span><span class="p">)</span>
+
+<span class="n">feat</span> <span class="o">=</span> <span class="n">pyemma</span><span class="o">.</span><span class="n">coordinates</span><span class="o">.</span><span class="n">featurizer</span><span class="p">(</span><span class="n">pdb</span><span class="p">)</span>
+<span class="n">feat</span><span class="o">.</span><span class="n">add_backbone_torsions</span><span class="p">(</span><span class="n">periodic</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+<span class="n">data</span> <span class="o">=</span> <span class="n">pyemma</span><span class="o">.</span><span class="n">coordinates</span><span class="o">.</span><span class="n">load</span><span class="p">(</span><span class="n">files</span><span class="p">,</span> <span class="n">features</span><span class="o">=</span><span class="n">feat</span><span class="p">)</span>
+<span class="n">data_concatenated</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">concatenate</span><span class="p">(</span><span class="n">data</span><span class="p">)</span>
+
+<span class="n">msm</span> <span class="o">=</span> <span class="n">pyemma</span><span class="o">.</span><span class="n">load</span><span class="p">(</span><span class="s1">'nb4.pyemma'</span><span class="p">,</span> <span class="n">model_name</span><span class="o">=</span><span class="s1">'ala2_msm'</span><span class="p">)</span>
+<span class="n">bayesian_msm</span> <span class="o">=</span> <span class="n">pyemma</span><span class="o">.</span><span class="n">load</span><span class="p">(</span><span class="s1">'nb4.pyemma'</span><span class="p">,</span> <span class="n">model_name</span><span class="o">=</span><span class="s1">'ala2_bayesian_msm'</span><span class="p">)</span>
+<span class="n">cluster</span> <span class="o">=</span> <span class="n">pyemma</span><span class="o">.</span><span class="n">load</span><span class="p">(</span><span class="s1">'nb4.pyemma'</span><span class="p">,</span> <span class="n">model_name</span><span class="o">=</span><span class="s1">'ala2_cluster'</span><span class="p">)</span>
+
+<span class="c1"># not to be used in MSM estimation (artificical transitions between individual trajectories)!</span>
+<span class="n">dtrajs_concatenated</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">concatenate</span><span class="p">(</span><span class="n">cluster</span><span class="o">.</span><span class="n">dtrajs</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<p>In the previous <a class="reference internal" href="04-msm-analysis.html"><span class="doc">Notebook 04 ➜ 📓</span></a>, we saw that four metastable states are a reasonable choice for our MSM. We, thus, perform PCCA++ with this number of states for further analysis and print out the stationary probabilities of the metastable sets:</p>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[11]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">nstates</span> <span class="o">=</span> <span class="mi">4</span>
+<span class="n">msm</span><span class="o">.</span><span class="n">pcca</span><span class="p">(</span><span class="n">nstates</span><span class="p">)</span>
+<span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="n">s</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">msm</span><span class="o">.</span><span class="n">metastable_sets</span><span class="p">):</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s1">'π_</span><span class="si">{}</span><span class="s1"> = </span><span class="si">{:f}</span><span class="s1">'</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">i</span> <span class="o">+</span> <span class="mi">1</span><span class="p">,</span> <span class="n">msm</span><span class="o">.</span><span class="n">pi</span><span class="p">[</span><span class="n">s</span><span class="p">]</span><span class="o">.</span><span class="n">sum</span><span class="p">()))</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<div class="highlight"><pre>
+π_1 = 0.004485
+π_2 = 0.047228
+π_3 = 0.306805
+π_4 = 0.641482
+</pre></div></div>
+</div>
+<p>We visualize the metastable memberships:</p>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[12]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">fig</span><span class="p">,</span> <span class="n">axes</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">4</span><span class="p">,</span> <span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">15</span><span class="p">,</span> <span class="mi">3</span><span class="p">))</span>
+<span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="n">ax</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">axes</span><span class="o">.</span><span class="n">flat</span><span class="p">):</span>
+    <span class="n">pyemma</span><span class="o">.</span><span class="n">plots</span><span class="o">.</span><span class="n">plot_contour</span><span class="p">(</span>
+        <span class="o">*</span><span class="n">data_concatenated</span><span class="o">.</span><span class="n">T</span><span class="p">,</span>
+        <span class="n">msm</span><span class="o">.</span><span class="n">metastable_distributions</span><span class="p">[</span><span class="n">i</span><span class="p">][</span><span class="n">dtrajs_concatenated</span><span class="p">],</span>
+        <span class="n">ax</span><span class="o">=</span><span class="n">ax</span><span class="p">,</span>
+        <span class="n">cmap</span><span class="o">=</span><span class="s1">'afmhot_r'</span><span class="p">,</span>
+        <span class="n">mask</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+        <span class="n">cbar_label</span><span class="o">=</span><span class="s1">'metastable distribution </span><span class="si">{}</span><span class="s1">'</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">i</span> <span class="o">+</span> <span class="mi">1</span><span class="p">))</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">set_xlabel</span><span class="p">(</span><span class="sa">r</span><span class="s1">'$\Phi$'</span><span class="p">)</span>
+<span class="n">axes</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="sa">r</span><span class="s1">'$\Psi$'</span><span class="p">)</span>
+<span class="n">fig</span><span class="o">.</span><span class="n">tight_layout</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<img alt="../../_images/tutorials_notebooks_05-pcca-tpt_23_0.png" src="../../_images/tutorials_notebooks_05-pcca-tpt_23_0.png" />
+</div>
+</div>
+<p>PCCA++ nicely separates the high-density regions and we find that each of the basins was assigned a metastable set. This indicates that our projection indeed describes the slow dynamics.</p>
+<p>We concatenate all three discrete trajectories and obtain a single trajectory of metastable states which we use to visualize the metastable state memberships of all datapoints. We further compute the state with the highest membership to a PCCA metastable state to plot a state label there.</p>
+<p>⚠️ Please remember that the concatenated discrete trajectories (dtrajs) are not meant to be used for MSM estimation (artificial transitions), but only for visualization and indexing purposes!</p>
+<div class="nbinput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[13]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">metastable_traj</span> <span class="o">=</span> <span class="n">msm</span><span class="o">.</span><span class="n">metastable_assignments</span><span class="p">[</span><span class="n">dtrajs_concatenated</span><span class="p">]</span>
+<span class="n">highest_membership</span> <span class="o">=</span> <span class="n">msm</span><span class="o">.</span><span class="n">metastable_distributions</span><span class="o">.</span><span class="n">argmax</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span>
+<span class="n">coarse_state_centers</span> <span class="o">=</span> <span class="n">cluster</span><span class="o">.</span><span class="n">clustercenters</span><span class="p">[</span><span class="n">msm</span><span class="o">.</span><span class="n">active_set</span><span class="p">[</span><span class="n">highest_membership</span><span class="p">]]</span>
+</pre></div>
+</div>
+</div>
+<p>Now, we use the <code class="docutils literal notranslate"><span class="pre">mfpt()</span></code> method of the MSM object to compute MFPTs between pairs of metastable sets and compute the inverse MFPTs for visualization purposes:</p>
+<div class="nbinput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[14]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">mfpt</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">((</span><span class="n">nstates</span><span class="p">,</span> <span class="n">nstates</span><span class="p">))</span>
+<span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">nstates</span><span class="p">):</span>
+    <span class="k">for</span> <span class="n">j</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">nstates</span><span class="p">):</span>
+        <span class="n">mfpt</span><span class="p">[</span><span class="n">i</span><span class="p">,</span> <span class="n">j</span><span class="p">]</span> <span class="o">=</span> <span class="n">msm</span><span class="o">.</span><span class="n">mfpt</span><span class="p">(</span>
+            <span class="n">msm</span><span class="o">.</span><span class="n">metastable_sets</span><span class="p">[</span><span class="n">i</span><span class="p">],</span>
+            <span class="n">msm</span><span class="o">.</span><span class="n">metastable_sets</span><span class="p">[</span><span class="n">j</span><span class="p">])</span>
+
+<span class="n">inverse_mfpt</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros_like</span><span class="p">(</span><span class="n">mfpt</span><span class="p">)</span>
+<span class="n">nz</span> <span class="o">=</span> <span class="n">mfpt</span><span class="o">.</span><span class="n">nonzero</span><span class="p">()</span>
+<span class="n">inverse_mfpt</span><span class="p">[</span><span class="n">nz</span><span class="p">]</span> <span class="o">=</span> <span class="mf">1.0</span> <span class="o">/</span> <span class="n">mfpt</span><span class="p">[</span><span class="n">nz</span><span class="p">]</span>
+</pre></div>
+</div>
+</div>
+<p>We visualize our model in backbone torsion space:</p>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[15]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">fig</span><span class="p">,</span> <span class="n">ax</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="mi">7</span><span class="p">))</span>
+<span class="n">_</span><span class="p">,</span> <span class="n">_</span><span class="p">,</span> <span class="n">misc</span> <span class="o">=</span> <span class="n">pyemma</span><span class="o">.</span><span class="n">plots</span><span class="o">.</span><span class="n">plot_state_map</span><span class="p">(</span>
+    <span class="o">*</span><span class="n">data_concatenated</span><span class="o">.</span><span class="n">T</span><span class="p">,</span> <span class="n">metastable_traj</span><span class="p">,</span> <span class="n">ax</span><span class="o">=</span><span class="n">ax</span><span class="p">,</span> <span class="n">zorder</span><span class="o">=-</span><span class="mi">1</span><span class="p">)</span>
+<span class="n">misc</span><span class="p">[</span><span class="s1">'cbar'</span><span class="p">]</span><span class="o">.</span><span class="n">set_ticklabels</span><span class="p">(</span><span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="n">nstates</span> <span class="o">+</span> <span class="mi">1</span><span class="p">))</span>  <span class="c1"># set state numbers 1 ... nstates</span>
+
+<span class="n">pyemma</span><span class="o">.</span><span class="n">plots</span><span class="o">.</span><span class="n">plot_network</span><span class="p">(</span>
+    <span class="n">inverse_mfpt</span><span class="p">,</span>
+    <span class="n">pos</span><span class="o">=</span><span class="n">coarse_state_centers</span><span class="p">,</span>
+    <span class="n">figpadding</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span>
+    <span class="n">arrow_label_format</span><span class="o">=</span><span class="s1">'</span><span class="si">%.1f</span><span class="s1"> ps'</span><span class="p">,</span>
+    <span class="n">arrow_labels</span><span class="o">=</span><span class="n">mfpt</span><span class="p">,</span>
+    <span class="n">size</span><span class="o">=</span><span class="mi">12</span><span class="p">,</span>
+    <span class="n">show_frame</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+    <span class="n">ax</span><span class="o">=</span><span class="n">ax</span><span class="p">)</span>
+
+<span class="n">ax</span><span class="o">.</span><span class="n">set_xlabel</span><span class="p">(</span><span class="sa">r</span><span class="s1">'$\Phi$'</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="sa">r</span><span class="s1">'$\Psi$'</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">set_xlim</span><span class="p">(</span><span class="o">-</span><span class="n">np</span><span class="o">.</span><span class="n">pi</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">pi</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">set_ylim</span><span class="p">(</span><span class="o">-</span><span class="n">np</span><span class="o">.</span><span class="n">pi</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">pi</span><span class="p">)</span>
+<span class="n">fig</span><span class="o">.</span><span class="n">tight_layout</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<img alt="../../_images/tutorials_notebooks_05-pcca-tpt_29_0.png" src="../../_images/tutorials_notebooks_05-pcca-tpt_29_0.png" />
+</div>
+</div>
+<p>Have you noticed how well the metastable state coloring agrees with the eigenvector visualization of the three slowest processes?</p>
+<p>If we could afford a shorter lag time, we might even be able to resolve more processes and, thus, subdivide the metastable states three and four. We show how to do this with HMMs in <a class="reference internal" href="07-hidden-markov-state-models.html"><span class="doc">Notebook 07 ➜ 📓</span></a>.</p>
+<p>Now we define a small function to visualize samples of metastable states with NGLView.</p>
+<div class="nbinput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[16]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">visualize_metastable</span><span class="p">(</span><span class="n">samples</span><span class="p">,</span> <span class="n">cmap</span><span class="p">,</span> <span class="n">selection</span><span class="o">=</span><span class="s1">'backbone'</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">""" visualize metastable states</span>
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    samples: list of mdtraj.Trajectory objects</span>
+<span class="sd">        each element contains all samples for one metastable state.</span>
+<span class="sd">    cmap: matplotlib.colors.ListedColormap</span>
+<span class="sd">        color map used to visualize metastable states before.</span>
+<span class="sd">    selection: str</span>
+<span class="sd">        which part of the molecule to selection for visualization. For details have a look here:</span>
+<span class="sd">        http://mdtraj.org/latest/examples/atom-selection.html#Atom-Selection-Language</span>
+<span class="sd">    """</span>
+    <span class="kn">import</span><span class="w"> </span><span class="nn">nglview</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">matplotlib.colors</span><span class="w"> </span><span class="kn">import</span> <span class="n">to_hex</span>
+
+    <span class="n">widget</span> <span class="o">=</span> <span class="n">nglview</span><span class="o">.</span><span class="n">NGLWidget</span><span class="p">()</span>
+    <span class="n">widget</span><span class="o">.</span><span class="n">clear_representations</span><span class="p">()</span>
+    <span class="n">ref</span> <span class="o">=</span> <span class="n">samples</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
+    <span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="n">s</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">samples</span><span class="p">):</span>
+        <span class="n">s</span> <span class="o">=</span> <span class="n">s</span><span class="o">.</span><span class="n">superpose</span><span class="p">(</span><span class="n">ref</span><span class="p">)</span>
+        <span class="n">s</span> <span class="o">=</span> <span class="n">s</span><span class="o">.</span><span class="n">atom_slice</span><span class="p">(</span><span class="n">s</span><span class="o">.</span><span class="n">top</span><span class="o">.</span><span class="n">select</span><span class="p">(</span><span class="n">selection</span><span class="p">))</span>
+        <span class="n">comp</span> <span class="o">=</span> <span class="n">widget</span><span class="o">.</span><span class="n">add_trajectory</span><span class="p">(</span><span class="n">s</span><span class="p">)</span>
+        <span class="n">comp</span><span class="o">.</span><span class="n">add_ball_and_stick</span><span class="p">()</span>
+
+    <span class="c1"># this has to be done in a separate loop for whatever reason...</span>
+    <span class="n">x</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">linspace</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="n">num</span><span class="o">=</span><span class="nb">len</span><span class="p">(</span><span class="n">samples</span><span class="p">))</span>
+    <span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="n">x_</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">x</span><span class="p">):</span>
+        <span class="n">c</span> <span class="o">=</span> <span class="n">to_hex</span><span class="p">(</span><span class="n">cmap</span><span class="p">(</span><span class="n">x_</span><span class="p">))</span>
+        <span class="n">widget</span><span class="o">.</span><span class="n">update_ball_and_stick</span><span class="p">(</span><span class="n">color</span><span class="o">=</span><span class="n">c</span><span class="p">,</span> <span class="n">component</span><span class="o">=</span><span class="n">i</span><span class="p">,</span> <span class="n">repr_index</span><span class="o">=</span><span class="n">i</span><span class="p">)</span>
+        <span class="n">widget</span><span class="o">.</span><span class="n">remove_cartoon</span><span class="p">(</span><span class="n">component</span><span class="o">=</span><span class="n">i</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">widget</span>
+</pre></div>
+</div>
+</div>
+<p>We now sample some representative structures and visualize these with the aid of NGLView. For the sake of clarity, we draw only the backbone atoms. Since we have obtained several samples for each metastable state, you can click the play button to iterate over all samples. For each iteration, the samples of all four states will be drawn. You can double click the molecule to show it at full screen. Press escape to go back.</p>
+<div class="nbinput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[17]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">cmap</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">get_cmap</span><span class="p">(</span><span class="s1">'viridis'</span><span class="p">,</span> <span class="n">nstates</span><span class="p">)</span>
+
+<span class="n">my_samples</span> <span class="o">=</span> <span class="p">[</span><span class="n">pyemma</span><span class="o">.</span><span class="n">coordinates</span><span class="o">.</span><span class="n">save_traj</span><span class="p">(</span><span class="n">files</span><span class="p">,</span> <span class="n">idist</span><span class="p">,</span> <span class="n">outfile</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">top</span><span class="o">=</span><span class="n">pdb</span><span class="p">)</span>
+              <span class="k">for</span> <span class="n">idist</span> <span class="ow">in</span> <span class="n">msm</span><span class="o">.</span><span class="n">sample_by_distributions</span><span class="p">(</span><span class="n">msm</span><span class="o">.</span><span class="n">metastable_distributions</span><span class="p">,</span> <span class="mi">50</span><span class="p">)]</span>
+
+<span class="n">visualize_metastable</span><span class="p">(</span><span class="n">my_samples</span><span class="p">,</span> <span class="n">cmap</span><span class="p">,</span> <span class="n">selection</span><span class="o">=</span><span class="s1">'backbone'</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<p>Coming back to TPT, we now have more than two metastable states and can expect more insights from analyzing the transition paths. As an example, we will focus on the committor between metastable sets <span class="math notranslate nohighlight">\(0\)</span> and <span class="math notranslate nohighlight">\(3\)</span> as defined above.</p>
+<div class="nbinput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[18]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">A</span> <span class="o">=</span> <span class="n">msm</span><span class="o">.</span><span class="n">metastable_sets</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
+<span class="n">B</span> <span class="o">=</span> <span class="n">msm</span><span class="o">.</span><span class="n">metastable_sets</span><span class="p">[</span><span class="mi">3</span><span class="p">]</span>
+<span class="n">flux</span> <span class="o">=</span> <span class="n">pyemma</span><span class="o">.</span><span class="n">msm</span><span class="o">.</span><span class="n">tpt</span><span class="p">(</span><span class="n">msm</span><span class="p">,</span> <span class="n">A</span><span class="p">,</span> <span class="n">B</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<p>Before we go on with the visualization, let’s coarse grain the flux with the metastable sets estimated with PCCA++:</p>
+<div class="nbinput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[19]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">cg</span><span class="p">,</span> <span class="n">cgflux</span> <span class="o">=</span> <span class="n">flux</span><span class="o">.</span><span class="n">coarse_grain</span><span class="p">(</span><span class="n">msm</span><span class="o">.</span><span class="n">metastable_sets</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<p>We now show an overlay of the committor probabilities and the most likely transition path from the coarse graining TPT:</p>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[20]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">fig</span><span class="p">,</span> <span class="n">ax</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="mi">7</span><span class="p">))</span>
+
+<span class="n">pyemma</span><span class="o">.</span><span class="n">plots</span><span class="o">.</span><span class="n">plot_contour</span><span class="p">(</span>
+    <span class="o">*</span><span class="n">data_concatenated</span><span class="o">.</span><span class="n">T</span><span class="p">,</span>
+    <span class="n">flux</span><span class="o">.</span><span class="n">committor</span><span class="p">[</span><span class="n">dtrajs_concatenated</span><span class="p">],</span>
+    <span class="n">cmap</span><span class="o">=</span><span class="s1">'brg'</span><span class="p">,</span>
+    <span class="n">ax</span><span class="o">=</span><span class="n">ax</span><span class="p">,</span>
+    <span class="n">mask</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+    <span class="n">cbar_label</span><span class="o">=</span><span class="sa">r</span><span class="s1">'committor 1 $\to$ 4'</span><span class="p">,</span>
+    <span class="n">alpha</span><span class="o">=</span><span class="mf">0.8</span><span class="p">,</span>
+    <span class="n">zorder</span><span class="o">=-</span><span class="mi">1</span><span class="p">);</span>
+
+<span class="n">pyemma</span><span class="o">.</span><span class="n">plots</span><span class="o">.</span><span class="n">plot_flux</span><span class="p">(</span>
+    <span class="n">cgflux</span><span class="p">,</span>
+    <span class="n">coarse_state_centers</span><span class="p">,</span>
+    <span class="n">cgflux</span><span class="o">.</span><span class="n">stationary_distribution</span><span class="p">,</span>
+    <span class="n">state_labels</span><span class="o">=</span><span class="p">[</span><span class="s1">'A'</span><span class="p">,</span><span class="s1">''</span> <span class="p">,</span><span class="s1">''</span><span class="p">,</span> <span class="s1">'B'</span><span class="p">],</span>
+    <span class="n">ax</span><span class="o">=</span><span class="n">ax</span><span class="p">,</span>
+    <span class="n">show_committor</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
+    <span class="n">figpadding</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span>
+    <span class="n">show_frame</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+    <span class="n">arrow_label_format</span><span class="o">=</span><span class="s1">'%2.e / ps'</span><span class="p">);</span>
+
+<span class="n">ax</span><span class="o">.</span><span class="n">set_xlabel</span><span class="p">(</span><span class="sa">r</span><span class="s1">'$\Phi$'</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="sa">r</span><span class="s1">'$\Psi$'</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">set_xlim</span><span class="p">(</span><span class="o">-</span><span class="n">np</span><span class="o">.</span><span class="n">pi</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">pi</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">set_ylim</span><span class="p">(</span><span class="o">-</span><span class="n">np</span><span class="o">.</span><span class="n">pi</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">pi</span><span class="p">)</span>
+<span class="n">fig</span><span class="o">.</span><span class="n">tight_layout</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<img alt="../../_images/tutorials_notebooks_05-pcca-tpt_39_0.png" src="../../_images/tutorials_notebooks_05-pcca-tpt_39_0.png" />
+</div>
+</div>
+<p>First, the color map shows us a region with committor probability <span class="math notranslate nohighlight">\(\approx 0.5\)</span>. This indicates that this particular metastable state is a transition state in the pathway from <span class="math notranslate nohighlight">\(A\)</span> to <span class="math notranslate nohighlight">\(B\)</span>. Second, the <code class="docutils literal notranslate"><span class="pre">plot_flux()</span></code> function displays the most likely transition pathway along this path. There are other, less likely pathways included in the plot as well. The arrow thickness indicates the flux between the states.</p>
+<p>We can decompose the flux into these individual pathways by:</p>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[21]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">paths</span><span class="p">,</span> <span class="n">path_fluxes</span> <span class="o">=</span> <span class="n">cgflux</span><span class="o">.</span><span class="n">pathways</span><span class="p">(</span><span class="n">fraction</span><span class="o">=</span><span class="mf">0.99</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s1">'percentage       </span><span class="se">\t</span><span class="s1">path'</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s1">'-------------------------------------'</span><span class="p">)</span>
+<span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">paths</span><span class="p">)):</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="n">path_fluxes</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">/</span> <span class="n">np</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">path_fluxes</span><span class="p">),</span> <span class="mi">3</span><span class="p">),</span><span class="s1">' </span><span class="se">\t</span><span class="s1">'</span><span class="p">,</span> <span class="n">paths</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<div class="highlight"><pre>
+percentage              path
+-------------------------------------
+0.54     [1 2 4]
+0.363    [1 4]
+0.064    [1 2 3 4]
+0.032    [1 3 4]
+</pre></div></div>
+</div>
+<p>As expected, about <span class="math notranslate nohighlight">\(85\%\)</span> of the flux goes through only one pathway. To get a cleaner picture, the <code class="docutils literal notranslate"><span class="pre">plot_flux()</span></code> function supports a <code class="docutils literal notranslate"><span class="pre">minflux</span></code> keyword argument that can be increased to exclude very low fluxes from the plot.</p>
+<section id="Exercise-1">
+<h3>Exercise 1<a class="headerlink" href="#Exercise-1" title="Link to this heading"></a></h3>
+<p>Define a <code class="docutils literal notranslate"><span class="pre">featurizer</span></code> that loads the heavy atom coordinates and load the data into memory. Also load the TICA object from <a class="reference internal" href="04-msm-analysis.html"><span class="doc">Notebook 04 ➜ 📓</span></a> to transform the featurized data. Further, the estimated MSM, Bayesian MSM, and Cluster objects should be loaded from disk.</p>
+<p>Solution</p>
+<div class="nbinput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[22]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">feat</span> <span class="o">=</span> <span class="n">pyemma</span><span class="o">.</span><span class="n">coordinates</span><span class="o">.</span><span class="n">featurizer</span><span class="p">(</span><span class="n">pdb</span><span class="p">)</span>
+<span class="n">pairs</span> <span class="o">=</span> <span class="n">feat</span><span class="o">.</span><span class="n">pairs</span><span class="p">(</span><span class="n">feat</span><span class="o">.</span><span class="n">select_Heavy</span><span class="p">())</span>
+<span class="n">feat</span><span class="o">.</span><span class="n">add_distances</span><span class="p">(</span><span class="n">pairs</span><span class="p">,</span> <span class="n">periodic</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+<span class="n">data</span> <span class="o">=</span> <span class="n">pyemma</span><span class="o">.</span><span class="n">coordinates</span><span class="o">.</span><span class="n">load</span><span class="p">(</span><span class="n">files</span><span class="p">,</span> <span class="n">features</span><span class="o">=</span><span class="n">feat</span><span class="p">)</span>
+
+<span class="n">tica</span> <span class="o">=</span> <span class="n">pyemma</span><span class="o">.</span><span class="n">load</span><span class="p">(</span><span class="s1">'nb4.pyemma'</span><span class="p">,</span> <span class="n">model_name</span><span class="o">=</span><span class="s1">'ala2tica_tica'</span><span class="p">)</span>
+<span class="n">tica_output</span> <span class="o">=</span> <span class="n">tica</span><span class="o">.</span><span class="n">transform</span><span class="p">(</span><span class="n">data</span><span class="p">)</span>
+<span class="n">tica_concatenated</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">concatenate</span><span class="p">(</span><span class="n">tica_output</span><span class="p">)</span>
+
+<span class="n">msm</span> <span class="o">=</span> <span class="n">pyemma</span><span class="o">.</span><span class="n">load</span><span class="p">(</span><span class="s1">'nb4.pyemma'</span><span class="p">,</span> <span class="n">model_name</span><span class="o">=</span><span class="s1">'ala2tica_msm'</span><span class="p">)</span>
+<span class="n">bayesian_msm</span> <span class="o">=</span> <span class="n">pyemma</span><span class="o">.</span><span class="n">load</span><span class="p">(</span><span class="s1">'nb4.pyemma'</span><span class="p">,</span> <span class="n">model_name</span><span class="o">=</span><span class="s1">'ala2tica_bayesian_msm'</span><span class="p">)</span>
+
+<span class="n">cluster</span> <span class="o">=</span> <span class="n">pyemma</span><span class="o">.</span><span class="n">load</span><span class="p">(</span><span class="s1">'nb4.pyemma'</span><span class="p">,</span> <span class="n">model_name</span><span class="o">=</span><span class="s1">'ala2tica_cluster'</span><span class="p">)</span>
+<span class="n">dtrajs_concatenated</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">concatenate</span><span class="p">(</span><span class="n">cluster</span><span class="o">.</span><span class="n">dtrajs</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+</section>
+<section id="Exercise-2">
+<h3>Exercise 2<a class="headerlink" href="#Exercise-2" title="Link to this heading"></a></h3>
+<p>Do a PCCA++ analysis of the MSM with four metastable states, compute the probability of the metastable sets, and visualize the metastable state memberships.</p>
+<p>Solution</p>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[23]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">nstates</span> <span class="o">=</span> <span class="mi">4</span>
+<span class="n">msm</span><span class="o">.</span><span class="n">pcca</span><span class="p">(</span><span class="n">nstates</span><span class="p">)</span>
+
+<span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="n">s</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">msm</span><span class="o">.</span><span class="n">metastable_sets</span><span class="p">):</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s1">'π_</span><span class="si">{}</span><span class="s1"> = </span><span class="si">{:f}</span><span class="s1">'</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">i</span> <span class="o">+</span> <span class="mi">1</span><span class="p">,</span> <span class="n">msm</span><span class="o">.</span><span class="n">pi</span><span class="p">[</span><span class="n">s</span><span class="p">]</span><span class="o">.</span><span class="n">sum</span><span class="p">()))</span>
+
+<span class="n">fig</span><span class="p">,</span> <span class="n">axes</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">4</span><span class="p">,</span> <span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">15</span><span class="p">,</span> <span class="mi">3</span><span class="p">))</span>
+<span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="n">ax</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">axes</span><span class="o">.</span><span class="n">flat</span><span class="p">):</span>
+    <span class="n">pyemma</span><span class="o">.</span><span class="n">plots</span><span class="o">.</span><span class="n">plot_contour</span><span class="p">(</span>
+        <span class="o">*</span><span class="n">tica_concatenated</span><span class="o">.</span><span class="n">T</span><span class="p">,</span>
+        <span class="n">msm</span><span class="o">.</span><span class="n">metastable_distributions</span><span class="p">[</span><span class="n">i</span><span class="p">][</span><span class="n">dtrajs_concatenated</span><span class="p">],</span>
+        <span class="n">ax</span><span class="o">=</span><span class="n">ax</span><span class="p">,</span>
+        <span class="n">cmap</span><span class="o">=</span><span class="s1">'afmhot_r'</span><span class="p">,</span>
+        <span class="n">mask</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+        <span class="n">cbar_label</span><span class="o">=</span><span class="s1">'metastable distribution </span><span class="si">{}</span><span class="s1">'</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">i</span> <span class="o">+</span> <span class="mi">1</span><span class="p">))</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">set_xlabel</span><span class="p">(</span><span class="s1">'IC 1'</span><span class="p">)</span>
+<span class="n">axes</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="s1">'IC 2'</span><span class="p">)</span>
+<span class="n">fig</span><span class="o">.</span><span class="n">tight_layout</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<div class="highlight"><pre>
+π_1 = 0.004342
+π_2 = 0.047258
+π_3 = 0.307463
+π_4 = 0.640937
+</pre></div></div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<img alt="../../_images/tutorials_notebooks_05-pcca-tpt_47_1.png" src="../../_images/tutorials_notebooks_05-pcca-tpt_47_1.png" />
+</div>
+</div>
+<p>Did you guess the metastable states correctly?</p>
+<p>Note the similarities between the MSM built from the backbone torsions and the MSM built from the TICA projection of heavy atom distances. Even though we started from different features, both models found the same kinetic information in the data.</p>
+</section>
+<section id="Exercise-3">
+<h3>Exercise 3<a class="headerlink" href="#Exercise-3" title="Link to this heading"></a></h3>
+<p>Compute the pairwise MFPTs and transition rates, and visualize the resulting kinetic network.</p>
+<p>Solution</p>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[24]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">mfpt</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">((</span><span class="n">nstates</span><span class="p">,</span> <span class="n">nstates</span><span class="p">))</span>
+<span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">nstates</span><span class="p">):</span>
+    <span class="k">for</span> <span class="n">j</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">nstates</span><span class="p">):</span>
+        <span class="n">mfpt</span><span class="p">[</span><span class="n">i</span><span class="p">,</span> <span class="n">j</span><span class="p">]</span> <span class="o">=</span> <span class="n">msm</span><span class="o">.</span><span class="n">mfpt</span><span class="p">(</span>
+            <span class="n">msm</span><span class="o">.</span><span class="n">metastable_sets</span><span class="p">[</span><span class="n">i</span><span class="p">],</span>
+            <span class="n">msm</span><span class="o">.</span><span class="n">metastable_sets</span><span class="p">[</span><span class="n">j</span><span class="p">])</span>
+
+<span class="n">inverse_mfpt</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros_like</span><span class="p">(</span><span class="n">mfpt</span><span class="p">)</span>
+<span class="n">nz</span> <span class="o">=</span> <span class="n">mfpt</span><span class="o">.</span><span class="n">nonzero</span><span class="p">()</span>
+<span class="n">inverse_mfpt</span><span class="p">[</span><span class="n">nz</span><span class="p">]</span> <span class="o">=</span> <span class="mf">1.0</span> <span class="o">/</span> <span class="n">mfpt</span><span class="p">[</span><span class="n">nz</span><span class="p">]</span>
+
+<span class="n">pyemma</span><span class="o">.</span><span class="n">plots</span><span class="o">.</span><span class="n">plot_network</span><span class="p">(</span>
+    <span class="n">inverse_mfpt</span><span class="p">,</span>
+    <span class="n">pos</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">([[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">],</span> <span class="p">[</span><span class="mi">4</span><span class="p">,</span> <span class="mi">0</span><span class="p">],</span> <span class="p">[</span><span class="mi">2</span><span class="p">,</span> <span class="mi">4</span><span class="p">],</span> <span class="p">[</span><span class="mi">6</span><span class="p">,</span> <span class="mi">4</span><span class="p">]]),</span>
+    <span class="n">arrow_label_format</span><span class="o">=</span><span class="s1">'</span><span class="si">%.1f</span><span class="s1"> ps'</span><span class="p">,</span>
+    <span class="n">arrow_labels</span><span class="o">=</span><span class="n">mfpt</span><span class="p">,</span>
+    <span class="n">arrow_scale</span><span class="o">=</span><span class="mf">3.0</span><span class="p">,</span>
+    <span class="n">state_labels</span><span class="o">=</span><span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="n">nstates</span> <span class="o">+</span> <span class="mi">1</span><span class="p">),</span>
+    <span class="n">size</span><span class="o">=</span><span class="mi">12</span><span class="p">);</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<img alt="../../_images/tutorials_notebooks_05-pcca-tpt_50_0.png" src="../../_images/tutorials_notebooks_05-pcca-tpt_50_0.png" />
+</div>
+</div>
+</section>
+<section id="Exercise-4">
+<h3>Exercise 4<a class="headerlink" href="#Exercise-4" title="Link to this heading"></a></h3>
+<p>Compute the TPT object, coarse grain it onto the PCCA++ metastable sets and visualize the flux along with the committor probabilities.</p>
+<p>Solution</p>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[25]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">A</span> <span class="o">=</span> <span class="n">msm</span><span class="o">.</span><span class="n">metastable_sets</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
+<span class="n">B</span> <span class="o">=</span> <span class="n">msm</span><span class="o">.</span><span class="n">metastable_sets</span><span class="p">[</span><span class="mi">3</span><span class="p">]</span>
+<span class="n">flux</span> <span class="o">=</span> <span class="n">pyemma</span><span class="o">.</span><span class="n">msm</span><span class="o">.</span><span class="n">tpt</span><span class="p">(</span><span class="n">msm</span><span class="p">,</span> <span class="n">A</span><span class="p">,</span> <span class="n">B</span><span class="p">)</span>
+
+<span class="n">cg</span><span class="p">,</span> <span class="n">cgflux</span> <span class="o">=</span> <span class="n">flux</span><span class="o">.</span><span class="n">coarse_grain</span><span class="p">(</span><span class="n">msm</span><span class="o">.</span><span class="n">metastable_sets</span><span class="p">)</span>
+
+<span class="n">highest_membership</span> <span class="o">=</span> <span class="n">msm</span><span class="o">.</span><span class="n">metastable_distributions</span><span class="o">.</span><span class="n">argmax</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span>
+<span class="n">coarse_state_centers</span> <span class="o">=</span> <span class="n">cluster</span><span class="o">.</span><span class="n">clustercenters</span><span class="p">[</span><span class="n">msm</span><span class="o">.</span><span class="n">active_set</span><span class="p">[</span><span class="n">highest_membership</span><span class="p">]]</span>
+
+<span class="n">fig</span><span class="p">,</span> <span class="n">ax</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="mi">7</span><span class="p">))</span>
+
+<span class="n">pyemma</span><span class="o">.</span><span class="n">plots</span><span class="o">.</span><span class="n">plot_contour</span><span class="p">(</span>
+    <span class="o">*</span><span class="n">tica_concatenated</span><span class="o">.</span><span class="n">T</span><span class="p">,</span>
+    <span class="n">flux</span><span class="o">.</span><span class="n">committor</span><span class="p">[</span><span class="n">dtrajs_concatenated</span><span class="p">],</span>
+    <span class="n">cmap</span><span class="o">=</span><span class="s1">'brg'</span><span class="p">,</span>
+    <span class="n">ax</span><span class="o">=</span><span class="n">ax</span><span class="p">,</span>
+    <span class="n">mask</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+    <span class="n">cbar_label</span><span class="o">=</span><span class="sa">r</span><span class="s1">'committor 1 $\to$ 4'</span><span class="p">,</span>
+    <span class="n">zorder</span><span class="o">=-</span><span class="mi">1</span><span class="p">)</span>
+
+<span class="n">pyemma</span><span class="o">.</span><span class="n">plots</span><span class="o">.</span><span class="n">plot_flux</span><span class="p">(</span>
+    <span class="n">cgflux</span><span class="p">,</span>
+    <span class="n">coarse_state_centers</span><span class="p">,</span>
+    <span class="n">cgflux</span><span class="o">.</span><span class="n">stationary_distribution</span><span class="p">,</span>
+    <span class="n">ax</span><span class="o">=</span><span class="n">ax</span><span class="p">,</span>
+    <span class="n">show_committor</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
+    <span class="n">figpadding</span><span class="o">=</span><span class="mf">0.2</span><span class="p">,</span>
+    <span class="n">state_labels</span><span class="o">=</span><span class="p">[</span><span class="s1">'A'</span><span class="p">,</span> <span class="s1">''</span><span class="p">,</span> <span class="s1">''</span><span class="p">,</span> <span class="s1">'B'</span><span class="p">],</span>
+    <span class="n">arrow_label_format</span><span class="o">=</span><span class="s1">'%2.e / ps'</span><span class="p">)</span>
+
+<span class="n">ax</span><span class="o">.</span><span class="n">set_xlabel</span><span class="p">(</span><span class="s1">'IC 1'</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="s1">'IC 2'</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">set_aspect</span><span class="p">(</span><span class="s1">'equal'</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">set_xlim</span><span class="p">(</span><span class="n">tica_concatenated</span><span class="p">[:,</span> <span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">min</span><span class="p">(),</span> <span class="n">tica_concatenated</span><span class="p">[:,</span> <span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">max</span><span class="p">())</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">set_ylim</span><span class="p">(</span><span class="n">tica_concatenated</span><span class="p">[:,</span> <span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">min</span><span class="p">(),</span> <span class="n">tica_concatenated</span><span class="p">[:,</span> <span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">max</span><span class="p">())</span>
+<span class="n">fig</span><span class="o">.</span><span class="n">tight_layout</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<img alt="../../_images/tutorials_notebooks_05-pcca-tpt_53_0.png" src="../../_images/tutorials_notebooks_05-pcca-tpt_53_0.png" />
+</div>
+</div>
+</section>
+</section>
+<section id="Wrapping-up">
+<h2>Wrapping up<a class="headerlink" href="#Wrapping-up" title="Link to this heading"></a></h2>
+<p>In this notebook, we have learned how to use PCCA++ using an existing MSM and how to extract kinetic information from the model. In detail, we have used</p>
+<ul class="simple">
+<li><p>the <code class="docutils literal notranslate"><span class="pre">pcca()</span></code> method of an MSM object to find metastable states,</p></li>
+<li><p>the <code class="docutils literal notranslate"><span class="pre">mfpt()</span></code> method of an MSM object to compute mean first passage times between metastable states which, in turn, are accessible via</p></li>
+<li><p>the <code class="docutils literal notranslate"><span class="pre">metastable_sets</span></code> and <code class="docutils literal notranslate"><span class="pre">metastable_assignments</span></code> attributes of an MSM object.</p></li>
+</ul>
+<p>For visualizing MSMs or kinetic networks we used</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">pyemma.plots.plot_density()</span></code>, <code class="docutils literal notranslate"><span class="pre">pyemma.plots.plot_contour()</span></code> and</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">pyemma.plots.plot_network()</span></code>.</p></li>
+</ul>
+</section>
+<section id="References">
+<h2>References<a class="headerlink" href="#References" title="Link to this heading"></a></h2>
+<p>[^][^]Susanna Röblitz and Marcus Weber. 2013. <em>Fuzzy spectral clustering by PCCA+: application to Markov state models and data classification</em>. <a class="reference external" href="https://doi.org/10.1007/s11634-013-0134-6">URL</a></p>
+<p>[^]Weinan E. and Eric Vanden-Eijnden. 2006. <em>Towards a Theory of Transition Paths</em>. <a class="reference external" href="https://doi.org/10.1007/s10955-005-9003-9">URL</a></p>
+<p>[^]Philipp Metzner and Christof Schütte and Eric Vanden-Eijnden. 2009. <em>Transition Path Theory for Markov Jump Processes</em>. <a class="reference external" href="https://doi.org/10.1137/070699500">URL</a></p>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="04-msm-analysis.html" class="btn btn-neutral float-left" title="04 - MSM analysis" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="06-expectations-and-observables.html" class="btn btn-neutral float-right" title="06 - Expectations and observables" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2015-2019 CMB-group.
+      <span class="lastupdated">Last updated on Dec 29, 2026.
+      </span></p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

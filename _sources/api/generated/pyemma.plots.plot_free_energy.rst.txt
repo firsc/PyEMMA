@@ -1,0 +1,6 @@
+﻿pyemma.plots.plot\_free\_energy
+===============================
+
+.. currentmodule:: pyemma.plots
+
+.. autofunction:: plot_free_energy

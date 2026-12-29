@@ -1,0 +1,6 @@
+﻿pyemma.plots.plot\_markov\_model
+================================
+
+.. currentmodule:: pyemma.plots
+
+.. autofunction:: plot_markov_model

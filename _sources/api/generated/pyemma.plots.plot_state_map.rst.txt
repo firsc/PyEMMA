@@ -1,0 +1,6 @@
+﻿pyemma.plots.plot\_state\_map
+=============================
+
+.. currentmodule:: pyemma.plots
+
+.. autofunction:: plot_state_map

@@ -1,0 +1,58 @@
+﻿pyemma.msm.ReactiveFlux
+=======================
+
+.. currentmodule:: pyemma.msm
+
+.. autoclass:: ReactiveFlux
+
+   
+   .. automethod:: __init__
+
+   
+   .. rubric:: Methods
+
+   .. autosummary::
+   
+      ~ReactiveFlux.__init__
+      ~ReactiveFlux.coarse_grain
+      ~ReactiveFlux.copy
+      ~ReactiveFlux.from_deeptime_model
+      ~ReactiveFlux.get_params
+      ~ReactiveFlux.load
+      ~ReactiveFlux.major_flux
+      ~ReactiveFlux.pathways
+      ~ReactiveFlux.save
+      ~ReactiveFlux.set_params
+   
+   
+
+   
+   
+   .. rubric:: Attributes
+
+   .. autosummary::
+   
+      ~ReactiveFlux.A
+      ~ReactiveFlux.B
+      ~ReactiveFlux.I
+      ~ReactiveFlux.backward_committor
+      ~ReactiveFlux.committor
+      ~ReactiveFlux.dt_model
+      ~ReactiveFlux.flux
+      ~ReactiveFlux.forward_committor
+      ~ReactiveFlux.gross_flux
+      ~ReactiveFlux.intermediate_states
+      ~ReactiveFlux.mfpt
+      ~ReactiveFlux.mu
+      ~ReactiveFlux.n_states
+      ~ReactiveFlux.net_flux
+      ~ReactiveFlux.nstates
+      ~ReactiveFlux.qminus
+      ~ReactiveFlux.qplus
+      ~ReactiveFlux.rate
+      ~ReactiveFlux.source_states
+      ~ReactiveFlux.stationary_distribution
+      ~ReactiveFlux.target_states
+      ~ReactiveFlux.total_flux
+   
+   

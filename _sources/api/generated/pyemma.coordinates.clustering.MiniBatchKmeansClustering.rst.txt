@@ -1,0 +1,80 @@
+﻿pyemma.coordinates.clustering.MiniBatchKmeansClustering
+=======================================================
+
+.. currentmodule:: pyemma.coordinates.clustering
+
+.. autoclass:: MiniBatchKmeansClustering
+
+   
+   .. automethod:: __init__
+
+   
+   .. rubric:: Methods
+
+   .. autosummary::
+   
+      ~MiniBatchKmeansClustering.__init__
+      ~MiniBatchKmeansClustering.assign
+      ~MiniBatchKmeansClustering.describe
+      ~MiniBatchKmeansClustering.dimension
+      ~MiniBatchKmeansClustering.estimate
+      ~MiniBatchKmeansClustering.fit
+      ~MiniBatchKmeansClustering.fit_predict
+      ~MiniBatchKmeansClustering.fit_transform
+      ~MiniBatchKmeansClustering.get_model_params
+      ~MiniBatchKmeansClustering.get_output
+      ~MiniBatchKmeansClustering.get_params
+      ~MiniBatchKmeansClustering.iterator
+      ~MiniBatchKmeansClustering.load
+      ~MiniBatchKmeansClustering.n_chunks
+      ~MiniBatchKmeansClustering.n_frames_total
+      ~MiniBatchKmeansClustering.number_of_trajectories
+      ~MiniBatchKmeansClustering.output_type
+      ~MiniBatchKmeansClustering.sample_indexes_by_cluster
+      ~MiniBatchKmeansClustering.save
+      ~MiniBatchKmeansClustering.save_dtrajs
+      ~MiniBatchKmeansClustering.set_model_params
+      ~MiniBatchKmeansClustering.set_params
+      ~MiniBatchKmeansClustering.trajectory_length
+      ~MiniBatchKmeansClustering.trajectory_lengths
+      ~MiniBatchKmeansClustering.transform
+      ~MiniBatchKmeansClustering.update_model_params
+      ~MiniBatchKmeansClustering.write_to_csv
+      ~MiniBatchKmeansClustering.write_to_hdf5
+   
+   
+
+   
+   
+   .. rubric:: Attributes
+
+   .. autosummary::
+   
+      ~MiniBatchKmeansClustering.chunksize
+      ~MiniBatchKmeansClustering.cluster_centers_
+      ~MiniBatchKmeansClustering.clustercenters
+      ~MiniBatchKmeansClustering.converged
+      ~MiniBatchKmeansClustering.data_producer
+      ~MiniBatchKmeansClustering.default_chunksize
+      ~MiniBatchKmeansClustering.dtrajs
+      ~MiniBatchKmeansClustering.filenames
+      ~MiniBatchKmeansClustering.fixed_seed
+      ~MiniBatchKmeansClustering.in_memory
+      ~MiniBatchKmeansClustering.index_clusters
+      ~MiniBatchKmeansClustering.init_strategy
+      ~MiniBatchKmeansClustering.is_random_accessible
+      ~MiniBatchKmeansClustering.is_reader
+      ~MiniBatchKmeansClustering.logger
+      ~MiniBatchKmeansClustering.model
+      ~MiniBatchKmeansClustering.n_jobs
+      ~MiniBatchKmeansClustering.name
+      ~MiniBatchKmeansClustering.ndim
+      ~MiniBatchKmeansClustering.ntraj
+      ~MiniBatchKmeansClustering.overwrite_dtrajs
+      ~MiniBatchKmeansClustering.ra_itraj_cuboid
+      ~MiniBatchKmeansClustering.ra_itraj_jagged
+      ~MiniBatchKmeansClustering.ra_itraj_linear
+      ~MiniBatchKmeansClustering.ra_linear
+      ~MiniBatchKmeansClustering.show_progress
+   
+   

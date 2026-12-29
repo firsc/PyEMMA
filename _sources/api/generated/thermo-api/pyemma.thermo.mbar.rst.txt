@@ -1,0 +1,6 @@
+﻿pyemma.thermo.mbar
+==================
+
+.. currentmodule:: pyemma.thermo
+
+.. autofunction:: mbar

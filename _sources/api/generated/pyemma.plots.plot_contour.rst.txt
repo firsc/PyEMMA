@@ -1,0 +1,6 @@
+﻿pyemma.plots.plot\_contour
+==========================
+
+.. currentmodule:: pyemma.plots
+
+.. autofunction:: plot_contour

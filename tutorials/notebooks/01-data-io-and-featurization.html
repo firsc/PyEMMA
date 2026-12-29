@@ -1,0 +1,1055 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>01 - Data-I/O and featurization &mdash; PyEMMA 2.5.12.post1 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=03e43079" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../../_static/custom.css?v=a451b40b" />
+      <link rel="stylesheet" type="text/css" href="../../_static/nbsphinx-code-cells.css?v=2aa19091" />
+
+  
+    <link rel="shortcut icon" href="../../_static/favicon.ico"/>
+      <script src="../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../_static/documentation_options.js?v=c11fe85a"></script>
+      <script src="../../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script crossorigin="anonymous" integrity="sha256-Ae2Vz/4ePdIu6ZyI/5ZGsYnb+m0JlOmKPjt6XZ9JJkA=" src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
+      <script>window.MathJax = {"tex": {"inlineMath": [["$", "$"], ["\\(", "\\)"]], "processEscapes": true}, "options": {"ignoreHtmlClass": "tex2jax_ignore|mathjax_ignore|document", "processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+      <script defer="defer" src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.5/MathJax.js?config=TeX-AMS-MML_HTMLorMML"></script>
+    <script src="../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="02 - Dimension reduction and discretization" href="02-dimension-reduction-and-discretization.html" />
+    <link rel="prev" title="00 - Showcase pentapeptide: a PyEMMA walkthrough" href="00-pentapeptide-showcase.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../index.html" class="icon icon-home">
+            PyEMMA
+              <img src="../../_static/emma-logo.png" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+<li class="toctree-l1"><a class="reference internal" href="../../INSTALL.html">Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../Configuration.html">Runtime Configuration</a></li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../api/index.html">Documentation</a></li>
+</ul>
+<ul class="current">
+<li class="toctree-l1 current"><a class="reference internal" href="../../tutorial.html">Learn PyEMMA</a><ul class="current">
+<li class="toctree-l2 current"><a class="reference internal" href="../../tutorial.html#jupyter-notebook-tutorials">Jupyter notebook tutorials</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="00-pentapeptide-showcase.html">00 - Showcase pentapeptide: a PyEMMA walkthrough</a></li>
+<li class="toctree-l3 current"><a class="current reference internal" href="#">01 - Data-I/O and featurization</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#Case-1:-preprocessed-data-(toy-model)">Case 1: preprocessed data (toy model)</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#Case-2:-loading-*.xtc-files-(alanine-dipeptide)">Case 2: loading <code class="docutils literal notranslate"><span class="pre">*.xtc</span></code> files (alanine dipeptide)</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#Case-3:-loading-*.xtc-files-(pentapeptide)">Case 3: loading <code class="docutils literal notranslate"><span class="pre">*.xtc</span></code> files (pentapeptide)</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#Wrapping-up">Wrapping up</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#References">References</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="02-dimension-reduction-and-discretization.html">02 - Dimension reduction and discretization</a></li>
+<li class="toctree-l3"><a class="reference internal" href="03-msm-estimation-and-validation.html">03 - MSM estimation and validation</a></li>
+<li class="toctree-l3"><a class="reference internal" href="04-msm-analysis.html">04 - MSM analysis</a></li>
+<li class="toctree-l3"><a class="reference internal" href="05-pcca-tpt.html">05 - PCCA and TPT analysis</a></li>
+<li class="toctree-l3"><a class="reference internal" href="06-expectations-and-observables.html">06 - Expectations and observables</a></li>
+<li class="toctree-l3"><a class="reference internal" href="07-hidden-markov-state-models.html">07 - Hidden Markov state models (HMMs)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="08-common-problems.html">08 - Common problems &amp; bad data situations</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../tutorial.html#workshop-video-tutorials">Workshop video tutorials</a></li>
+</ul>
+</li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../CHANGELOG.html">Changelog</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../DEVELOPMENT.html">Developer’s Guide</a></li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../legal.html">License</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../index.html">PyEMMA</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../../tutorial.html">Learn PyEMMA</a></li>
+      <li class="breadcrumb-item active">01 - Data-I/O and featurization</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../../_sources/tutorials/notebooks/01-data-io-and-featurization.ipynb.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>Where this page shows computed figures and numbers, they come from <strong>regenerated stand-in
+simulations</strong>, not from the original tutorial data, which could not be retrieved. Numbers,
+plots and conclusions quoted in the text may therefore not match them.</p>
+</div>
+<section id="01---Data-I/O-and-featurization">
+<h1>01 - Data-I/O and featurization<a class="headerlink" href="#01---Data-I/O-and-featurization" title="Link to this heading"></a></h1>
+<p><img alt="Creative Commons Licence" src="https://i.creativecommons.org/l/by/4.0/88x31.png" /></p>
+<p>In this notebook, we will cover how to load (and visualize) data with PyEMMA. We are going to extract different features (collective variables) and compare how well these are suited for Markov state model building. Further, we will introduce the concept of streaming data, which is mandatory to work with large data sets.</p>
+<p>As with the other notebooks, we employ multiple examples. The idea is, first, to highlight the fundamental ideas with a non-physical test system (diffusion in a 2D double-well potential) and, second, to demonstrate real-world applications with molecular dynamics data.</p>
+<p>Maintainers: <a class="reference external" href="https://github.com/cwehmeyer">&#64;cwehmeyer</a>, <a class="reference external" href="https://github.com/marscher">&#64;marscher</a>, <a class="reference external" href="https://github.com/thempel">&#64;thempel</a>, <a class="reference external" href="https://github.com/psolsson">&#64;psolsson</a></p>
+<p><strong>Remember</strong>:</p>
+<ul class="simple">
+<li><p>to run the currently highlighted cell, hold ⇧ Shift and press ⏎ Enter;</p></li>
+<li><p>to get help for a specific function, place the cursor within the function’s brackets, hold ⇧ Shift, and press ⇥ Tab;</p></li>
+<li><p>you can find the full documentation at <a class="reference external" href="http://www.pyemma.org">PyEMMA.org</a>.</p></li>
+</ul>
+<div class="nbinput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[1]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="o">%</span><span class="k">matplotlib</span> inline
+<span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib.pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">plt</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">mdshare</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">pyemma</span>
+<span class="c1"># for visualization of molecular structures:</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">nglview</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">mdtraj</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">threading</span><span class="w"> </span><span class="kn">import</span> <span class="n">Timer</span>
+</pre></div>
+</div>
+</div>
+<section id="Case-1:-preprocessed-data-(toy-model)">
+<h2>Case 1: preprocessed data (toy model)<a class="headerlink" href="#Case-1:-preprocessed-data-(toy-model)" title="Link to this heading"></a></h2>
+<p>In the most convenient case, we already have preprocessed time series data available in some kind of archive which can be read using numpy:</p>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[2]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">file</span> <span class="o">=</span> <span class="n">mdshare</span><span class="o">.</span><span class="n">fetch</span><span class="p">(</span><span class="s1">'hmm-doublewell-2d-100k.npz'</span><span class="p">,</span> <span class="n">working_directory</span><span class="o">=</span><span class="s1">'data'</span><span class="p">)</span>
+<span class="k">with</span> <span class="n">np</span><span class="o">.</span><span class="n">load</span><span class="p">(</span><span class="n">file</span><span class="p">)</span> <span class="k">as</span> <span class="n">fh</span><span class="p">:</span>
+    <span class="n">data</span> <span class="o">=</span> <span class="n">fh</span><span class="p">[</span><span class="s1">'trajectory'</span><span class="p">]</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="n">data</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<div class="highlight"><pre>
+[[-1.7083839   0.73440007]
+ [ 0.87303149  0.88179632]
+ [ 1.00891881  1.17013064]
+ ...
+ [-4.45801425  1.09834142]
+ [-3.87964899  1.08032257]
+ [ 0.67809713  1.13059555]]
+</pre></div></div>
+</div>
+<p>Here, the archive contains multiple arrays and we store the array which belongs to the <code class="docutils literal notranslate"><span class="pre">trajectory</span></code> key into the variable <code class="docutils literal notranslate"><span class="pre">data</span></code>. To see which arrays/keys are available, you can <code class="docutils literal notranslate"><span class="pre">print</span></code> the output of <code class="docutils literal notranslate"><span class="pre">fh.keys()</span></code>.</p>
+<p>Please note that mdshare is a package designed for distributing our tutorial data: the <code class="docutils literal notranslate"><span class="pre">mdshare.fetch()</span></code> call ensures that the file <code class="docutils literal notranslate"><span class="pre">data/hmm-doublewell-2d-100k.npz</span></code> exists and passes this relative path to the variable <code class="docutils literal notranslate"><span class="pre">file</span></code>. In practice, we could have written</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">file</span> <span class="o">=</span> <span class="s1">'data/hmm-doublewell-2d-100k.npz'</span>
+</pre></div>
+</div>
+<p>provided that this file actually exists.</p>
+<p>Once we have the data in memory, we can use one of PyEMMA’s plotting functions to visualize what we have loaded:</p>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[3]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">pyemma</span><span class="o">.</span><span class="n">plots</span><span class="o">.</span><span class="n">plot_feature_histograms</span><span class="p">(</span><span class="n">data</span><span class="p">,</span> <span class="n">feature_labels</span><span class="o">=</span><span class="p">[</span><span class="s1">'$x$'</span><span class="p">,</span> <span class="s1">'$y$'</span><span class="p">]);</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<img alt="../../_images/tutorials_notebooks_01-data-io-and-featurization_5_0.png" src="../../_images/tutorials_notebooks_01-data-io-and-featurization_5_0.png" />
+</div>
+</div>
+<p>The <code class="docutils literal notranslate"><span class="pre">plot_feature_histograms()</span></code> function visualizes the distributions of all degrees of freedom assuming that the columns of <code class="docutils literal notranslate"><span class="pre">data</span></code> represent different features and the rows represent different time steps.</p>
+<p>While <code class="docutils literal notranslate"><span class="pre">plot_feature_histograms()</span></code> can handle arbitrary numbers of features, we have additional plotting functions for 2D projections. First, we visualize the sample density in the <span class="math notranslate nohighlight">\(x/y\)</span>-plane…</p>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[4]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">fig</span><span class="p">,</span> <span class="n">ax</span><span class="p">,</span> <span class="n">misc</span> <span class="o">=</span> <span class="n">pyemma</span><span class="o">.</span><span class="n">plots</span><span class="o">.</span><span class="n">plot_density</span><span class="p">(</span><span class="o">*</span><span class="n">data</span><span class="o">.</span><span class="n">T</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">set_xlabel</span><span class="p">(</span><span class="s1">'$x$'</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="s1">'$y$'</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">set_xlim</span><span class="p">(</span><span class="o">-</span><span class="mi">4</span><span class="p">,</span> <span class="mi">4</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">set_ylim</span><span class="p">(</span><span class="o">-</span><span class="mi">4</span><span class="p">,</span> <span class="mi">4</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">set_aspect</span><span class="p">(</span><span class="s1">'equal'</span><span class="p">)</span>
+<span class="n">fig</span><span class="o">.</span><span class="n">tight_layout</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<img alt="../../_images/tutorials_notebooks_01-data-io-and-featurization_7_0.png" src="../../_images/tutorials_notebooks_01-data-io-and-featurization_7_0.png" />
+</div>
+</div>
+<p>… then, we show the corresponding pseudo free energy surface:</p>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[5]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">fig</span><span class="p">,</span> <span class="n">ax</span><span class="p">,</span> <span class="n">misc</span> <span class="o">=</span> <span class="n">pyemma</span><span class="o">.</span><span class="n">plots</span><span class="o">.</span><span class="n">plot_free_energy</span><span class="p">(</span><span class="o">*</span><span class="n">data</span><span class="o">.</span><span class="n">T</span><span class="p">,</span> <span class="n">legacy</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">set_xlabel</span><span class="p">(</span><span class="s1">'$x$'</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="s1">'$y$'</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">set_xlim</span><span class="p">(</span><span class="o">-</span><span class="mi">4</span><span class="p">,</span> <span class="mi">4</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">set_ylim</span><span class="p">(</span><span class="o">-</span><span class="mi">4</span><span class="p">,</span> <span class="mi">4</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">set_aspect</span><span class="p">(</span><span class="s1">'equal'</span><span class="p">)</span>
+<span class="n">fig</span><span class="o">.</span><span class="n">tight_layout</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<img alt="../../_images/tutorials_notebooks_01-data-io-and-featurization_9_0.png" src="../../_images/tutorials_notebooks_01-data-io-and-featurization_9_0.png" />
+</div>
+</div>
+<p>Both functions make a two-dimensional histogram for the given features; the free energy surface is defined by the negative logarithm of the probability computed from the histogram counts.</p>
+<p>⚠️ Please note that these functions visualize the density and free energy of the <strong>sampled data</strong>, not the equilibrium distribution of the underlying system. To account for nonequiblibrium data, you can supply frame-wise weights using the <code class="docutils literal notranslate"><span class="pre">weights</span></code> parameter. This will be covered in the follow-up <a class="reference internal" href="04-msm-analysis.html"><span class="doc">Notebook 04 ➜ 📓</span></a>.</p>
+</section>
+<section id="Case-2:-loading-*.xtc-files-(alanine-dipeptide)">
+<h2>Case 2: loading <code class="docutils literal notranslate"><span class="pre">*.xtc</span></code> files (alanine dipeptide)<a class="headerlink" href="#Case-2:-loading-*.xtc-files-(alanine-dipeptide)" title="Link to this heading"></a></h2>
+<p>To load molecular dynamics data from one of the standard file formats ( <code class="docutils literal notranslate"><span class="pre">*.xtc</span></code>), we need not only the actual simulation data, but a topology file, too. This might differ for other formats though.</p>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[6]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">pdb</span> <span class="o">=</span> <span class="n">mdshare</span><span class="o">.</span><span class="n">fetch</span><span class="p">(</span><span class="s1">'alanine-dipeptide-nowater.pdb'</span><span class="p">,</span> <span class="n">working_directory</span><span class="o">=</span><span class="s1">'data'</span><span class="p">)</span>
+<span class="n">files</span> <span class="o">=</span> <span class="n">mdshare</span><span class="o">.</span><span class="n">fetch</span><span class="p">(</span><span class="s1">'alanine-dipeptide-*-250ns-nowater.xtc'</span><span class="p">,</span> <span class="n">working_directory</span><span class="o">=</span><span class="s1">'data'</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">pdb</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">files</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<div class="highlight"><pre>
+data/alanine-dipeptide-nowater.pdb
+[&#39;data/alanine-dipeptide-0-250ns-nowater.xtc&#39;, &#39;data/alanine-dipeptide-1-250ns-nowater.xtc&#39;, &#39;data/alanine-dipeptide-2-250ns-nowater.xtc&#39;]
+</pre></div></div>
+</div>
+<p>We can have a look at the structure with the aid of NGLView. We load the PDB file into memory with mdtraj and visualize it. The widget will auto-close after 30 second; if you want to watch it again, please execute the cell below again.</p>
+<div class="nbinput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[7]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">widget</span> <span class="o">=</span> <span class="n">nglview</span><span class="o">.</span><span class="n">show_mdtraj</span><span class="p">(</span><span class="n">mdtraj</span><span class="o">.</span><span class="n">load</span><span class="p">(</span><span class="n">pdb</span><span class="p">))</span>
+<span class="n">widget</span><span class="o">.</span><span class="n">add_ball_and_stick</span><span class="p">()</span>
+<span class="n">widget</span>
+</pre></div>
+</div>
+</div>
+<p>In PyEMMA, the <code class="docutils literal notranslate"><span class="pre">featurizer</span></code> is a central object that incorporates the system’s topology. We start by creating it using the topology file. Features are now easily computed by adding the target feature. If no feature is added, the featurizer will extract Cartesian coordinates.</p>
+<div class="nbinput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[8]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">feat</span> <span class="o">=</span> <span class="n">pyemma</span><span class="o">.</span><span class="n">coordinates</span><span class="o">.</span><span class="n">featurizer</span><span class="p">(</span><span class="n">pdb</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<p>Now we pass the featurizer to the load function to extract the Cartesian coordinates from the trajectory files into memory. For real world examples one would prefer the <code class="docutils literal notranslate"><span class="pre">source()</span></code> function, because usually one has more data available than main memory in the workstation.</p>
+<p>The warning about <strong>plain coordinates</strong> is triggered, because these coordinates will include diffusion as a dynamical process, which might not be what one is interested in. If the molecule of interest has been aligned to a reference prior the analysis, it is fine to use these coordinates, but we will see that there are better choices.</p>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[9]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">data</span> <span class="o">=</span> <span class="n">pyemma</span><span class="o">.</span><span class="n">coordinates</span><span class="o">.</span><span class="n">load</span><span class="p">(</span><span class="n">files</span><span class="p">,</span> <span class="n">features</span><span class="o">=</span><span class="n">feat</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s1">'type of data:'</span><span class="p">,</span> <span class="nb">type</span><span class="p">(</span><span class="n">data</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s1">'lengths:'</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">data</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s1">'shape of elements:'</span><span class="p">,</span> <span class="n">data</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">shape</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s1">'n_atoms:'</span><span class="p">,</span> <span class="n">feat</span><span class="o">.</span><span class="n">topology</span><span class="o">.</span><span class="n">n_atoms</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area stderr docutils container">
+<div class="highlight"><pre>
+&lt;pyemma&gt;/pyemma/coordinates/data/featurization/featurizer.py:896: UserWarning: You have not selected any features. Returning plain coordinates.
+  warnings.warn(&#34;You have not selected any features. Returning plain coordinates.&#34;)
+</pre></div></div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<div class="highlight"><pre>
+type of data: &lt;class &#39;list&#39;&gt;
+lengths: 3
+shape of elements: (250000, 66)
+n_atoms: 22
+</pre></div></div>
+</div>
+<p>Next, we start adding features which we want to extract from the simulation data. Here, we want to load the backbone torsions, because these angles are known to describe all flexibility in the system. Since this feature is two dimensional, it is also easier to visualize. Please note that, in complex systems, it is not trivial to visualize plain input features.</p>
+<div class="nbinput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[10]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">feat</span> <span class="o">=</span> <span class="n">pyemma</span><span class="o">.</span><span class="n">coordinates</span><span class="o">.</span><span class="n">featurizer</span><span class="p">(</span><span class="n">pdb</span><span class="p">)</span>
+<span class="n">feat</span><span class="o">.</span><span class="n">add_backbone_torsions</span><span class="p">(</span><span class="n">periodic</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<p>⚠️ Please note that the trajectories have been aligned to a reference structure before. Since in that case we loose track of the periodic box, we have to switch off the <code class="docutils literal notranslate"><span class="pre">periodic</span></code> flag for the torsion angle computations. By default PyEMMA assumes your simulation uses periodic boundary conditions.</p>
+<p>We can always call the featurizer’s <code class="docutils literal notranslate"><span class="pre">describe()</span></code> method to show which features are requested. You might have noticed that you can combine arbitrary features by having multiple calls to <code class="docutils literal notranslate"><span class="pre">add_</span></code> methods of the featurizer.</p>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[11]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">data</span> <span class="o">=</span> <span class="n">pyemma</span><span class="o">.</span><span class="n">coordinates</span><span class="o">.</span><span class="n">load</span><span class="p">(</span><span class="n">files</span><span class="p">,</span> <span class="n">features</span><span class="o">=</span><span class="n">feat</span><span class="p">)</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="s1">'type of data:'</span><span class="p">,</span> <span class="nb">type</span><span class="p">(</span><span class="n">data</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s1">'lengths:'</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">data</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s1">'shape of elements:'</span><span class="p">,</span> <span class="n">data</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">shape</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<div class="highlight"><pre>
+type of data: &lt;class &#39;list&#39;&gt;
+lengths: 3
+shape of elements: (250000, 2)
+</pre></div></div>
+</div>
+<p>After we have selected all desired features, we can call the <code class="docutils literal notranslate"><span class="pre">load()</span></code> function to load all features into memory or, alternatively, the <code class="docutils literal notranslate"><span class="pre">source()</span></code> function to create a streamed feature reader. For now, we will use <code class="docutils literal notranslate"><span class="pre">load()</span></code>:</p>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[12]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="nb">print</span><span class="p">(</span><span class="n">feat</span><span class="o">.</span><span class="n">describe</span><span class="p">())</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<div class="highlight"><pre>
+[&#39;PHI 0 ALA 2&#39;, &#39;PSI 0 ALA 2&#39;]
+</pre></div></div>
+</div>
+<p>Apparently, we have loaded a list of three two-dimensional <code class="docutils literal notranslate"><span class="pre">numpy.ndarray</span></code> objects from our three trajectory files. We can visualize these features using the aforementioned plotting functions, but to do so we have to concatenate the three individual trajectories:</p>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[13]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">data_concatenated</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">concatenate</span><span class="p">(</span><span class="n">data</span><span class="p">)</span>
+<span class="n">pyemma</span><span class="o">.</span><span class="n">plots</span><span class="o">.</span><span class="n">plot_feature_histograms</span><span class="p">(</span><span class="n">data_concatenated</span><span class="p">,</span> <span class="n">feature_labels</span><span class="o">=</span><span class="n">feat</span><span class="p">);</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<img alt="../../_images/tutorials_notebooks_01-data-io-and-featurization_25_0.png" src="../../_images/tutorials_notebooks_01-data-io-and-featurization_25_0.png" />
+</div>
+</div>
+<p>We can now measure the quantity of kinetic variance of the just selected feature by computing a VAMP-2 score wu-17. This enables us to distinguish features on how well they might be suited for MSM building. The minimum value of this score is <span class="math notranslate nohighlight">\(1\)</span>, which corresponds to the invariant measure or the observed equilibrium.</p>
+<p>With the dimension parameter we specify the amount of dynamic processes that we want to score. This is of importance later on, when we want to compare different input features (<a class="reference internal" href="02-dimension-reduction-and-discretization.html"><span class="doc">Notebook 02 ➜ 📓</span></a>). If we did not fix this number, we would not have an upper bound for the score.</p>
+<p>⚠️ Please also note that we split our available data into training and test sets, where we leave out the last file in training and then use it as test. This is an important aspect in practice to avoid over-fitting the score.</p>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[14]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">score_phi_psi</span> <span class="o">=</span> <span class="n">pyemma</span><span class="o">.</span><span class="n">coordinates</span><span class="o">.</span><span class="n">vamp</span><span class="p">(</span><span class="n">data</span><span class="p">[:</span><span class="o">-</span><span class="mi">1</span><span class="p">],</span> <span class="n">dim</span><span class="o">=</span><span class="mi">2</span><span class="p">)</span><span class="o">.</span><span class="n">score</span><span class="p">(</span>
+        <span class="n">test_data</span><span class="o">=</span><span class="n">data</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">],</span>
+        <span class="n">score_method</span><span class="o">=</span><span class="s1">'VAMP2'</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s1">'VAMP2-score backbone torsions: </span><span class="si">{:.2f}</span><span class="s1">'</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">score_phi_psi</span><span class="p">))</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<div class="highlight"><pre>
+VAMP2-score backbone torsions: 1.52
+</pre></div></div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area stderr docutils container">
+<div class="highlight"><pre>
+&lt;cell&gt;:1: PyEMMA_DeprecationWarning: Call to deprecated function &#34;vamp&#34;. Called from &lt;cell&gt; line 1. Use deeptime.decomposition.VAMP instead.
+  score_phi_psi = pyemma.coordinates.vamp(data[:-1], dim=2).score(
+</pre></div></div>
+</div>
+<p>The score of <span class="math notranslate nohighlight">\(1.5\)</span> means that we have the constant of <span class="math notranslate nohighlight">\(1\)</span> plus a total contribution of <span class="math notranslate nohighlight">\(0.5\)</span> from the other dynamic processes.</p>
+<p>We now use PyEMMA’s <code class="docutils literal notranslate"><span class="pre">plot_density()</span></code> and <code class="docutils literal notranslate"><span class="pre">plot_free_energy()</span></code> functions to create Ramachandran plots of our system:</p>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[15]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">fig</span><span class="p">,</span> <span class="n">axes</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="mi">4</span><span class="p">),</span> <span class="n">sharex</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">sharey</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="c1"># the * operator used in a function call is used to unpack</span>
+<span class="c1"># the iterable variable into its single elements.</span>
+<span class="n">pyemma</span><span class="o">.</span><span class="n">plots</span><span class="o">.</span><span class="n">plot_density</span><span class="p">(</span><span class="o">*</span><span class="n">data_concatenated</span><span class="o">.</span><span class="n">T</span><span class="p">,</span> <span class="n">ax</span><span class="o">=</span><span class="n">axes</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span>
+<span class="n">pyemma</span><span class="o">.</span><span class="n">plots</span><span class="o">.</span><span class="n">plot_free_energy</span><span class="p">(</span><span class="o">*</span><span class="n">data_concatenated</span><span class="o">.</span><span class="n">T</span><span class="p">,</span> <span class="n">ax</span><span class="o">=</span><span class="n">axes</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span> <span class="n">legacy</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+<span class="k">for</span> <span class="n">ax</span> <span class="ow">in</span> <span class="n">axes</span><span class="o">.</span><span class="n">flat</span><span class="p">:</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">set_xlabel</span><span class="p">(</span><span class="sa">r</span><span class="s1">'$\Phi$'</span><span class="p">)</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">set_aspect</span><span class="p">(</span><span class="s1">'equal'</span><span class="p">)</span>
+<span class="n">axes</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="sa">r</span><span class="s1">'$\Psi$'</span><span class="p">)</span>
+<span class="n">fig</span><span class="o">.</span><span class="n">tight_layout</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<img alt="../../_images/tutorials_notebooks_01-data-io-and-featurization_29_0.png" src="../../_images/tutorials_notebooks_01-data-io-and-featurization_29_0.png" />
+</div>
+</div>
+<p>We note that the distribution in backbone torsion space contains several basins that will be assigned to metastable states in follow-up notebooks (<a class="reference internal" href="05-pcca-tpt.html"><span class="doc">Notebook 05 ➜ 📓</span></a>, <a class="reference internal" href="07-hidden-markov-state-models.html"><span class="doc">Notebook 07 ➜ 📓</span></a>). Again, the free energy plot only depicts a pseudo free energy surface of the sampled data and was not re-weighted to equilibrium.</p>
+<p>Let us look at a different featurization example and load the positions of all heavy atoms instead. We create a new featurizer object and use its <code class="docutils literal notranslate"><span class="pre">add_selection()</span></code> method to request the positions of a given selection of atoms. For this selection, we can use the <code class="docutils literal notranslate"><span class="pre">select_Heavy()</span></code> method which returns the indices of all heavy atoms.</p>
+<p>Again, we load the data into memory and show what we loaded using the <code class="docutils literal notranslate"><span class="pre">describe()</span></code> method:</p>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[16]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">feat</span> <span class="o">=</span> <span class="n">pyemma</span><span class="o">.</span><span class="n">coordinates</span><span class="o">.</span><span class="n">featurizer</span><span class="p">(</span><span class="n">pdb</span><span class="p">)</span>
+<span class="n">feat</span><span class="o">.</span><span class="n">add_selection</span><span class="p">(</span><span class="n">feat</span><span class="o">.</span><span class="n">select_Heavy</span><span class="p">())</span>
+
+<span class="n">data</span> <span class="o">=</span> <span class="n">pyemma</span><span class="o">.</span><span class="n">coordinates</span><span class="o">.</span><span class="n">load</span><span class="p">(</span><span class="n">files</span><span class="p">,</span> <span class="n">features</span><span class="o">=</span><span class="n">feat</span><span class="p">)</span>
+
+<span class="n">feat</span><span class="o">.</span><span class="n">describe</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[16]:
+</pre></div>
+</div>
+<div class="output_area docutils container">
+<div class="highlight"><pre>
+[&#39;ATOM:ACE 1 CH3 0 x&#39;,
+ &#39;ATOM:ACE 1 CH3 0 y&#39;,
+ &#39;ATOM:ACE 1 CH3 0 z&#39;,
+ &#39;ATOM:ACE 1 C 4 x&#39;,
+ &#39;ATOM:ACE 1 C 4 y&#39;,
+ &#39;ATOM:ACE 1 C 4 z&#39;,
+ &#39;ATOM:ACE 1 O 5 x&#39;,
+ &#39;ATOM:ACE 1 O 5 y&#39;,
+ &#39;ATOM:ACE 1 O 5 z&#39;,
+ &#39;ATOM:ALA 2 N 6 x&#39;,
+ &#39;ATOM:ALA 2 N 6 y&#39;,
+ &#39;ATOM:ALA 2 N 6 z&#39;,
+ &#39;ATOM:ALA 2 CA 8 x&#39;,
+ &#39;ATOM:ALA 2 CA 8 y&#39;,
+ &#39;ATOM:ALA 2 CA 8 z&#39;,
+ &#39;ATOM:ALA 2 CB 10 x&#39;,
+ &#39;ATOM:ALA 2 CB 10 y&#39;,
+ &#39;ATOM:ALA 2 CB 10 z&#39;,
+ &#39;ATOM:ALA 2 C 14 x&#39;,
+ &#39;ATOM:ALA 2 C 14 y&#39;,
+ &#39;ATOM:ALA 2 C 14 z&#39;,
+ &#39;ATOM:ALA 2 O 15 x&#39;,
+ &#39;ATOM:ALA 2 O 15 y&#39;,
+ &#39;ATOM:ALA 2 O 15 z&#39;,
+ &#39;ATOM:NME 3 N 16 x&#39;,
+ &#39;ATOM:NME 3 N 16 y&#39;,
+ &#39;ATOM:NME 3 N 16 z&#39;,
+ &#39;ATOM:NME 3 C 18 x&#39;,
+ &#39;ATOM:NME 3 C 18 y&#39;,
+ &#39;ATOM:NME 3 C 18 z&#39;]
+</pre></div></div>
+</div>
+<p>⚠️ Please note that PyEMMA has flattened the <span class="math notranslate nohighlight">\(x, y\)</span> and <span class="math notranslate nohighlight">\(z\)</span> coordinates into an array that will be used for further analysis.</p>
+<p>We visualize the distributions of all loaded features:</p>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[17]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">fig</span><span class="p">,</span> <span class="n">ax</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="mi">7</span><span class="p">))</span>
+<span class="n">pyemma</span><span class="o">.</span><span class="n">plots</span><span class="o">.</span><span class="n">plot_feature_histograms</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">concatenate</span><span class="p">(</span><span class="n">data</span><span class="p">),</span> <span class="n">feature_labels</span><span class="o">=</span><span class="n">feat</span><span class="p">,</span> <span class="n">ax</span><span class="o">=</span><span class="n">ax</span><span class="p">)</span>
+<span class="n">fig</span><span class="o">.</span><span class="n">tight_layout</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<img alt="../../_images/tutorials_notebooks_01-data-io-and-featurization_33_0.png" src="../../_images/tutorials_notebooks_01-data-io-and-featurization_33_0.png" />
+</div>
+</div>
+<p>Again we have a look at the VAMP-2 score of the heavy atom coordinates.</p>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[18]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">score_heavy_atoms</span> <span class="o">=</span> <span class="n">pyemma</span><span class="o">.</span><span class="n">coordinates</span><span class="o">.</span><span class="n">vamp</span><span class="p">(</span><span class="n">data</span><span class="p">[:</span><span class="o">-</span><span class="mi">1</span><span class="p">],</span> <span class="n">dim</span><span class="o">=</span><span class="mi">2</span><span class="p">)</span><span class="o">.</span><span class="n">score</span><span class="p">(</span>
+        <span class="n">test_data</span><span class="o">=</span><span class="n">data</span><span class="p">[:</span><span class="o">-</span><span class="mi">1</span><span class="p">],</span>
+        <span class="n">score_method</span><span class="o">=</span><span class="s1">'VAMP2'</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s1">'VAMP2-score backbone torsions: </span><span class="si">{:f}</span><span class="s1">'</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">score_phi_psi</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s1">'VAMP2-score xyz: </span><span class="si">{:f}</span><span class="s1">'</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">score_heavy_atoms</span><span class="p">))</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area stderr docutils container">
+<div class="highlight"><pre>
+&lt;cell&gt;:1: PyEMMA_DeprecationWarning: Call to deprecated function &#34;vamp&#34;. Called from &lt;cell&gt; line 1. Use deeptime.decomposition.VAMP instead.
+  score_heavy_atoms = pyemma.coordinates.vamp(data[:-1], dim=2).score(
+</pre></div></div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<div class="highlight"><pre>
+VAMP2-score backbone torsions: 1.523350
+VAMP2-score xyz: 2.658791
+</pre></div></div>
+</div>
+<p>As we see, the score for the heavy atom positions is much higher as the one for the <span class="math notranslate nohighlight">\(\phi/\psi\)</span> torsion angles. The feature with a higher score should be favored for further analysis, because it means that this feature contains more information about slow processes. If you are already digging deeper into your system of interest, you can of course restrict the analysis to a set of features you already know describes your processes of interest, regardless of its VAMP score.</p>
+<p>Another featurization that is interesting especially for proteins are pairwise heavy atom distances:</p>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[19]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">feat</span> <span class="o">=</span> <span class="n">pyemma</span><span class="o">.</span><span class="n">coordinates</span><span class="o">.</span><span class="n">featurizer</span><span class="p">(</span><span class="n">pdb</span><span class="p">)</span>
+<span class="n">heavy_atom_distance_pairs</span> <span class="o">=</span> <span class="n">feat</span><span class="o">.</span><span class="n">pairs</span><span class="p">(</span><span class="n">feat</span><span class="o">.</span><span class="n">select_Heavy</span><span class="p">())</span>
+<span class="n">feat</span><span class="o">.</span><span class="n">add_distances</span><span class="p">(</span><span class="n">heavy_atom_distance_pairs</span><span class="p">,</span> <span class="n">periodic</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+<span class="n">data</span> <span class="o">=</span> <span class="n">pyemma</span><span class="o">.</span><span class="n">coordinates</span><span class="o">.</span><span class="n">load</span><span class="p">(</span><span class="n">files</span><span class="p">,</span> <span class="n">features</span><span class="o">=</span><span class="n">feat</span><span class="p">)</span>
+
+<span class="n">feat</span><span class="o">.</span><span class="n">describe</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[19]:
+</pre></div>
+</div>
+<div class="output_area docutils container">
+<div class="highlight"><pre>
+[&#39;DIST: ACE 1 CH3 0 - ACE 1 C 4&#39;,
+ &#39;DIST: ACE 1 CH3 0 - ACE 1 O 5&#39;,
+ &#39;DIST: ACE 1 CH3 0 - ALA 2 N 6&#39;,
+ &#39;DIST: ACE 1 CH3 0 - ALA 2 CA 8&#39;,
+ &#39;DIST: ACE 1 CH3 0 - ALA 2 CB 10&#39;,
+ &#39;DIST: ACE 1 CH3 0 - ALA 2 C 14&#39;,
+ &#39;DIST: ACE 1 CH3 0 - ALA 2 O 15&#39;,
+ &#39;DIST: ACE 1 CH3 0 - NME 3 N 16&#39;,
+ &#39;DIST: ACE 1 CH3 0 - NME 3 C 18&#39;,
+ &#39;DIST: ACE 1 C 4 - ACE 1 O 5&#39;,
+ &#39;DIST: ACE 1 C 4 - ALA 2 N 6&#39;,
+ &#39;DIST: ACE 1 C 4 - ALA 2 CA 8&#39;,
+ &#39;DIST: ACE 1 C 4 - ALA 2 CB 10&#39;,
+ &#39;DIST: ACE 1 C 4 - ALA 2 C 14&#39;,
+ &#39;DIST: ACE 1 C 4 - ALA 2 O 15&#39;,
+ &#39;DIST: ACE 1 C 4 - NME 3 N 16&#39;,
+ &#39;DIST: ACE 1 C 4 - NME 3 C 18&#39;,
+ &#39;DIST: ACE 1 O 5 - ALA 2 N 6&#39;,
+ &#39;DIST: ACE 1 O 5 - ALA 2 CA 8&#39;,
+ &#39;DIST: ACE 1 O 5 - ALA 2 CB 10&#39;,
+ &#39;DIST: ACE 1 O 5 - ALA 2 C 14&#39;,
+ &#39;DIST: ACE 1 O 5 - ALA 2 O 15&#39;,
+ &#39;DIST: ACE 1 O 5 - NME 3 N 16&#39;,
+ &#39;DIST: ACE 1 O 5 - NME 3 C 18&#39;,
+ &#39;DIST: ALA 2 N 6 - ALA 2 CA 8&#39;,
+ &#39;DIST: ALA 2 N 6 - ALA 2 CB 10&#39;,
+ &#39;DIST: ALA 2 N 6 - ALA 2 C 14&#39;,
+ &#39;DIST: ALA 2 N 6 - ALA 2 O 15&#39;,
+ &#39;DIST: ALA 2 N 6 - NME 3 N 16&#39;,
+ &#39;DIST: ALA 2 N 6 - NME 3 C 18&#39;,
+ &#39;DIST: ALA 2 CA 8 - ALA 2 CB 10&#39;,
+ &#39;DIST: ALA 2 CA 8 - ALA 2 C 14&#39;,
+ &#39;DIST: ALA 2 CA 8 - ALA 2 O 15&#39;,
+ &#39;DIST: ALA 2 CA 8 - NME 3 N 16&#39;,
+ &#39;DIST: ALA 2 CA 8 - NME 3 C 18&#39;,
+ &#39;DIST: ALA 2 CB 10 - ALA 2 C 14&#39;,
+ &#39;DIST: ALA 2 CB 10 - ALA 2 O 15&#39;,
+ &#39;DIST: ALA 2 CB 10 - NME 3 N 16&#39;,
+ &#39;DIST: ALA 2 CB 10 - NME 3 C 18&#39;,
+ &#39;DIST: ALA 2 C 14 - ALA 2 O 15&#39;,
+ &#39;DIST: ALA 2 C 14 - NME 3 N 16&#39;,
+ &#39;DIST: ALA 2 C 14 - NME 3 C 18&#39;,
+ &#39;DIST: ALA 2 O 15 - NME 3 N 16&#39;,
+ &#39;DIST: ALA 2 O 15 - NME 3 C 18&#39;,
+ &#39;DIST: NME 3 N 16 - NME 3 C 18&#39;]
+</pre></div></div>
+</div>
+<p>Now let us compare the score of heavy atom distance pairs to the other scores.</p>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[20]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">score_pair_heavy_atom_dists</span> <span class="o">=</span> <span class="n">pyemma</span><span class="o">.</span><span class="n">coordinates</span><span class="o">.</span><span class="n">vamp</span><span class="p">(</span><span class="n">data</span><span class="p">[:</span><span class="o">-</span><span class="mi">1</span><span class="p">],</span> <span class="n">dim</span><span class="o">=</span><span class="mi">2</span><span class="p">)</span><span class="o">.</span><span class="n">score</span><span class="p">(</span>
+    <span class="n">test_data</span><span class="o">=</span><span class="n">data</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">],</span>
+    <span class="n">score_method</span><span class="o">=</span><span class="s1">'VAMP2'</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s1">'VAMP2-score: </span><span class="si">{:.2f}</span><span class="s1">'</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">score_pair_heavy_atom_dists</span><span class="p">))</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area stderr docutils container">
+<div class="highlight"><pre>
+&lt;cell&gt;:1: PyEMMA_DeprecationWarning: Call to deprecated function &#34;vamp&#34;. Called from &lt;cell&gt; line 1. Use deeptime.decomposition.VAMP instead.
+  score_pair_heavy_atom_dists = pyemma.coordinates.vamp(data[:-1], dim=2).score(
+</pre></div></div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<div class="highlight"><pre>
+VAMP2-score: 2.44
+</pre></div></div>
+</div>
+<p>Apparently, the heavy atom distance pairs cover an amount of kinetic variance which is comparable to the coordinates themselves. However we probably would not use much information by using this internal degree of freedom, while avoiding the need to align our trajectories first.</p>
+<section id="load()-versus-source()">
+<h3><code class="docutils literal notranslate"><span class="pre">load()</span></code> versus <code class="docutils literal notranslate"><span class="pre">source()</span></code><a class="headerlink" href="#load()-versus-source()" title="Link to this heading"></a></h3>
+<p>Using <code class="docutils literal notranslate"><span class="pre">load()</span></code>, we put the full data into memory. This is possible for all examples in this tutorial.</p>
+<p>Many real world applications, though, require more memory than your workstation might provide. For these cases, you should use the <code class="docutils literal notranslate"><span class="pre">source()</span></code> function:</p>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[21]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">reader</span> <span class="o">=</span> <span class="n">pyemma</span><span class="o">.</span><span class="n">coordinates</span><span class="o">.</span><span class="n">source</span><span class="p">(</span><span class="n">files</span><span class="p">,</span> <span class="n">features</span><span class="o">=</span><span class="n">feat</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">reader</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<div class="highlight"><pre>
+&lt;pyemma.coordinates.data.feature_reader.FeatureReader object at 0x72d5675185f0&gt;
+</pre></div></div>
+</div>
+<p>This function creates a reader, wich allows to stream the underlying data in chunks instead of the full set. Most of the functions in the <code class="docutils literal notranslate"><span class="pre">coordinates</span></code> sub-package accept data in memory as well as readers. However, some plotting functions require the data to be in memory. To load a (sub-sampled) subset into memory, we can use the <code class="docutils literal notranslate"><span class="pre">get_output()</span></code> method with a stride parameter:</p>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[22]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">data_output</span> <span class="o">=</span> <span class="n">reader</span><span class="o">.</span><span class="n">get_output</span><span class="p">(</span><span class="n">stride</span><span class="o">=</span><span class="mi">5</span><span class="p">)</span>
+<span class="nb">len</span><span class="p">(</span><span class="n">data_output</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s1">'number of frames in first file: </span><span class="si">{}</span><span class="s1">'</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">reader</span><span class="o">.</span><span class="n">trajectory_length</span><span class="p">(</span><span class="mi">0</span><span class="p">)))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s1">'number of frames after striding: </span><span class="si">{}</span><span class="s1">'</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">data_output</span><span class="p">[</span><span class="mi">0</span><span class="p">])))</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<div class="highlight"><pre>
+number of frames in first file: 250000
+number of frames after striding: 50000
+</pre></div></div>
+</div>
+<p>We now have loaded every fifth frame into memory. Again, we can visualize the (concatenated) features with a feature histogram:</p>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[23]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">fig</span><span class="p">,</span> <span class="n">ax</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="mi">7</span><span class="p">))</span>
+<span class="n">pyemma</span><span class="o">.</span><span class="n">plots</span><span class="o">.</span><span class="n">plot_feature_histograms</span><span class="p">(</span>
+    <span class="n">np</span><span class="o">.</span><span class="n">concatenate</span><span class="p">(</span><span class="n">data_output</span><span class="p">),</span> <span class="n">feature_labels</span><span class="o">=</span><span class="n">feat</span><span class="p">,</span> <span class="n">ax</span><span class="o">=</span><span class="n">ax</span><span class="p">)</span>
+<span class="n">fig</span><span class="o">.</span><span class="n">tight_layout</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<img alt="../../_images/tutorials_notebooks_01-data-io-and-featurization_45_0.png" src="../../_images/tutorials_notebooks_01-data-io-and-featurization_45_0.png" />
+</div>
+</div>
+</section>
+<section id="Testing-your-progress">
+<h3>Testing your progress<a class="headerlink" href="#Testing-your-progress" title="Link to this heading"></a></h3>
+<p>In the remainder of this notebook, you will find short exercises to test your newly learned skills. The exercises are announced by the keyword <strong>Exercise</strong> and followed by an incomplete cell. Missing parts are indicated by</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1">#FIXME</span>
+</pre></div>
+</div>
+<p>Exercise cells come with a button (<strong>Show Solution</strong>) to reveal the solution.</p>
+<section id="Exercise-1:-inverse-heavy-atom-distances">
+<h4>Exercise 1: inverse heavy atom distances<a class="headerlink" href="#Exercise-1:-inverse-heavy-atom-distances" title="Link to this heading"></a></h4>
+<p>Please fix the following code block such that the inverse distances between all heavy atoms are loaded and visualized.</p>
+<p><strong>Hint</strong>: try to use the auto-complete feature on the feat object to gain some insight. Also take a look at the previous demonstrations.</p>
+<p>Solution</p>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[24]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">feat</span> <span class="o">=</span> <span class="n">pyemma</span><span class="o">.</span><span class="n">coordinates</span><span class="o">.</span><span class="n">featurizer</span><span class="p">(</span><span class="n">pdb</span><span class="p">)</span>
+<span class="n">pairs</span> <span class="o">=</span> <span class="n">feat</span><span class="o">.</span><span class="n">pairs</span><span class="p">(</span><span class="n">feat</span><span class="o">.</span><span class="n">select_Heavy</span><span class="p">())</span>
+<span class="n">feat</span><span class="o">.</span><span class="n">add_inverse_distances</span><span class="p">(</span><span class="n">pairs</span><span class="p">)</span>
+
+<span class="n">data</span> <span class="o">=</span> <span class="n">pyemma</span><span class="o">.</span><span class="n">coordinates</span><span class="o">.</span><span class="n">load</span><span class="p">(</span><span class="n">files</span><span class="p">,</span> <span class="n">features</span><span class="o">=</span><span class="n">feat</span><span class="p">)</span>
+
+<span class="n">fig</span><span class="p">,</span> <span class="n">ax</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="mi">7</span><span class="p">))</span>
+<span class="n">pyemma</span><span class="o">.</span><span class="n">plots</span><span class="o">.</span><span class="n">plot_feature_histograms</span><span class="p">(</span>
+    <span class="n">np</span><span class="o">.</span><span class="n">concatenate</span><span class="p">(</span><span class="n">data</span><span class="p">),</span> <span class="n">feature_labels</span><span class="o">=</span><span class="n">feat</span><span class="p">,</span> <span class="n">ax</span><span class="o">=</span><span class="n">ax</span><span class="p">)</span>
+
+<span class="n">fig</span><span class="o">.</span><span class="n">tight_layout</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<img alt="../../_images/tutorials_notebooks_01-data-io-and-featurization_48_0.png" src="../../_images/tutorials_notebooks_01-data-io-and-featurization_48_0.png" />
+</div>
+</div>
+</section>
+<section id="Excercise-2:-compare-the-inverse-distances-feature-to-the-previously-computed-ones">
+<h4>Excercise 2: compare the inverse distances feature to the previously computed ones<a class="headerlink" href="#Excercise-2:-compare-the-inverse-distances-feature-to-the-previously-computed-ones" title="Link to this heading"></a></h4>
+<p>Compute and discuss a cross-validated VAMP score for the inverse pairwise heavy atom distances and plot the result. What do you observe and which feature would you choose for further processing?</p>
+<p>Solution</p>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[25]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">score_inv_dist</span> <span class="o">=</span> <span class="n">pyemma</span><span class="o">.</span><span class="n">coordinates</span><span class="o">.</span><span class="n">vamp</span><span class="p">(</span>
+    <span class="n">data</span><span class="p">[:</span><span class="o">-</span><span class="mi">1</span><span class="p">],</span> <span class="n">dim</span><span class="o">=</span><span class="mi">2</span><span class="p">)</span><span class="o">.</span><span class="n">score</span><span class="p">(</span><span class="n">test_data</span><span class="o">=</span><span class="n">data</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">])</span>
+
+<span class="n">fig</span><span class="p">,</span> <span class="n">ax</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="mi">7</span><span class="p">))</span>
+<span class="n">score_mapping</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">(</span><span class="n">score_heavy_atoms</span><span class="o">=</span><span class="n">score_heavy_atoms</span><span class="p">,</span>
+                     <span class="n">score_phi_psi</span><span class="o">=</span><span class="n">score_phi_psi</span><span class="p">,</span>
+                     <span class="n">score_pair_heavy_atom_dists</span><span class="o">=</span><span class="n">score_pair_heavy_atom_dists</span><span class="p">,</span>
+                     <span class="n">score_inv_dist</span><span class="o">=</span><span class="n">score_inv_dist</span><span class="p">)</span>
+<span class="n">lbl</span> <span class="o">=</span> <span class="p">[]</span>
+<span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="p">(</span><span class="n">key</span><span class="p">,</span> <span class="n">value</span><span class="p">)</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="nb">sorted</span><span class="p">(</span><span class="n">score_mapping</span><span class="o">.</span><span class="n">items</span><span class="p">(),</span> <span class="n">key</span><span class="o">=</span><span class="k">lambda</span> <span class="n">x</span><span class="p">:</span> <span class="n">x</span><span class="p">[</span><span class="mi">1</span><span class="p">])):</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">bar</span><span class="p">(</span><span class="n">i</span><span class="p">,</span> <span class="n">height</span><span class="o">=</span><span class="n">value</span><span class="p">)</span>
+    <span class="n">lbl</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">key</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">set_xticks</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">score_mapping</span><span class="p">),</span> <span class="mi">1</span><span class="p">))</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">set_xticklabels</span><span class="p">(</span><span class="n">lbl</span><span class="p">)</span>
+<span class="n">fig</span><span class="o">.</span><span class="n">tight_layout</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area stderr docutils container">
+<div class="highlight"><pre>
+&lt;cell&gt;:1: PyEMMA_DeprecationWarning: Call to deprecated function &#34;vamp&#34;. Called from &lt;cell&gt; line 1. Use deeptime.decomposition.VAMP instead.
+  score_inv_dist = pyemma.coordinates.vamp(
+</pre></div></div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<img alt="../../_images/tutorials_notebooks_01-data-io-and-featurization_51_1.png" src="../../_images/tutorials_notebooks_01-data-io-and-featurization_51_1.png" />
+</div>
+</div>
+</section>
+</section>
+</section>
+<section id="Case-3:-loading-*.xtc-files-(pentapeptide)">
+<h2>Case 3: loading <code class="docutils literal notranslate"><span class="pre">*.xtc</span></code> files (pentapeptide)<a class="headerlink" href="#Case-3:-loading-*.xtc-files-(pentapeptide)" title="Link to this heading"></a></h2>
+<p>Once we have obtained the raw data files…</p>
+<div class="nbinput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[26]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">pdb</span> <span class="o">=</span> <span class="n">mdshare</span><span class="o">.</span><span class="n">fetch</span><span class="p">(</span><span class="s1">'pentapeptide-impl-solv.pdb'</span><span class="p">,</span> <span class="n">working_directory</span><span class="o">=</span><span class="s1">'data'</span><span class="p">)</span>
+<span class="n">files</span> <span class="o">=</span> <span class="n">mdshare</span><span class="o">.</span><span class="n">fetch</span><span class="p">(</span><span class="s1">'pentapeptide-*-500ns-impl-solv.xtc'</span><span class="p">,</span> <span class="n">working_directory</span><span class="o">=</span><span class="s1">'data'</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<p>… and had a quick look at the structure again…</p>
+<div class="nbinput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[27]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">widget</span> <span class="o">=</span> <span class="n">nglview</span><span class="o">.</span><span class="n">show_mdtraj</span><span class="p">(</span><span class="n">mdtraj</span><span class="o">.</span><span class="n">load</span><span class="p">(</span><span class="n">pdb</span><span class="p">))</span>
+<span class="n">widget</span><span class="o">.</span><span class="n">add_ball_and_stick</span><span class="p">()</span>
+<span class="n">widget</span>
+</pre></div>
+</div>
+</div>
+<p>… we can load a selection of features into memory. Here, we want the <span class="math notranslate nohighlight">\(\cos/\sin\)</span> transformations of the backbone and <span class="math notranslate nohighlight">\(\chi_1\)</span> sidechain torsions.</p>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[28]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">feat</span> <span class="o">=</span> <span class="n">pyemma</span><span class="o">.</span><span class="n">coordinates</span><span class="o">.</span><span class="n">featurizer</span><span class="p">(</span><span class="n">pdb</span><span class="p">)</span>
+<span class="n">feat</span><span class="o">.</span><span class="n">add_backbone_torsions</span><span class="p">(</span><span class="n">cossin</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">periodic</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+<span class="n">feat</span><span class="o">.</span><span class="n">add_sidechain_torsions</span><span class="p">(</span><span class="n">which</span><span class="o">=</span><span class="s1">'chi1'</span><span class="p">,</span> <span class="n">cossin</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">periodic</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+
+<span class="n">data</span> <span class="o">=</span> <span class="n">pyemma</span><span class="o">.</span><span class="n">coordinates</span><span class="o">.</span><span class="n">load</span><span class="p">(</span><span class="n">files</span><span class="p">,</span> <span class="n">features</span><span class="o">=</span><span class="n">feat</span><span class="p">)</span>
+<span class="n">data_concatenated</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">concatenate</span><span class="p">(</span><span class="n">data</span><span class="p">)</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="n">feat</span><span class="o">.</span><span class="n">describe</span><span class="p">())</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<div class="highlight"><pre>
+[&#39;COS(PHI 0 LEU 2)&#39;, &#39;SIN(PHI 0 LEU 2)&#39;, &#39;COS(PSI 0 TRP 1)&#39;, &#39;SIN(PSI 0 TRP 1)&#39;, &#39;COS(PHI 0 ALA 3)&#39;, &#39;SIN(PHI 0 ALA 3)&#39;, &#39;COS(PSI 0 LEU 2)&#39;, &#39;SIN(PSI 0 LEU 2)&#39;, &#39;COS(PHI 0 LEU 4)&#39;, &#39;SIN(PHI 0 LEU 4)&#39;, &#39;COS(PSI 0 ALA 3)&#39;, &#39;SIN(PSI 0 ALA 3)&#39;, &#39;COS(PHI 0 LEU 5)&#39;, &#39;SIN(PHI 0 LEU 5)&#39;, &#39;COS(PSI 0 LEU 4)&#39;, &#39;SIN(PSI 0 LEU 4)&#39;, &#39;COS(CHI1 0 TRP 1)&#39;, &#39;SIN(CHI1 0 TRP 1)&#39;, &#39;COS(CHI1 0 LEU 2)&#39;, &#39;SIN(CHI1 0 LEU 2)&#39;, &#39;COS(CHI1 0 LEU 4)&#39;, &#39;SIN(CHI1 0 LEU 4)&#39;, &#39;COS(CHI1 0 LEU 5)&#39;, &#39;SIN(CHI1 0 LEU 5)&#39;]
+</pre></div></div>
+</div>
+<p>Finally, we visualize the (concatenated) features:</p>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[29]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">fig</span><span class="p">,</span> <span class="n">ax</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="mi">7</span><span class="p">))</span>
+<span class="n">pyemma</span><span class="o">.</span><span class="n">plots</span><span class="o">.</span><span class="n">plot_feature_histograms</span><span class="p">(</span><span class="n">data_concatenated</span><span class="p">,</span> <span class="n">feature_labels</span><span class="o">=</span><span class="n">feat</span><span class="p">,</span> <span class="n">ax</span><span class="o">=</span><span class="n">ax</span><span class="p">)</span>
+<span class="n">fig</span><span class="o">.</span><span class="n">tight_layout</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<img alt="../../_images/tutorials_notebooks_01-data-io-and-featurization_59_0.png" src="../../_images/tutorials_notebooks_01-data-io-and-featurization_59_0.png" />
+</div>
+</div>
+<section id="Exercises:-feature-selection-and-visualization">
+<h3>Exercises: feature selection and visualization<a class="headerlink" href="#Exercises:-feature-selection-and-visualization" title="Link to this heading"></a></h3>
+<section id="Exercise-3">
+<h4>Exercise 3<a class="headerlink" href="#Exercise-3" title="Link to this heading"></a></h4>
+<p>Complete the following code block to load/visualize the distances between all <span class="math notranslate nohighlight">\(\text{C}_\alpha\)</span> carbon atoms.</p>
+<p><strong>Hint</strong>: You might find the <code class="docutils literal notranslate"><span class="pre">add_distances_ca()</span></code> method of the featurizer object helpful.</p>
+<p>Solution</p>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[30]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">feat</span> <span class="o">=</span> <span class="n">pyemma</span><span class="o">.</span><span class="n">coordinates</span><span class="o">.</span><span class="n">featurizer</span><span class="p">(</span><span class="n">pdb</span><span class="p">)</span>
+<span class="n">feat</span><span class="o">.</span><span class="n">add_distances_ca</span><span class="p">(</span><span class="n">periodic</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+
+<span class="n">data</span> <span class="o">=</span> <span class="n">pyemma</span><span class="o">.</span><span class="n">coordinates</span><span class="o">.</span><span class="n">load</span><span class="p">(</span><span class="n">files</span><span class="p">,</span> <span class="n">features</span><span class="o">=</span><span class="n">feat</span><span class="p">)</span>
+<span class="n">data_concatenated</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">concatenate</span><span class="p">(</span><span class="n">data</span><span class="p">)</span>
+
+<span class="n">fig</span><span class="p">,</span> <span class="n">ax</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="mi">7</span><span class="p">))</span>
+<span class="n">pyemma</span><span class="o">.</span><span class="n">plots</span><span class="o">.</span><span class="n">plot_feature_histograms</span><span class="p">(</span><span class="n">data_concatenated</span><span class="p">,</span> <span class="n">feature_labels</span><span class="o">=</span><span class="n">feat</span><span class="p">,</span> <span class="n">ax</span><span class="o">=</span><span class="n">ax</span><span class="p">)</span>
+<span class="n">fig</span><span class="o">.</span><span class="n">tight_layout</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<img alt="../../_images/tutorials_notebooks_01-data-io-and-featurization_62_0.png" src="../../_images/tutorials_notebooks_01-data-io-and-featurization_62_0.png" />
+</div>
+</div>
+</section>
+<section id="Exercise-4">
+<h4>Exercise 4<a class="headerlink" href="#Exercise-4" title="Link to this heading"></a></h4>
+<p>Complete the following code block to load/visualize the minimal distances between all residues (excluding first and second neighbors).</p>
+<p><strong>Hint</strong>: You might find the <code class="docutils literal notranslate"><span class="pre">add_residue_mindist()</span></code> method of the featurizer object helpful.</p>
+<p>Solution</p>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[31]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">feat</span> <span class="o">=</span> <span class="n">pyemma</span><span class="o">.</span><span class="n">coordinates</span><span class="o">.</span><span class="n">featurizer</span><span class="p">(</span><span class="n">pdb</span><span class="p">)</span>
+<span class="n">feat</span><span class="o">.</span><span class="n">add_residue_mindist</span><span class="p">(</span><span class="n">periodic</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+
+<span class="n">data</span> <span class="o">=</span> <span class="n">pyemma</span><span class="o">.</span><span class="n">coordinates</span><span class="o">.</span><span class="n">load</span><span class="p">(</span><span class="n">files</span><span class="p">,</span> <span class="n">features</span><span class="o">=</span><span class="n">feat</span><span class="p">)</span>
+<span class="n">data_concatenated</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">concatenate</span><span class="p">(</span><span class="n">data</span><span class="p">)</span>
+
+<span class="n">fig</span><span class="p">,</span> <span class="n">ax</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="mi">7</span><span class="p">))</span>
+<span class="n">pyemma</span><span class="o">.</span><span class="n">plots</span><span class="o">.</span><span class="n">plot_feature_histograms</span><span class="p">(</span><span class="n">data_concatenated</span><span class="p">,</span> <span class="n">feature_labels</span><span class="o">=</span><span class="n">feat</span><span class="p">,</span> <span class="n">ax</span><span class="o">=</span><span class="n">ax</span><span class="p">)</span>
+<span class="n">fig</span><span class="o">.</span><span class="n">tight_layout</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<div class="highlight"><pre>
+29-12-26 12:33:59 pyemma.coordinates.data.featurization.featurizer.MDFeaturizer[35] WARNING  Using all residue pairs with schemes like closest or closest-heavy is very time consuming. Consider reducing the residue pairs
+</pre></div></div>
+</div>
+<div class="nboutput docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area stderr docutils container">
+<div class="highlight"><pre>
+WARNING:pyemma.coordinates.data.featurization.featurizer.MDFeaturizer[35]:Using all residue pairs with schemes like closest or closest-heavy is very time consuming. Consider reducing the residue pairs
+</pre></div></div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<img alt="../../_images/tutorials_notebooks_01-data-io-and-featurization_65_2.png" src="../../_images/tutorials_notebooks_01-data-io-and-featurization_65_2.png" />
+</div>
+</div>
+</section>
+<section id="Exercise-5">
+<h4>Exercise 5<a class="headerlink" href="#Exercise-5" title="Link to this heading"></a></h4>
+<p>Complete the following code block to load/visualize the position of all backbone atoms.</p>
+<p><strong>Hint</strong>: You might find the <code class="docutils literal notranslate"><span class="pre">select_Backbone()</span></code> method of the featurizer object helpful.</p>
+<p>Solution</p>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[32]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">feat</span> <span class="o">=</span> <span class="n">pyemma</span><span class="o">.</span><span class="n">coordinates</span><span class="o">.</span><span class="n">featurizer</span><span class="p">(</span><span class="n">pdb</span><span class="p">)</span>
+<span class="n">feat</span><span class="o">.</span><span class="n">add_selection</span><span class="p">(</span><span class="n">feat</span><span class="o">.</span><span class="n">select_Backbone</span><span class="p">())</span>
+
+<span class="n">data</span> <span class="o">=</span> <span class="n">pyemma</span><span class="o">.</span><span class="n">coordinates</span><span class="o">.</span><span class="n">load</span><span class="p">(</span><span class="n">files</span><span class="p">,</span> <span class="n">features</span><span class="o">=</span><span class="n">feat</span><span class="p">)</span>
+<span class="n">data_concatenated</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">concatenate</span><span class="p">(</span><span class="n">data</span><span class="p">)</span>
+
+<span class="n">fig</span><span class="p">,</span> <span class="n">ax</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="mi">12</span><span class="p">))</span>
+<span class="n">pyemma</span><span class="o">.</span><span class="n">plots</span><span class="o">.</span><span class="n">plot_feature_histograms</span><span class="p">(</span><span class="n">data_concatenated</span><span class="p">,</span> <span class="n">feature_labels</span><span class="o">=</span><span class="n">feat</span><span class="p">,</span> <span class="n">ax</span><span class="o">=</span><span class="n">ax</span><span class="p">)</span>
+<span class="n">fig</span><span class="o">.</span><span class="n">tight_layout</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<img alt="../../_images/tutorials_notebooks_01-data-io-and-featurization_68_0.png" src="../../_images/tutorials_notebooks_01-data-io-and-featurization_68_0.png" />
+</div>
+</div>
+</section>
+<section id="Exercise-6">
+<h4>Exercise 6<a class="headerlink" href="#Exercise-6" title="Link to this heading"></a></h4>
+<p>Complete the following code block to load/visualize the position of all <span class="math notranslate nohighlight">\(\text{C}_\alpha\)</span> atoms.</p>
+<p><strong>Hint</strong>: You might find the <code class="docutils literal notranslate"><span class="pre">select_Ca()</span></code> method of the featurizer object helpful.</p>
+<p>Solution</p>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[33]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">feat</span> <span class="o">=</span> <span class="n">pyemma</span><span class="o">.</span><span class="n">coordinates</span><span class="o">.</span><span class="n">featurizer</span><span class="p">(</span><span class="n">pdb</span><span class="p">)</span>
+<span class="n">feat</span><span class="o">.</span><span class="n">add_selection</span><span class="p">(</span><span class="n">feat</span><span class="o">.</span><span class="n">select_Ca</span><span class="p">())</span>
+
+<span class="n">data</span> <span class="o">=</span> <span class="n">pyemma</span><span class="o">.</span><span class="n">coordinates</span><span class="o">.</span><span class="n">load</span><span class="p">(</span><span class="n">files</span><span class="p">,</span> <span class="n">features</span><span class="o">=</span><span class="n">feat</span><span class="p">)</span>
+<span class="n">data_concatenated</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">concatenate</span><span class="p">(</span><span class="n">data</span><span class="p">)</span>
+
+<span class="n">fig</span><span class="p">,</span> <span class="n">ax</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="mi">7</span><span class="p">))</span>
+<span class="n">pyemma</span><span class="o">.</span><span class="n">plots</span><span class="o">.</span><span class="n">plot_feature_histograms</span><span class="p">(</span><span class="n">data_concatenated</span><span class="p">,</span> <span class="n">feature_labels</span><span class="o">=</span><span class="n">feat</span><span class="p">,</span> <span class="n">ax</span><span class="o">=</span><span class="n">ax</span><span class="p">)</span>
+<span class="n">fig</span><span class="o">.</span><span class="n">tight_layout</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<img alt="../../_images/tutorials_notebooks_01-data-io-and-featurization_71_0.png" src="../../_images/tutorials_notebooks_01-data-io-and-featurization_71_0.png" />
+</div>
+</div>
+</section>
+</section>
+</section>
+<section id="Wrapping-up">
+<h2>Wrapping up<a class="headerlink" href="#Wrapping-up" title="Link to this heading"></a></h2>
+<p>In this notebook, we have learned how to load and visualize molecular simulation data with PyEMMA. In detail, we have used</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">pyemma.coordinates.featurizer()</span></code> to define a selection of features we want to extract,</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">pyemma.coordinates.load()</span></code> to load data into memory, and</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">pyemma.coordinates.source()</span></code> to create a streamed feature reader in case the data does not fit into memory.</p></li>
+</ul>
+<p>After loading the data into memory, we have used</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">pyemma.coordinates.vamp().score()</span></code> to score the quality of the features,</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">pyemma.plots.plot_feature_histograms()</span></code> to show the distributions of all loaded features,</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">pyemma.plots.plot_density()</span></code> to visualize the sample density, and</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">pyemma.plots.plot_free_energy()</span></code> to visualize the free energy surface of two selected features.</p></li>
+</ul>
+</section>
+<section id="References">
+<h2>References<a class="headerlink" href="#References" title="Link to this heading"></a></h2>
+<p>[^]Wu, H. and Noé, F.. 2017. <em>Variational approach for learning Markov processes from time series data</em>. <a class="reference external" href="https://arxiv.org/pdf/1707.04659.pdf">URL</a></p>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="00-pentapeptide-showcase.html" class="btn btn-neutral float-left" title="00 - Showcase pentapeptide: a PyEMMA walkthrough" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="02-dimension-reduction-and-discretization.html" class="btn btn-neutral float-right" title="02 - Dimension reduction and discretization" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2015-2019 CMB-group.
+      <span class="lastupdated">Last updated on Dec 29, 2026.
+      </span></p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

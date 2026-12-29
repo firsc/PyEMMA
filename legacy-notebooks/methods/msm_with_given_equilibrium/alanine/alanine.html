@@ -1,0 +1,689 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Alanine dipeptide &mdash; PyEMMA 2.5.12.post1 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../../../_static/pygments.css?v=03e43079" />
+      <link rel="stylesheet" type="text/css" href="../../../../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../../../../_static/custom.css?v=a451b40b" />
+      <link rel="stylesheet" type="text/css" href="../../../../_static/nbsphinx-code-cells.css?v=2aa19091" />
+
+  
+    <link rel="shortcut icon" href="../../../../_static/favicon.ico"/>
+      <script src="../../../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../../../_static/documentation_options.js?v=c11fe85a"></script>
+      <script src="../../../../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../../../../_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script crossorigin="anonymous" integrity="sha256-Ae2Vz/4ePdIu6ZyI/5ZGsYnb+m0JlOmKPjt6XZ9JJkA=" src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
+      <script>window.MathJax = {"tex": {"inlineMath": [["$", "$"], ["\\(", "\\)"]], "processEscapes": true}, "options": {"ignoreHtmlClass": "tex2jax_ignore|mathjax_ignore|document", "processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+      <script defer="defer" src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.5/MathJax.js?config=TeX-AMS-MML_HTMLorMML"></script>
+    <script src="../../../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../../search.html" />
+    <link rel="next" title="Changelog" href="../../../../CHANGELOG.html" />
+    <link rel="prev" title="Doublewell potential" href="../doublewell/doublewell.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../../../index.html" class="icon icon-home">
+            PyEMMA
+              <img src="../../../../_static/emma-logo.png" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../../INSTALL.html">Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../Configuration.html">Runtime Configuration</a></li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../../api/index.html">Documentation</a></li>
+</ul>
+<ul class="current">
+<li class="toctree-l1 current"><a class="reference internal" href="../../../../tutorial.html">Learn PyEMMA</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="../../../../tutorial.html#jupyter-notebook-tutorials">Jupyter notebook tutorials</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="../../../../tutorial.html#workshop-video-tutorials">Workshop video tutorials</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="../../../../tutorial.html#workshop">2018 Workshop</a></li>
+<li class="toctree-l3 current"><a class="reference internal" href="../../../../tutorial.html#id2">2017 Workshop</a><ul class="current">
+<li class="toctree-l4 current"><a class="reference internal" href="../../../../ipython.html">Legacy Jupyter Notebook Tutorials</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../../CHANGELOG.html">Changelog</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../DEVELOPMENT.html">Developer’s Guide</a></li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../../legal.html">License</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../../../index.html">PyEMMA</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../../../../tutorial.html">Learn PyEMMA</a></li>
+          <li class="breadcrumb-item"><a href="../../../../ipython.html">Legacy Jupyter Notebook Tutorials</a></li>
+      <li class="breadcrumb-item active">Alanine dipeptide</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../../../../_sources/legacy-notebooks/methods/msm_with_given_equilibrium/alanine/alanine.ipynb.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="Alanine-dipeptide">
+<h1>Alanine dipeptide<a class="headerlink" href="#Alanine-dipeptide" title="Link to this heading"></a></h1>
+<p>In this notebook we study the rare-event kinetics of the alanine dipeptide molecule using Markov state models (MSM). Alanine-dipeptide is an example for a small peptide exhibiting rare-events in solution at room temperature. The <span class="math notranslate nohighlight">\(\phi\)</span> and <span class="math notranslate nohighlight">\(\psi\)</span> dihedral angles of the molecule have been identified as the two relevant coordinates for the slowest kinteic processes of the system under equilibrium conditions. Five meta-stable conformations have been identified for alanine dipeptide,
+<span class="math notranslate nohighlight">\(C_5\)</span>, <span class="math notranslate nohighlight">\(P_{II}\)</span>, and <span class="math notranslate nohighlight">\(\alpha_R\)</span> are the three most probable conformations, while <span class="math notranslate nohighlight">\(\alpha_L\)</span> and <span class="math notranslate nohighlight">\(C_7^{ax}\)</span> are extremely rare.</p>
+<p>We focuss our study on the rare <span class="math notranslate nohighlight">\(C_5 \to \alpha_L\)</span> transitions. We are interested in estimating the value of the mean first-passage time (mfpt) <span class="math notranslate nohighlight">\(\tau(C_5 \to \alpha_L)\)</span> for this transition from simulation data via MSMs. We show that the rare-event kinetics for this molecule can be efficiently estimated if short relaxation trajectories and the stationary vector are combined using reversible MSMs.</p>
+<p>The short trajectories are started in the low-probability <span class="math notranslate nohighlight">\(\alpha_L\)</span>-conformation and rapidly relax to the high-probability region. The stationary vector has been estimated from umbrella sampling simulations using the weighted histogram analysis method (WHAM).</p>
+<p>We compare the estimated values with those obtained from an ensemble of long trajectories using the standard approach (non-reversible MSM, no additional information about stationary probabilities) and show that the mfpt-value can be reliably estimated with much smaller total simulation effort if additional knowledge about the stationary probabilities is available during MSM estimation.</p>
+<p>We carry out a full Bayesian posterior analysis to quantify the uncertainties of all estimates and show that almost one order of magnitude speedup can be achieved if short relaxation trajectories are used in combination with umbrella sampling simulations.</p>
+<p>We start with a few general imports and settings</p>
+<div class="nbinput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[1]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="o">%</span> <span class="n">matplotlib</span> <span class="n">inline</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib.pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">plt</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib.patches</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">patches</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib.image</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">image</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">pyemma</span><span class="w"> </span><span class="kn">import</span> <span class="n">msm</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">scipy.interpolate</span><span class="w"> </span><span class="kn">import</span> <span class="n">griddata</span>
+</pre></div>
+</div>
+</div>
+<section id="Spatial-discretisation">
+<h2>Spatial discretisation<a class="headerlink" href="#Spatial-discretisation" title="Link to this heading"></a></h2>
+<p>To carry out MSM analysis we need to discretize the continous conformation space into finitely many non-overlapping sets. The trajectory of continous <span class="math notranslate nohighlight">\(\phi\)</span> and <span class="math notranslate nohighlight">\(\psi\)</span> dihedral angle values is then converted to a trajectory of integer labels associated to the set-based discretisation of conformation space.</p>
+<p>We have discretized the <span class="math notranslate nohighlight">\((\phi, \psi)\)</span> dihedral angle space, <span class="math notranslate nohighlight">\([-180^{\circ}, 180^{\circ}] \times [-180^{\circ}, 180^{\circ}]\)</span> , into <span class="math notranslate nohighlight">\(20 \times 20\)</span> equal sized bins.</p>
+<div class="nbinput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[2]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">centers</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">load</span><span class="p">(</span><span class="s1">'data/centers.npy'</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+</section>
+<section id="Lagtime-for-MSM-estimation">
+<h2>Lagtime for MSM estimation<a class="headerlink" href="#Lagtime-for-MSM-estimation" title="Link to this heading"></a></h2>
+<p>The representation of the Markovian dynamics in full conformation space in terms of the jump process on the set-based discretisation of the <span class="math notranslate nohighlight">\((\phi, \psi)\)</span> dihedral angle space introduces memory effects. The discrete state-space dynamics can be described by a Markov chain on a finite state space if it is viewed at an appropriate lagtime <span class="math notranslate nohighlight">\(\tau\)</span>. A good choice of lagtime allows for the decay of all processes that happen on scales not resolved by the choice of coordinate and
+discretisation, so that the resulting dynamics is approximately Markovian again. Both the discretization and the lag time are crucial for the approximation quality of a Markov state model [1,2].</p>
+<p>We use a lagtime of <span class="math notranslate nohighlight">\(\tau=6ps\)</span>.</p>
+<div class="nbinput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[3]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">tau</span> <span class="o">=</span> <span class="mi">6</span>
+</pre></div>
+</div>
+</div>
+</section>
+<section id="MSM-from-long-trajectories">
+<h2>MSM from long trajectories<a class="headerlink" href="#MSM-from-long-trajectories" title="Link to this heading"></a></h2>
+<p>At first we build a standard Markov model (non-reversible, no additional information about stationary probabilities) from a set of <span class="math notranslate nohighlight">\(N=51\)</span> trajectories of lenght $L=200ns $ saved at a timestep of <span class="math notranslate nohighlight">\(1 ps\)</span>.</p>
+<p>In order for the MSM to correctly compute the mfpt for the <span class="math notranslate nohighlight">\(C_5 \to \alpha_L\)</span> transition the used trajectories need to contain sufficiently many rare-events. We use a total of <span class="math notranslate nohighlight">\(10\mu s\)</span> of simulation data.</p>
+<p>We show an overlay of the largest kinetically connected set (blue) and all centers of the discretisation (gray).The set Some regions in the <span class="math notranslate nohighlight">\((\phi, \psi)\)</span> dihedral angle space have extremely low probability so that there is no kinetic connection to them in the data.</p>
+<p>Then we compute the stationary vector and the corresponding free energy (potential of mean force) and plot contour lines of the free energy. For plotting purposes we extrapolate the values on those grid centers belonging to the largest connected set to a fine grid. There might be some artifacts because the extrapolation is not aware of the <span class="math notranslate nohighlight">\((\phi, \psi)\)</span>-periodicity and because of missing values outside of the largest connected set.</p>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[4]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">dtrajs_long</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">load</span><span class="p">(</span><span class="s1">'data/dtrajs_long.npz'</span><span class="p">)[</span><span class="s1">'arr_0'</span><span class="p">])</span>
+<span class="n">msm_nrev</span> <span class="o">=</span> <span class="n">msm</span><span class="o">.</span><span class="n">estimate_markov_model</span><span class="p">(</span><span class="n">dtrajs_long</span><span class="p">,</span> <span class="n">tau</span><span class="p">,</span> <span class="n">count_mode</span><span class="o">=</span><span class="s1">'sample'</span><span class="p">)</span>
+<span class="n">lcc</span> <span class="o">=</span> <span class="n">msm_nrev</span><span class="o">.</span><span class="n">active_set</span>
+<span class="n">pi</span> <span class="o">=</span> <span class="n">msm_nrev</span><span class="o">.</span><span class="n">stationary_distribution</span>
+<span class="n">kB</span><span class="o">=</span><span class="mf">8.314472471220217</span><span class="o">*</span><span class="mf">1e-3</span>  <span class="c1"># kJ/(K*mol)</span>
+<span class="n">T</span><span class="o">=</span><span class="mf">300.0</span>                    <span class="c1"># K</span>
+<span class="n">beta</span><span class="o">=</span><span class="mf">1.0</span><span class="o">/</span><span class="p">(</span><span class="n">kB</span><span class="o">*</span><span class="n">T</span><span class="p">)</span>            <span class="c1"># mol/kJ</span>
+<span class="n">A</span> <span class="o">=</span> <span class="o">-</span><span class="mf">1.0</span><span class="o">/</span><span class="n">beta</span><span class="o">*</span><span class="n">np</span><span class="o">.</span><span class="n">log</span><span class="p">(</span><span class="n">pi</span><span class="p">)</span>
+<span class="n">A</span> <span class="o">-=</span> <span class="n">A</span><span class="o">.</span><span class="n">min</span><span class="p">()</span>
+<span class="n">centers_lcc</span> <span class="o">=</span> <span class="n">centers</span><span class="p">[</span><span class="n">lcc</span><span class="p">,</span> <span class="p">:]</span>
+<span class="n">nx</span> <span class="o">=</span> <span class="mi">100</span>
+<span class="n">x</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">linspace</span><span class="p">(</span><span class="o">-</span><span class="mf">180.0</span><span class="p">,</span> <span class="mf">180.0</span><span class="p">,</span> <span class="n">nx</span><span class="p">)</span>
+<span class="n">ny</span> <span class="o">=</span> <span class="mi">100</span>
+<span class="n">y</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">linspace</span><span class="p">(</span><span class="o">-</span><span class="mf">180.0</span><span class="p">,</span> <span class="mf">180.0</span><span class="p">,</span> <span class="n">ny</span><span class="p">)</span>
+<span class="n">X</span><span class="p">,</span> <span class="n">Y</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">meshgrid</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="p">)</span>
+<span class="n">AXY</span> <span class="o">=</span> <span class="n">griddata</span><span class="p">(</span><span class="n">centers_lcc</span><span class="p">,</span> <span class="n">A</span><span class="p">,</span> <span class="p">(</span><span class="n">X</span><span class="p">,</span> <span class="n">Y</span><span class="p">),</span> <span class="n">method</span><span class="o">=</span><span class="s1">'cubic'</span><span class="p">)</span>
+
+<span class="n">plt</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">centers</span><span class="p">[:,</span> <span class="mi">0</span><span class="p">],</span> <span class="n">centers</span><span class="p">[:,</span> <span class="mi">1</span><span class="p">],</span> <span class="n">ls</span><span class="o">=</span><span class="s1">' '</span><span class="p">,</span> <span class="n">marker</span><span class="o">=</span><span class="s1">'x'</span><span class="p">,</span> <span class="n">c</span><span class="o">=</span><span class="s1">'gray'</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">centers</span><span class="p">[</span><span class="n">lcc</span><span class="p">,</span> <span class="mi">0</span><span class="p">],</span> <span class="n">centers</span><span class="p">[</span><span class="n">lcc</span><span class="p">,</span> <span class="mi">1</span><span class="p">],</span> <span class="n">ls</span><span class="o">=</span><span class="s1">' '</span><span class="p">,</span> <span class="n">marker</span><span class="o">=</span><span class="s1">'x'</span><span class="p">,</span> <span class="n">c</span><span class="o">=</span><span class="s1">'b'</span><span class="p">)</span>
+
+<span class="n">levels</span><span class="o">=</span><span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">4</span><span class="p">,</span> <span class="mi">5</span><span class="p">,</span> <span class="mi">6</span><span class="p">,</span> <span class="mi">7</span><span class="p">,</span> <span class="mi">8</span><span class="p">,</span> <span class="mi">9</span><span class="p">,</span> <span class="mi">10</span><span class="p">,</span> <span class="mi">12</span><span class="p">,</span> <span class="mi">15</span><span class="p">,</span> <span class="mi">20</span><span class="p">,</span> <span class="mi">22</span><span class="p">,</span> <span class="mi">24</span><span class="p">,</span> <span class="mi">25</span><span class="p">,</span> <span class="mi">30</span><span class="p">,</span> <span class="mi">35</span><span class="p">]</span>
+<span class="n">fig</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">figure</span><span class="p">()</span>
+<span class="n">ax</span> <span class="o">=</span> <span class="n">fig</span><span class="o">.</span><span class="n">add_subplot</span><span class="p">(</span><span class="mi">111</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">contour</span><span class="p">(</span><span class="n">X</span><span class="p">,</span> <span class="n">Y</span><span class="p">,</span> <span class="n">AXY</span><span class="p">,</span> <span class="n">levels</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[4]:
+</pre></div>
+</div>
+<div class="output_area docutils container">
+<div class="highlight"><pre>
+&lt;matplotlib.contour.QuadContourSet at 0x7f22d4545cf8&gt;
+</pre></div></div>
+</div>
+<div class="nboutput docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<img alt="../../../../_images/legacy-notebooks_methods_msm_with_given_equilibrium_alanine_alanine_8_1.png" src="../../../../_images/legacy-notebooks_methods_msm_with_given_equilibrium_alanine_alanine_8_1.png" />
+</div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<img alt="../../../../_images/legacy-notebooks_methods_msm_with_given_equilibrium_alanine_alanine_8_2.png" src="../../../../_images/legacy-notebooks_methods_msm_with_given_equilibrium_alanine_alanine_8_2.png" />
+</div>
+</div>
+</section>
+<section id="Mean-first-passage-time-computations">
+<h2>Mean first-passage time computations<a class="headerlink" href="#Mean-first-passage-time-computations" title="Link to this heading"></a></h2>
+<p>We are interested in the mean-first passage time (mfpt) between the two meta-stable sets,</p>
+<div class="math notranslate nohighlight">
+\[A = \{(\phi, \psi) | -162 \leq \phi \leq -108, \; 108 \leq \psi \leq 180 \}\]</div>
+<p>and</p>
+<div class="math notranslate nohighlight">
+\[B = \{(\phi, \psi) | 36 \leq \phi \leq 72, \; -18 \leq \psi \leq 72 \}\]</div>
+<p>also known as the <span class="math notranslate nohighlight">\(C_5\)</span> and <span class="math notranslate nohighlight">\(\alpha_L\)</span> conformations.</p>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[5]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">compute_set_indices</span><span class="p">(</span><span class="n">centers_raw</span><span class="p">,</span> <span class="n">lcc</span><span class="p">):</span>
+    <span class="n">centers</span> <span class="o">=</span> <span class="n">centers_raw</span><span class="p">[</span><span class="n">lcc</span><span class="p">,</span> <span class="p">:]</span>
+    <span class="n">ix</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">logical_and</span><span class="p">(</span> <span class="p">(</span><span class="n">centers</span><span class="p">[:,</span> <span class="mi">0</span><span class="p">]</span> <span class="o">&gt;=-</span><span class="mi">162</span><span class="p">),</span> <span class="p">(</span><span class="n">centers</span><span class="p">[:,</span> <span class="mi">0</span><span class="p">]</span> <span class="o">&lt;=</span> <span class="o">-</span><span class="mi">108</span><span class="p">)</span> <span class="p">)</span>
+    <span class="n">iy</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">logical_and</span><span class="p">(</span> <span class="p">(</span><span class="n">centers</span><span class="p">[:,</span> <span class="mi">1</span><span class="p">]</span> <span class="o">&gt;=</span> <span class="mi">108</span><span class="p">),</span> <span class="p">(</span><span class="n">centers</span><span class="p">[:,</span> <span class="mi">1</span><span class="p">]</span> <span class="o">&lt;=</span> <span class="mi">180</span><span class="p">)</span> <span class="p">)</span>
+    <span class="n">ind</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">logical_and</span><span class="p">(</span><span class="n">ix</span><span class="p">,</span> <span class="n">iy</span><span class="p">)</span>
+    <span class="n">A</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">where</span><span class="p">(</span><span class="n">ind</span><span class="p">)[</span><span class="mi">0</span><span class="p">]</span>
+
+    <span class="n">ix</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">logical_and</span><span class="p">(</span> <span class="p">(</span><span class="n">centers</span><span class="p">[:,</span> <span class="mi">0</span><span class="p">]</span> <span class="o">&gt;=</span> <span class="mi">36</span><span class="p">),</span> <span class="p">(</span><span class="n">centers</span><span class="p">[:,</span> <span class="mi">0</span><span class="p">]</span> <span class="o">&lt;=</span> <span class="mi">72</span><span class="p">)</span> <span class="p">)</span>
+    <span class="n">iy</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">logical_and</span><span class="p">(</span> <span class="p">(</span><span class="n">centers</span><span class="p">[:,</span> <span class="mi">1</span><span class="p">]</span> <span class="o">&gt;=</span> <span class="o">-</span><span class="mi">18</span><span class="p">),</span> <span class="p">(</span><span class="n">centers</span><span class="p">[:,</span> <span class="mi">1</span><span class="p">]</span> <span class="o">&lt;=</span> <span class="mi">72</span><span class="p">)</span> <span class="p">)</span>
+    <span class="n">ind</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">logical_and</span><span class="p">(</span><span class="n">ix</span><span class="p">,</span> <span class="n">iy</span><span class="p">)</span>
+    <span class="n">B</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">where</span><span class="p">(</span><span class="n">ind</span><span class="p">)[</span><span class="mi">0</span><span class="p">]</span>
+    <span class="k">return</span> <span class="n">A</span><span class="p">,</span> <span class="n">B</span>
+
+<span class="n">fig</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">figure</span><span class="p">()</span>
+<span class="n">ax</span> <span class="o">=</span> <span class="n">fig</span><span class="o">.</span><span class="n">add_subplot</span><span class="p">(</span><span class="mi">111</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">contour</span><span class="p">(</span><span class="n">X</span><span class="p">,</span> <span class="n">Y</span><span class="p">,</span> <span class="n">AXY</span><span class="p">,</span> <span class="n">levels</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">add_patch</span><span class="p">(</span><span class="n">patches</span><span class="o">.</span><span class="n">Rectangle</span><span class="p">((</span><span class="o">-</span><span class="mi">162</span><span class="p">,</span> <span class="mi">108</span><span class="p">),</span> <span class="mi">54</span><span class="p">,</span> <span class="mi">72</span><span class="p">,</span> <span class="n">alpha</span><span class="o">=</span><span class="mf">0.4</span><span class="p">))</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">add_patch</span><span class="p">(</span><span class="n">patches</span><span class="o">.</span><span class="n">Rectangle</span><span class="p">((</span><span class="mi">36</span><span class="p">,</span> <span class="o">-</span><span class="mi">18</span><span class="p">),</span> <span class="mi">36</span><span class="p">,</span> <span class="mi">90</span><span class="p">,</span> <span class="n">alpha</span><span class="o">=</span><span class="mf">0.4</span><span class="p">))</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">annotate</span><span class="p">(</span><span class="s2">"A"</span><span class="p">,</span> <span class="p">(</span><span class="o">-</span><span class="mi">150</span><span class="p">,</span> <span class="mi">125</span><span class="p">),</span> <span class="n">size</span><span class="o">=</span><span class="mi">20</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">annotate</span><span class="p">(</span><span class="s2">"B"</span><span class="p">,</span> <span class="p">(</span><span class="mi">50</span><span class="p">,</span> <span class="mi">0</span><span class="p">),</span> <span class="n">size</span><span class="o">=</span><span class="mi">20</span><span class="p">)</span>
+<span class="n">A</span><span class="p">,</span> <span class="n">B</span> <span class="o">=</span> <span class="n">compute_set_indices</span><span class="p">(</span><span class="n">centers</span><span class="p">,</span> <span class="n">lcc</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Maximum likelihood value from a total of 10 microseconds of simulation effort"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"mfpt of A-&gt;B transition: </span><span class="si">%.1f</span><span class="s2">ns"</span> <span class="o">%</span><span class="p">(</span><span class="n">msm_nrev</span><span class="o">.</span><span class="n">mfpt</span><span class="p">(</span><span class="n">A</span><span class="p">,</span> <span class="n">B</span><span class="p">)</span><span class="o">/</span><span class="mi">1000</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"mfpt of B-&gt;A transition: </span><span class="si">%.1f</span><span class="s2">ns"</span> <span class="o">%</span><span class="p">(</span><span class="n">msm_nrev</span><span class="o">.</span><span class="n">mfpt</span><span class="p">(</span><span class="n">B</span><span class="p">,</span> <span class="n">A</span><span class="p">)</span><span class="o">/</span><span class="mi">1000</span><span class="p">))</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<div class="highlight"><pre>
+Maximum likelihood value from a total of 10 microseconds of simulation effort
+mfpt of A-&gt;B transition: 43.6ns
+mfpt of B-&gt;A transition: 1.5ns
+</pre></div></div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<img alt="../../../../_images/legacy-notebooks_methods_msm_with_given_equilibrium_alanine_alanine_10_1.png" src="../../../../_images/legacy-notebooks_methods_msm_with_given_equilibrium_alanine_alanine_10_1.png" />
+</div>
+</div>
+</section>
+<section id="Computing-errors">
+<h2>Computing errors<a class="headerlink" href="#Computing-errors" title="Link to this heading"></a></h2>
+<p>To quantify the uncertainty of the estimated mfpt we need to carry out a Bayesian posterior analysis, c.f. [3].</p>
+<p>We draw transition matrices from the posterior ensemble and compute the mfpt for each sampled transition matrix. The errors of our estimate can than assessed by the sample standard deviation.</p>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[6]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">bmsm</span> <span class="o">=</span> <span class="n">msm</span><span class="o">.</span><span class="n">bayesian_markov_model</span><span class="p">(</span><span class="n">dtrajs_long</span><span class="p">,</span> <span class="n">tau</span><span class="p">,</span> <span class="n">count_mode</span><span class="o">=</span><span class="s1">'sample'</span><span class="p">,</span> <span class="n">reversible</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"The estimated sample mean is </span><span class="si">%.2f</span><span class="s2"> ns"</span> <span class="o">%</span><span class="p">(</span><span class="n">bmsm</span><span class="o">.</span><span class="n">sample_mean</span><span class="p">(</span><span class="s2">"mfpt"</span><span class="p">,</span> <span class="n">A</span><span class="p">,</span> <span class="n">B</span><span class="p">)</span><span class="o">/</span><span class="mi">1000</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"The estimated sample standard deviation is </span><span class="si">%.2f</span><span class="s2"> ns"</span> <span class="o">%</span><span class="p">(</span><span class="n">bmsm</span><span class="o">.</span><span class="n">sample_std</span><span class="p">(</span><span class="s2">"mfpt"</span><span class="p">,</span> <span class="n">A</span><span class="p">,</span> <span class="n">B</span><span class="p">)</span><span class="o">/</span><span class="mi">1000</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"The relative error of the estimate is </span><span class="si">%.1f</span><span class="s2">"</span> <span class="o">%</span><span class="p">(</span><span class="mf">100.0</span><span class="o">*</span><span class="n">bmsm</span><span class="o">.</span><span class="n">sample_std</span><span class="p">(</span><span class="s2">"mfpt"</span><span class="p">,</span> <span class="n">A</span><span class="p">,</span> <span class="n">B</span><span class="p">)</span><span class="o">/</span><span class="n">bmsm</span><span class="o">.</span><span class="n">sample_mean</span><span class="p">(</span><span class="s2">"mfpt"</span><span class="p">,</span> <span class="n">A</span><span class="p">,</span> <span class="n">B</span><span class="p">))</span> <span class="o">+</span><span class="s2">"%"</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<script type="application/vnd.jupyter.widget-view+json">{"model_id": "93f616e8d0814bff96b727a461701ce3", "version_major": 2, "version_minor": 0}</script></div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<div class="highlight"><pre>
+The estimated sample mean is 43.43 ns
+The estimated sample standard deviation is 2.33 ns
+The relative error of the estimate is 5.4%
+</pre></div></div>
+</div>
+</section>
+<section id="MSM-with-fixed-stationary-vector-and-short-'downhill'-trajectories">
+<h2>MSM with fixed stationary vector and short ‘downhill’ trajectories<a class="headerlink" href="#MSM-with-fixed-stationary-vector-and-short-'downhill'-trajectories" title="Link to this heading"></a></h2>
+<p>Estimates of the stationary probabilities can be obtained from enhanced sampling simulations using appropriate reweighting techniques (WHAM, MBAR, TRAM). The amount of data required to obtain reliable estimates can be orders of magnitude smaller than those required to obtain a good estimate from data generated using a standard simulation protocol, e.g. standard MD.</p>
+<p>There is an additional cost for the enhanced sampling simulations. The obtained estimates also come with a statistical uncertainty which can be quantified using bootstrap resampling techniques.</p>
+<p>We use a stationary vector obtained from <span class="math notranslate nohighlight">\(100ns\)</span> of umbrella sampling simulations and a set of <span class="math notranslate nohighlight">\(40\)</span> short trajectories starting in the <span class="math notranslate nohighlight">\(\alpha_L\)</span> region (set <span class="math notranslate nohighlight">\(B\)</span>) to estimate the mfpt using a total of only <span class="math notranslate nohighlight">\(300ns\)</span> of simulation time.</p>
+<p>We also use a bootstrap sample of stationary vectors to quantify the errors resulting from the combined uncertainty of stationary vector estimate and finite amount of trajectories used.</p>
+<p>There is only a small patch in the free-energy region that is not resolved by the umbrella sampling simulations with biasing potential on the <span class="math notranslate nohighlight">\(\phi\)</span> dihedral angle. This region is unimportant for the mfpt-computation however. The important barrier that trajectories going from <span class="math notranslate nohighlight">\(A \to B\)</span> need to overcome is very well resolved using only <span class="math notranslate nohighlight">\(100ns\)</span> of umbrella sampling data.</p>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[7]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">pi_ref</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">load</span><span class="p">(</span><span class="s1">'data/stationary_vector_ref.npy'</span><span class="p">)</span>
+<span class="n">A_ref</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros_like</span><span class="p">(</span><span class="n">pi_ref</span><span class="p">)</span>
+<span class="n">pos</span> <span class="o">=</span> <span class="p">(</span><span class="n">pi_ref</span><span class="o">&gt;</span><span class="mf">0.0</span><span class="p">)</span>
+<span class="n">npos</span> <span class="o">=</span> <span class="p">(</span><span class="n">pi_ref</span><span class="o">==</span><span class="mf">0.0</span><span class="p">)</span>
+<span class="n">A_ref</span><span class="p">[</span><span class="n">pos</span><span class="p">]</span> <span class="o">=</span> <span class="o">-</span><span class="mf">1.0</span><span class="o">/</span><span class="n">beta</span><span class="o">*</span><span class="n">np</span><span class="o">.</span><span class="n">log</span><span class="p">(</span><span class="n">pi_ref</span><span class="p">[</span><span class="n">pos</span><span class="p">])</span>
+<span class="n">A_ref</span><span class="p">[</span><span class="n">npos</span><span class="p">]</span> <span class="o">=</span> <span class="n">A_ref</span><span class="o">.</span><span class="n">max</span><span class="p">()</span>
+<span class="n">A_ref</span> <span class="o">-=</span> <span class="n">A_ref</span><span class="o">.</span><span class="n">min</span><span class="p">()</span>
+<span class="n">AXY</span> <span class="o">=</span> <span class="n">griddata</span><span class="p">(</span><span class="n">centers</span><span class="p">,</span> <span class="n">A_ref</span><span class="p">,</span> <span class="p">(</span><span class="n">X</span><span class="p">,</span> <span class="n">Y</span><span class="p">),</span> <span class="n">method</span><span class="o">=</span><span class="s1">'cubic'</span><span class="p">)</span>
+<span class="n">levels</span><span class="o">=</span><span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">4</span><span class="p">,</span> <span class="mi">5</span><span class="p">,</span> <span class="mi">6</span><span class="p">,</span> <span class="mi">7</span><span class="p">,</span> <span class="mi">8</span><span class="p">,</span> <span class="mi">9</span><span class="p">,</span> <span class="mi">10</span><span class="p">,</span> <span class="mi">12</span><span class="p">,</span> <span class="mi">15</span><span class="p">,</span> <span class="mi">20</span><span class="p">,</span> <span class="mi">22</span><span class="p">,</span> <span class="mi">24</span><span class="p">,</span> <span class="mi">25</span><span class="p">,</span> <span class="mi">30</span><span class="p">,</span> <span class="mi">35</span><span class="p">]</span>
+<span class="n">fig</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">figure</span><span class="p">()</span>
+<span class="n">ax</span> <span class="o">=</span> <span class="n">fig</span><span class="o">.</span><span class="n">add_subplot</span><span class="p">(</span><span class="mi">111</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">contour</span><span class="p">(</span><span class="n">X</span><span class="p">,</span> <span class="n">Y</span><span class="p">,</span> <span class="n">AXY</span><span class="p">,</span> <span class="n">levels</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[7]:
+</pre></div>
+</div>
+<div class="output_area docutils container">
+<div class="highlight"><pre>
+&lt;matplotlib.contour.QuadContourSet at 0x7f22d45fe080&gt;
+</pre></div></div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<img alt="../../../../_images/legacy-notebooks_methods_msm_with_given_equilibrium_alanine_alanine_14_1.png" src="../../../../_images/legacy-notebooks_methods_msm_with_given_equilibrium_alanine_alanine_14_1.png" />
+</div>
+</div>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[8]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">dtrajs_short</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">load</span><span class="p">(</span><span class="s1">'data/dtrajs_short.npz'</span><span class="p">)[</span><span class="s1">'arr_0'</span><span class="p">])</span>
+<span class="n">pi_bs</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">load</span><span class="p">(</span><span class="s1">'data/stationary_vector_bs.npy'</span><span class="p">)[</span><span class="mi">3</span><span class="p">,</span> <span class="p">::</span><span class="mi">10</span><span class="p">,</span> <span class="p">:]</span>
+<span class="n">n_bs</span> <span class="o">=</span> <span class="n">pi_bs</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
+<span class="n">n_samples</span> <span class="o">=</span> <span class="mi">10</span>
+
+<span class="n">msm_revpi</span> <span class="o">=</span> <span class="n">msm</span><span class="o">.</span><span class="n">estimate_markov_model</span><span class="p">(</span><span class="n">dtrajs_short</span><span class="p">[</span><span class="mi">0</span><span class="p">:</span><span class="mi">40</span><span class="p">],</span> <span class="n">tau</span><span class="p">,</span> <span class="n">statdist</span><span class="o">=</span><span class="n">pi_ref</span><span class="p">,</span> <span class="n">count_mode</span><span class="o">=</span><span class="s1">'sample'</span><span class="p">)</span>
+<span class="n">A</span><span class="p">,</span> <span class="n">B</span> <span class="o">=</span> <span class="n">compute_set_indices</span><span class="p">(</span><span class="n">centers</span><span class="p">,</span> <span class="n">msm_revpi</span><span class="o">.</span><span class="n">active_set</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Maximum likelihood value from a total of 300 ns of simulation effort"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"mfpt of A-&gt;B transition: </span><span class="si">%.1f</span><span class="s2">ns"</span> <span class="o">%</span><span class="p">(</span><span class="n">msm_revpi</span><span class="o">.</span><span class="n">mfpt</span><span class="p">(</span><span class="n">A</span><span class="p">,</span> <span class="n">B</span><span class="p">)</span><span class="o">/</span><span class="mi">1000</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"mfpt of B-&gt;A transition: </span><span class="si">%.1f</span><span class="s2">ns"</span> <span class="o">%</span><span class="p">(</span><span class="n">msm_revpi</span><span class="o">.</span><span class="n">mfpt</span><span class="p">(</span><span class="n">B</span><span class="p">,</span> <span class="n">A</span><span class="p">)</span><span class="o">/</span><span class="mi">1000</span><span class="p">))</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<div class="highlight"><pre>
+Maximum likelihood value from a total of 300 ns of simulation effort
+mfpt of A-&gt;B transition: 39.8ns
+mfpt of B-&gt;A transition: 1.4ns
+</pre></div></div>
+</div>
+</section>
+<section id="id1">
+<h2>Computing errors<a class="headerlink" href="#id1" title="Link to this heading"></a></h2>
+<p>We again perform a Bayesian posterior analysis. Now for the ensemble of transition matrices reversible with respect to a given stationary vector, c.f. [3].</p>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[9]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">bmsm_revpi</span> <span class="o">=</span> <span class="n">msm</span><span class="o">.</span><span class="n">bayesian_markov_model</span><span class="p">(</span><span class="n">dtrajs_short</span><span class="p">[</span><span class="mi">0</span><span class="p">:</span><span class="mi">40</span><span class="p">],</span> <span class="n">tau</span><span class="p">,</span> <span class="n">statdist</span><span class="o">=</span><span class="n">pi_ref</span><span class="p">,</span> <span class="n">count_mode</span><span class="o">=</span><span class="s1">'sample'</span><span class="p">,</span> <span class="n">nsamples</span><span class="o">=</span><span class="mi">100</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"The estimated sample mean is </span><span class="si">%.2f</span><span class="s2"> ns"</span> <span class="o">%</span><span class="p">(</span><span class="n">bmsm_revpi</span><span class="o">.</span><span class="n">sample_mean</span><span class="p">(</span><span class="s1">'mfpt'</span><span class="p">,</span> <span class="n">A</span><span class="p">,</span> <span class="n">B</span><span class="p">)</span><span class="o">/</span><span class="mi">1000</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"The estimated standard deviation is </span><span class="si">%.2f</span><span class="s2"> ns"</span> <span class="o">%</span><span class="p">(</span><span class="n">bmsm_revpi</span><span class="o">.</span><span class="n">sample_std</span><span class="p">(</span><span class="s1">'mfpt'</span><span class="p">,</span> <span class="n">A</span><span class="p">,</span> <span class="n">B</span><span class="p">)</span><span class="o">/</span><span class="mi">1000</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"The relative error of the estimate is </span><span class="si">%.1f</span><span class="s2">"</span> <span class="o">%</span><span class="p">(</span><span class="mf">100.0</span><span class="o">*</span><span class="n">bmsm_revpi</span><span class="o">.</span><span class="n">sample_std</span><span class="p">(</span><span class="s1">'mfpt'</span><span class="p">,</span> <span class="n">A</span><span class="p">,</span> <span class="n">B</span><span class="p">)</span><span class="o">/</span><span class="n">bmsm_revpi</span><span class="o">.</span><span class="n">sample_mean</span><span class="p">(</span><span class="s1">'mfpt'</span><span class="p">,</span> <span class="n">A</span><span class="p">,</span> <span class="n">B</span><span class="p">))</span> <span class="o">+</span><span class="s2">"%"</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<script type="application/vnd.jupyter.widget-view+json">{"model_id": "d943b1680138418f990bfb47df581f33", "version_major": 2, "version_minor": 0}</script></div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<div class="highlight"><pre>
+The estimated sample mean is 39.39 ns
+The estimated standard deviation is 5.37 ns
+The relative error of the estimate is 13.6%
+</pre></div></div>
+</div>
+</section>
+<section id="Combined-uncertainty">
+<h2>Combined uncertainty<a class="headerlink" href="#Combined-uncertainty" title="Link to this heading"></a></h2>
+<p>The relative error taking also into account the uncertainty in the stationary vector will be larger than the relative error taking into account only the finite amount of simulation data used.</p>
+<p>We have to generate samples for each of the stationary vectors in the bootstrap, that can take a couple of minutes.</p>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[10]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">sample_mfpt_bs</span><span class="p">(</span><span class="n">dtraj_list</span><span class="p">,</span> <span class="n">pi_bs</span><span class="p">,</span> <span class="n">n_samples</span><span class="p">,</span> <span class="n">verbose</span><span class="o">=</span><span class="kc">False</span><span class="p">):</span>
+    <span class="n">n_bs</span> <span class="o">=</span> <span class="n">pi_bs</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
+    <span class="n">sample</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">((</span><span class="n">n_bs</span><span class="o">*</span><span class="n">n_samples</span><span class="p">))</span>
+    <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">n_bs</span><span class="p">):</span>
+        <span class="k">if</span> <span class="n">verbose</span><span class="p">:</span>
+            <span class="nb">print</span><span class="p">(</span><span class="s2">"Iteration </span><span class="si">%i</span><span class="s2"> of </span><span class="si">%i</span><span class="s2">"</span> <span class="o">%</span><span class="p">(</span><span class="n">i</span><span class="o">+</span><span class="mi">1</span><span class="p">,</span> <span class="n">n_bs</span><span class="p">))</span>
+        <span class="n">pi</span> <span class="o">=</span> <span class="n">pi_bs</span><span class="p">[</span><span class="n">i</span><span class="p">,</span> <span class="p">:]</span>
+        <span class="n">bmsm_revpi</span> <span class="o">=</span> <span class="n">msm</span><span class="o">.</span><span class="n">bayesian_markov_model</span><span class="p">(</span><span class="n">dtraj_list</span><span class="p">,</span> <span class="n">tau</span><span class="p">,</span> <span class="n">statdist</span><span class="o">=</span><span class="n">pi_ref</span><span class="p">,</span>
+                                               <span class="n">count_mode</span><span class="o">=</span><span class="s1">'sample'</span><span class="p">,</span> <span class="n">nsamples</span><span class="o">=</span><span class="n">n_samples</span><span class="p">,</span> <span class="n">show_progress</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+        <span class="n">A</span><span class="p">,</span> <span class="n">B</span> <span class="o">=</span> <span class="n">compute_set_indices</span><span class="p">(</span><span class="n">centers</span><span class="p">,</span> <span class="n">bmsm_revpi</span><span class="o">.</span><span class="n">active_set</span><span class="p">)</span>
+        <span class="n">sample</span><span class="p">[</span><span class="n">i</span><span class="o">*</span><span class="n">n_samples</span><span class="p">:(</span><span class="n">i</span><span class="o">+</span><span class="mi">1</span><span class="p">)</span><span class="o">*</span><span class="n">n_samples</span><span class="p">]</span> <span class="o">=</span> <span class="n">bmsm_revpi</span><span class="o">.</span><span class="n">sample_f</span><span class="p">(</span><span class="s1">'mfpt'</span><span class="p">,</span> <span class="n">A</span><span class="p">,</span> <span class="n">B</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">sample</span>
+
+<span class="n">samples</span> <span class="o">=</span> <span class="n">sample_mfpt_bs</span><span class="p">(</span><span class="n">dtrajs_short</span><span class="p">[</span><span class="mi">0</span><span class="p">:</span><span class="mi">40</span><span class="p">],</span> <span class="n">pi_bs</span><span class="p">,</span> <span class="n">n_samples</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"The estimated sample mean is </span><span class="si">%.2f</span><span class="s2"> ns"</span> <span class="o">%</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">mean</span><span class="p">(</span><span class="n">samples</span><span class="p">)</span><span class="o">/</span><span class="mi">1000</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"The estimated standard deviation is </span><span class="si">%.2f</span><span class="s2"> ns"</span> <span class="o">%</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">std</span><span class="p">(</span><span class="n">samples</span><span class="p">)</span><span class="o">/</span><span class="mi">1000</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"The relative error of the estimate is </span><span class="si">%.1f</span><span class="s2">"</span> <span class="o">%</span><span class="p">(</span><span class="mf">100.0</span><span class="o">*</span><span class="n">np</span><span class="o">.</span><span class="n">std</span><span class="p">(</span><span class="n">samples</span><span class="p">)</span><span class="o">/</span><span class="n">np</span><span class="o">.</span><span class="n">mean</span><span class="p">(</span><span class="n">samples</span><span class="p">))</span> <span class="o">+</span><span class="s2">"%"</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<div class="highlight"><pre>
+The estimated sample mean is 41.49 ns
+The estimated standard deviation is 6.66 ns
+The relative error of the estimate is 16.1%
+</pre></div></div>
+</div>
+</section>
+<section id="Error-versus-total-simulation-effort">
+<h2>Error versus total simulation effort<a class="headerlink" href="#Error-versus-total-simulation-effort" title="Link to this heading"></a></h2>
+<p>To study the uncertainty of the estimates for increasing amount of simulation data we need to estimate mean and uncertainty for an increasing number of short trajectories. Due to the large number of samples required to estimate a single data-point the evaluation of the below cells can take some time.</p>
+<p>We have prerun the computationally heavy cells below. The resulting figures are loaded from disk, so that you do not need to wait until the results have been (re)computed. The figures have been generated using the full bootstrap sample of stationary vectors.</p>
+<div class="nbinput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[11]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">generate_stats</span><span class="p">(</span><span class="n">dtraj_list</span><span class="p">,</span> <span class="n">N_dtrajs</span><span class="p">,</span> <span class="n">pi_bs</span><span class="p">,</span> <span class="n">n_samples</span><span class="p">,</span> <span class="n">tau</span><span class="p">):</span>
+    <span class="n">data</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">((</span><span class="nb">len</span><span class="p">(</span><span class="n">N_dtrajs</span><span class="p">),</span> <span class="mi">2</span><span class="p">))</span>
+    <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">N_dtrajs</span><span class="p">)):</span>
+        <span class="nb">print</span><span class="p">(</span><span class="s2">"Iteration </span><span class="si">%i</span><span class="s2"> of </span><span class="si">%i</span><span class="s2">"</span> <span class="o">%</span><span class="p">(</span><span class="n">i</span><span class="o">+</span><span class="mi">1</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">N_dtrajs</span><span class="p">)))</span>
+<span class="w">        </span><span class="sd">"""Number of trajectories to use"""</span>
+        <span class="n">N</span> <span class="o">=</span> <span class="n">N_dtrajs</span><span class="p">[</span><span class="n">i</span><span class="p">]</span>
+        <span class="n">sample</span> <span class="o">=</span> <span class="n">sample_mfpt_bs</span><span class="p">(</span><span class="n">dtraj_list</span><span class="p">[</span><span class="mi">0</span><span class="p">:</span><span class="n">N</span><span class="p">],</span> <span class="n">pi_bs</span><span class="p">,</span> <span class="n">n_samples</span><span class="p">)</span>
+        <span class="n">data</span><span class="p">[</span><span class="n">i</span><span class="p">,</span> <span class="mi">0</span><span class="p">]</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">mean</span><span class="p">(</span><span class="n">sample</span><span class="p">)</span>
+        <span class="n">data</span><span class="p">[</span><span class="n">i</span><span class="p">,</span> <span class="mi">1</span><span class="p">]</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">std</span><span class="p">(</span><span class="n">sample</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">data</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">generate_stats_optimal</span><span class="p">(</span><span class="n">dtraj_list</span><span class="p">,</span> <span class="n">N_dtrajs</span><span class="p">,</span> <span class="n">pi_bs_list</span><span class="p">,</span> <span class="n">n_samples</span><span class="p">,</span> <span class="n">tau</span><span class="p">):</span>
+    <span class="n">data</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">((</span><span class="nb">len</span><span class="p">(</span><span class="n">N_dtrajs</span><span class="p">),</span> <span class="mi">2</span><span class="p">))</span>
+    <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">N_dtrajs</span><span class="p">)):</span>
+        <span class="nb">print</span><span class="p">(</span><span class="s2">"Iteration </span><span class="si">%i</span><span class="s2"> of </span><span class="si">%i</span><span class="s2">"</span> <span class="o">%</span><span class="p">(</span><span class="n">i</span><span class="o">+</span><span class="mi">1</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">N_dtrajs</span><span class="p">)))</span>
+<span class="w">        </span><span class="sd">"""Number of trajectories to use"""</span>
+        <span class="n">N</span> <span class="o">=</span> <span class="n">N_dtrajs</span><span class="p">[</span><span class="n">i</span><span class="p">]</span>
+        <span class="n">sample</span> <span class="o">=</span> <span class="n">sample_mfpt_bs</span><span class="p">(</span><span class="n">dtraj_list</span><span class="p">[</span><span class="mi">0</span><span class="p">:</span><span class="n">N</span><span class="p">],</span> <span class="n">pi_bs_list</span><span class="p">[</span><span class="n">i</span><span class="p">,</span> <span class="p">:,</span> <span class="p">:],</span> <span class="n">n_samples</span><span class="p">)</span>
+        <span class="n">data</span><span class="p">[</span><span class="n">i</span><span class="p">,</span> <span class="mi">0</span><span class="p">]</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">mean</span><span class="p">(</span><span class="n">sample</span><span class="p">)</span>
+        <span class="n">data</span><span class="p">[</span><span class="n">i</span><span class="p">,</span> <span class="mi">1</span><span class="p">]</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">std</span><span class="p">(</span><span class="n">sample</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">data</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">generate_stats_nrev</span><span class="p">(</span><span class="n">dtraj_list</span><span class="p">,</span> <span class="n">N_dtrajs</span><span class="p">,</span> <span class="n">n_samples</span><span class="p">,</span> <span class="n">tau</span><span class="p">):</span>
+    <span class="n">data</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">((</span><span class="nb">len</span><span class="p">(</span><span class="n">N_dtrajs</span><span class="p">),</span> <span class="mi">2</span><span class="p">))</span>
+    <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">N_dtrajs</span><span class="p">)):</span>
+        <span class="nb">print</span><span class="p">(</span><span class="s2">"Iteration </span><span class="si">%i</span><span class="s2"> of </span><span class="si">%i</span><span class="s2">"</span> <span class="o">%</span><span class="p">(</span><span class="n">i</span><span class="o">+</span><span class="mi">1</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">N_dtrajs</span><span class="p">)))</span>
+<span class="w">        </span><span class="sd">"""Number of trajectories to use"""</span>
+        <span class="n">N</span> <span class="o">=</span> <span class="n">N_dtrajs</span><span class="p">[</span><span class="n">i</span><span class="p">]</span>
+        <span class="n">bmsm</span> <span class="o">=</span> <span class="n">msm</span><span class="o">.</span><span class="n">bayesian_markov_model</span><span class="p">(</span><span class="n">dtraj_list</span><span class="p">[</span><span class="mi">0</span><span class="p">:</span><span class="n">N</span><span class="p">],</span> <span class="n">tau</span><span class="p">,</span> <span class="n">count_mode</span><span class="o">=</span><span class="s1">'sample'</span><span class="p">,</span>
+                                         <span class="n">nsamples</span><span class="o">=</span><span class="n">n_samples</span><span class="p">,</span> <span class="n">show_progress</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+        <span class="n">A</span><span class="p">,</span> <span class="n">B</span> <span class="o">=</span> <span class="n">compute_set_indices</span><span class="p">(</span><span class="n">centers</span><span class="p">,</span> <span class="n">bmsm</span><span class="o">.</span><span class="n">active_set</span><span class="p">)</span>
+        <span class="n">sample</span> <span class="o">=</span> <span class="n">bmsm</span><span class="o">.</span><span class="n">sample_f</span><span class="p">(</span><span class="s1">'mfpt'</span><span class="p">,</span> <span class="n">A</span><span class="p">,</span> <span class="n">B</span><span class="p">)</span>
+        <span class="n">data</span><span class="p">[</span><span class="n">i</span><span class="p">,</span> <span class="mi">0</span><span class="p">]</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">mean</span><span class="p">(</span><span class="n">sample</span><span class="p">)</span>
+        <span class="n">data</span><span class="p">[</span><span class="n">i</span><span class="p">,</span> <span class="mi">1</span><span class="p">]</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">std</span><span class="p">(</span><span class="n">sample</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">data</span>
+
+<span class="c1">#Subsample the stationary vector bootstrap to spped up the generation of statistics</span>
+<span class="n">stationary_vector_bs</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">load</span><span class="p">(</span><span class="s1">'data/stationary_vector_bs.npy'</span><span class="p">)[:,::</span><span class="mi">10</span><span class="p">,:]</span>
+</pre></div>
+</div>
+</div>
+<div class="nbinput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[12]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># # Depending on n_samples this cell can take some time to run</span>
+<span class="c1"># N_dtraj = np.array([10, 20, 50, 100, 200, 500, 1000, 1500])</span>
+<span class="c1"># pi_bs = stationary_vector_bs[0, :, :]</span>
+<span class="c1"># effort_short = N_dtraj *5 + 20 # N_C + N_pi in ns</span>
+<span class="c1"># data_short = generate_stats(dtrajs_short, N_dtraj, pi_bs, n_samples, tau)</span>
+</pre></div>
+</div>
+</div>
+<div class="nbinput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[13]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># # Depending on n_samples this cell can take a some time to run</span>
+<span class="c1"># N_dtraj = np.array([10, 20, 50, 100, 200, 500, 1000, 1500])</span>
+<span class="c1"># pi_bs = stationary_vector_bs[4, :, :]</span>
+<span class="c1"># effort_long = N_dtraj *5 + 200 # N_C + N_pi in ns</span>
+<span class="c1"># data_long = generate_stats(dtrajs_short, N_dtraj, pi_bs, n_samples, tau)</span>
+</pre></div>
+</div>
+</div>
+<div class="nbinput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[14]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># # Depending on n_samples this cell can take a some time to run</span>
+<span class="c1"># N_dtraj = np.array([1, 2, 5, 8, 10, 20, 30, 50])</span>
+<span class="c1"># effort_nrev = N_dtraj*200 # N_C + N_pi in ns</span>
+<span class="c1"># data_nrev = generate_stats_nrev(dtrajs_long, N_dtraj, n_samples*n_bs, tau)</span>
+</pre></div>
+</div>
+</div>
+<div class="nbinput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[15]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># # Depending on n_samples this cell can take some time to run</span>
+<span class="c1"># N_dtraj = np.array([8, 10, 20, 40, 100, 200, 800])</span>
+<span class="c1"># effort_optimal = N_dtraj*5*2</span>
+<span class="c1"># data_optimal = generate_stats_optimal(dtrajs_short, N_dtraj, stationary_vector_bs[1:, :, :], n_samples, tau)</span>
+</pre></div>
+</div>
+</div>
+<div class="nbinput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[16]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># fig = plt.figure()</span>
+<span class="c1"># ax = fig.add_subplot(111)</span>
+<span class="c1"># ax.set_xlabel(r"Simulation effort, $N$, in $ns$")</span>
+<span class="c1"># ax.set_ylabel(r"Mean first-passage time, $\tau_{AB}$, in $ps$")</span>
+<span class="c1"># ax.set_xscale('log')</span>
+<span class="c1"># ax.set_xlim(5e1, 2e4)</span>
+<span class="c1"># ax.axhline(43400, ls='--', c='k')</span>
+<span class="c1"># ax.errorbar(effort_nrev, data_nrev[:, 0], yerr=data_nrev[:, 1], ls=' ', marker='^',</span>
+<span class="c1">#            label=r"$N_{\pi}=0ns$")</span>
+<span class="c1"># ax.errorbar(effort_short, data_short[:, 0], yerr=data_short[:, 1], ls=' ', marker='x',</span>
+<span class="c1">#         label=r"$N_{\pi}=20ns$")</span>
+<span class="c1"># ax.errorbar(effort_long, data_long[:, 0], yerr=data_long[:, 1], ls=' ', marker='D',</span>
+<span class="c1">#            label=r"$N_{\pi}=200ns$")</span>
+<span class="c1"># ax.errorbar(effort_optimal, data_optimal[:, 0], yerr=data_optimal[:, 1], ls=' ', marker='o',</span>
+<span class="c1">#            label=r"$N_{\pi}=N_{C}$")</span>
+<span class="c1"># ax.legend()</span>
+</pre></div>
+</div>
+</div>
+<div class="nbinput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[17]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># fig = plt.figure()</span>
+<span class="c1"># ax = fig.add_subplot(111)</span>
+<span class="c1"># ax.set_xlabel(r"Simulation effort, $N$, in $ns$")</span>
+<span class="c1"># ax.set_ylabel(r"Relative error, $\epsilon(\tau_{AB})$")</span>
+<span class="c1"># ax.set_xscale('log')</span>
+<span class="c1"># ax.set_yscale('log')</span>
+<span class="c1"># ax.set_xlim(5e1, 2e4)</span>
+<span class="c1"># ax.plot(effort_nrev, data_nrev[:, 1]/data_nrev[:, 0], ls=':', marker='^',</span>
+<span class="c1">#            label=r"$N_{\pi}=0ns$")</span>
+<span class="c1"># ax.plot(effort_short, data_short[:, 1]/data_short[:, 0], ls=':', marker='x',</span>
+<span class="c1">#         label=r"$N_{\pi}=20ns$")</span>
+<span class="c1"># ax.plot(effort_long, data_long[:, 1]/data_long[:, 0], ls=':', marker='D',</span>
+<span class="c1">#            label=r"$N_{\pi}=200ns$")</span>
+<span class="c1"># ax.plot(effort_optimal, data_optimal[:, 1]/data_optimal[:, 0], ls=':', marker='o',</span>
+<span class="c1">#            label=r"$N_{\pi}=N_{C}$")</span>
+<span class="c1"># ax.legend()</span>
+</pre></div>
+</div>
+</div>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[18]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">img1</span> <span class="o">=</span> <span class="n">image</span><span class="o">.</span><span class="n">imread</span><span class="p">(</span><span class="s1">'expectation.png'</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">imshow</span><span class="p">(</span><span class="n">img1</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[18]:
+</pre></div>
+</div>
+<div class="output_area docutils container">
+<div class="highlight"><pre>
+&lt;matplotlib.image.AxesImage at 0x7f22d4321cf8&gt;
+</pre></div></div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<img alt="../../../../_images/legacy-notebooks_methods_msm_with_given_equilibrium_alanine_alanine_28_1.png" src="../../../../_images/legacy-notebooks_methods_msm_with_given_equilibrium_alanine_alanine_28_1.png" />
+</div>
+</div>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[19]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">img2</span> <span class="o">=</span> <span class="n">image</span><span class="o">.</span><span class="n">imread</span><span class="p">(</span><span class="s1">'error.png'</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">imshow</span><span class="p">(</span><span class="n">img2</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[19]:
+</pre></div>
+</div>
+<div class="output_area docutils container">
+<div class="highlight"><pre>
+&lt;matplotlib.image.AxesImage at 0x7f22d4290ba8&gt;
+</pre></div></div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<img alt="../../../../_images/legacy-notebooks_methods_msm_with_given_equilibrium_alanine_alanine_29_1.png" src="../../../../_images/legacy-notebooks_methods_msm_with_given_equilibrium_alanine_alanine_29_1.png" />
+</div>
+</div>
+</section>
+<section id="References">
+<h2>References<a class="headerlink" href="#References" title="Link to this heading"></a></h2>
+<p>[1] Prinz, J.-H., H. Wu, M. Sarich, B. G. Keller, M. Senne, M. Held, J. D. Chodera, Ch. Schütte and F. Noé: Markov models of molecular kinetics: Generation and Validation. J. Chem. Phys. 134, 174105 (2011)</p>
+<p>[2] Sarich, M., F. Noé, Ch. Schütte: On the Approximation Quality of Markov State Models. Multiscale Model. Simul. 8, 1154-1177 (2010)</p>
+<p>[3] Trendelkamp-Schroer, B. and Wu, H. and Paul, F. and Noé, F. (2015) Estimation and uncertainty of reversible Markov models. J. Chem. Phys., 143 . p. 174101.</p>
+<div class="nbinput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[ ]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span>
+</pre></div>
+</div>
+</div>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="../doublewell/doublewell.html" class="btn btn-neutral float-left" title="Doublewell potential" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="../../../../CHANGELOG.html" class="btn btn-neutral float-right" title="Changelog" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2015-2019 CMB-group.
+      <span class="lastupdated">Last updated on Dec 29, 2026.
+      </span></p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

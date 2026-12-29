@@ -1,0 +1,62 @@
+﻿pyemma.thermo.TRAM
+==================
+
+.. currentmodule:: pyemma.thermo
+
+.. autoclass:: TRAM
+
+   
+   .. automethod:: __init__
+
+   
+   .. rubric:: Methods
+
+   .. autosummary::
+   
+      ~TRAM.__init__
+      ~TRAM.estimate
+      ~TRAM.expectation
+      ~TRAM.fit
+      ~TRAM.get_model_params
+      ~TRAM.get_params
+      ~TRAM.load
+      ~TRAM.log_likelihood
+      ~TRAM.mbar_pointwise_free_energies
+      ~TRAM.meval
+      ~TRAM.pointwise_free_energies
+      ~TRAM.save
+      ~TRAM.set_model_params
+      ~TRAM.set_params
+      ~TRAM.update_model_params
+   
+   
+
+   
+   
+   .. rubric:: Attributes
+
+   .. autosummary::
+   
+      ~TRAM.active_set
+      ~TRAM.dt_traj
+      ~TRAM.f
+      ~TRAM.f_full_state
+      ~TRAM.force_constants
+      ~TRAM.free_energies
+      ~TRAM.free_energies_full_state
+      ~TRAM.label
+      ~TRAM.logger
+      ~TRAM.model
+      ~TRAM.msm
+      ~TRAM.name
+      ~TRAM.nstates
+      ~TRAM.nstates_full
+      ~TRAM.pi
+      ~TRAM.pi_full_state
+      ~TRAM.stationary_distribution
+      ~TRAM.stationary_distribution_full_state
+      ~TRAM.temperatures
+      ~TRAM.umbrella_centers
+      ~TRAM.unbiased_state
+   
+   

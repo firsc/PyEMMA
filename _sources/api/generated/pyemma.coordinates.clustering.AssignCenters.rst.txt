@@ -1,0 +1,76 @@
+﻿pyemma.coordinates.clustering.AssignCenters
+===========================================
+
+.. currentmodule:: pyemma.coordinates.clustering
+
+.. autoclass:: AssignCenters
+
+   
+   .. automethod:: __init__
+
+   
+   .. rubric:: Methods
+
+   .. autosummary::
+   
+      ~AssignCenters.__init__
+      ~AssignCenters.assign
+      ~AssignCenters.describe
+      ~AssignCenters.dimension
+      ~AssignCenters.estimate
+      ~AssignCenters.fit
+      ~AssignCenters.fit_predict
+      ~AssignCenters.fit_transform
+      ~AssignCenters.get_model_params
+      ~AssignCenters.get_output
+      ~AssignCenters.get_params
+      ~AssignCenters.iterator
+      ~AssignCenters.load
+      ~AssignCenters.n_chunks
+      ~AssignCenters.n_frames_total
+      ~AssignCenters.number_of_trajectories
+      ~AssignCenters.output_type
+      ~AssignCenters.sample_indexes_by_cluster
+      ~AssignCenters.save
+      ~AssignCenters.save_dtrajs
+      ~AssignCenters.set_model_params
+      ~AssignCenters.set_params
+      ~AssignCenters.trajectory_length
+      ~AssignCenters.trajectory_lengths
+      ~AssignCenters.transform
+      ~AssignCenters.update_model_params
+      ~AssignCenters.write_to_csv
+      ~AssignCenters.write_to_hdf5
+   
+   
+
+   
+   
+   .. rubric:: Attributes
+
+   .. autosummary::
+   
+      ~AssignCenters.chunksize
+      ~AssignCenters.cluster_centers_
+      ~AssignCenters.clustercenters
+      ~AssignCenters.data_producer
+      ~AssignCenters.default_chunksize
+      ~AssignCenters.dtrajs
+      ~AssignCenters.filenames
+      ~AssignCenters.in_memory
+      ~AssignCenters.index_clusters
+      ~AssignCenters.is_random_accessible
+      ~AssignCenters.is_reader
+      ~AssignCenters.logger
+      ~AssignCenters.model
+      ~AssignCenters.n_jobs
+      ~AssignCenters.name
+      ~AssignCenters.ndim
+      ~AssignCenters.ntraj
+      ~AssignCenters.overwrite_dtrajs
+      ~AssignCenters.ra_itraj_cuboid
+      ~AssignCenters.ra_itraj_jagged
+      ~AssignCenters.ra_itraj_linear
+      ~AssignCenters.ra_linear
+   
+   

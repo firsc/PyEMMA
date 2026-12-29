@@ -1,0 +1,218 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Thermo package (pyemma.thermo) &mdash; PyEMMA 2.5.12.post1 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=03e43079" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=a451b40b" />
+
+  
+    <link rel="shortcut icon" href="../_static/favicon.ico"/>
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=c11fe85a"></script>
+      <script src="../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script crossorigin="anonymous" integrity="sha256-Ae2Vz/4ePdIu6ZyI/5ZGsYnb+m0JlOmKPjt6XZ9JJkA=" src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="pyemma.thermo.estimate_umbrella_sampling" href="generated/thermo-api/pyemma.thermo.estimate_umbrella_sampling.html" />
+    <link rel="prev" title="pyemma.msm.PCCA" href="generated/pyemma.msm.PCCA.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            PyEMMA
+              <img src="../_static/emma-logo.png" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+<li class="toctree-l1"><a class="reference internal" href="../INSTALL.html">Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Configuration.html">Runtime Configuration</a></li>
+</ul>
+<ul class="current">
+<li class="toctree-l1 current"><a class="reference internal" href="index.html">Documentation</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="index_coor.html">Coordinates package (pyemma.coordinates)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="index_msm.html">Markov State Models package (pyemma.msm)</a></li>
+<li class="toctree-l2 current"><a class="current reference internal" href="#">Thermo package (pyemma.thermo)</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#user-functions">User-Functions</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="generated/thermo-api/pyemma.thermo.estimate_umbrella_sampling.html">pyemma.thermo.estimate_umbrella_sampling</a></li>
+<li class="toctree-l4"><a class="reference internal" href="generated/thermo-api/pyemma.thermo.estimate_multi_temperature.html">pyemma.thermo.estimate_multi_temperature</a></li>
+<li class="toctree-l4"><a class="reference internal" href="generated/thermo-api/pyemma.thermo.tram.html">pyemma.thermo.tram</a></li>
+<li class="toctree-l4"><a class="reference internal" href="generated/thermo-api/pyemma.thermo.dtram.html">pyemma.thermo.dtram</a></li>
+<li class="toctree-l4"><a class="reference internal" href="generated/thermo-api/pyemma.thermo.wham.html">pyemma.thermo.wham</a></li>
+<li class="toctree-l4"><a class="reference internal" href="generated/thermo-api/pyemma.thermo.mbar.html">pyemma.thermo.mbar</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#thermo-classes">Thermo classes</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="generated/thermo-estimators/pyemma.thermo.StationaryModel.html">pyemma.thermo.StationaryModel</a></li>
+<li class="toctree-l4"><a class="reference internal" href="generated/thermo-estimators/pyemma.thermo.MultiThermModel.html">pyemma.thermo.MultiThermModel</a></li>
+<li class="toctree-l4"><a class="reference internal" href="generated/thermo-estimators/pyemma.thermo.MEMM.html">pyemma.thermo.MEMM</a></li>
+<li class="toctree-l4"><a class="reference internal" href="generated/thermo-estimators/pyemma.thermo.WHAM.html">pyemma.thermo.WHAM</a></li>
+<li class="toctree-l4"><a class="reference internal" href="generated/thermo-estimators/pyemma.thermo.MBAR.html">pyemma.thermo.MBAR</a></li>
+<li class="toctree-l4"><a class="reference internal" href="generated/thermo-estimators/pyemma.thermo.DTRAM.html">pyemma.thermo.DTRAM</a></li>
+<li class="toctree-l4"><a class="reference internal" href="generated/thermo-estimators/pyemma.thermo.TRAM.html">pyemma.thermo.TRAM</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="index_plots.html">Plotting package</a></li>
+<li class="toctree-l2"><a class="reference internal" href="index_serialization.html">Model serialization</a></li>
+</ul>
+</li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../tutorial.html">Learn PyEMMA</a></li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../CHANGELOG.html">Changelog</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../DEVELOPMENT.html">Developer’s Guide</a></li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../legal.html">License</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">PyEMMA</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="index.html">Documentation</a></li>
+      <li class="breadcrumb-item active">Thermo package (pyemma.thermo)</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../_sources/api/index_thermo.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="thermo-package-pyemma-thermo">
+<span id="thermo-api"></span><h1>Thermo package (pyemma.thermo)<a class="headerlink" href="#thermo-package-pyemma-thermo" title="Link to this heading"></a></h1>
+<p>The <em>thermo</em> package provides functions to analyze data originating from
+potentially biased multi-ensemble MD-Simulations.</p>
+<section id="user-functions">
+<span id="module-pyemma.thermo"></span><h2>User-Functions<a class="headerlink" href="#user-functions" title="Link to this heading"></a></h2>
+<p>For most users, the following high-level functions are sufficient to
+estimate models from data.</p>
+<table class="autosummary longtable docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="generated/thermo-api/pyemma.thermo.estimate_umbrella_sampling.html#pyemma.thermo.estimate_umbrella_sampling" title="pyemma.thermo.estimate_umbrella_sampling"><code class="xref py py-obj docutils literal notranslate"><span class="pre">estimate_umbrella_sampling</span></code></a>(us_trajs, ...[, ...])</p></td>
+<td><p>This function acts as a wrapper for <code class="docutils literal notranslate"><span class="pre">tram()</span></code>, <code class="docutils literal notranslate"><span class="pre">dtram()</span></code>, <code class="docutils literal notranslate"><span class="pre">mbar()</span></code>, and <code class="docutils literal notranslate"><span class="pre">wham()</span></code> and handles the calculation of bias energies (<code class="docutils literal notranslate"><span class="pre">bias</span></code>) and thermodynamic state trajectories (<code class="docutils literal notranslate"><span class="pre">ttrajs</span></code>) when the data comes from umbrella sampling and (optional) unbiased simulations.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="generated/thermo-api/pyemma.thermo.estimate_multi_temperature.html#pyemma.thermo.estimate_multi_temperature" title="pyemma.thermo.estimate_multi_temperature"><code class="xref py py-obj docutils literal notranslate"><span class="pre">estimate_multi_temperature</span></code></a>(energy_trajs, ...)</p></td>
+<td><p>This function acts as a wrapper for <code class="docutils literal notranslate"><span class="pre">tram()</span></code>, <code class="docutils literal notranslate"><span class="pre">dtram()</span></code>, <code class="docutils literal notranslate"><span class="pre">mbar</span></code>, and <code class="docutils literal notranslate"><span class="pre">wham()</span></code> and handles the calculation of bias energies (<code class="docutils literal notranslate"><span class="pre">bias</span></code>) and thermodynamic state trajectories (<code class="docutils literal notranslate"><span class="pre">ttrajs</span></code>) when the data comes from multi-temperature simulations.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="generated/thermo-api/pyemma.thermo.tram.html#pyemma.thermo.tram" title="pyemma.thermo.tram"><code class="xref py py-obj docutils literal notranslate"><span class="pre">tram</span></code></a>(ttrajs, dtrajs, bias, lag[, ...])</p></td>
+<td><p>Transition-based reweighting analysis method</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="generated/thermo-api/pyemma.thermo.dtram.html#pyemma.thermo.dtram" title="pyemma.thermo.dtram"><code class="xref py py-obj docutils literal notranslate"><span class="pre">dtram</span></code></a>(ttrajs, dtrajs, bias, lag[, ...])</p></td>
+<td><p>Discrete transition-based reweighting analysis method</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="generated/thermo-api/pyemma.thermo.wham.html#pyemma.thermo.wham" title="pyemma.thermo.wham"><code class="xref py py-obj docutils literal notranslate"><span class="pre">wham</span></code></a>(ttrajs, dtrajs, bias[, maxiter, ...])</p></td>
+<td><p>Weighted histogram analysis method</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="generated/thermo-api/pyemma.thermo.mbar.html#pyemma.thermo.mbar" title="pyemma.thermo.mbar"><code class="xref py py-obj docutils literal notranslate"><span class="pre">mbar</span></code></a>(ttrajs, dtrajs, bias[, maxiter, ...])</p></td>
+<td><p>Multi-state Bennet acceptance ratio</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="thermo-classes">
+<h2>Thermo classes<a class="headerlink" href="#thermo-classes" title="Link to this heading"></a></h2>
+<p><strong>Estimators</strong> to generate models from data. If you are not an expert user,
+use the API functions above.</p>
+<table class="autosummary longtable docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="generated/thermo-estimators/pyemma.thermo.StationaryModel.html#pyemma.thermo.StationaryModel" title="pyemma.thermo.StationaryModel"><code class="xref py py-obj docutils literal notranslate"><span class="pre">StationaryModel</span></code></a>(*args, **kwargs)</p></td>
+<td><p>StationaryModel combines a stationary vector with discrete-state free energies.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="generated/thermo-estimators/pyemma.thermo.MultiThermModel.html#pyemma.thermo.MultiThermModel" title="pyemma.thermo.MultiThermModel"><code class="xref py py-obj docutils literal notranslate"><span class="pre">MultiThermModel</span></code></a>(*args, **kwargs)</p></td>
+<td><p>Coupled set of stationary models at multiple thermodynamic states</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="generated/thermo-estimators/pyemma.thermo.MEMM.html#pyemma.thermo.MEMM" title="pyemma.thermo.MEMM"><code class="xref py py-obj docutils literal notranslate"><span class="pre">MEMM</span></code></a>(*args, **kwargs)</p></td>
+<td><p>Coupled set of Markov state models at multiple thermodynamic states</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="generated/thermo-estimators/pyemma.thermo.WHAM.html#pyemma.thermo.WHAM" title="pyemma.thermo.WHAM"><code class="xref py py-obj docutils literal notranslate"><span class="pre">WHAM</span></code></a>(*args, **kwargs)</p></td>
+<td><p>Weighted Histogram Analysis Method.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="generated/thermo-estimators/pyemma.thermo.MBAR.html#pyemma.thermo.MBAR" title="pyemma.thermo.MBAR"><code class="xref py py-obj docutils literal notranslate"><span class="pre">MBAR</span></code></a>(*args, **kwargs)</p></td>
+<td><p>Multi-state Bennet Acceptance Ratio Method.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="generated/thermo-estimators/pyemma.thermo.DTRAM.html#pyemma.thermo.DTRAM" title="pyemma.thermo.DTRAM"><code class="xref py py-obj docutils literal notranslate"><span class="pre">DTRAM</span></code></a>(*args, **kwargs)</p></td>
+<td><p>Discrete Transition(-based) Reweighting Analysis Method.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="generated/thermo-estimators/pyemma.thermo.TRAM.html#pyemma.thermo.TRAM" title="pyemma.thermo.TRAM"><code class="xref py py-obj docutils literal notranslate"><span class="pre">TRAM</span></code></a>(*args, **kwargs)</p></td>
+<td><p>Transition(-based) Reweighting Analysis Method.</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<div class="toctree-wrapper compound">
+</div>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="generated/pyemma.msm.PCCA.html" class="btn btn-neutral float-left" title="pyemma.msm.PCCA" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="generated/thermo-api/pyemma.thermo.estimate_umbrella_sampling.html" class="btn btn-neutral float-right" title="pyemma.thermo.estimate_umbrella_sampling" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2015-2019 CMB-group.
+      <span class="lastupdated">Last updated on Dec 29, 2026.
+      </span></p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

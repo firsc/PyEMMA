@@ -1,0 +1,6 @@
+﻿pyemma.coordinates.save\_traj
+=============================
+
+.. currentmodule:: pyemma.coordinates
+
+.. autofunction:: save_traj

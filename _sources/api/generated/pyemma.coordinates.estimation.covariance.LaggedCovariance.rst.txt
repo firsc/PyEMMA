@@ -1,0 +1,47 @@
+﻿pyemma.coordinates.estimation.covariance.LaggedCovariance
+=========================================================
+
+.. currentmodule:: pyemma.coordinates.estimation.covariance
+
+.. autoclass:: LaggedCovariance
+
+   
+   .. automethod:: __init__
+
+   
+   .. rubric:: Methods
+
+   .. autosummary::
+   
+      ~LaggedCovariance.__init__
+      ~LaggedCovariance.estimate
+      ~LaggedCovariance.fit
+      ~LaggedCovariance.get_params
+      ~LaggedCovariance.load
+      ~LaggedCovariance.partial_fit
+      ~LaggedCovariance.save
+      ~LaggedCovariance.set_params
+   
+   
+
+   
+   
+   .. rubric:: Attributes
+
+   .. autosummary::
+   
+      ~LaggedCovariance.C00_
+      ~LaggedCovariance.C0t_
+      ~LaggedCovariance.Ctt_
+      ~LaggedCovariance.column_selection
+      ~LaggedCovariance.cov
+      ~LaggedCovariance.cov_tau
+      ~LaggedCovariance.logger
+      ~LaggedCovariance.mean
+      ~LaggedCovariance.mean_tau
+      ~LaggedCovariance.model
+      ~LaggedCovariance.name
+      ~LaggedCovariance.nsave
+      ~LaggedCovariance.weights
+   
+   
