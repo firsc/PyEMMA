@@ -80,14 +80,6 @@ Known limitation: current versions of mdtraj no longer support ``.binpos`` files
 cannot read them.
 
 
-Support and development
------------------------
-For bug reports/suggestions/complaints please file an issue on
-`GitHub <http://github.com/markovmodel/PyEMMA>`__.
-
-Or start a discussion on our mailing list: pyemma-users@lists.fu-berlin.de
-
-
 External Libraries
 ------------------
 * mdtraj (LGPLv3): https://mdtraj.org
